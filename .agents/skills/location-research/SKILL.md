@@ -71,6 +71,7 @@ export const [province]Research = {
           ],
 
           services: 'Mô tả cơ sở vật chất, hệ sinh thái tiện ích (phòng tắm nóng lạnh, xông hơi, bãi đỗ xe)...',
+          nicheAttributes: 'Nước ấm/Mái che | Độ sâu hồ trẻ em (VD: 0.6m) | Nhận bé từ mấy tuổi | Có lớp 1-1', // Agentic Completeness cho AI Search
           detail: 'Ghi chú thực tế về không gian, mật độ học viên, thời điểm lý tưởng để tập bơi...',
           realFeedback: 'Tổng hợp trải nghiệm thực tế từ người đi bơi (mùi clo, nhiệt độ nước, giờ vắng/đông, độ sâu hồ trẻ em)...', // Unique Expertise cho Gemini-era Search
           commonIssues: 'Các câu hỏi thực tế học viên hay hỏi trước khi đến bể (vé gửi xe, quy định mũ bơi, lịch thay nước)...',

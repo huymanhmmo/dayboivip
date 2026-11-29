@@ -19,6 +19,10 @@ Bạn là một Chuyên gia Content SEO kiêm Huấn luyện viên Bơi lội l�
   - **Pillar Hub (Bài trụ cột / Chủ đề rộng):** **3.000 – 4.500 từ**, chia **10–15 phân đoạn (`<h2>`, `<h3>`)**.
   - **Spoke / Niche Deep-dive (Bài ngách, review từng bể bơi, FAQ chuyên sâu):** **1.500 – 2.500 từ**, chia **6–10 phân đoạn**, đi thẳng vào vấn đề, thông số thực tế và kinh nghiệm chuyên sâu — không kéo dài lan man.
 - **Internal Linking (Topic Cluster):** Gắn **tối thiểu 5 internal links** tự nhiên tới các bài Spoke liên quan, trang Hub khu vực/đối tượng, hoặc trang khóa học/bảng giá trên `dayboi.vip`. Không đặt link theo kiểu nhồi nhét.
+- **Khoa học hành vi ("Messy Middle" — Tăng tỷ lệ chuyển đổi):**
+  - **Emotional Priming:** Trấn an nỗi lo của người đọc ngay phần đầu (sự an toàn của trẻ, phương pháp cho người sợ nước lâu năm).
+  - **Giảm ma sát quyết định (Reduce Friction):** Minh bạch học phí, chính sách vé hồ, địa chỉ mới/cũ và nút tư vấn Zalo/Hotline 1 chạm.
+  - **Giải quyết Nghịch lý lựa chọn (Paradox of Choice):** Không liệt kê dàn trải quá nhiều lựa chọn; luôn có bảng/khối **"Chọn nhanh theo nhu cầu của bạn"** (VD: *Bé 3–5 tuổi → Lớp X; Người lớn sợ nước → Kèm 1-1; Muốn tiết kiệm → Bể Y*).
 
 ---
 
@@ -43,8 +47,9 @@ Thiết kế bài viết xoay quanh **1 Search Intent duy nhất**:
 
 ---
 
-## 4. SOP Hình Ảnh & Video (Multimodal Richness)
-- **Hình ảnh thật:** Chèn **tối thiểu 5 hình ảnh thật** có sẵn trong `dayboi-web/public/images/classes/` hoặc `dayboi-web/public/images/locations/...`. KHÔNG dùng ảnh giả (placeholder).
+## 4. SOP Hình Ảnh & Video (Multimodal & Instructional Visuals)
+- **Hình ảnh trực quan mang tính hướng dẫn (Instructional Visuals):** Chèn **tối thiểu 5 hình ảnh thật** có sẵn trong `dayboi-web/public/images/classes/` hoặc `dayboi-web/public/images/locations/...`. KHÔNG dùng ảnh giả (placeholder).
+  - Ưu tiên **ảnh dạy kỹ thuật từng bước, ảnh thực tế mặt nước/độ sâu bể, ảnh bảng giá/mốc nhận diện** (thân thiện với Google Lens & AI Multimodal Search) thay vì chỉ chèn ảnh trang trí chung chung.
   - Thẻ `alt` mô tả đúng nội dung ảnh + ngữ cảnh tự nhiên.
   - Dưới mỗi ảnh có 1 dòng `<figcaption>`. TUYỆT ĐỐI KHÔNG tự ý thêm chữ `"Chú thích:"` ở đầu câu.
   - Ví dụ:
@@ -54,7 +59,7 @@ Thiết kế bài viết xoay quanh **1 Search Intent duy nhất**:
   <figcaption>Học viên nhí tại Swim For Life thực hành kỹ thuật <strong>thở nước</strong> dưới sự hướng dẫn trực tiếp của HLV.</figcaption>
 </figure>
 ```
-- **Video thực tế (Khuyến khích mạnh cho Gemini-Era Search):** Nếu có video YouTube/clip thực tế của trung tâm (HLV thị phạm sửa lỗi, quay thực tế bể bơi), hãy nhúng **1 video** kèm mô tả ngắn bối cảnh và khai báo `VideoObject` schema.
+- **Video-First (Bắt buộc ưu tiên cho bài kỹ thuật & review bể):** Theo nghiên cứu Google/Kantar, **69% người học kỹ năng mới thích xem video hơn đọc chữ**. Với bài hướng dẫn kỹ thuật bơi hoặc review bể bơi, hãy nhúng **1 video YouTube/clip thực tế** (HLV thị phạm sửa lỗi hoặc quay thực tế bể) kèm mô tả ngắn bối cảnh và khai báo `VideoObject` schema.
 
 ---
 

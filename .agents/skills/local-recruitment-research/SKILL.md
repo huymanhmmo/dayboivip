@@ -52,6 +52,7 @@ Với mỗi bể bơi, tìm và chuẩn hóa đủ các trường sau:
   * Bể dịch vụ: Giá vé lượt (người lớn/trẻ em), vé tháng, vé cổng KDL.
   * Bể chung cư: Cư dân miễn phí bằng thẻ từ; ghi chú rõ học viên cần đăng ký bảo lãnh HLV tại lễ tân/BQL.
 * **Mặt bằng học phí & Gói học tại bể:** Lớp nhóm vs 1 kèm 1, số buổi (8–12 buổi), chính sách bảo lưu (30–60 ngày), vé hồ tự túc hay đã gồm.
+* **Phủ đủ thuộc tính ngách (Agentic Completeness):** Điền đầy đủ các thông số lọc thực tế cho từng bể (`nước ấm / bốn mùa`, `mái che`, `độ sâu hồ trẻ em`, `nhận bé từ mấy tuổi`, `bãi gửi xe`) để AI Mode / AI Agent có thể trả lời chính xác các truy vấn lập kế hoạch chi tiết của phụ huynh.
 * **Định danh Hotline & E-E-A-T khu vực:** Xin thông tin **HLV phụ trách chính + Hotline riêng khu vực** (VD: *Thầy Lê Văn Thông — Kiện tướng Bơi lội — `0986.456.678`*), tách bạch rõ với SĐT quầy vé BQL bể bơi.
 
 ### Bước 4: Cào, phân loại & kiểm duyệt hình ảnh thật
@@ -77,6 +78,7 @@ Với mỗi bể bơi, tìm và chuẩn hóa đủ các trường sau:
 * **Chuẩn Gemini-Era GEO (AI Overviews / ChatGPT / Perplexity):**
   * **Inverted Pyramid:** 2–3 câu đầu dưới `<h1>` và mỗi `<h2>` trả lời trực diện câu hỏi (40–60 từ).
   * **H2 dạng câu hỏi dài**, bảng HTML thuần `<table>` (không inline CSS), bôi đậm ý chốt bằng `<strong>` (không dùng `**`), `<figcaption>` không ghi `"Chú thích:"`.
+  * **Giải quyết Paradox of Choice:** Trên trang Hub/Spoke khu vực, luôn có bảng gợi ý chọn nhanh bể bơi theo nhu cầu thực tế (*Bể giá rẻ cho nhóm / Bể nước ấm cho bé nhỏ / Bể nội khu kèm 1-1*).
   * **Multimodal & Schema:** Khuyến khích nhúng **1 video thực tế** (review bể / HLV hướng dẫn) kèm `VideoObject` schema bên cạnh `BreadcrumbList` + `Article` (`Person` HLV phụ trách) + `FAQPage`.
 
 ### Bước 6: Đóng gói Kế hoạch, Đồng bộ Dữ liệu, Đa kênh & Đo lường
