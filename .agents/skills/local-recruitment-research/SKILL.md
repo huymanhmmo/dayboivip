@@ -2,7 +2,7 @@
 name: local-recruitment-research
 description: Quy trình chuẩn (Workflow 6 bước) nghiên cứu thông tin bể bơi, địa chỉ cũ-mới sau sáp nhập, cào ảnh thực tế và lập kế hoạch SEO/GEO 2026 cho một khu vực tuyển sinh mới trên dayboi.vip.
 metadata:
-  version: 1.0.0
+  version: 2.0.0
 ---
 
 # Workflow Nghiên Cứu & Lập Kế Hoạch Tuyển Sinh Theo Khu Vực (`dayboi.vip`)
@@ -70,21 +70,23 @@ Với mỗi bể bơi, tìm và chuẩn hóa đủ các trường sau:
   * **Trang Hub (Bài Tổng):** Dùng chính URL trang phường sẵn có `/{tinh-slug}/{phuong-slug}/`. **KHÔNG** tạo thêm URL bài tổng thứ 2 ở root.
   * **Bài Chi Tiết từng bể (Spokes):** Đặt ở root `/hoc-boi-{ten-be}-{khu-vuc}/` (ngắn gọn, tránh lặp từ kiểu `hoc-boi-ho-boi-...`), tạo file `.astro` theo mẫu `hoc-boi-tang-bat-ho.astro` và đăng ký vào `blogPosts.js` (`categorySlug: 'goc-tu-van'`, `tagSlugs: ['hoc-boi-...', 'dia-diem-hoc-boi']`).
   * **Liên kết 2 chiều:** Hub (`communePoolsData.js` → `exactSourceUrl`) ⇄ Bài chi tiết từng bể ➔ Hub Khóa học (`/khoa-hoc-boi/...`) & Kỹ thuật (`/ky-thuat-boi/...`).
-* **Ma trận Từ khóa 3 Lớp (26+ từ khóa/bài theo `dayboi-content-writer`):**
-  * **1 Từ khóa chính** (Title ≤ 60 ký tự không lặp đuôi thương hiệu, Meta Description 130–155 ký tự, H1, URL, mật độ 1.5–2%).
-  * **5 Từ khóa phụ** (chia vào H2/H3: lớp học bơi, dạy bơi, bơi ếch, bơi sải/trườn sấp, bơi ngửa & bơi bướm, đứng nước).
-  * **20+ Từ khóa chùm LSI/Semantic** (kỹ thuật thở nước, lực cản/lực đẩy nổi, tâm lý sợ nước, dụng cụ bơi...).
-* **Chuẩn GEO 2026 (AI Overviews / ChatGPT / Perplexity):**
-  * **Inverted Pyramid:** 2–3 câu đầu dưới `<h1>` và mỗi `<h2>` trả lời trực diện câu hỏi.
-  * **H2 dạng câu hỏi dài**, bảng HTML thuần `<table>` (không inline CSS), bôi đậm từ khóa bằng `<strong>` (không dùng `**`), `<figcaption>` không ghi `"Chú thích:"`.
-  * **Schema:** `BreadcrumbList` + `Article` (`Person` HLV phụ trách) + `FAQPage`.
+* **Kiến trúc Từ khóa Intent-Based & Câu hỏi Follow-up (đồng bộ `dayboi-content-writer` v4.0):**
+  * **1 Từ khóa chính** (Title ≤ 60 ký tự không lặp đuôi thương hiệu, Meta Description 130–155 ký tự, H1, URL — không ép mật độ 1.5–2% cứng nhắc).
+  * **3–5 Từ khóa phụ cùng Intent** + **5–8 câu hỏi nối tiếp (follow-up)** thực tế tại bể (giờ mở cửa, giá vé lượt, chỗ gửi xe, độ sâu hồ trẻ em/người lớn, có mái che/nước ấm không, quy định thẻ cư dân/bảo lãnh HLV).
+  * **Ngữ nghĩa tự nhiên (Semantic/LSI):** Lồng ghép các thuật ngữ kỹ thuật & thông số thực tế, chỉ dùng `<strong>` cho ý chốt và con số quan trọng (không bôi đậm máy móc).
+* **Chuẩn Gemini-Era GEO (AI Overviews / ChatGPT / Perplexity):**
+  * **Inverted Pyramid:** 2–3 câu đầu dưới `<h1>` và mỗi `<h2>` trả lời trực diện câu hỏi (40–60 từ).
+  * **H2 dạng câu hỏi dài**, bảng HTML thuần `<table>` (không inline CSS), bôi đậm ý chốt bằng `<strong>` (không dùng `**`), `<figcaption>` không ghi `"Chú thích:"`.
+  * **Multimodal & Schema:** Khuyến khích nhúng **1 video thực tế** (review bể / HLV hướng dẫn) kèm `VideoObject` schema bên cạnh `BreadcrumbList` + `Article` (`Person` HLV phụ trách) + `FAQPage`.
 
-### Bước 6: Đóng gói Kế hoạch, Đồng bộ Dữ liệu & Kiểm toán
+### Bước 6: Đóng gói Kế hoạch, Đồng bộ Dữ liệu, Đa kênh & Đo lường
 1. Lưu file kế hoạch tổng hợp tại `dayboi-web/docs/ke-hoach-tuyen-sinh-{khu-vuc-slug}.md` (chia 3 đợt triển khai: Đợt 1 Trọng điểm → Đợt 2 Mở rộng → Đợt 3 Dự án mới).
 2. Cập nhật dữ liệu bể bơi + HLV phụ trách vào `dayboi-web/src/data/communePoolsData.js` để nâng cấp ngay trang Hub phường.
-3. Viết các bài chi tiết `.astro` + cập nhật `blogPosts.js` + gắn `exactSourceUrl` ngược lại vào `communePoolsData.js`.
-4. Chạy kiểm toán trước khi deploy:
+3. Viết các bài chi tiết `.astro` (Spoke 1.500–2.500 từ, giàu trải nghiệm thực tế tại bể) + cập nhật `blogPosts.js` + gắn `exactSourceUrl` ngược lại vào `communePoolsData.js`.
+4. **Phủ đa điểm chạm (12 Touchpoints):** Xuất kèm 1 kịch bản video ngắn (45–60s) hoặc bài Q&A kinh nghiệm đi bơi thực tế tại bể để đăng YouTube Shorts/TikTok/Facebook/cộng đồng trỏ về trang Hub/Spoke.
+5. Chạy kiểm toán & theo dõi chuyển đổi thật:
    * `npm run optimize:images`
    * `npm run images:dimensions`
    * `npm run audit:seo:strict`
    * `npm run build`
+   * Sau 14–30 ngày: đo lường **Leads thật (click Hotline/Zalo khu vực)** và **Search / Discover / Video impressions** trong Search Console.

@@ -1,6 +1,8 @@
 ---
 name: location-research
 description: Quy trình nghiên cứu sâu và cập nhật landing page địa phương cho hệ thống danh bạ học bơi toàn quốc trên dayboi.vip. Sử dụng khi cần mở rộng dữ liệu cho một tỉnh/thành phố cụ thể.
+metadata:
+  version: 2.0.0
 ---
 
 # Location Research Skill — Danh bạ Học bơi Địa phương Đa nguồn Chuyên sâu
@@ -70,6 +72,8 @@ export const [province]Research = {
 
           services: 'Mô tả cơ sở vật chất, hệ sinh thái tiện ích (phòng tắm nóng lạnh, xông hơi, bãi đỗ xe)...',
           detail: 'Ghi chú thực tế về không gian, mật độ học viên, thời điểm lý tưởng để tập bơi...',
+          realFeedback: 'Tổng hợp trải nghiệm thực tế từ người đi bơi (mùi clo, nhiệt độ nước, giờ vắng/đông, độ sâu hồ trẻ em)...', // Unique Expertise cho Gemini-era Search
+          commonIssues: 'Các câu hỏi thực tế học viên hay hỏi trước khi đến bể (vé gửi xe, quy định mũ bơi, lịch thay nước)...',
           missing: 'Thông tin biến động cần học viên gọi điện xác nhận trước khi đến.',
         },
       ],
@@ -128,7 +132,7 @@ Kết hợp tra cứu qua:
 ## 5. Địa phương Thí điểm Kiểu mẫu
 
 Tham khảo cấu trúc hoàn chỉnh tại:
-- **Khu vực Ba Đình (Hà Nội)** trong file [locationResearch.js](file:///e:/3.%20CodeX/github-dayboivip/dayboi-web/src/data/locationResearch.js):
+- **Khu vực Ba Đình (Hà Nội)** trong file `dayboi-web/src/data/locationResearch.js`:
   - Bể bơi bốn mùa 73 Vạn Bảo (BQL: Thầy Quang Anh; HLV: Thầy Công - Cô Trang, Thầy Vũ Goswim).
   - Bể bơi Khách sạn La Thành (BQL: Nhà khách La Thành; HLV: Thầy Công - Cô Trang, Thầy Quyết Qswim).
   - Bể bơi 115 Quán Thánh (BQL: Trung tâm TDTT Ba Đình; HLV: CLB 10-10, Bơi Lội Phương Nam, Bơi Cấp Tốc).
