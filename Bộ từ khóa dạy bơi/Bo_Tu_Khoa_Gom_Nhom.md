@@ -39,7 +39,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | --- | --- | --- | --- | --- | --- | --- |
 | học bơi | 2,400 | 22 | 0.43 | Commercial | ✅ Đã có | `/` |
 | học bơi quận 7 | 320 | 20 | 0.85 | Informational | 🟡 Cần viết mới | `NEW-HCM-Q7` |
-| bể bơi học viện ktqs | 260 | 14 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi học viện ktqs | 260 | 14 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | học bơi ở đâu | 260 | 35 | 0.24 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
 | bể bơi học viện tài chính | 210 | 18 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-HVTC` |
 | bể bơi quốc học huế | 210 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-QHH` |
@@ -1119,13 +1119,13 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | --- | --- | --- | --- | --- | --- | --- |
 | cách học bơi | 480 | 14 | 0.00 | Informational, Transactional | ✅ Đã có | `/cach-hoc-boi/` |
 | cách học bơi nhanh nhất | 390 | 9 | 0.00 | Informational | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
-| bể bơi học viện kỹ thuật quân sự | 390 | 14 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi học viện kỹ thuật quân sự | 390 | 14 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | cách học bơi nhanh | 70 | 7 | 0.00 | Informational | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | hướng dẫn học bơi | 70 | 9 | 0.00 | Informational | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | các kỹ thuật học bơi cơ bản | 50 | 6 | 0.00 | Informational, Transactional | ✅ Đã có | `/` |
 | giáo trình học bơi | 40 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | các cách học bơi hiệu quả | 40 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
-| bể bơi trường học viện kỹ thuật quân sự | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi trường học viện kỹ thuật quân sự | 30 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | học cách bơi đứng nước | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/ky-nang-dung-nuoc/` |
 | cách học bơi trên cạn | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
 | cách học bơi nhanh chóng | 20 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
@@ -1140,7 +1140,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | kỹ thuật bơi cho người mới học | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | tài liệu hướng dẫn học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | xem cách học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| vé tháng bể bơi học viện kỹ thuật quân sự | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| vé tháng bể bơi học viện kỹ thuật quân sự | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | video hướng dẫn học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
 | cách học bơi tự cứu | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách học bơi sai nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
@@ -1149,13 +1149,13 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cách học bơi cho người mới bắt đầu | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách bơi cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách bơi cho người mới học | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| bể bơi học viện kỹ thuật quân sự mở cửa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi học viện kỹ thuật quân sự mở cửa | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | bể bơi học viện kỹ thuật mật mã | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVMM` |
 | cách học bơi đơn giản nhất | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| giá vé bể bơi học viện kỹ thuật quân sự | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| giá vé bể bơi học viện kỹ thuật quân sự | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | video dạy cách học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
 | mà là để ta học cách bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| review bể bơi học viện kỹ thuật quân sự | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| review bể bơi học viện kỹ thuật quân sự | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | sách hướng dẫn học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | thuyết minh kỹ thuật bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thuyết minh kinh tế kỹ thuật hồ bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -1171,10 +1171,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cách học bơi 1 mình | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách học boi tốt nhat cho người chưa biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cách học bơi đúng cách | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| bể bơi học viện kỹ thuật quân sự giá vé | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi học viện kỹ thuật quân sự giá vé | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | bể bơi học viện kỹ thuật quân sự 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viện kỹ thuật quân sự 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bể bơi học viện kỹ thuật quân sự 2017 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KTQS` |
+| bể bơi học viện kỹ thuật quân sự 2017 | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 
 ### Kỹ thuật: Tự học bơi (14 từ khóa)
 

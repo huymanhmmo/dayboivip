@@ -1,0 +1,331 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-ky-thuat-quan-su');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Học viện Kỹ thuật Quân sự",
+  "description": "Bể bơi ngoài trời kích thước 50m x 25m với 9 làn bơi và độ sâu 1,3m - 2,0m nằm trong khuôn viên Học viện Kỹ thuật Quân sự tại 236 Hoàng Quốc Việt, Hà Nội.",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-ktqs/ktqs-mat-nuoc-02.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-ktqs/ktqs-lan-boi-03.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 236 Hoàng Quốc Việt, phường Nghĩa Đô (Cổ Nhuế 1, Bắc Từ Liêm cũ)",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "20:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Kỹ thuật Quân sự ở đâu, gửi xe chỗ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm ngay trong khuôn viên Học viện Kỹ thuật Quân sự tại số 236 Hoàng Quốc Việt, phường Nghĩa Đô (thuộc phường Cổ Nhuế 1, quận Bắc Từ Liêm cũ, giáp ranh Cầu Giấy), Hà Nội. Người đi bơi đi thẳng qua cổng trường vào khu thể chất phía sau, có bãi gửi xe máy và ô tô rộng rãi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và vé tháng bể bơi Học viện KTQS bao nhiêu tiền?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo tổng hợp từ các đơn vị hoạt động tại bể, giá vé lượt người lớn dao động khoảng 50.000 - 80.000 đồng/lượt, vé lượt trẻ em khoảng 40.000 - 60.000 đồng/lượt và vé tháng khoảng 1.200.000 - 1.500.000 đồng/tháng tùy thời điểm trong mùa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Kỹ thuật Quân sự sâu bao nhiêu mét, có bể trẻ em không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Học viện Kỹ thuật Quân sự là bể thi đấu ngoài trời 50m x 25m với độ sâu từ 1,3m ở đầu nông tăng dần tới 2,0m ở đầu sâu. Bể không có khu bể vầy riêng cho trẻ mầm non dưới 6 tuổi nên trẻ nhỏ dưới 1m30 cần mang phao chuyên dụng và có người lớn hoặc HLV theo sát 1-1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện KTQS có mở cửa mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Đây là bể bơi ngoài trời không sử dụng hệ thống gia nhiệt nước ấm nên hoạt động mạnh nhất vào mùa xuân - hè - thu (từ khoảng tháng 4 đến tháng 10). Vào mùa đông lạnh ở Hà Nội, nếu muốn học bơi nước ấm bốn mùa bạn nên chuyển sang các bể trong nhà lân cận như Green Stars Phạm Văn Đồng hoặc số 7 Tôn Thất Thuyết."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người chưa biết bơi có học bơi ở bể bơi Học viện KTQS được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hoàn toàn được nếu bạn chọn đúng khu vực đầu nông 1,3m và học theo lộ trình kèm riêng cùng huấn luyện viên. Tuy nhiên với người lớn sợ nước nặng hoặc thấp dưới 1m55, buổi đầu cần HLV đứng cùng dưới nước để kiểm soát độ nổi trước khi tự thả nổi ra giữa bể."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-nhanh', text: '1. Tổng quan nhanh về bể bơi Học viện Kỹ thuật Quân sự' },
+  { id: 'dia-chi-loi-vao', text: '2. Bể bơi Học viện KTQS ở đâu? Cách đi & chỗ gửi xe' },
+  { id: 'bang-gia-ve', text: '3. Giá vé lượt & vé tháng bể bơi Học viện Kỹ thuật Quân sự' },
+  { id: 'gio-mo-cua', text: '4. Bể bơi Học viện KTQS mở cửa mấy giờ? Khung giờ ít đông' },
+  { id: 'review-thuc-te', text: '5. Review mặt nước, độ sâu 1m3–2m & tiện ích thực tế' },
+  { id: 'chon-nhanh', text: '6. Chọn nhanh theo nhu cầu: Ai hợp bơi tại Học viện KTQS?' },
+  { id: 'lop-hoc-boi-ktqs', text: '7. Kinh nghiệm học bơi tại bể bơi KTQS từ HLV Swim For Life' },
+  { id: 'hoi-dap-ktqs', text: '8. Câu hỏi thường gặp khi đi bơi tại Học viện KTQS' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh bể bơi Học viện Kỹ thuật Quân sự 50m ngoài trời tại 236 Hoàng Quốc Việt, Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+
+  <h2 id="tong-quan-nhanh">1. Tổng quan nhanh về bể bơi Học viện Kỹ thuật Quân sự</h2>
+  <p><strong>Bể bơi Học viện Kỹ thuật Quân sự (KTQS)</strong> là bể bơi ngoài trời đạt kích thước tiêu chuẩn thi đấu <strong>50m x 25m với 9 làn bơi</strong>, nằm ngay tại <strong>236 Hoàng Quốc Việt, Hà Nội</strong>. Bể có độ sâu từ <strong>1,3m đến 2,0m</strong>, giá vé lượt tham khảo <strong>50.000 – 80.000 đồng</strong>, rất phù hợp cho người lớn luyện sức bền và học viên học bơi từ 6 tuổi trở lên.</p>
+
+  <p>Nếu bạn sống dọc trục Hoàng Quốc Việt, Phạm Văn Đồng, Cổ Nhuế hoặc khu vực giáp ranh Cầu Giấy – Bắc Từ Liêm và đang tìm một mặt hồ rộng thoáng, không bị vướng chân khi quạt tay bơi sải, thì <strong>bể bơi trường Học viện Kỹ thuật Quân sự</strong> là một trong số ít bể dài 50m còn giữ được mật độ làn bơi rộng và chi phí hợp lý tại phía Tây Bắc Hà Nội.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Thông số thực tế</th>
+        <th>Chi tiết tại Bể bơi Học viện KTQS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Địa chỉ mới (cũ)</strong></td>
+        <td>Số 236 Hoàng Quốc Việt, phường Nghĩa Đô (phường Cổ Nhuế 1, Bắc Từ Liêm cũ), Hà Nội</td>
+      </tr>
+      <tr>
+        <td><strong>Loại hình &amp; Kích thước</strong></td>
+        <td>Bể ngoài trời (có mái che khán đài một bên) — Dài 50m x Rộng 25m (9 làn bơi)</td>
+      </tr>
+      <tr>
+        <td><strong>Độ sâu thực tế</strong></td>
+        <td>Đầu nông <strong>1,30m</strong> thoải dần xuống đầu sâu <strong>2,00m</strong> (không có bể vầy riêng cho trẻ nhỏ)</td>
+      </tr>
+      <tr>
+        <td><strong>Giờ mở cửa tham khảo</strong></td>
+        <td><strong>05:00 – 20:30</strong> hàng ngày (chia ca sáng/chiều theo mùa, thường chạy cao điểm tháng 4–10)</td>
+      </tr>
+      <tr>
+        <td><strong>Giá vé lượt tham khảo</strong></td>
+        <td>Người lớn: <strong>50.000 – 80.000đ/lượt</strong> | Trẻ em: <strong>40.000 – 60.000đ/lượt</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Vé tháng tham khảo</strong></td>
+        <td><strong>1.200.000 – 1.500.000đ/tháng</strong> (mua trực tiếp tại quầy vé trong bể)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg" alt="Toàn cảnh mặt nước bể bơi Học viện Kỹ thuật Quân sự 50m ngoài trời" width="750" height="563" loading="eager" />
+    <figcaption>Toàn cảnh <strong>bể bơi Học viện Kỹ thuật Quân sự</strong> với chiều dài chuẩn 50m và khoảng không gian ngoài trời thoáng đãng tại 236 Hoàng Quốc Việt.</figcaption>
+  </figure>
+
+  <h2 id="dia-chi-loi-vao">2. Bể bơi Học viện KTQS ở đâu? Cách đi &amp; chỗ gửi xe</h2>
+  <p><strong>Bể bơi Học viện KTQS nằm bên trong khuôn viên Học viện Kỹ thuật Quân sự tại số 236 Hoàng Quốc Việt, phường Nghĩa Đô</strong> (trước sáp nhập thuộc phường Cổ Nhuế 1, quận Bắc Từ Liêm, giáp ranh quận Cầu Giấy). Bạn đi qua cổng bảo vệ trường, chạy thẳng theo trục đường nội bộ vào khu nhà thi đấu – thể chất phía trong là tới quầy vé và bãi gửi xe.</p>
+
+  <p>Nhờ nằm sâu bên trong khuôn viên quân đội thay vì bám sát mặt đường bụi bặm, môi trường xung quanh bể khá yên tĩnh và giữ trật tự tốt. Để tránh đi nhầm cổng giờ cao điểm, bạn lưu ý 3 mốc nhận diện thực tế sau:</p>
+  <ul>
+    <li><strong>Hướng từ ngã tư Cổ Nhuế – Phạm Văn Đồng:</strong> Rẽ vào Hoàng Quốc Việt khoảng 300m, cổng chính 236 nằm bên tay phải (đối diện khu tập thể Nghĩa Tân).</li>
+    <li><strong>Hướng từ đường Bưởi – Nguyễn Văn Huyên đi lên:</strong> Đi qua ngã tư Trần Cung – Hoàng Quốc Việt khoảng 150m sẽ thấy biển Học viện Kỹ thuật Quân sự bên tay trái.</li>
+    <li><strong>Bãi gửi xe &amp; an ninh:</strong> Có khu gửi xe máy riêng ngay sát khu bể bơi và làn đỗ ô tô trong sân trường; người nhà đưa con hoặc người lớn đi bơi một mình để đồ khá yên tâm.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-khuon-vien-05.jpg" alt="Góc nhìn từ trên cao khuôn viên bể bơi Học viện Kỹ thuật Quân sự và khu giảng đường" width="600" height="345" loading="lazy" />
+    <figcaption>Bể bơi nằm tách biệt bên trong khuôn viên <strong>Học viện Kỹ thuật Quân sự</strong>, có hàng khán đài mái che chạy dọc một bên thành bể.</figcaption>
+  </figure>
+
+  <h2 id="bang-gia-ve">3. Giá vé lượt &amp; vé tháng bể bơi Học viện Kỹ thuật Quân sự</h2>
+  <p><strong>Giá vé bể bơi Học viện Kỹ thuật Quân sự</strong> dao động từ <strong>50.000 – 80.000 đồng/lượt</strong> với người lớn (từ 12 tuổi trở lên) và <strong>40.000 – 60.000 đồng/lượt</strong> với trẻ em, tùy khung giờ và chính sách điều chỉnh theo từng năm. Với người đi tập luyện đều đặn 3–5 buổi mỗi tuần, <strong>vé tháng bể bơi Học viện Kỹ thuật Quân sự</strong> ở mức khoảng <strong>1.200.000 – 1.500.000 đồng/tháng</strong> giúp tiết kiệm đáng kể so với mua lẻ từng lượt.</p>
+
+  <p>Khi đối chiếu số liệu từ các nguồn hồ sơ hoạt động tại bể gồm <a href="https://lophocboi.com/be-boi-vien-ky-thuat-quan-su/" target="_blank" rel="noopener noreferrer">Lớp Học Bơi</a> và <a href="https://goswim.vn/be-boi-hoc-vien-ky-thuat-quan-su/" target="_blank" rel="noopener noreferrer">GoSwim Hà Nội</a>, mức giá có sự chênh lệch nhẹ giữa đầu mùa, cao điểm tháng 6–7 và gói ưu đãi dành cho cán bộ, học viên trong trường. Vì vậy bạn nên chuẩn bị tiền mặt hoặc chuyển khoản trực tiếp tại quầy vé ngay cổng bể và hỏi rõ 3 điểm trước khi thanh toán vé tháng:</p>
+  <ol>
+    <li><strong>Vé tháng tính theo 30 ngày hay theo số lượt (ví dụ 30 lượt):</strong> Nếu bạn bận công tác và chỉ bơi được 2 buổi/tuần, hãy so sánh chi phí giữa mua vé tháng và mua vé lượt.</li>
+    <li><strong>Thời hạn sử dụng theo mùa:</strong> Vì đây là bể ngoài trời không gia nhiệt, tránh mua gói nhiều tháng vào cuối tháng 9 hoặc đầu tháng 10 khi trời chuẩn bị chuyển rét.</li>
+    <li><strong>Vé đã gồm gửi xe và tủ đồ chưa:</strong> Thông thường phí gửi xe máy thu riêng vài nghìn đồng ở bãi xe ngoài khuôn viên bể.</li>
+  </ol>
+
+  <p>Bạn có thể đối chiếu thêm mặt bằng <a href="/bang-gia/">bảng giá vé bể bơi và học phí các khóa bơi</a> tại Hà Nội để lựa chọn gói tập phù hợp nhất với ngân sách cá nhân.</p>
+
+  <h2 id="gio-mo-cua">4. Bể bơi Học viện KTQS mở cửa mấy giờ? Khung giờ ít đông</h2>
+  <p><strong>Bể bơi Học viện Kỹ thuật Quân sự mở cửa</strong> từ khoảng <strong>05:00 – 05:30 sáng đến 19:30 – 20:30 tối</strong> tất cả các ngày từ Thứ 2 đến Chủ nhật. Tuy nhiên, khung giờ vàng lý tưởng nhất để tập kỹ thuật hoặc bơi đường dài là <strong>ca sáng sớm từ 05:30 đến 07:30</strong>, khi nước vừa được lọc qua đêm và số lượng người xuống bể rất thưa.</p>
+
+  <p>Dựa trên quan sát thực tế tại các bể bơi kích thước 50m ở khu vực <a href="/hoc-boi-ha-noi/bac-tu-liem/">quận Bắc Từ Liêm</a> và <a href="/hoc-boi-ha-noi/cau-giay/">quận Cầu Giấy</a>, mật độ khách tại <strong>bể bơi Học viện KTQS</strong> biến động rất rõ theo từng khung giờ:</p>
+  <ul>
+    <li><strong>05:30 – 07:30 (Sáng sớm):</strong> Rất thoáng, chủ yếu là người trung niên bơi dưỡng sinh và nhóm tập sức bền đường dài; nước trong, ít nắng gắt.</li>
+    <li><strong>08:30 – 11:00 &amp; 14:00 – 16:00:</strong> Nắng gắt vào mùa hè (do bể ngoài trời), bù lại cực kỳ ít người, phù hợp cho học viên học bơi kèm riêng không thích ồn ào.</li>
+    <li><strong>16:30 – 19:00 (Cao điểm chiều):</strong> Đông học sinh, sinh viên và các lớp dạy bơi nhóm; khu vực đầu nông 1,3m thường kín hơn đầu sâu 2m.</li>
+    <li><strong>19:00 – 20:30 (Tối muộn):</strong> Mát mẻ, hết nắng, có hệ thống đèn chiếu sáng quanh bể phục vụ người đi làm tan ca.</li>
+  </ul>
+
+  <h2 id="review-thuc-te">5. Review mặt nước, độ sâu 1m3–2m &amp; tiện ích thực tế</h2>
+  <p><strong>Review bể bơi Học viện Kỹ thuật Quân sự</strong> nổi bật ở 3 ưu điểm lớn: <strong>chiều dài 50m thẳng tắp</strong> hiếm có, <strong>hệ thống bục xuất phát và phao chia 9 làn chuẩn thi đấu</strong>, và <strong>đội ngũ cứu hộ trực ghế cao xuyên suốt giờ mở cửa</strong>. Điểm trừ cần cân nhắc trước khi đến là bể hoàn toàn ngoài trời (bị ảnh hưởng khi mưa dông hoặc rét đậm) và <strong>không có bể nông dưới 1m riêng cho trẻ mầm non</strong>.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-mat-nuoc-02.jpg" alt="Bể bơi Học viện KTQS độ sâu 1m30 ở đầu nông và hàng mái che khán đài" width="750" height="563" loading="lazy" />
+    <figcaption>Vạch mốc <strong>ĐỘ SÂU 1m30</strong> ở đầu nông cùng dãy khán đài có mái che tạo bóng râm nghỉ chờ cho phụ huynh đi cùng.</figcaption>
+  </figure>
+
+  <h3>Chất lượng nước và quy chuẩn an toàn trên thành bể</h3>
+  <p>Qua ảnh thực tế tại bể, thành hồ có kẻ vạch độ sâu rõ ràng (<strong>1,30m</strong> tại đầu nông), biển nội quy <strong>&ldquo;Cấm nhảy lộn (Sàn ướt)&rdquo;</strong>, phao cứu sinh treo sẵn dọc tường khu vực giảng đường và nhân viên cứu hộ ngồi trực ở ghế cao ngay góc bể. Nước được xử lý tuần hoàn liên tục; buổi sáng nước xanh trong, không có mùi clo gắt gây xót mắt như nhiều bể thương mại quá tải.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-tap-luyen-06.jpg" alt="Cứu hộ trực ghế cao và khu vực phao cứu sinh tại bể bơi Học viện Kỹ thuật Quân sự" width="600" height="451" loading="lazy" />
+    <figcaption>Nhân viên cứu hộ trực tại ghế cao quan sát toàn mặt bể cùng hệ thống phao tròn cứu sinh bố trí dọc thành hồ.</figcaption>
+  </figure>
+
+  <h3>Không gian làn bơi 50m và khu vực khán đài</h3>
+  <p>Bể rộng 25m chia 9 làn giúp tách biệt tương đối giữa người đã biết bơi (thường chọn các làn giữa hoặc bơi qua đầu sâu 2m) và người mới tập đứng dưới đầu nông 1m30. Dọc một bên mạn bể là khán đài bê tông có mái tôn che cao ráo — phụ huynh đưa con đi học bơi có thể ngồi trên khán đài quan sát trọn vẹn buổi tập mà không phải phơi nắng.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-lan-boi-03.jpg" alt="9 làn bơi và bục xuất phát chuẩn thi đấu tại bể bơi Học viện KTQS" width="750" height="422" loading="lazy" />
+    <figcaption>Hệ thống bục xuất phát và 9 đường bơi dài 50m phục vụ tốt nhu cầu rèn thể lực, tập bơi sải hoặc chuẩn bị thi đấu phong trào.</figcaption>
+  </figure>
+
+  <h2 id="chon-nhanh">6. Chọn nhanh theo nhu cầu: Ai hợp bơi tại Học viện KTQS?</h2>
+  <p>Để tránh mất thời gian di chuyển rồi mới phát hiện bể không hợp thể trạng hoặc độ tuổi, bảng phân loại dưới đây giúp bạn quyết định nhanh trong 10 giây:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nhóm đối tượng</th>
+        <th>Mức độ phù hợp</th>
+        <th>Gợi ý lựa chọn thực tế</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Người đã biết bơi cần luyện sức bền / kỹ thuật</strong></td>
+        <td><strong>Rất phù hợp</strong></td>
+        <td>Chọn làn giữa hoặc ca sáng 5h30–7h30 để bơi liên tục 50m không cần quay đầu nhiều.</td>
+      </tr>
+      <tr>
+        <td><strong>Người lớn mới học bơi (cao từ 1m55 trở lên)</strong></td>
+        <td><strong>Phù hợp</strong></td>
+        <td>Đầu nông 1,30m đứng ngập ngang ngực/vai giúp tập thở nước và thả nổi rất chắc chắn.</td>
+      </tr>
+      <tr>
+        <td><strong>Học sinh 6–12 tuổi (cao trên 1m30)</strong></td>
+        <td><strong>Phù hợp nếu có HLV</strong></td>
+        <td>Nên học kèm 1-1 hoặc nhóm nhỏ 2–3 bạn để HLV giữ nhịp ở khu vực gần thành bể 1,30m.</td>
+      </tr>
+      <tr>
+        <td><strong>Trẻ nhỏ dưới 6 tuổi hoặc sợ nước nặng / muốn bơi mùa đông</strong></td>
+        <td><strong>Chưa tối ưu</strong></td>
+        <td>Nên chọn <a href="/hoc-boi-ha-noi/">bể bơi bốn mùa trong nhà tại Hà Nội</a> có bể vầy nông 0,6m–0,8m và nước ấm gia nhiệt.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="lop-hoc-boi-ktqs">7. Kinh nghiệm học bơi tại bể bơi KTQS từ HLV Swim For Life</h2>
+  <p>Tại <strong>bể bơi Học viện Kỹ thuật Quân sự</strong>, yếu tố quyết định tốc độ biết bơi không nằm ở việc bạn khỏe hay yếu, mà ở cách <strong>tháo gỡ tâm lý với độ sâu 1,30m ngay trong 2 buổi đầu tiên</strong>. Với người cao 1m58–1m70, mực nước 1m30 chạm ngang phần ngực, rất an toàn để đứng vững; nhưng với người mới sợ nước hoặc học sinh cao khoảng 1m35, chỉ cần chồm người là nước đã chạm cằm gây cảm giác chới với.</p>
+
+  <p>Trong thực tế giảng dạy cho nhóm <a href="/hoc-boi-nguoi-lon/">học bơi người lớn</a> và học sinh khu vực Hoàng Quốc Việt tại Swim For Life, đội ngũ HLV thường xử lý bài toán bể sâu 1m3–2m bằng 3 bước kỹ thuật cốt lõi:</p>
+  <ol>
+    <li><strong>Bước 1 — Khóa phản xạ thở nước ngay tại thang xuống bể (Buổi 1):</strong> Không ép học viên thả nổi ngay ra giữa làn. Học viên bám hai tay vào thành tường đầu 1,30m, tập hít bằng miệng trên mặt nước và thở ra đều bằng mũi dưới nước 15–20 lần liên tục đến khi nhịp tim ổn định.</li>
+    <li><strong>Bước 2 — Lướt nước thân dài để giảm lực cản (Buổi 2–3):</strong> Lợi thế của bể 50m là mặt nước phẳng và thoáng; khi học viên tập đạp tường lướt thẳng người dọc thành bể mà chưa vội quạt tay, cảm giác nổi tự nhiên hình thành nhanh hơn hẳn so với các bể ngắn hay bị vướng người.</li>
+    <li><strong>Bước 3 — Chuyển giao qua vùng nước sâu 1,8m–2,0m có kiểm soát (Buổi 7–10):</strong> Nhiều người bơi tốt ở đầu nông nhưng hụt hơi khi qua vạch 1,6m vì tâm lý nhìn xuống đáy sâu bị hoảng. HLV sẽ cho bơi ngang sát thành và tập <strong>đứng nước thư giãn 30–60 giây</strong> ở vùng 1,8m trước khi cho tự bơi hết trọn vẹn chiều dài 50m.</li>
+  </ol>
+
+  <p>Nếu bạn muốn tự ôn thêm trước khi xuống nước, hãy xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi 6 bước cơ bản cho người mới</a> để nắm chắc cách lấy hơi và tư thế giữ thăng bằng. Dưới đây là một số đầu mối giảng dạy đang nhận lớp tại bể để bạn đối chiếu liên hệ:</p>
+  <ul>
+    <li><strong>Ban quản lý / Tổng đài Học viện Kỹ thuật Quân sự:</strong> <strong>069.515.200</strong> (số hành chính trường; hỏi vé bơi và lịch mở theo mùa trực tiếp tại quầy vé cổng 236 Hoàng Quốc Việt).</li>
+    <li><strong>Trung tâm Dạy Bơi GoSwim Hà Nội:</strong> Hotline <strong>0948.492.662</strong> — <a href="https://goswim.vn/be-boi-hoc-vien-ky-thuat-quan-su/" target="_blank" rel="noopener noreferrer">Lớp học bơi tại bể KTQS (GoSwim)</a> (tham khảo khóa bơi ếch, sải, ngửa, bướm trọn gói hoặc kèm riêng).</li>
+    <li><strong>Trung tâm Dạy Bơi Cấp Tốc Tclub:</strong> Hotline <strong>0985.835.677 / 0327.451.764</strong> — <a href="https://hocboicaptoc.vn/blog/be-boi-hoc-vien-ky-thuat-quan-su-chi-tiet-gia-ve-va-lop-hoc-boi-uy-tin-tai-cau-giay" target="_blank" rel="noopener noreferrer">Khóa học bơi kèm riêng Tclub tại bể KTQS</a>.</li>
+    <li><strong>Tổ HLV Lớp Học Bơi Hà Nội:</strong> Hotline <strong>0978.024.790</strong> — <a href="https://lophocboi.com/be-boi-vien-ky-thuat-quan-su/" target="_blank" rel="noopener noreferrer">Tư vấn lịch tập và học phí tại bể KTQS</a>.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-khong-gian-04.jpg" alt="Học viên thực hành bơi lội vui vẻ dưới làn nước xanh bể bơi Học viện Kỹ thuật Quân sự" width="750" height="422" loading="lazy" />
+    <figcaption>Học viên hoàn thành bài tập bơi đường dài dưới sự hướng dẫn kỹ thuật trực tiếp ngay tại làn bơi <strong>Học viện Kỹ thuật Quân sự</strong>.</figcaption>
+  </figure>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Cần tư vấn lớp học bơi gần 236 Hoàng Quốc Việt?</h2>
+    <p>Nếu bạn chưa chắc thể trạng của mình hoặc bé phù hợp với <strong>bể ngoài trời 50m KTQS</strong> hay cần chuyển sang <strong>bể bốn mùa nước ấm có mái che</strong> quanh Nghĩa Đô – Bắc Từ Liêm, hãy gọi hoặc xem lộ trình cùng Swim For Life.</p>
+    <div class="btn-group">
+      <a href="tel:0979121097" class="btn btn-accent btn-lg">Gọi HLV tư vấn: 0979.121.097</a>
+      <a href="/khoa-hoc-boi/" class="btn btn-white btn-lg">Xem Các Khóa Học Bơi</a>
+    </div>
+  </div>
+
+  <h2 id="hoi-dap-ktqs">8. Câu hỏi thường gặp khi đi bơi tại Học viện KTQS</h2>
+
+  <h3>1. Đi bơi ở Học viện Kỹ thuật Quân sự có bắt buộc đội mũ bơi không?</h3>
+  <p>Có. Hầu hết các bể tiêu chuẩn 50m tại Hà Nội đều yêu cầu người xuống bể mặc đồ bơi đúng quy định (không mặc quần áo jean/cotton thấm nước nặng) và đội mũ bơi để giữ vệ sinh nguồn nước, tránh tóc rụng gây tắc hệ thống lọc tuần hoàn.</p>
+
+  <h3>2. Trẻ 5 tuổi có vào bơi tại bể bơi Học viện KTQS được không?</h3>
+  <p>Bể không cấm trẻ nhỏ vào cùng phụ huynh, nhưng vì <strong>mực nước nông nhất đã là 1,30m</strong> và không có bể vầy 0,6m riêng nên trẻ 4–5 tuổi không tự đứng chân chạm đáy được. Phụ huynh bắt buộc phải mặc áo phao hoặc ôm kèm sát con 100% thời gian, hoặc cân nhắc chọn các bể chuyên cho trẻ nhỏ trong khu vực <a href="/hoc-boi-ha-noi/bac-tu-liem/">Bắc Từ Liêm</a>.</p>
+
+  <h3>3. Học phí lớp học bơi tại bể KTQS có bao gồm vé vào cổng chưa?</h3>
+  <p>Mỗi trung tâm có cách tính khác nhau (một số gói 3.800.000đ/khóa báo trọn gói đã gồm vé trong 10 buổi, một số gói 2.500.000đ tách riêng tiền công dạy và vé bơi học viên tự mua). Bạn cần hỏi rõ điều khoản vé bể và số buổi cam kết ngay trước khi đóng học phí.</p>
+
+  <h3>4. Nên đi bơi ở bể KTQS vào tháng mấy đẹp nhất?</h3>
+  <p>Thời điểm lý tưởng nhất là từ <strong>tháng 4 đến hết tháng 9 hàng năm</strong>, khi thời tiết nắng ấm phù hợp với đặc thù bể ngoài trời. Vào những ngày rét đậm hoặc mưa giông, hãy gọi xác nhận tình trạng mở cửa trước khi xuất phát.</p>
+
+</BlogLayout>

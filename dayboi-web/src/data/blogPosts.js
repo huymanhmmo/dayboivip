@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Kỹ thuật Quân sự: Giá vé & Giờ mở',
+    slug: 'be-boi-hoc-vien-ky-thuat-quan-su',
+    excerpt: 'Review bể bơi Học viện Kỹ thuật Quân sự (KTQS) 236 Hoàng Quốc Việt: bảng giá vé lượt, vé tháng, giờ mở cửa, độ sâu 1m3-2m và lớp học bơi kèm riêng.',
+    image: '/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg',
+    date: '29/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi'],
+    readTime: '11 phút đọc',
+  },
+  {
     title: 'Học bơi tại Hồ bơi Nhật An, Lái Thiêu, TP.HCM',
     slug: 'hoc-boi-nhat-an-lai-thieu',
     excerpt: 'Địa chỉ A86 KP Bình Đức, chương trình trẻ em, người lớn và kèm riêng. Tìm hiểu lộ trình, chi phí cần xác nhận và tư vấn cùng thầy Lê Văn Thông.',
