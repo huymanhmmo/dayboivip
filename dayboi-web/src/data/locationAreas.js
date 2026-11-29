@@ -172,6 +172,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp cư dân khu Khánh Hội, Vân Đồn và người làm việc tại trung tâm cần địa điểm gần nhà cho lớp cơ bản hoặc tập kỹ thuật.',
     localAdvice: 'Tên Hồ Vân Đồn và cơ sở Khánh Hội có thể được dùng không thống nhất; cần đối chiếu đúng địa chỉ và đầu mối quản lý.',
   },
+  'quan-7': {
+    name: 'Quận 7', shortName: 'Quận 7',
+    nearbyAreas: ['Phú Mỹ Hưng', 'Nguyễn Thị Thập', 'Huỳnh Tấn Phát', 'Lê Văn Lương'],
+    relatedSlugs: ['quan-4', 'quan-1', 'binh-thanh', 'quan-3'],
+    audienceFocus: 'Phù hợp gia đình Phú Mỹ Hưng cần hồ sạch/nước mặn cho trẻ nhỏ, người đi làm học kèm 1-1 ở chung cư hoặc học viên cần vé giá rẻ quanh Tân Thuận.',
+    localAdvice: 'Phân biệt rõ hồ mở vé ngoài (HAGL, KCX Tân Thuận, Maia Club) với hồ nội khu cần thẻ cư dân hoặc HLV đón sảnh (Jamona City, Golden Star, Sky Garden).',
+  },
   'quan-12': {
     name: 'Quận 12', shortName: 'Quận 12',
     nearbyAreas: ['Thạnh Lộc', 'Tô Ký', 'Trung Mỹ Tây', 'Hà Huy Giáp'],

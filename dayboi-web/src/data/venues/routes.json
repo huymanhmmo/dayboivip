@@ -2089,5 +2089,25 @@
     "slug": "be-boi-4-mua-spa2-ngoc-ha-tuyen-quang",
     "detailHref": "/dia-diem-hoc-boi/be-boi-4-mua-spa2-ngoc-ha-tuyen-quang/",
     "indexable": true
+  },
+  "hoc-boi-tphcm:ho boi sky garden 2 phu my hung": {
+    "slug": "ho-boi-sky-garden-2-phu-my-hung-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-sky-garden-2-phu-my-hung-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi nuoc man maia club phu my hung": {
+    "slug": "ho-boi-nuoc-man-maia-club-phu-my-hung-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-nuoc-man-maia-club-phu-my-hung-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi hoang anh gia lai quan 7": {
+    "slug": "ho-boi-hoang-anh-gia-lai-quan-7-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-hoang-anh-gia-lai-quan-7-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi khu che xuat tan thuan": {
+    "slug": "ho-boi-khu-che-xuat-tan-thuan-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-khu-che-xuat-tan-thuan-tphcm/",
+    "indexable": false
   }
 }
