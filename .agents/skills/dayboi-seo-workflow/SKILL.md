@@ -1,25 +1,55 @@
 ---
 name: dayboi-seo-workflow
-description: Quy trình tự động khép kín từ A đến Z (chọn cụm từ khóa -> chống trùng lặp -> nghiên cứu thực địa -> lập brief -> viết bài Astro chuẩn Gemini-era SEO/GEO -> kiểm toán nội dung & kỹ thuật -> đồng bộ dữ liệu -> build -> git push) cho dự án dayboi.vip. Kích hoạt khi người dùng gõ /dayboi-seo-workflow hoặc yêu cầu tiếp tục viết bài theo kế hoạch SEO.
+description: Quy trình tự động khép kín từ A đến Z (chọn cụm từ khóa -> chống trùng lặp -> nghiên cứu thực địa -> lập brief -> viết bài Astro chuẩn Gemini-era SEO/GEO -> kiểm toán nội dung & kỹ thuật -> đồng bộ dữ liệu -> build -> git push) kèm cơ chế vòng lặp chạy tuần tự từng bài cho tới hết kế hoạch dayboi.vip. Kích hoạt khi người dùng gõ /dayboi-seo-workflow hoặc yêu cầu viết bài lần lượt tới hết.
 user-invocable: true
-argument-hint: "[MÃ-BÀI | --next | --tier 1 | chủ đề]"
+argument-hint: "[--loop | --loop --tier 1 | MÃ-BÀI | --next | --include-tier4]"
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   owner: Swim For Life Việt Nam (dayboi.vip)
 ---
 
 # Workflow Sản Xuất SEO End-to-End (`dayboi.vip`)
 
-> **Mục tiêu:** Tự động hóa trọn vẹn quy trình từ lúc chọn từ khóa đến khi push bài hoàn chỉnh lên GitHub/production, đảm bảo đúng [Ke_Hoach_Su_Dung_Skill_Viet_Bai.md](../../../Bộ%20từ%20khóa%20dạy%20bơi/Ke_Hoach_Su_Dung_Skill_Viet_Bai.md) mà **không cần người dùng nhắc lại từng bước**.
+> **Mục tiêu:** Tự động hóa trọn vẹn quy trình từ lúc chọn từ khóa đến khi push bài hoàn chỉnh lên GitHub/production, hỗ trợ **chạy đơn từng bài** lẫn **vòng lặp tự động làm lần lượt từng bài cho tới hết** mà **không cần người dùng nhắc lại**.
 
 ---
 
 ## Kích Hoạt & Chế Độ Chạy
 
 Người dùng có thể gọi workflow theo một trong các cách sau:
-- `/dayboi-seo-workflow` hoặc `/dayboi-seo-workflow --next` → Tự động chọn cụm **pending có độ ưu tiên cao nhất** trong [Ke_Hoach_Viet_Bai_SEO.md](../../../Bộ%20từ%20khóa%20dạy%20bơi/Ke_Hoach_Viet_Bai_SEO.md).
+- `/dayboi-seo-workflow` hoặc `/dayboi-seo-workflow --next` → Chạy **1 bài** ưu tiên cao nhất đang chờ trong [Ke_Hoach_Viet_Bai_SEO.md](../../../Bộ%20từ%20khóa%20dạy%20bơi/Ke_Hoach_Viet_Bai_SEO.md).
+- `/dayboi-seo-workflow --loop` → **Chế độ Vòng Lặp Tự Động:** Làm lần lượt **từng bài 1** từ trên xuống dưới (Tier 1 → Tier 2 → Tier 3; mặc định bỏ qua Tier 4 `vol = 0` trừ khi có cờ `--include-tier4`), xong bài nào **build + push ngay bài đó** rồi tự động lấy bài kế tiếp cho tới khi `DONE_ALL`.
+- `/dayboi-seo-workflow --loop --tier 1` → Chạy vòng lặp tuần tự **chỉ trong phạm vi Tier 1** (15 bài) hoặc Tier 2/3 tùy chọn cho tới khi hết Tier đó.
 - `/dayboi-seo-workflow NEW-POOL-KTQS` → Chạy trọn quy trình cho đúng mã bài được chỉ định.
-- `/dayboi-seo-workflow --tier 1` → Báo cáo nhanh danh sách bài còn lại của Tier 1 rồi chọn bài tiếp theo hoặc chạy theo lô (nếu người dùng yêu cầu số lượng).
+
+> [!TIP]
+> Khi chạy `--loop` qua hàng chục bài (ví dụ toàn bộ Tier 1–3 gồm 93 bài), khuyến nghị kích hoạt kèm `/goal` để agent chạy liên tục không dừng sớm giữa chừng.
+
+---
+
+## Cơ Chế Vòng Lặp Tuần Tự (`--loop` — Làm Tới Hết)
+
+Khi kích hoạt chế độ vòng lặp (`--loop` hoặc người dùng nói *"làm lần lượt từng bài cho tới hết"*), agent chạy theo vòng `while` khép kín sau:
+
+```text
+[1] Chạy: check_cluster_status.py --next [--tier N] [--include-tier4]
+       │
+       ├── status == "DONE_ALL" ──▶ Xuất báo cáo tổng kết toàn chiến dịch & DỪNG.
+       │
+       └── status == "CONTINUE" ──▶ Lấy ĐÚNG 1 cụm `next_cluster`:
+             ├── Thực thi trọn vẹn Bước 1 → Bước 5 cho bài đó
+             ├── Đánh dấu ✅ vào Ke_Hoach_Viet_Bai_SEO.md & Bo_Tu_Khoa_Gom_Nhom.md
+             ├── Chạy audit:locations + audit:seo:strict + npm run build
+             ├── Commit & `git push origin main` NGAY cho bài vừa xong (Bước 6)
+             ├── Cập nhật ngắn gọn 1 dòng tiến độ (`update_steps`)
+             └── KHÔNG DỪNG HỎI USER ──▶ Quay lại [1] lấy bài tiếp theo!
+```
+
+### Quy tắc vận hành vòng lặp an toàn (Loop Guardrails)
+1. **Đơn vị nguyên tử là 1 bài (Atomic Per-Article Commit):** Mỗi vòng chỉ làm **1 bài duy nhất** và phải `build` + `git push` xong bài đó rồi mới sang bài tiếp theo. Tuyệt đối không viết dồn 5–10 bài nháp chưa kiểm toán.
+2. **Tránh kẹt vòng lặp vô hạn (Unverified Pool Skip):** Nếu một cụm bể bơi sau khi tìm kiếm kỹ vẫn **không có nguồn công khai xác thực** (SĐT, địa chỉ, ảnh), tuyệt đối không bịa dữ liệu — đánh dấu `⏸️ [CẦN KHẢO SÁT THỰC TẾ]` tại dòng của mã bài đó trong `Ke_Hoach_Viet_Bai_SEO.md`, commit + push ghi chú, để `check_cluster_status.py --next` tự bỏ qua sang bài kế tiếp.
+3. **Sửa lỗi trước khi đi tiếp (Circuit Breaker):** Nếu `audit:seo:strict` hoặc `npm run build` lỗi ở bài đang làm, phải sửa dứt điểm (tối đa 3 lượt thử). Nếu vẫn tắc bởi lỗi hạ tầng ngoài tầm kiểm soát, dừng vòng lặp và báo rõ log lỗi cho người dùng (không để repo hỏng rồi chạy tiếp).
+4. **Vệ sinh ngữ cảnh (Context Hygiene):** Sau khi `git push` xong mỗi bài, không cần giữ lại toàn bộ mã HTML hay bảng dữ liệu của bài cũ trong bộ nhớ làm việc — tiến độ đã được lưu bền vững bằng dấu `✅` trên file và trong git history.
 
 ---
 
@@ -104,20 +134,17 @@ Trước khi viết một dòng nội dung nào, **đọc `SKILL.md` của đún
 
 ---
 
-### Bước 6: Git Push & Báo Cáo Bàn Giao
-1. **Thực thi `git-push`:**
+### Bước 6: Git Push & Chuyển Tiếp Vòng Lặp
+1. **Thực thi `git-push` ngay cho bài vừa xong:**
    - Kiểm tra `git status` (chỉ stage các file liên quan, **không** add nhầm thư mục tạm như `.worktrees/`).
    - Commit với message rõ ràng (VD: `feat(seo): xuat ban bai NEW-POOL-KTQS va cap nhat ke hoach`) và `git push origin main`.
-2. **Báo cáo gọn cho người dùng gồm đủ 5 ý:**
-   - Cụm bài đã xong & URL xuất bản (`https://dayboi.vip/...`).
-   - Kết quả chạy `audit:seo:strict` và `npm run build` (chỉ báo Pass khi thực sự chạy thành công sau lần sửa cuối).
-   - Commit hash đã push lên `origin/main`.
-   - Tài sản **12 Touchpoints** (kịch bản Shorts/TikTok/Facebook Q&A) sẵn dùng.
-   - Đề xuất mã bài tiếp theo trong hàng đợi (từ `check_cluster_status.py --next`) và nhắc lịch theo dõi **Leads (Hotline/Zalo) + Search Console (`seo-google`)** sau 14–30 ngày.
+2. **Phân nhánh kết thúc hay chạy tiếp:**
+   - **Nếu đang chạy đơn (1 bài):** Báo cáo gọn 5 ý (Mã bài & URL xuất bản; kết quả `audit:seo:strict` + `npm run build`; commit hash; kịch bản 12 Touchpoints; đề xuất bài tiếp theo + nhắc theo dõi `seo-google` ở mốc 14/30 ngày).
+   - **Nếu đang chạy vòng lặp (`--loop`):** Không dừng lại hỏi người dùng. Cập nhật tiến độ ngắn gọn (mã bài vừa push + commit hash + số bài còn lại) và **lập tức quay lại Bước 1** chạy `check_cluster_status.py --next` để xử lý bài kế tiếp cho tới khi nhận `status == "DONE_ALL"`. Khi `DONE_ALL`, xuất bảng tổng kết toàn bộ các bài đã xuất bản (URL, commit hash, 12 Touchpoints, danh sách bài `⏸️` cần khảo sát thêm nếu có).
 
 ---
 
 ## Quy Tắc Cứng Khi Chạy Workflow
-- **Không viết đại trà Tier 4 (`Volume = 0`)** trừ khi có lớp tuyển sinh thật tại điểm đó hoặc là câu hỏi tư vấn tỷ lệ chuyển đổi cao.
+- **Không viết đại trà Tier 4 (`Volume = 0`):** Mặc định `check_cluster_status.py --next` tự bỏ qua Tier 4; chỉ chạy Tier 4 khi có cờ `--include-tier4` hoặc `--tier 4` cho các điểm có lớp tuyển sinh thật.
 - **Một intent = Một URL:** Luôn chạy `check_cluster_status.py` ở Bước 1; nếu thấy trùng trong `routes.json`, ưu tiên nâng cấp canonical duy nhất (Track A1).
-- **Chạy theo lô:** Nếu người dùng yêu cầu làm nhiều bài cùng lúc (VD: *"làm hết Tuần 1"*), giữ vững chất lượng nghiên cứu từng bài và chạy `audit:seo:strict` + `build` + `git push` sau mỗi bài hoặc mỗi lô đã hoàn thiện.
+- **Cuốn chiếu dứt điểm từng bài:** Trong chế độ vòng lặp (`--loop`), luôn **hoàn tất → audit → build → push** trọn vẹn từng bài một trước khi mở bài tiếp theo.

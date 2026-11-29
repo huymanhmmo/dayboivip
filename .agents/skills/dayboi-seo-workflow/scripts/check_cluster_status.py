@@ -62,6 +62,7 @@ def parse_clusters():
                 "url": cols[6].strip("` "),
                 "pillars": cols[7],
                 "done": "✅" in s,
+                "skipped": ("⏸️" in s or "⏭️" in s),
             })
         elif current_tier == "Tier 4" and len(cols) >= 4:
             clusters.append({
@@ -74,6 +75,7 @@ def parse_clusters():
                 "url": cols[3].strip("` "),
                 "pillars": "/lop-hoc-boi/ & /huong-dan-hoc-boi/",
                 "done": "✅" in s,
+                "skipped": ("⏸️" in s or "⏭️" in s),
             })
     return clusters
 
@@ -155,6 +157,7 @@ def main():
     parser.add_argument("--next", action="store_true", help="Pick next highest-priority pending cluster")
     parser.add_argument("--summary", action="store_true", help="Show summary counts by tier and status")
     parser.add_argument("--tier", help="Filter by tier: 1, 2, 3, or 4")
+    parser.add_argument("--include-tier4", action="store_true", help="Include Tier 4 (vol=0) in --next loop")
     args = parser.parse_args()
 
     clusters = parse_clusters()
@@ -165,34 +168,65 @@ def main():
         for c in clusters:
             _, done, _ = detect_track_and_status(c, index)
             t = c["tier"]
-            by_tier.setdefault(t, {"total": 0, "done": 0, "pending": 0, "vol_pending": 0})
+            by_tier.setdefault(t, {"total": 0, "done": 0, "skipped": 0, "pending": 0, "vol_pending": 0})
             by_tier[t]["total"] += 1
             if done:
                 by_tier[t]["done"] += 1
+            elif c.get("skipped"):
+                by_tier[t]["skipped"] += 1
             else:
                 by_tier[t]["pending"] += 1
                 by_tier[t]["vol_pending"] += c["vol"]
         print("=== TONG QUAN TIEN DO 137 CUM BAI ===")
         for t in ("Tier 1", "Tier 2", "Tier 3", "Tier 4"):
             d = by_tier.get(t, {})
-            print(f"{t}: {d.get('done',0)}/{d.get('total',0)} da xong | Con {d.get('pending',0)} bai (Vol cho: {d.get('vol_pending',0)})")
+            print(
+                f"{t}: {d.get('done',0)}/{d.get('total',0)} da xong | "
+                f"Tam hoan: {d.get('skipped',0)} | Con {d.get('pending',0)} bai (Vol cho: {d.get('vol_pending',0)})"
+            )
         return
 
     if args.next:
         tier_filter = f"Tier {args.tier}" if args.tier else None
-        for c in clusters:
-            if tier_filter and c["tier"] != tier_filter:
-                continue
+        in_scope = [
+            c for c in clusters
+            if (not tier_filter or c["tier"] == tier_filter)
+            and (args.include_tier4 or tier_filter == "Tier 4" or c["tier"] != "Tier 4")
+        ]
+        done_count = 0
+        skipped_count = 0
+        pending = []
+        for c in in_scope:
             track, done, notes = detect_track_and_status(c, index)
-            if not done:
-                print(json.dumps({
-                    "next_cluster": c,
-                    "track": track,
-                    "done": done,
-                    "codebase_notes": notes,
-                }, ensure_ascii=False, indent=2))
-                return
-        print("All matching clusters are marked done!")
+            if done:
+                done_count += 1
+            elif c.get("skipped"):
+                skipped_count += 1
+            else:
+                pending.append((c, track, notes))
+
+        if pending:
+            next_c, track, notes = pending[0]
+            print(json.dumps({
+                "status": "CONTINUE",
+                "total_in_scope": len(in_scope),
+                "done_count": done_count,
+                "skipped_count": skipped_count,
+                "remaining_count": len(pending),
+                "next_cluster": next_c,
+                "track": track,
+                "codebase_notes": notes,
+            }, ensure_ascii=False, indent=2))
+            return
+
+        print(json.dumps({
+            "status": "DONE_ALL",
+            "total_in_scope": len(in_scope),
+            "done_count": done_count,
+            "skipped_count": skipped_count,
+            "remaining_count": 0,
+            "message": "Da hoan thanh tat ca cum bai trong pham vi!",
+        }, ensure_ascii=False, indent=2))
         return
 
     code_query = args.target.upper()
