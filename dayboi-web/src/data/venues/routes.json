@@ -2111,5 +2111,15 @@
     "slug": "ho-boi-khu-che-xuat-tan-thuan-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-khu-che-xuat-tan-thuan-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi tay thanh": {
+    "slug": "ho-boi-tay-thanh-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-tay-thanh-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi ly thanh tong": {
+    "slug": "ho-boi-ly-thanh-tong-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-ly-thanh-tong-tphcm/",
+    "indexable": false
   }
 }

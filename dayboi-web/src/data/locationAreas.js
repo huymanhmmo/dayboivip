@@ -144,6 +144,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp người học gần sân bay và các trục Cộng Hòa, Hoàng Văn Thụ, Xuân Hồng cần lớp linh hoạt cho trẻ em hoặc người lớn.',
     localAdvice: 'Hai tên gọi Cộng Hòa và Triển lãm Tân Bình dễ gây nhầm; cần đối chiếu địa chỉ, cổng vào và số liên hệ trước khi di chuyển.',
   },
+  'tan-phu': {
+    name: 'Tân Phú', shortName: 'Tân Phú', seoPlace: 'Quận Tân Phú, TP.HCM',
+    nearbyAreas: ['Tây Thạnh', 'Chế Lan Viên', 'Celadon City', 'Lý Thánh Tông'],
+    relatedSlugs: ['tan-binh', 'quan-10', 'phu-nhuan', 'quan-12'],
+    audienceFocus: 'Phù hợp học viên khu Tây Thạnh cần vé bình dân, gia đình tìm bể trẻ em có mái che ở Lý Thánh Tông hoặc trải nghiệm cao cấp tại Celadon City.',
+    localAdvice: 'Phân biệt hồ công cộng bán vé theo suất như Tây Thạnh (nghỉ trưa 12h30-13h00) với tổ hợp hội viên Celadon Sports Club gần Aeon Mall Tân Phú.',
+  },
   'binh-thanh': {
     name: 'Bình Thạnh', shortName: 'Bình Thạnh',
     nearbyAreas: ['Nguyễn Hữu Cảnh', 'Nơ Trang Long', 'Văn Thánh', 'Hàng Xanh'],
