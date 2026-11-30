@@ -1,0 +1,288 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-be-boi-vo-thi-sau');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ở Quận 3 TP.HCM có hồ bơi nào tên là Hồ bơi Võ Thị Sáu không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Quận 3 TP.HCM không có hồ bơi mang tên 'Hồ bơi Võ Thị Sáu', nhưng có địa danh Phường Võ Thị Sáu với các hồ bơi thực tế nằm ngay bên trong hoặc kế cận gồm Hồ bơi FOSCO (40 Bà Huyện Thanh Quan, ĐT 028.3930.0266), Hồ bơi Khách sạn Victory (14 Võ Văn Tần) và Hồ bơi Kỳ Đồng (40 Kỳ Đồng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Trường Tiểu học Võ Thị Sáu ở TP.HCM nằm ở quận nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi mang tên Trường Tiểu học Võ Thị Sáu nằm tại Khu phố 3, phường Hiệp Thành, Quận 12, TP.HCM (gần đường Nguyễn Thị Búp), số liên hệ tham khảo 0909.052.659, giờ mở cửa tham khảo 06h00 - 18h00 theo quy định từng đợt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Võ Thị Sáu (99 Võ Thị Sáu, Hai Bà Trưng, Hà Nội) còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại số 99 phố Võ Thị Sáu (phường Thanh Nhàn, Hai Bà Trưng, Hà Nội), khu công viên nước cũ trong Công viên Tuổi Trẻ đã dừng vận hành từ nhiều năm trước để xử lý cải tạo, còn khu bể bơi thể thao có giai đoạn mở theo mùa với giá vé tham khảo 60.000 - 80.000đ/lượt. Trước khi tới, bạn nên kiểm tra tình trạng mở cửa thực tế tại cổng hoặc cân nhắc các bể bốn mùa ổn định gần đó như Bể bơi Tăng Bạt Hổ (Số 3 Tăng Bạt Hổ) hay Times City."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới nên học bơi 1 kèm 1 ở đâu quanh khu vực Phường Võ Thị Sáu (Quận 3)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quanh khu vực Phường Võ Thị Sáu - Quận 3, học viên có thể chọn Hồ bơi Kỳ Đồng (40 Kỳ Đồng) cho lớp cơ bản và trẻ em, Hồ bơi FOSCO (40 Bà Huyện Thanh Quan) cho ngân sách tiết kiệm hoặc Hồ bơi Victory (14 Võ Văn Tần) cho người đi làm muốn không gian riêng tư."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-3-dia-diem-vo-thi-sau', text: '1. Tránh đi nhầm: Phân biệt 3 địa điểm gắn với tên "Võ Thị Sáu" tại Hà Nội & TP.HCM' },
+  { id: 'phuong-vo-thi-sau-quan-3', text: '2. Nếu bạn tìm học bơi quanh Phường Võ Thị Sáu (Quận 3, TP.HCM)' },
+  { id: 'truong-vo-thi-sau-quan-12', text: '3. Hồ bơi Trường Tiểu học Võ Thị Sáu (Quận 12, TP.HCM)' },
+  { id: 'be-boi-99-vo-thi-sau-ha-noi', text: '4. Bể bơi 99 Võ Thị Sáu (Công viên Tuổi Trẻ, Hà Nội): Hiện trạng cần lưu ý' },
+  { id: 'lua-chon-thay-the-on-dinh', text: '5. Gợi ý các bể bơi hoạt động ổn định thay thế quanh khu Hai Bà Trưng & Quận 3' },
+  { id: 'hoi-dap-vo-thi-sau', text: '6. Câu hỏi thường gặp khi tìm học bơi ở Bể bơi Võ Thị Sáu' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Đội ngũ huấn luyện viên Swim For Life hướng dẫn học viên thực hành kỹ năng bơi an toàn"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi gõ tìm <strong>học bơi ở bể bơi Võ Thị Sáu</strong>, rất nhiều học viên ở cả TP.HCM lẫn Hà Nội bị lẫn lộn thông tin
+    vì trên bản đồ có tới 3 khu vực cùng mang tên Võ Thị Sáu nhưng khác hẳn nhau về mô hình, quận hành chính và tình trạng hoạt động.
+    Bài viết này rà soát chính xác từng địa điểm để bạn không mất công di chuyển nhầm cửa bể.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Đối chiếu nhanh 3 địa điểm tên "Võ Thị Sáu":</strong>
+    <ul>
+      <li><strong>Nếu bạn ở Quận 3 (TP.HCM):</strong> Không có hồ bơi nào tên riêng "Hồ bơi Võ Thị Sáu", mà là cụm hồ nằm tại <strong>Phường Võ Thị Sáu cũ (Quận 3)</strong> gồm <strong>Hồ bơi FOSCO</strong> (40 Bà Huyện Thanh Quan), <strong>Victory</strong> (14 Võ Văn Tần) và <strong>Kỳ Đồng</strong> (40 Kỳ Đồng).</li>
+      <li><strong>Nếu bạn tìm Hồ bơi Trường Tiểu học Võ Thị Sáu (TP.HCM):</strong> Nằm tại KP3, phường Hiệp Thành, <strong>Quận 12</strong> (SĐT tham khảo <code>0909.052.659</code>).</li>
+      <li><strong>Nếu bạn tìm "Bể bơi Võ Thị Sáu" ở Hà Nội:</strong> Chỉ <strong>Bể bơi Tuổi Trẻ – 99 Võ Thị Sáu</strong> (Thanh Nhàn, Hai Bà Trưng, Hà Nội). Cần lưu ý tình trạng đóng cửa của khu công viên nước cũ và kiểm tra thực tế lịch mở theo mùa trước khi tới.</li>
+    </ul>
+  </div>
+
+  <h2 id="phan-biet-3-dia-diem-vo-thi-sau">1. Tránh đi nhầm: Phân biệt 3 địa điểm gắn với tên "Võ Thị Sáu"</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Địa điểm thực tế</th>
+          <th>Thành phố &amp; Quận</th>
+          <th>Địa chỉ chính xác</th>
+          <th>Tình trạng &amp; Hướng dẫn tra cứu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cụm hồ Phường Võ Thị Sáu (FOSCO, Victory, Kỳ Đồng)</strong></td>
+          <td>Quận 3, TP.HCM</td>
+          <td>40 Bà Huyện Thanh Quan / 14 Võ Văn Tần / 40 Kỳ Đồng</td>
+          <td>Hoạt động ổn định; xem chi tiết tại <a href="/hoc-boi-tphcm/quan-3/">danh bạ học bơi Quận 3</a></td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Trường Tiểu học Võ Thị Sáu</strong></td>
+          <td>Quận 12, TP.HCM</td>
+          <td>Khu phố 3, phường Hiệp Thành, Quận 12</td>
+          <td>Hồ học đường mở theo khung giờ 06h00–18h00 (<a href="/hoc-boi-tphcm/quan-12/">xem Quận 12</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi 99 Võ Thị Sáu (Công viên Tuổi Trẻ)</strong></td>
+          <td>Hai Bà Trưng, Hà Nội</td>
+          <td>Số 99 phố Võ Thị Sáu, Thanh Nhàn, Hai Bà Trưng</td>
+          <td>Khu công viên nước cũ đã dừng lâu năm; bể thể thao chỉ mở từng đợt mùa nóng</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="phuong-vo-thi-sau-quan-3">2. Nếu bạn tìm học bơi quanh Phường Võ Thị Sáu (Quận 3, TP.HCM)</h2>
+
+  <p>
+    Từ giữa năm 2021–2025, khu vực trung tâm Quận 3 gắn với tên gọi Phường Võ Thị Sáu (sáp nhập từ Phường 6, 7, 8 cũ) nên nhiều phụ huynh quen tìm
+    hồ bơi theo tên phường. Ngay trên trục đường này có 3 lựa chọn thực tế rất thuận tiện cho dân văn phòng và học sinh:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi FOSCO (40 Bà Huyện Thanh Quan, Quận 3):</strong> Nằm ngay khu trung tâm gần nút giao Điện Biên Phủ – Ngô Thời Nhiệm, mức vé tham khảo bình dân khoảng <strong>20.000 – 30.000đ/lượt</strong>, mở cửa khoảng 06h00 – 19h00 (SĐT: <code>028.3930.0266</code>).</li>
+    <li><strong>Hồ bơi Khách sạn Victory (14 Võ Văn Tần, Quận 3):</strong> Phù hợp người đi làm cần không gian gọn gàng, yên tĩnh để thuê HLV dạy <a href="/hoc-boi-nguoi-lon-tphcm/">kèm riêng 1 kèm 1 cho người lớn</a>.</li>
+    <li><strong>Hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3):</strong> Bể 25m x 15m kèm khu hồ trẻ em riêng 0,6m, rất mạnh cho lớp học sinh và thiếu nhi tại <a href="/hoc-boi-tphcm/quan-3/">khu vực Quận 3</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg"
+      alt="Không gian hồ bơi rộng thoáng tại TP.HCM phục vụ các lớp học bơi người lớn và trẻ em"
+      width="850"
+      height="638"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi tìm chỗ học bơi quanh trung tâm Quận 3 – Phú Nhuận, chọn đúng hồ tách làn nông sẽ giúp người mới tự tin hơn ở buổi đầu.
+    </figcaption>
+  </figure>
+
+  <h2 id="truong-vo-thi-sau-quan-12">3. Hồ bơi Trường Tiểu học Võ Thị Sáu (Quận 12, TP.HCM)</h2>
+
+  <p>
+    Nếu bạn ở khu vực Hiệp Thành – Tân Thới Hiệp và thực sự tìm hồ bơi mang tên <strong>Võ Thị Sáu</strong>:
+  </p>
+  <ul>
+    <li><strong>Vị trí:</strong> Trong khuôn viên Trường Tiểu học Võ Thị Sáu, Khu phố 3, phường Hiệp Thành, Quận 12 (gần đường Nguyễn Thị Búp).</li>
+    <li><strong>Khung giờ tham khảo:</strong> Hoạt động từ khoảng <strong>06h00 – 18h00</strong>, phục vụ học sinh trong trường và học viên đăng ký theo quy chế mở cửa của nhà trường (SĐT tham khảo: <code>0909.052.659</code>).</li>
+    <li><strong>Gợi ý lân cận cùng Quận 12:</strong> Bạn cũng có thể tham khảo thêm Hồ bơi Khu du lịch Bến Xưa (39A Hà Huy Giáp) hoặc Hồ bơi Tô Ký trong <a href="/hoc-boi-tphcm/quan-12/">danh sách Quận 12</a> và bài <a href="/hoc-boi-tre-em-tphcm/">học bơi trẻ em TP.HCM</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Các học sinh nhỏ trang bị phao an toàn thực hành kỹ năng dưới nước cùng huấn luyện viên"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Ở các hồ bơi học đường dành cho học sinh tiểu học, tỷ lệ giáo viên kèm sát và phân khu nông là yếu tố ưu tiên hàng đầu.
+    </figcaption>
+  </figure>
+
+  <h2 id="be-boi-99-vo-thi-sau-ha-noi">4. Bể bơi 99 Võ Thị Sáu (Công viên Tuổi Trẻ, Hà Nội): Hiện trạng cần lưu ý</h2>
+
+  <p>
+    Ở Hà Nội, cụm từ <em>"bể bơi Võ Thị Sáu"</em> gắn với địa chỉ <strong>99 phố Võ Thị Sáu, Thanh Nhàn, Hai Bà Trưng</strong> (bên trong Công viên Tuổi Trẻ Thủ đô). Người tìm hiểu cần tách bạch thông tin thực tế thay vì đọc các bài review cũ cách đây 5–7 năm:
+  </p>
+  <ul>
+    <li><strong>Thực trạng khu Công viên nước Tuổi Trẻ cũ:</strong> Theo phản ánh nhiều năm qua trên báo chí (VnExpress, Lao Động), toàn bộ khu cầu trượt công viên nước xây từ 2002 đã dừng hoạt động, xuống cấp và nằm trong diện thanh tra cải tạo công viên, <strong>không còn là điểm vui chơi nước công cộng</strong>.</li>
+    <li><strong>Bể bơi ngoài trời tại số 99 Võ Thị Sáu:</strong> Từng được các trang địa phương ghi nhận mở cửa theo mùa (giờ tham khảo 05h30–21h00, vé 60.000 – 80.000đ/lượt, có vé tháng khoảng 900.000đ), tuy nhiên lịch mở từng mùa hè phụ thuộc vào quy hoạch quản lý mặt bằng công viên của thành phố. Bạn nên kiểm tra thực tế hoặc gọi xác nhận trước khi mua thẻ dài hạn.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg"
+      alt="Mô hình bể bơi ngoài trời phân làn tiêu chuẩn tại Hà Nội mở cửa phục vụ mùa hè"
+      width="750"
+      height="563"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Bể bơi ngoài trời tại Hà Nội hoạt động theo mùa nắng nóng; để học ổn định cả năm, học viên thường ưu tiên các bể bốn mùa có mái che.
+    </figcaption>
+  </figure>
+
+  <h2 id="lua-chon-thay-the-on-dinh">5. Gợi ý các bể bơi hoạt động ổn định thay thế quanh Hai Bà Trưng &amp; Quận 3</h2>
+
+  <p>
+    Để tránh mất thời gian tới những cơ sở bị gián đoạn bảo trì hoặc chỉ mở theo mùa ngắn, học viên có thể chọn ngay các bể bốn mùa và bể tiêu chuẩn hoạt động xuyên suốt trong hệ thống danh bạ đã kiểm chứng:
+  </p>
+  <ul>
+    <li><strong>Quanh Võ Thị Sáu – Hai Bà Trưng (Hà Nội):</strong>
+      <ul>
+        <li><strong>Bể bơi bốn mùa Tăng Bạt Hổ (Số 3 Tăng Bạt Hổ):</strong> Bể trong nhà nước ấm quanh năm, lọc sạch ổn định.</li>
+        <li><strong>Bể bơi bốn mùa Vinhomes Times City (Tầng hầm B2 T18, 458 Minh Khai):</strong> Quy mô lớn gần 4.000m² có bể người lớn và trẻ em nước ấm bốn mùa (<a href="/hoc-boi-ha-noi/hai-ba-trung/">xem danh bạ Hai Bà Trưng</a>).</li>
+        <li><strong>Bể bơi Đại học Bách Khoa (KĐT Bách Khoa):</strong> Phù hợp bơi thể thao mùa nóng ở trục Lê Thanh Nghị – Giải Phóng.</li>
+      </ul>
+    </li>
+    <li><strong>Quanh Phường Võ Thị Sáu – Quận 3 (TP.HCM):</strong> Chọn ngay cụm Kỳ Đồng, Victory hoặc FOSCO tại <a href="/hoc-boi-tphcm/quan-3/">hồ bơi Quận 3</a>, hoặc sang <a href="/hoc-boi-tphcm/quan-1/">Hồ bơi Yết Kiêu (Quận 1)</a> chỉ cách vài phút di chuyển.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Huấn luyện viên Swim For Life hướng dẫn chỉnh kỹ thuật cho học viên trong bể bơi bốn mùa trong nhà"
+      width="1920"
+      height="1169"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Học tại bể trong nhà ổn định quanh năm giúp giữ đều lịch 2–3 buổi/tuần mà không lo nắng gắt hay mưa lạnh làm gián đoạn.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-vo-thi-sau">6. Câu hỏi thường gặp khi tìm học bơi ở Bể bơi Võ Thị Sáu</h2>
+
+  <h3>Tôi ở Hai Bà Trưng (Hà Nội) muốn học bơi kèm riêng giá hợp lý thì chọn bể nào?</h3>
+  <p>
+    Nếu muốn bơi quanh năm nước ấm sạch sẽ, bạn nên chọn <strong>Bể bơi Tăng Bạt Hổ</strong> (Số 3 Tăng Bạt Hổ) hoặc <strong>Times City</strong>; còn nếu muốn tối ưu tiền vé vào mùa hè, có thể qua cụm ĐH Bách Khoa hoặc <a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi (95 Chùa Bộc)</a>. Xem học phí kèm 1:1 hoặc nhóm nhỏ tại <a href="/bang-gia/">bảng giá Swim For Life</a>.
+  </p>
+
+  <h3>Hồ bơi FOSCO và Hồ bơi Kỳ Đồng ở Quận 3 cái nào phù hợp cho bé mới tập?</h3>
+  <p>
+    Cả hai đều có mức vé phải chăng cho học sinh Quận 3; trong đó <strong>Hồ bơi Kỳ Đồng</strong> (40 Kỳ Đồng) có khu hồ vầy trẻ em riêng biệt từ 0,6m rất tiện cho các bé 4–8 tuổi làm quen nước ở những buổi đầu.
+  </p>
+
+  <h3>Không chắc gần nhà mình có bể nào mở cửa ổn định thì hỏi ở đâu?</h3>
+  <p>
+    Bạn chỉ cần gọi hotline <a href="tel:0979121097">0979.121.097</a> và cung cấp tên phường/quận hiện tại (tại Hà Nội hoặc TP.HCM), đội ngũ Swim For Life sẽ kiểm tra điểm bể đang mở cửa sạch sẽ gần nhất và báo tổng dự trù học phí + vé bể minh bạch trước khi đăng ký.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn bể bơi hoạt động ổn định gần Hai Bà Trưng &amp; Quận 3</h2>
+    <p>
+      Gọi ngay để được ghép lịch học bơi 1 kèm 1 hoặc nhóm nhỏ 2–3 người tại hồ bơi nước sạch, đúng khu vực bạn sinh sống.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/hoc-boi-o-dau/" class="btn btn-accent btn-lg">Tra cứu danh bạ toàn quốc</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

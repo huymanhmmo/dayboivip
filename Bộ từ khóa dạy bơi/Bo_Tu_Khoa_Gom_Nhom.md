@@ -55,7 +55,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại nhà | 90 | 13 | 0.00 | Informational | ✅ Đã có | `/` |
 | mẫu đơn xin miễn học bơi | 90 | 5 | 0.00 | Informational | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi ở quận 6 | 90 | 17 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
-| học bơi ở bể bơi võ thị sáu | 90 | 25 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-VTS` |
+| học bơi ở bể bơi võ thị sáu | 90 | 25 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-be-boi-vo-thi-sau/` |
 | chỗ học bơi | 90 | 21 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
 | học bơi ở hồ bơi phú thọ | 70 | 11 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi ở công viên nước vũng tàu | 70 | 9 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-CVNVT` |

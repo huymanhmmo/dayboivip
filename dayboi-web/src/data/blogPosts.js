@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bể bơi Võ Thị Sáu (Hà Nội & TP.HCM): Giá vé',
+    slug: 'hoc-boi-be-boi-vo-thi-sau',
+    excerpt: 'Phân biệt Bể bơi Võ Thị Sáu (99 Võ Thị Sáu, Hai Bà Trưng, Hà Nội, vé 60-80k) và cụm hồ bơi tại Phường Võ Thị Sáu (Quận 3) / Trường Võ Thị Sáu (Q.12, TP.HCM).',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Địa điểm học bơi', 'Học bơi hà nội', 'Học bơi tphcm'],
+    tagSlugs: ['dia-diem-hoc-boi', 'hoc-boi-ha-noi', 'hoc-boi-tphcm'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Lớp học bơi miễn phí ở TP.HCM, Hà Nội & Đà Nẵng',
     slug: 'lop-hoc-boi-mien-phi',
     excerpt: 'Tổng hợp các lớp học bơi miễn phí ở TP.HCM (Trung tâm Yết Kiêu), Hà Nội và chương trình phổ cập bơi 2000 trẻ tại Đà Nẵng: điều kiện đăng ký và lưu ý thực tế.',
