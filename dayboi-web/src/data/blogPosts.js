@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi Kỳ Đồng (40 Kỳ Đồng Q.3): Giá vé 25k & Học phí',
+    slug: 'dia-diem-hoc-boi/ho-boi-ky-dong-tphcm',
+    excerpt: 'Review Hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3, TP.HCM): giá vé suất 20k-25k, lịch nghỉ vệ sinh Thứ Sáu, giờ mở cửa và học phí học bơi kèm riêng, nhóm nhỏ tại Quận 3.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi tphcm', 'Địa điểm học bơi', 'Quận 3'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-3'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bể bơi Đại học Bách khoa Hà Nội: Giá vé & Lịch học',
     slug: 'dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi',
     excerpt: 'Review Bể bơi Đại học Bách khoa Hà Nội (40 Tạ Quang Bửu, Hai Bà Trưng): vé SV từ 30k, khách ngoài 50k-80k, ca bơi & kinh nghiệm đăng ký học bơi gần Bách Khoa.',

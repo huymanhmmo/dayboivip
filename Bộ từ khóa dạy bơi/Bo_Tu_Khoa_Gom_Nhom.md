@@ -122,7 +122,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi sun swimming | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi có khó không | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CO-KHO` |
-| học bơi hồ kỳ đồng | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| học bơi hồ kỳ đồng | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học bơi hồ bơi hòa bình quận 8 | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
 | học bơi khu vực hai bà trưng | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
 | kinh nghiệm học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -171,7 +171,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện quân sự | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
 | bể bơi học viện mật mã | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVMM` |
 | có 30 học sinh đang tập bơi trong đó | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| học bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học bơi long biên | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | học bơi lội | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -800,7 +800,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi tại gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | đăng ký học bơi uy tín ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | đăng ký học bơi ở hồ bơi khánh hội | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| đăng ký học bơi ở hồ bơi kỳ đồng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| đăng ký học bơi ở hồ bơi kỳ đồng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | đăng ký học bơi ở hồ bơi nguyễn tri phương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
 | đăng ký học bơi ở hồ bơi đạt đức | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi ở tỉnh quảng bình | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1208,7 +1208,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá vé bể bơi học viện cảnh sát | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
 | giá học bơi ở phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi đà nẵng gia rẻ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| giá học bơi ở kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| giá học bơi ở kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | giá học bơi ở aeon mall | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | giá học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá 1 khoá học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1219,11 +1219,11 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi đà nẵng giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở gò vấp giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học phí học bơi ở hồ bơi yết kiêu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
-| học phí học bơi ở hồ bơi kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| học phí học bơi ở hồ bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học phí học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí hồ bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| học phí hồ bơi kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| học phí hồ bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học phí học bơi ở phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | lớp học bơi miễn phí | 10 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | lớp học bơi giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
@@ -1239,7 +1239,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu giá rẻ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học phí tín chỉ bơi tại bách khoa | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí hồ bơi đại thế giới | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DTG` |
-| học phí hồ bơi kỳ đồng học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| học phí hồ bơi kỳ đồng học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học phí học bơi đình 115 quan thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
 | học phí học bơi quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí học bơi giá rẻ quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
@@ -1270,7 +1270,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá vé bể bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | giá học bơi tại aquatots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá học bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
-| giá học bơi hồ bơi kỳ đồng quận 3 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
+| giá học bơi hồ bơi kỳ đồng quận 3 | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | giá học bơi công viên nước đại thế giới 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giá học bơi bể bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | giá học bơi aqua-tots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |

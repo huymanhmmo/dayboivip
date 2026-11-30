@@ -326,7 +326,8 @@
   "hoc-boi-tphcm:ho boi ky dong": {
     "slug": "ho-boi-ky-dong-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi khach san victory": {
     "slug": "ho-boi-khach-san-victory-tphcm",

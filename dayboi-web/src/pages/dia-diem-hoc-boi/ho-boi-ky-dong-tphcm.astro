@@ -1,0 +1,292 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-ky-dong-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Kỳ Đồng – Quận 3, TP.HCM",
+  "description": "Hồ bơi công cộng truyền thống dài 25m và hồ vầy trẻ em tại số 40 Kỳ Đồng, Phường 9 (Nhiêu Lộc), Quận 3, TP.HCM.",
+  "telephone": "+84-28-3931-7228",
+  "image": [
+    "https://dayboi.vip/images/classes/lop-hoc-boi-tre-em-tphcm.jpg",
+    "https://dayboi.vip/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg",
+    "https://dayboi.vip/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 40 Kỳ Đồng, Phường 9, Quận 3",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "06:00",
+      "closes": "18:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học phí hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3) hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hồ bơi Kỳ Đồng, tiền vé vào hồ cực mềm chỉ 20.000đ/suất (hồ nhỏ trẻ em) và 25.000đ/suất (hồ lớn người lớn). Về học phí huấn luyện viên Swim For Life, lớp nhóm nhỏ 2–3 học viên khoảng 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa (chưa gồm vé vào cổng 20k–25k/suất)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Kỳ Đồng nghỉ vệ sinh nước vào thứ mấy trong tuần?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Kỳ Đồng thường đóng cửa định kỳ vào ngày Thứ Sáu hằng tuần để tổng vệ sinh, cọ rửa thành bể và thay nước mới. Các ngày còn lại từ Thứ Bảy đến Thứ Năm mở cửa bình thường từ khoảng 06h00 đến 17h50 – 18h30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mỗi vé vào Hồ bơi Kỳ Đồng được bơi bao lâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vào các khung giờ bình thường và cuối tuần, Hồ bơi Kỳ Đồng áp dụng quy định theo suất bơi 50 phút/lượt (nên xem kỹ giờ mở suất tại quầy vé ở 40 Kỳ Đồng trước khi thay đồ xuống nước)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi ở Hồ bơi Kỳ Đồng có phù hợp với người lớn sợ nước và bé nhỏ không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rất phù hợp. Bể có khu hồ nhỏ nông khoảng 0,6m cho trẻ em và đầu cạn của hồ 25m từ khoảng 1,2m cho người mới đứng tập thở, giúp cả trẻ nhỏ lẫn người lớn sợ nước giữ thăng bằng tốt ngay từ buổi đầu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-cua-ky-dong', text: '1. Địa chỉ, SĐT, giờ mở suất & lịch nghỉ Thứ Sáu tại Hồ bơi Kỳ Đồng' },
+  { id: 'gia-ve-va-thue-do-tai-ky-dong', text: '2. Bảng giá vé lượt 20k–25k & chi phí dịch vụ phụ trợ tại 40 Kỳ Đồng' },
+  { id: 'review-co-so-vat-chat-ky-dong', text: '3. Đánh giá thực tế hồ 25m, hồ trẻ em 0,6m & kinh nghiệm chọn khung giờ vắng' },
+  { id: 'hoc-phi-hoc-boi-o-ho-boi-ky-dong', text: '4. Giá học bơi ở Kỳ Đồng & cách đăng ký lớp nhóm nhỏ / 1 kèm 1' },
+  { id: 'so-sanh-cum-be-quan-3', text: '5. So sánh nhanh Hồ bơi Kỳ Đồng với cụm bể Quận 3 (FOSCO, Victory)' },
+  { id: 'hoi-dap-hoc-boi-ky-dong', text: '6. Câu hỏi thường gặp về Hồ bơi Kỳ Đồng Quận 3' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên nhỏ tuổi thực hành khóa học bơi cơ bản cùng huấn luyện viên tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay trung tâm Quận 3 giáp ranh bờ kè Nhiêu Lộc – Thị Nghè, <strong>Hồ bơi Kỳ Đồng</strong> (40 Kỳ Đồng) từ lâu là điểm đến quen thuộc nhất
+    mỗi khi học viên tìm <strong>học bơi hồ Kỳ Đồng</strong> nhờ vị trí dễ đi lại và giá vé bình dân hàng đầu nội thành Sài Gòn.
+    Dưới đây là toàn bộ thông tin mới nhất về giờ vào suất, ngày nghỉ vệ sinh Thứ Sáu và <strong>học phí học bơi ở Hồ bơi Kỳ Đồng</strong>
+    trước khi bạn tới đăng ký.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-cua-ky-dong">1. Địa chỉ, SĐT, giờ mở suất &amp; lịch nghỉ Thứ Sáu tại Hồ bơi Kỳ Đồng</h2>
+  <p>
+    Thông tin hành chính và đầu mối liên hệ được ghi nhận trong <a href="/hoc-boi-tphcm/quan-3/">danh bạ bể bơi Quận 3</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin ghi nhận tại 40 Kỳ Đồng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tên chính thức</strong></td>
+          <td>Hồ bơi Kỳ Đồng (thuộc hệ thống CLB / Trung tâm TDTT Quận 3)</td>
+        </tr>
+        <tr>
+          <td><strong>Địa chỉ</strong></td>
+          <td>Số 40 đường Kỳ Đồng, Phường 9 (khu Nhiêu Lộc), Quận 3, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>SĐT quầy vé tham khảo</strong></td>
+          <td><strong>028.3931.7228</strong> (tư vấn lớp kèm riêng Swim For Life: <strong>0979.121.097</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td><strong>06h00 – 17h50</strong> (hoặc đến 18h30 tùy đợt), áp dụng hình thức bơi theo suất <strong>50 phút</strong> vào giờ đông</td>
+        </tr>
+        <tr>
+          <td><strong>Lịch nghỉ bảo trì tuần</strong></td>
+          <td><strong>Đóng cửa Thứ Sáu hằng tuần</strong> để xả nước, cọ rửa thành bể và vệ sinh tổng thể</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gia-ve-va-thue-do-tai-ky-dong">2. Bảng giá vé lượt 20k–25k &amp; chi phí dịch vụ phụ trợ tại 40 Kỳ Đồng</h2>
+  <p>
+    Đặt ngay tại khu vực trung tâm nhưng mức vé của Hồ bơi Kỳ Đồng giữ nguyên đồng giá cả ngày thường lẫn cuối tuần, phù hợp cho cả sinh viên, nhân viên văn phòng lẫn gia đình muốn tối ưu ngân sách (xem thêm trong danh sách <a href="/hoc-boi-gia-re-tphcm/">học bơi ở TP.HCM giá rẻ</a>):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục vé &amp; Dịch vụ</th>
+          <th>Mức giá tham khảo</th>
+          <th>Lưu ý khi sử dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vé suất hồ lớn (người lớn)</strong></td>
+          <td>25.000đ / suất (50 phút)</td>
+          <td>Không tăng giá Thứ Bảy, Chủ Nhật hay ngày lễ</td>
+        </tr>
+        <tr>
+          <td><strong>Vé suất hồ nhỏ (trẻ em)</strong></td>
+          <td>20.000đ / suất (50 phút)</td>
+          <td>Áp dụng cho khu bể cạn an toàn 0,6m</td>
+        </tr>
+        <tr>
+          <td><strong>Thuê đồ bơi dự phòng</strong></td>
+          <td>~5.000đ / bộ</td>
+          <td>Khuyên tự chuẩn bị sẵn <a href="/do-boi-hoc-sinh/">đồ bơi</a> và kính bơi riêng để vừa vặn, vệ sinh hơn</td>
+        </tr>
+        <tr>
+          <td><strong>Gửi xe tại cổng</strong></td>
+          <td>Tính riêng theo lượt</td>
+          <td>Gửi ngay khu vực bãi xe bên trong cổng 40 Kỳ Đồng</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hướng dẫn học viên chỉnh sửa tư thế thở nước và đạp chân tại hồ" loading="lazy" width="1920" height="1169" />
+    <figcaption>Với độ sâu đầu cạn khoảng 1,2m ở hồ lớn và 0,6m ở hồ trẻ em, Hồ bơi Kỳ Đồng rất dễ để người mới tập nổi và thở nước.</figcaption>
+  </figure>
+
+  <h2 id="review-co-so-vat-chat-ky-dong">3. Đánh giá thực tế hồ 25m, hồ trẻ em 0,6m &amp; kinh nghiệm chọn khung giờ vắng</h2>
+  <ul>
+    <li><strong>Cấu trúc 2 khu vực bể tách biệt:</strong> Hồ lớn có kích thước <strong>25m × 15m</strong> chia làn rõ ràng, độ sâu từ khoảng <strong>1,2m đến 1,8m – 2,0m</strong>, vừa đủ nông ở đầu cạn cho người mới đứng giữ thăng bằng vừa đủ sâu cho người tập lặn, đứng nước. Hồ nhỏ bên cạnh sâu khoảng <strong>0,6m</strong> dành riêng cho bé tập làm quen nước.</li>
+    <li><strong>Bán vé theo suất 50 phút giúp kiểm soát mật độ:</strong> So với các bể mở cửa thông trưa không giới hạn người vào, việc chia suất bơi 50 phút giúp quầy vé điều tiết lượng khách dưới hồ tránh quá tải đột ngột và nhắc nhở an toàn tốt hơn.</li>
+    <li><strong>Lưu ý thời tiết &amp; giờ vắng:</strong> Vì phần lớn mặt hồ ngoài trời thoáng gió, buổi trưa nắng gắt hoặc cuối tuần (Thứ Bảy – Chủ Nhật) khách khá đông; học viên người lớn nên ưu tiên các suất sáng sớm (06h00 – 08h00) hoặc chiều ngày thường từ Thứ Hai đến Thứ Năm. Nhớ tránh đi vào <strong>Thứ Sáu</strong> để không gặp lịch đóng cửa thay nước!</li>
+  </ul>
+
+  <h2 id="hoc-phi-hoc-boi-o-ho-boi-ky-dong">4. Giá học bơi ở Kỳ Đồng &amp; cách đăng ký lớp nhóm nhỏ / 1 kèm 1</h2>
+  <p>
+    Khi tìm hiểu <strong>giá học bơi ở Kỳ Đồng</strong> hoặc muốn <strong>đăng ký học bơi ở Hồ bơi Kỳ Đồng</strong> cho trẻ em và người lớn,
+    học viên cần tách rõ 2 khoản: <strong>tiền học phí huấn luyện viên</strong> và <strong>tiền vé vào suất (20.000đ – 25.000đ/buổi)</strong>.
+    Khung học phí minh bạch tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a> áp dụng cho học viên khu Quận 3 như sau:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (bạn bè, sinh viên, cặp đôi):</strong> <strong>2.000.000đ – 2.800.000đ/học viên</strong>. Học viên tự trả vé 25.000đ/suất mỗi buổi xuống hồ — rất tiết kiệm chi phí tổng khóa.</li>
+    <li><strong>Lớp <a href="/hoc-boi-tre-em-tphcm/">học bơi trẻ em TP.HCM</a> (5–12 tuổi):</strong> <strong>2.500.000đ – 3.800.000đ/bé</strong>, chú trọng kỹ năng thở, thả nổi và đứng nước phòng chống đuối nước.</li>
+    <li><strong>Lớp kèm riêng 1 kèm 1 (<a href="/hoc-boi-nguoi-lon-tphcm/">học bơi người lớn tại TP.HCM</a>):</strong> <strong>3.500.000đ – 4.500.000đ/khóa cơ bản</strong> (hoặc nâng cao kỹ thuật Sải/Ngửa tới 5.000.000đ), giáo viên kèm trực tiếp dưới nước theo tốc độ tiếp thu của từng học viên.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Huấn luyện viên hướng dẫn kỹ thuật tay chân chuẩn cho học viên trong khóa kèm riêng" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học nhóm nhỏ 2–3 người hoặc kèm 1:1 tại Hồ bơi Kỳ Đồng giúp tối ưu quỹ thời gian suất bơi 50 phút mỗi buổi.</figcaption>
+  </figure>
+
+  <h2 id="so-sanh-cum-be-quan-3">5. So sánh nhanh Hồ bơi Kỳ Đồng với cụm bể Quận 3 (FOSCO, Victory)</h2>
+  <p>
+    Ngay quanh khu vực Phường 9 và <a href="/hoc-boi-be-boi-vo-thi-sau/">Phường Võ Thị Sáu (Quận 3)</a> có 3 điểm bơi chính để bạn đối chiếu theo nhu cầu:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hồ bơi tại Quận 3</th>
+          <th>Địa chỉ</th>
+          <th>Thế mạnh chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hồ bơi Kỳ Đồng</strong></td>
+          <td>40 Kỳ Đồng, Phường 9</td>
+          <td>Vé siêu mềm 20k–25k/suất, bể 25m rộng và có hồ trẻ em 0,6m tách riêng</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi FOSCO</strong></td>
+          <td>40 Bà Huyện Thanh Quan, Phường 6</td>
+          <td>Không gian gọn gàng ngay gần trục Cách Mạng Tháng 8, chi phí phải chăng</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Khách sạn Victory</strong></td>
+          <td>14 Võ Văn Tần, Phường 6</td>
+          <td>Yên tĩnh hơn vào ngày thường, phù hợp người đi làm cần lớp kèm 1:1 riêng tư</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Để được tư vấn chọn suất bơi vắng nhất tại Kỳ Đồng hoặc hẹn lịch học cùng giáo viên nam/nữ ngay trong Quận 3,
+    bạn có thể xem hệ thống <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-ky-dong">6. Câu hỏi thường gặp về Hồ bơi Kỳ Đồng Quận 3</h2>
+
+  <h3>1 suất bơi 50 phút tại Hồ bơi Kỳ Đồng có kịp hoàn thành 1 buổi học bơi không?</h3>
+  <p>
+    Hoàn toàn đủ. Một tiết học thực hành dưới nước đạt hiệu quả tốt nhất chỉ kéo dài khoảng 45–50 phút tập trung liên tục (trước khi vào suất bạn nên khởi động khớp 5 phút trên bờ sẵn để không lãng phí thời gian dưới nước).
+  </p>
+
+  <h3>Hồ bơi Kỳ Đồng có cho thuê thầy dạy bơi trực tiếp tại quầy vé không?</h3>
+  <p>
+    Tại hồ luôn có các HLV thuộc CLB Kỳ Đồng lẫn các giáo viên liên kết nhận dạy kèm. Dù chọn đăng ký tại chỗ hay qua Hotline trung tâm, hãy hỏi rõ tổng số buổi dự kiến (thường 8–12 buổi để biết bơi cơ bản, xem <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>) và thỏa thuận rõ tiền vé suất 25k do ai thanh toán.
+  </p>
+</BlogLayout>
