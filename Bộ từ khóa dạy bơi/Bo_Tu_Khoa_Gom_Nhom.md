@@ -81,7 +81,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tác dụng của việc học bơi | 50 | 17 | 0.00 | Informational | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | đăng ký học bơi trường 10 10 | 50 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi ở quận thanh xuân | 50 | 9 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
-| học bơi ở linh đàm | 50 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
+| học bơi ở linh đàm | 50 | 16 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học bơi phú nhuận | 50 | 12 | 1.27 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở sun swimming có tốt không | 40 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn victory | 40 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -266,7 +266,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hải phòng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
 | học bơi ở hồ bơi kỳ hòa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
 | học bơi tại hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi tại linh đàm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
+| học bơi tại linh đàm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học bơi ở hồ bơi lido | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LIDO` |
 | học bơi ở hồ bơi nguyễn bỉnh khiêm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | học bơi ở hồ bơi nguyễn tri phương | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
@@ -576,7 +576,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bằng hlv bơi ở đâu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học bổng bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bổng bơi lội của các trường đại học mỹ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học chứng chỉ bơi khu linh đàm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
+| học chứng chỉ bơi khu linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học chứng chỉ cứu hộ bể bơi tại huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học cách xủ lý nước bể bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học cứu hộ hồ bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
@@ -734,7 +734,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | truường quốc học huế dạy bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | thuyết minh bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thuyết minh kinh tế bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| thông tin học bơi ở linh đàm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
+| thông tin học bơi ở linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | thần đồng bơi lội bị đình chỉ học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thầy dạy bơi địt học trò | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thầy dạy bơi địt học trò vì không biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -935,7 +935,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cần chuẩn bị gì khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
 | cẩm nang học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | cổng vào bể bơi học viện cảnh sát | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
-| dang ki học bơi linh đàm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
+| dang ki học bơi linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | danh sách học sinh biết bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | daạy bơi quốc học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | di học bơi bị chết đuối | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

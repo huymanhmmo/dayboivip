@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Linh Đàm (Hoàng Mai): Review bể bơi, Giá vé & Lớp học',
+    slug: 'hoc-boi-linh-dam',
+    excerpt: 'Tổng hợp địa điểm học bơi tại Linh Đàm (Green Pool 5 Linh Đường, Rainbow 56 Linh Đường), giá vé 60k-100k, học phí kèm 1:1 và hướng dẫn thi chứng chỉ bơi khu Linh Đàm.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Hoàng Mai'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'hoang-mai'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Học bơi Hồ bơi Kỳ Đồng (40 Kỳ Đồng Q.3): Giá vé 25k & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-ky-dong-tphcm',
     excerpt: 'Review Hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3, TP.HCM): giá vé suất 20k-25k, lịch nghỉ vệ sinh Thứ Sáu, giờ mở cửa và học phí học bơi kèm riêng, nhóm nhỏ tại Quận 3.',

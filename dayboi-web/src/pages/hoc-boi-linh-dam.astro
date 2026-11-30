@@ -1,0 +1,229 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-linh-dam');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Khu vực Linh Đàm hiện có những bể bơi nào đang hoạt động uy tín để học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai điểm bơi chính ngay trong KĐT Linh Đàm (phường Hoàng Liệt, Hoàng Mai) gồm Bể bơi bốn mùa Green Pool Hoàng Mai (Số 5 Linh Đường, nước ấm quanh năm) và Bể bơi bốn mùa Rainbow Linh Đàm (tầng 22 tòa A2-CT2, số 56 Linh Đường, vé tham khảo ~60.000đ – 80.000đ cho trẻ em và ~100.000đ cho người lớn). Ngay sát cạnh có thêm Bể bơi nước mặn bốn mùa Định Công."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi tại Linh Đàm giá bao nhiêu một khóa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo khung biểu phí Swim For Life, lớp nhóm nhỏ 2–3 học viên từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ/bé và lớp kèm riêng 1 kèm 1 từ 3.500.000đ – 4.500.000đ/khóa cơ bản (nâng cao tới 5.000.000đ), chưa bao gồm vé vào cổng bể bơi theo lượt hoặc vé tháng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học chứng chỉ bơi khu Linh Đàm cần lưu ý điều kiện gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bạn cần thi chứng chỉ biết bơi phổ thông (hoặc chuẩn bị kiểm tra thể chất học đường/công việc), cần luyện vững ít nhất 25m – 50m không chạm đáy và đứng nước an toàn tại các bể đạt chuẩn, đồng thời phân biệt giữa chứng nhận hoàn thành khóa của trung tâm với chứng chỉ do Sở VHTT hoặc Liên đoàn phối hợp cấp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Rainbow Linh Đàm (tầng 22) có mở cho người ngoài cư dân vào học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi tầng 22 Rainbow Linh Đàm có đón khách ngoài theo vé lượt/thẻ tháng nhưng sử dụng hệ thống kiểm soát thang máy tòa nhà. Khi đăng ký học bơi tại đây, bạn nên liên hệ trước với giáo viên hoặc quầy lễ tân bể để được hỗ trợ thẻ lên tầng 22 thuận tiện."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-hop-be-boi-tai-linh-dam', text: '1. Tổng hợp thông tin các bể bơi đang hoạt động tại Linh Đàm & khu lân cận' },
+  { id: 'chi-tiet-green-pool-va-rainbow', text: '2. Review thực tế Green Pool 5 Linh Đường & Bể bơi tầng 22 Rainbow Linh Đàm' },
+  { id: 'hoc-phi-lop-hoc-boi-linh-dam', text: '3. Đăng ký học bơi Linh Đàm: Hình thức lớp & bảng học phí tham khảo' },
+  { id: 'hoc-chung-chi-boi-khu-linh-dam', text: '4. Hướng dẫn luyện thi & học chứng chỉ bơi khu Linh Đàm đúng chuẩn' },
+  { id: 'kinh-nghiem-di-boi-o-linh-dam', text: '5. Kinh nghiệm tránh giờ đông & chọn bể hợp đối tượng quanh Hoàng Mai' },
+  { id: 'hoi-dap-hoc-boi-linh-dam', text: '6. Câu hỏi thường gặp khi tìm thông tin học bơi ở Linh Đàm' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật bơi đúng nhịp cho học viên tại bể bốn mùa khu vực Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với mật độ dân cư cao tại Bán đảo Linh Đàm, KĐT Tây Nam Linh Đàm và cụm HH1–HH4, nhu cầu tìm
+    <strong>thông tin học bơi ở Linh Đàm</strong> cho trẻ nhỏ lẫn người đi làm luôn rất sôi động suốt 4 mùa.
+    Dưới đây là bản đồ các cụm bể nước ấm uy tín ngay trên trục Linh Đường – Định Công, bảng giá vé tham khảo
+    cũng như hướng dẫn <strong>đăng ký học bơi Linh Đàm</strong> và luyện <strong>chứng chỉ bơi khu Linh Đàm</strong> hiệu quả nhất.
+  </p>
+
+  <h2 id="tong-hop-be-boi-tai-linh-dam">1. Tổng hợp thông tin các bể bơi đang hoạt động tại Linh Đàm &amp; khu lân cận</h2>
+  <p>
+    Thay vì mất thời gian tìm các bể nhỏ hoạt động theo mùa trong khu dân cư, cư dân Linh Đàm có 3 cụm bể bốn mùa nước ấm rõ ràng nhất thuộc <a href="/hoc-boi-ha-noi/hoang-mai/">danh bạ bể bơi quận Hoàng Mai</a> và giáp ranh <a href="/hoc-boi-ha-noi/thanh-tri/">Thanh Trì</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở bể bơi</th>
+          <th>Địa chỉ cụ thể</th>
+          <th>SĐT &amp; Giờ mở tham khảo</th>
+          <th>Thế mạnh chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/green-pool-hoang-mai-ha-noi/">Green Pool Hoàng Mai</a></strong></td>
+          <td>Số 5 đường Linh Đường, Hoàng Liệt, Hoàng Mai</td>
+          <td><strong>0902.208.339 / 0798.234.555</strong></td>
+          <td>Bể bốn mùa trong nhà ngay trục Linh Đường, có khu tập trẻ em &amp; xông hơi thảo dược</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-rainbow-linh-dam-ha-noi/">Bể bơi bốn mùa Rainbow Linh Đàm</a></strong></td>
+          <td>Tầng 22 tòa A2-CT2, số 56 Linh Đường, Tây Nam Linh Đàm</td>
+          <td>Mở <strong>06h00 – 21h00</strong> hằng ngày</td>
+          <td>Bể tầng thượng không gian thoáng sáng, điện phân lọc tuần hoàn ít mùi clo, sâu ~1,1m – 1,8m</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-nuoc-man-bon-mua-dinh-cong-ha-noi/">Bể bơi Nước mặn Định Công</a></strong></td>
+          <td>Khu Đô thị Định Công, Hoàng Mai (giáp ranh Bắc Linh Đàm)</td>
+          <td>Mở quanh năm bốn mùa</td>
+          <td>Nước mặn dịu mắt, rất hợp gia đình phía Bắc Linh Đàm – Giải Phóng – Định Công</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="chi-tiet-green-pool-va-rainbow">2. Review thực tế Green Pool 5 Linh Đường &amp; Bể bơi tầng 22 Rainbow Linh Đàm</h2>
+  <ul>
+    <li><strong>Bể bơi bốn mùa Green Pool Số 5 Linh Đường:</strong> Nằm ngay mặt phố Linh Đường thuận tiện gửi xe, không gian bể trong nhà kín gió đảm bảo nhiệt độ nước ấm cả mùa thu – đông. Mặt bể chia làn hợp lý cho người mới <a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn</a> lẫn trẻ nhỏ tập làm quen nước, đi kèm phòng tắm tráng nóng lạnh và xông hơi.</li>
+    <li><strong>Bể bơi Rainbow Linh Đàm (tầng 22 tòa A2-CT2, 56 Linh Đường):</strong> Điểm nhấn là vị trí tầng thượng có góc nhìn panorama thoáng đãng ra hồ Linh Đàm. Mực nước chia rõ phần nông (khoảng 1,1m) cho trẻ em/người mới tập đứng và phần sâu hơn tới ~1,8m. Giá vé lượt tham khảo khoảng <strong>60.000đ – 80.000đ/lượt (trẻ em)</strong> và <strong>~100.000đ/lượt (người lớn)</strong>; nếu học cả khóa nên hỏi mua vé tháng tại quầy lễ tân để tiết kiệm hơn. Lưu ý nhớ liên hệ trước với giáo viên/bảo vệ để được quẹt thẻ thang máy lên tầng 22.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hỗ trợ chỉnh sửa tư thế lướt nước và giữ thăng bằng cho học viên khu Linh Đàm" loading="lazy" width="1920" height="1169" />
+    <figcaption>Các bể bốn mùa tại Linh Đường giúp học viên duy trì lịch tập ổn định cả mùa hè lẫn mùa đông.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-lop-hoc-boi-linh-dam">3. Đăng ký học bơi Linh Đàm: Hình thức lớp &amp; bảng học phí tham khảo</h2>
+  <p>
+    Khi có nhu cầu <strong>đăng ký học bơi ở Linh Đàm</strong> tại Swim For Life, bạn có thể chọn lịch sáng sớm (06h00 – 08h30), ban ngày hoặc tối muộn sau giờ làm theo bảng phí công khai tại <a href="/bang-gia/">bảng giá khóa học bơi</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Mô hình lớp tại Linh Đàm</th>
+          <th>Học phí tham khảo / khóa</th>
+          <th>Phù hợp nhất cho ai?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 học viên</strong></td>
+          <td>2.000.000đ – 2.800.000đ / người</td>
+          <td>Bạn bè, vợ chồng hoặc hàng xóm cùng khu Linh Đàm học ghép giảm chi phí (<a href="/hoc-boi-gia-re-ha-noi/">xem học phí tiết kiệm Hà Nội</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp <a href="/hoc-boi-tre-em-ha-noi/">trẻ em Linh Đàm</a> (5–12 tuổi)</strong></td>
+          <td>2.500.000đ – 3.800.000đ / bé</td>
+          <td>Học sinh khu Hoàng Liệt, Đại Kim học kỹ năng sinh tồn, thả nổi, đứng nước và bơi ếch</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng 1 kèm 1</strong></td>
+          <td>3.500.000đ – 4.500.000đ (nâng cao tới 5.000.000đ)</td>
+          <td>Người lớn sợ nước, bận rộn cần giờ linh hoạt và muốn biết bơi nhanh chỉ trong 8–12 buổi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>*Ghi chú: Học phí HLV tách riêng vé vào cửa tại quầy bể để học viên chủ động chọn bể hoặc mua vé tháng tối ưu ngân sách.</em>
+  </p>
+
+  <h2 id="hoc-chung-chi-boi-khu-linh-dam">4. Hướng dẫn luyện thi &amp; học chứng chỉ bơi khu Linh Đàm đúng chuẩn</h2>
+  <p>
+    Khá nhiều học viên gõ tìm <strong>học chứng chỉ bơi khu Linh Đàm</strong> để bổ sung hồ sơ hoàn thành kỹ năng bơi học đường, thi tuyển việc làm hoặc đơn vị yêu cầu minh chứng biết bơi. Trước khi đăng ký, bạn cần nắm rõ quy định chuẩn tại bài viết <a href="/chung-chi-hoc-boi/">hướng dẫn thi chứng chỉ học bơi</a>:
+  </p>
+  <ul>
+    <li><strong>Đầu vào kỹ năng sát hạch phổ thông:</strong> Cần bơi liền mạch không nghỉ tối thiểu 25m – 50m đúng kỹ thuật một kiểu (thường là bơi ếch hoặc bơi sải), kết hợp kỹ năng đứng nước tại chỗ và thả nổi an toàn.</li>
+    <li><strong>Phân biệt loại giấy xác nhận:</strong> Các bể bơi tại Linh Đàm có thể hướng dẫn bạn thi sát hạch lấy giấy chứng nhận biết bơi cơ bản từ chương trình phổ cập/CLB hoặc hỗ trợ định hướng luyện tập để dự thi kỳ kiểm tra tập trung do Trung tâm TDTT Quận / Sở VHTT Hà Nội công nhận. Nếu bạn cần chứng chỉ hành nghề cứu hộ hay HLV chuyên nghiệp, cần theo lớp tập huấn tại <a href="/chung-chi-cuu-ho-be-boi/">chứng chỉ cứu hộ bể bơi chuẩn Thông tư 03</a>.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ năng đứng nước và an toàn bơi trước khi hoàn thành khóa học" loading="lazy" width="1920" height="1081" />
+    <figcaption>Ngoài động tác bơi tiến về trước, học viên khu Linh Đàm được rèn kỹ năng đứng nước và thở nhịp nhàng để đạt chuẩn kiểm tra thực hành.</figcaption>
+  </figure>
+
+  <h2 id="kinh-nghiem-di-boi-o-linh-dam">5. Kinh nghiệm tránh giờ đông &amp; chọn bể hợp đối tượng quanh Hoàng Mai</h2>
+  <ul>
+    <li><strong>Tránh cao điểm 17h00 – 19h00 chiều:</strong> Do mật độ cư dân quanh Bán đảo Linh Đàm và tổ hợp HH rất lớn, ca tan tầm 17h00 – 19h00 và cuối tuần thường đông trẻ em. Người lớn tập kỹ thuật hay học buổi đầu nên chọn khung sáng sớm (06h00 – 08h30), trưa hoặc tối muộn sau 19h15.</li>
+    <li><strong>Nếu ở phía đường Ngọc Hồi / Giải Phóng – Thanh Trì:</strong> Bạn có thể đối chiếu thêm <a href="/dia-diem-hoc-boi/green-pool-thanh-tri-ha-noi/">Green Pool Thanh Trì (Ngõ 673 Ngọc Hồi)</a> chỉ cách Linh Đàm vài phút xe.</li>
+    <li><strong>Chuẩn bị cá nhân trước khi xuống bể:</strong> Mang đủ kính bơi vừa mắt, mũ bơi silicone, đồ bơi gọn và dép đi sàn ướt (<a href="/dung-cu-hoc-boi/">xem dụng cụ học bơi</a>). Cần xếp giáo viên kèm riêng gần nhà ở Linh Đàm, bạn xem hệ thống <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-hoc-boi-linh-dam">6. Câu hỏi thường gặp khi tìm thông tin học bơi ở Linh Đàm</h2>
+
+  <h3>Chưa biết bơi và sợ nước sâu học ở bể tầng 22 Rainbow hay Số 5 Linh Đường dễ hơn?</h3>
+  <p>
+    Cả hai bể đều có khu vực nước nông khoảng 1,0m – 1,2m phù hợp đứng thở cho người mới. Nếu ưu tiên đi lại nhanh gọn mặt đường lớn không phải chờ thẻ thang máy lên tầng cao, Green Pool Số 5 Linh Đường sẽ thuận tiện hơn; ngược lại, nếu thích không gian tầng cao ngập ánh sáng tự nhiên thì Rainbow 56 Linh Đường là lựa chọn rất đáng thử.
+  </p>
+
+  <h3>Học bơi cơ bản tại Linh Đàm mất khoảng bao nhiêu tuần?</h3>
+  <p>
+    Nếu duy trì 3 buổi/tuần, hầu hết học viên người lớn và trẻ em từ 6 tuổi trở lên biết bơi ếch cơ bản và đứng nước an toàn sau 8–12 buổi (tương đương 3–4 tuần, xem chi tiết tại <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>
