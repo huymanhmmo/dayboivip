@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lớp học bơi miễn phí ở TP.HCM, Hà Nội & Đà Nẵng',
+    slug: 'lop-hoc-boi-mien-phi',
+    excerpt: 'Tổng hợp các lớp học bơi miễn phí ở TP.HCM (Trung tâm Yết Kiêu), Hà Nội và chương trình phổ cập bơi 2000 trẻ tại Đà Nẵng: điều kiện đăng ký và lưu ý thực tế.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['An toàn bơi lội', 'Học bơi trẻ em'],
+    tagSlugs: ['an-toan-boi-loi', 'hoc-boi-tre-em'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Học chứng chỉ cứu hộ bể bơi: Hồ sơ, Học phí & Nơi cấp',
     slug: 'chung-chi-cuu-ho-be-boi',
     excerpt: 'Hướng dẫn học chứng chỉ cứu hộ bể bơi chuẩn Thông tư 03/2018 tại TP.HCM, Hà Nội, Huế: điều kiện đầu vào 100m, hồ sơ, thời gian tập huấn và học phí tham khảo.',

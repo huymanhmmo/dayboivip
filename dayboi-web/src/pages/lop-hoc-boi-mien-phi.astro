@@ -1,0 +1,294 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'lop-hoc-boi-mien-phi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Lớp học bơi miễn phí ở TP.HCM thường đăng ký ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, nổi bật nhất là chương trình dạy bơi cơ bản miễn phí do Trung tâm Thể thao Dưới nước TP.HCM (cơ sở Yết Kiêu, Số 1 Nguyễn Thị Minh Khai, Quận 1 - trực thuộc Sở VHTT TP.HCM) tổ chức theo từng đợt cho người dân và học sinh; bên cạnh đó là kế hoạch phổ cập bơi học đường của Sở GD&ĐT tại các hồ TDTT công lập như Phú Thọ, Lam Sơn, Vân Đồn, Rạch Miễu, Kỳ Đồng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi miễn phí ở Hà Nội dành cho đối tượng nào và mở khi nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các lớp học bơi 0 đồng hoặc phổ cập bơi tại Hà Nội thường triển khai vào dịp hè (tháng 5 - tháng 8) do Sở VHTT, Thành đoàn - Hội đồng đội và UBND các phường/xã phối hợp nhà trường thực hiện, ưu tiên học sinh tiểu học, THCS chưa biết bơi hoặc trẻ em có hoàn cảnh khó khăn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chương trình học bơi cho trẻ em miễn phí ở Đà Nẵng đăng ký như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Đà Nẵng, các mô hình lớp học bơi 0 đồng và chiến dịch phổ cập bơi hè cho hàng nghìn trẻ em thường do Sở Văn hóa & Thể thao, các địa phương và Đoàn Thanh niên Trường ĐH TDTT Đà Nẵng phối hợp thông báo qua trường tiểu học/THCS hoặc UBND phường vào đầu mùa hè."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tham gia lớp học bơi miễn phí có phải đóng thêm tiền vé bể hay đồ bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy chương trình: các khóa do Trung tâm công lập như Yết Kiêu hoặc ngân sách địa phương tài trợ thường miễn hoàn toàn học phí và vé vào hồ theo suất quy định; học viên tự chuẩn bị đồ bơi, kính bơi, mũ bơi cá nhân và giấy khám sức khỏe đạt chuẩn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'ban-chat-cac-lop-mien-phi', text: '1. Phân loại các chương trình học bơi miễn phí hiện có tại Việt Nam' },
+  { id: 'hoc-boi-mien-phi-tphcm', text: '2. Học bơi miễn phí ở TP.HCM (Trung tâm Yết Kiêu & Phổ cập học đường)' },
+  { id: 'hoc-boi-mien-phi-ha-noi', text: '3. Lớp học bơi miễn phí ở Hà Nội (Đoàn thanh niên, UBND & Trường học)' },
+  { id: 'hoc-boi-mien-phi-da-nang', text: '4. Chương trình phổ cập & Lớp học bơi 0 đồng cho trẻ em Đà Nẵng' },
+  { id: 'dieu-kien-ho-so-san-suat', text: '5. Điều kiện sức khỏe & Kinh nghiệm đăng ký trước khi hết suất' },
+  { id: 'so-sanh-mien-phi-vs-lop-nho', text: '6. Khi nào nên học lớp 0 đồng vs khi nào nên học lớp nhóm/kèm 1:1?' },
+  { id: 'hoi-dap-mien-phi', text: '7. Câu hỏi thường gặp về lớp học bơi miễn phí' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học sinh và huấn luyện viên tại chương trình lớp học bơi cộng đồng và trường học"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Mỗi dịp trước kỳ nghỉ hè từ tháng 4 đến tháng 6, nhu cầu tìm kiếm <strong>lớp học bơi miễn phí</strong>,
+    <strong>học bơi miễn phí ở TP.HCM</strong>, Hà Nội hay các đợt phổ cập như <strong>học bơi cho trẻ miễn phí tại Đà Nẵng</strong>
+    tăng rất cao. Thực tế, các chương trình học bơi 0 đồng hoàn toàn có thật và được tổ chức đều đặn hằng năm bởi Sở Văn hóa &amp; Thể thao,
+    Trung tâm TDTT công lập, Thành đoàn và các trường học nhằm mục tiêu quốc gia về phòng chống đuối nước trẻ em.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt kênh theo dõi lớp học bơi miễn phí chính thống:</strong>
+    <ul>
+      <li><strong>Tại TP.HCM:</strong> Theo dõi thông báo tuyển sinh của <strong>Trung tâm Thể thao Dưới nước TP.HCM (Yết Kiêu, Q.1)</strong> và danh sách phổ cập bơi tiểu học từ trường học qua <a href="/hoc-boi-tphcm/">hệ thống hồ TDTT TP.HCM</a>.</li>
+      <li><strong>Tại Hà Nội:</strong> Theo dõi thông báo hè của <strong>Hội đồng đội / Thành đoàn / UBND phường</strong> và các bể bơi công lập địa phương (<a href="/hoc-boi-ha-noi/">danh bạ Hà Nội</a>).</li>
+      <li><strong>Tại Đà Nẵng:</strong> Theo dõi kế hoạch phổ cập bơi hè hàng nghìn trẻ em của <strong>Sở VHTT Đà Nẵng</strong>, Đoàn Thanh niên ĐH TDTT Đà Nẵng và trường tiểu học/THCS (<a href="/hoc-boi-da-nang/">danh bạ Đà Nẵng</a>).</li>
+    </ul>
+  </div>
+
+  <h2 id="ban-chat-cac-lop-mien-phi">1. Phân loại các chương trình học bơi miễn phí hiện có tại Việt Nam</h2>
+
+  <p>
+    Để tránh nhầm lẫn với các chiêu trò quảng cáo "miễn phí 1 buổi học thử" của đơn vị thương mại, bạn cần biết có 3 nguồn lớp học bơi 0 đồng chính thống:
+  </p>
+  <ol>
+    <li><strong>Lớp do Sở Văn hóa &amp; Thể thao / Trung tâm Thể thao Dưới nước công lập mở:</strong> Miễn 100% học phí khóa cơ bản 10–12 buổi theo kế hoạch từng đợt trong năm.</li>
+    <li><strong>Chương trình phổ cập bơi &amp; chống đuối nước học đường (Sở GD&amp;ĐT):</strong> Tổ chức cho học sinh khối tiểu học – THCS chưa biết bơi thông qua trường học liên kết với bể bơi quận/phường.</li>
+    <li><strong>Chiến dịch cộng đồng mùa hè (Đoàn Thanh niên, Hội Liên hiệp Phụ nữ, Doanh nghiệp xã hội hóa):</strong> Dành cho trẻ em địa bàn dân cư, khu công nghiệp hoặc gia đình có hoàn cảnh khó khăn.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Học sinh tiểu học lắng nghe thầy cô hướng dẫn kỹ năng an toàn nước trên thành hồ bơi"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Trang bị phản xạ an toàn nước và thói quen tuân thủ nội quy bể là nội dung trọng tâm của mọi khóa phổ cập bơi cộng đồng.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-mien-phi-tphcm">2. Học bơi miễn phí ở TP.HCM (Trung tâm Yết Kiêu &amp; Phổ cập học đường)</h2>
+
+  <p>
+    Khi tìm kiếm <strong>học bơi miễn phí TP.HCM</strong> hoặc <strong>học bơi miễn phí ở TP.HCM</strong>, có hai đầu mối lớn người dân cần theo dõi:
+  </p>
+  <ul>
+    <li><strong>Khóa học bơi cơ bản miễn phí tại Trung tâm Thể thao Dưới nước Yết Kiêu (Số 1 Nguyễn Thị Minh Khai, Quận 1):</strong> Trực thuộc Sở Văn hóa và Thể thao TP.HCM, đơn vị thường xuyên mở các đợt học bơi cơ bản miễn phí cho người dân thành phố (từ học sinh đến người lớn). Mỗi khóa thường kéo dài khoảng <strong>10 – 12 buổi</strong> (2–3 buổi/tuần, 60 phút/buổi), đào tạo kỹ năng thở nước, nổi, bơi ếch cơ bản và xử lý tình huống dưới nước. Học viên được miễn tiền học, tự mang đồ bơi và đáp ứng điều kiện sức khỏe không mắc bệnh truyền nhiễm hay da liễu.</li>
+    <li><strong>Chương trình phổ cập bơi học đường của Sở GD&amp;ĐT TP.HCM:</strong> Hằng năm triển khai cho học sinh chưa biết bơi tại hệ thống hồ bơi TDTT công lập ở các quận huyện (như <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a>, <a href="/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/">Rạch Miễu</a>, Lam Sơn, Vân Đồn, Kỳ Đồng, Nguyễn Tri Phương...). Phụ huynh liên hệ trực tiếp giáo viên chủ nhiệm hoặc bộ phận thể chất tại trường của con.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp"
+      alt="Hồ bơi tiêu chuẩn tại Trung tâm TDTT lớn phục vụ công tác phổ cập bơi phòng chống đuối nước"
+      width="1000"
+      height="749"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Hệ thống hồ TDTT công lập tại TP.HCM giữ vai trò nòng cốt trong chiến dịch phổ cập bơi học đường hằng năm.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-mien-phi-ha-noi">3. Lớp học bơi miễn phí ở Hà Nội (Đoàn thanh niên, UBND &amp; Trường học)</h2>
+
+  <p>
+    Với từ khóa <strong>học bơi miễn phí ở Hà Nội</strong>, thành phố duy trì mạng lưới lớp phổ cập hè rộng khắp theo từng địa bàn dân cư:
+  </p>
+  <ul>
+    <li><strong>Lớp dạy bơi miễn phí dịp hè của UBND phường/xã &amp; Trung tâm VHTT-TT:</strong> Vào tháng 5–8 hằng năm, nhiều địa bàn (như khu vực Bắc Từ Liêm tại Bể bơi Từ Liêm Đức Diễn, Cầu Giấy, Đống Đa, Hoàng Mai, Hoàn Kiếm...) tổ chức các lớp dạy bơi miễn phí cho trẻ em chưa biết bơi, ưu tiên trẻ em gia đình chính sách hoặc hoàn cảnh khó khăn.</li>
+    <li><strong>Ngày hội &amp; lớp "Học bơi 0 đồng" của Thành đoàn – Hội đồng đội Hà Nội:</strong> Phối hợp cùng giáo viên thể chất và các câu lạc bộ bơi lội xã hội hóa tổ chức tập trung theo khung giờ cố định buổi sáng. Phụ huynh thường đăng ký qua thông báo tổ dân phố, Ban phụ huynh trường tiểu học/THCS hoặc Fanpage Đoàn phường.</li>
+  </ul>
+
+  <h2 id="hoc-boi-mien-phi-da-nang">4. Chương trình phổ cập &amp; Lớp học bơi 0 đồng cho trẻ em Đà Nẵng</h2>
+
+  <p>
+    Đà Nẵng là một trong những địa phương triển khai rất mạnh các chiến dịch cộng đồng quy mô hàng nghìn học sinh mỗi năm (nhiều phụ huynh tìm kiếm theo cụm <strong>"học bơi 2000 trẻ miễn phí Đà Nẵng"</strong>):
+  </p>
+  <ul>
+    <li><strong>Mô hình "Lớp học bơi 0 đồng" tại hồ bơi công cộng và bãi biển an toàn:</strong> Do Sở Văn hóa và Thể thao Đà Nẵng cùng các đoàn thể địa phương (Hải Châu, Thanh Khê, Sơn Trà, Liên Chiểu...) và <strong>Đoàn Thanh niên Trường Đại học TDTT Đà Nẵng</strong> phối hợp thực hiện.</li>
+    <li><strong>Mục tiêu thực tiễn:</strong> Không chỉ hướng dẫn kỹ năng bơi cơ bản cho thiếu nhi thành phố biển, đội ngũ giảng viên và sinh viên chuyên ngành còn lồng ghép kỹ năng xử lý khi gặp sóng rút, dòng chảy xa bờ và cách dùng vật nổi cứu bạn gián tiếp. Xem thêm danh sách bể địa phương tại <a href="/hoc-boi-da-nang/">học bơi Đà Nẵng</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+      alt="Nhóm học sinh nhỏ tập đạp chân trên thành bể trong khóa phổ cập bơi cơ bản"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Do sĩ số lớp cộng đồng thường khá đông, học viên cần tập trung lắng nghe hiệu lệnh từ thành bể trước khi xuống nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="dieu-kien-ho-so-san-suat">5. Điều kiện sức khỏe &amp; Kinh nghiệm đăng ký trước khi hết suất</h2>
+  <ol>
+    <li><strong>Canh đúng "khung giờ vàng" mở đơn (thường tháng 4 – tháng 5):</strong> Các suất học bơi miễn phí ở Yết Kiêu (TP.HCM) hay trường học Hà Nội – Đà Nẵng thường kín chỗ chỉ sau 1–3 ngày công bố.</li>
+    <li><strong>Chuẩn bị sẵn giấy tờ &amp; sức khỏe:</strong> Bản photo giấy khai sinh/CCCD (tùy yêu cầu đơn vị), cam kết sức khỏe từ phụ huynh hoặc giấy khám sức khỏe cơ bản (không mắc bệnh truyền nhiễm, tim mạch, động kinh, viêm tai giữa cấp).</li>
+    <li><strong>Tôn trọng giờ giấc điểm danh:</strong> Nhiều lớp phổ cập sẽ hủy suất nhường bạn dự bị nếu học viên vắng không lý do quá 2 buổi đầu.</li>
+  </ol>
+
+  <h2 id="so-sanh-mien-phi-vs-lop-nho">6. Khi nào nên học lớp 0 đồng vs khi nào nên học lớp nhóm/kèm 1:1?</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí lựa chọn</th>
+          <th>Lớp học bơi miễn phí / Phổ cập</th>
+          <th>Lớp nhóm nhỏ 2–3 người / Kèm 1:1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sĩ số lớp</strong></td>
+          <td>Đông (15 – 25+ học viên cùng lúc)</td>
+          <td>Rất ít (1:1 hoặc tối đa 2–3 học viên/HLV)</td>
+        </tr>
+        <tr>
+          <td><strong>Thời gian &amp; Địa điểm</strong></td>
+          <td>Cố định theo đợt khai giảng của Trung tâm/UBND (thường chỉ mở mùa hè)</td>
+          <td>Chủ động sáng sớm, tối hoặc cuối tuần; học quanh năm ở bể nước ấm gần nhà</td>
+        </tr>
+        <tr>
+          <td><strong>Đối tượng phù hợp nhất</strong></td>
+          <td>Trẻ 7–13 tuổi dạn nước, có thể lực khá và đi được đúng lịch chung</td>
+          <td>Bé mầm non 3–5 tuổi (<a href="/be-4-5-tuoi/">lớp 4–5 tuổi</a>), người lớn sợ nước (<a href="/hoc-boi-nguoi-lon/">lớp người lớn</a>) hoặc người bận rộn</td>
+        </tr>
+        <tr>
+          <td><strong>Ngân sách</strong></td>
+          <td>0đ học phí</td>
+          <td>Từ 2.000.000đ/người nhóm nhỏ hoặc 3.500.000đ kèm 1:1 (<a href="/bang-gia/">xem bảng giá</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>Gợi ý tiết kiệm thêm:</em> Nếu không săn kịp suất lớp 0 đồng mà vẫn muốn tối ưu chi phí, bạn có thể tham khảo hướng dẫn ghép lớp tiết kiệm ở bài <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ Hà Nội</a> hoặc <a href="/hoc-boi-gia-re/">bài tổng hợp học bơi giá rẻ</a>.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát từng học viên trong môi trường an toàn"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Với người lớn sợ nước lâu năm hoặc trẻ nhỏ nhát nước, hình thức kèm sát 1:1 giúp khắc phục nỗi sợ nhanh và chắc kỹ thuật hơn lớp đông.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-mien-phi">7. Câu hỏi thường gặp về lớp học bơi miễn phí</h2>
+
+  <h3>Người lớn đi làm ở TP.HCM có được đăng ký lớp miễn phí ở Yết Kiêu không?</h3>
+  <p>
+    Tùy từng đợt thông báo tuyển sinh của Trung tâm Thể thao Dưới nước TP.HCM (một số khóa cơ bản nhận cả công dân thành phố từ thiếu niên đến người trưởng thành chưa biết bơi, một số đợt ưu tiên riêng học sinh/thanh thiếu niên). Bạn nên theo dõi trực tiếp thông báo chính thức của Trung tâm Yết Kiêu hoặc Sở VHTT TP.HCM vào đầu mỗi đợt mở lớp.
+  </p>
+
+  <h3>Nếu lớp học bơi miễn phí quá đông làm con tôi bị sợ nước hơn thì sao?</h3>
+  <p>
+    Rất nhiều bé nhút nhát khi đi lớp đông 20 bạn có thể bị hoảng vì tiếng ồn hoặc bạn bên cạnh té nước mạnh vào mặt. Khi đó ba mẹ không nên ép con theo tiếp mà hãy chuyển sang mô hình 1:1 hoặc nhóm nhỏ 2 bé cùng HLV dịu dàng để tạo lại sự tin tưởng với nước (<a href="/phong-chong-duoi-nuoc-tre-em/">xem thêm an toàn trẻ em</a>).
+  </p>
+
+  <h3>Swim For Life có thu tiền tư vấn không?</h3>
+  <p>
+    Không. Mọi cuộc gọi tư vấn chọn bể bơi sạch gần nhà, kiểm tra độ tuổi học phù hợp hay tham khảo tài liệu hướng dẫn tại <a href="/huong-dan-hoc-boi/">cẩm nang Swim For Life</a> đều hoàn toàn miễn phí.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Chưa săn được suất học miễn phí hoặc cần lớp kèm riêng ít người?</h2>
+    <p>
+      Liên hệ Swim For Life để được tư vấn ghép nhóm nhỏ 2–3 người tiết kiệm chi phí hoặc kèm 1:1 linh hoạt giờ tại hồ bơi gần nhà trên toàn quốc.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/hoc-boi-gia-re/" class="btn btn-accent btn-lg">Xem giải pháp học bơi tiết kiệm</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

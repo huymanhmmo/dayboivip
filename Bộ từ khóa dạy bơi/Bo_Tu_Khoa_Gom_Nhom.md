@@ -1225,7 +1225,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học phí hồ bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học phí hồ bơi kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
 | học phí học bơi ở phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| lớp học bơi miễn phí | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
+| lớp học bơi miễn phí | 10 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | lớp học bơi giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | lớp học bơi vui vẻ miễn phí | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | chi phí học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1463,7 +1463,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện chính trị quốc gia hà nội | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
 | giá học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi giá rẻ tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
-| học bơi miễn phí ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
+| học bơi miễn phí ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | học bơi cho trẻ em ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | học bơi giá rẻ hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi người lớn ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
@@ -1548,10 +1548,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở thủ đức | 50 | 14 | 0.52 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | học bơi ở đâu tốt nhất tphcm | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | cho bé học bơi ở đâu tphcm | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
-| học bơi miễn phí tphcm | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
+| học bơi miễn phí tphcm | 40 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | học bơi ở tphcm giá rẻ | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi ở đâu tại tphcm | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| học bơi miễn phí ở tphcm | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
+| học bơi miễn phí ở tphcm | 30 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | học bơi ở tphcm | 30 | - | 1.19 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | hồ bơi trường đại học gtvt tphcm | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
 | học bơi tphcm | 30 | - | 0.68 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -1908,7 +1908,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho bé ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi cho bé tại dĩ an | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | học bơi cho bé 3 tuổi ở đà nẵng | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
-| học bơi 2000 trẻ miễn phí đà nẵng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
+| học bơi 2000 trẻ miễn phí đà nẵng | 0 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | hình ảnh trẻ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | giờ học bơi của trẻ | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | giá học phí tập bơi trẻ con tai nha tang | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
