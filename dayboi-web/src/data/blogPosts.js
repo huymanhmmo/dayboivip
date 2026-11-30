@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lịch học bơi Hồ bơi Rạch Miễu: Học phí & Đăng ký',
+    slug: 'dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm',
+    excerpt: 'Xem lịch học bơi Rạch Miễu, giá vé lượt 15-30k, học phí kèm riêng và hướng dẫn đăng ký học bơi ở Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, Phú Nhuận).',
+    image: '/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi tphcm', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi'],
+    readTime: '12 phút đọc',
+  },
+  {
     title: 'Mẫu đơn xin miễn học bơi & Các bệnh được miễn học',
     slug: 'don-xin-mien-hoc-boi',
     excerpt: 'Tổng hợp mẫu đơn xin miễn học bơi (trường tiểu học, phổ thông, đại học), danh sách các bệnh được miễn học bơi và hướng dẫn xin giấy xác nhận bệnh viện.',

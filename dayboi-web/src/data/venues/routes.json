@@ -369,7 +369,8 @@
   "hoc-boi-tphcm:ho boi rach mieu trung tam tdtt rach mieu": {
     "slug": "ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi trung tam tdtt quan khu 7": {
     "slug": "ho-boi-trung-tam-tdtt-quan-khu-7-tphcm",

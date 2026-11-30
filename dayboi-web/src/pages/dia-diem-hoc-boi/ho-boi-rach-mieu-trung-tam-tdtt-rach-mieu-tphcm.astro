@@ -1,0 +1,346 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Rạch Miễu - Trung tâm TDTT Rạch Miễu",
+  "description": "Tổ hợp 3 hồ bơi ngoài trời tại Số 1 Hoa Phượng, phường Cầu Kiệu (Phú Nhuận cũ), TP.HCM gồm hồ 50m 10 làn sâu 2m, hồ 25m sâu 0.8m-1.6m và hồ trẻ em 0.6m.",
+  "telephone": "+84-28-3517-3631",
+  "image": [
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg",
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-3-ho-02.jpg",
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-cuu-ho-03.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 1 Hoa Phượng, phường Cầu Kiệu (Phường 2, quận Phú Nhuận cũ)",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "19:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Lịch học bơi Rạch Miễu và giờ mở cửa hàng ngày như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Rạch Miễu mở cửa từ Thứ Ba đến Chủ nhật (nghỉ Thứ Hai hàng tuần để tổng vệ sinh và thay nước). Lịch hoạt động chia theo suất: sáng từ 05:30 – 10:00 (cuối tuần chia 2 suất 05:30–07:45 và 08:00–10:00), chiều từ 13:30 – 19:00/19:45 với các suất cách nhau 15 phút để vệ sinh mặt hồ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi ở Hồ bơi Rạch Miễu ở đâu và học phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bạn có thể đăng ký trực tiếp tại quầy vé / văn phòng CLB Bơi lội Rạch Miễu ở Số 1 Hoa Phượng (Hotline 028.3517.3631) cho các lớp nhóm cơ bản (~900.000 – 1.500.000 đồng/khóa 12 buổi), hoặc đặt lịch học kèm riêng 1-1 (~2.500.000 – 3.000.000 đồng/khóa) qua các đội ngũ HLV liên kết tại bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có nên cho bé học bơi ở Hồ bơi Rạch Miễu không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ bơi Rạch Miễu có riêng một hồ bán nguyệt nông 0,6m có lưới che nắng cho trẻ nhỏ 4–6 tuổi và hồ trung bình 25m sâu 0,8m–1,6m cho trẻ từ 7 tuổi trở lên, tách biệt hoàn toàn với hồ 50m sâu 2m của người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi tự do ở Hồ bơi Rạch Miễu bao nhiêu một lượt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé lượt bơi tự do tại Hồ bơi Rạch Miễu dao động từ 15.000 – 20.000 đồng cho trẻ em dưới 1m3 và 25.000 – 30.000 đồng cho người lớn từ 1m3 trở lên. Ngoài ra hồ còn bán vé tháng 15 lượt (khoảng 320.000 đồng) và vé ưu đãi người cao tuổi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-rach-mieu', text: '1. Tổng quan về Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, Phú Nhuận)' },
+  { id: 'lich-hoc-gio-mo-cua', text: '2. Lịch học bơi Rạch Miễu & Giờ mở cửa từng suất (Nghỉ Thứ 2)' },
+  { id: 'bang-gia-ve-hoc-phi', text: '3. Bảng giá vé & Học phí học bơi ở Hồ bơi Rạch Miễu mới nhất' },
+  { id: 'review-3-ho-rach-mieu', text: '4. Review 3 hồ tách biệt: Hồ 50m (2m), Hồ 25m & Hồ bé 0,6m' },
+  { id: 'co-nen-cho-be-hoc-boi', text: '5. Có nên cho bé & người lớn học bơi ở Hồ Rạch Miễu?' },
+  { id: 'cach-dang-ky-rach-mieu', text: '6. Cách đăng ký học bơi ở Hồ bơi Rạch Miễu & Lưu ý thực tế' },
+  { id: 'hoi-dap-rach-mieu', text: '7. Câu hỏi thường gặp khi đi bơi tại Nhà thi đấu Rạch Miễu' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh hồ bơi 50m ngoài trời tại Trung tâm TDTT Rạch Miễu Phú Nhuận"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+
+  <h2 id="tong-quan-rach-mieu">1. Tổng quan về Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, Phú Nhuận)</h2>
+  <p><strong>Hồ bơi Rạch Miễu</strong> (thuộc Trung tâm TDTT Rạch Miễu, Số 1 Hoa Phượng, phường Cầu Kiệu — trước sáp nhập là Phường 2, quận Phú Nhuận) là một trong những tổ hợp bơi lội công lập sạch và chuẩn nhất khu vực nội thành TP.HCM. Cơ sở gồm <strong>3 hồ riêng biệt</strong>: hồ Olympic 50m (10 làn, sâu 2m), hồ 25m (0,8m–1,6m) và hồ trẻ em 0,6m, với <strong>giá vé lượt 15.000 – 30.000 đồng</strong>.</p>
+
+  <p>Nằm ngay khu Phan Xích Long sầm uất và tiếp giáp Bình Thạnh, Quận 1, Quận 3, <strong>Hồ bơi Nhà thi đấu Rạch Miễu</strong> thu hút rất đông học sinh, dân văn phòng và gia đình đưa con nhỏ tới học bơi quanh năm. Điểm cộng lớn nhất được nhiều người đi bơi đánh giá cao là lịch nghỉ giữa mỗi suất 15 phút để vớt lá, dọn sạch thành hồ và phân chia 2 làn riêng cho nữ ở hồ lớn.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Thông số hồ bơi</th>
+        <th>Chi tiết tại Trung tâm TDTT Rạch Miễu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Địa chỉ mới (cũ)</strong></td>
+        <td>Số 1 Hoa Phượng, phường Cầu Kiệu (Phường 2, quận Phú Nhuận cũ), TP.HCM</td>
+      </tr>
+      <tr>
+        <td><strong>Cấu trúc 3 hồ bơi</strong></td>
+        <td>Hồ 50m x 25m (10 làn, sâu 2,0m) | Hồ 25m x 15m (sâu 0,8m–1,6m) | Hồ bé (sâu 0,6m)</td>
+      </tr>
+      <tr>
+        <td><strong>Lịch mở cửa</strong></td>
+        <td>Thứ Ba – Chủ nhật (<strong>05:30 – 19:00/19:45</strong> theo suất); <strong>nghỉ Thứ Hai</strong> vệ sinh bể</td>
+      </tr>
+      <tr>
+        <td><strong>Giá vé bơi tự do</strong></td>
+        <td>Trẻ em (&lt;1m3): <strong>15.000 – 20.000đ</strong> | Người lớn: <strong>25.000 – 30.000đ</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Học phí lớp học bơi</strong></td>
+        <td>Lớp nhóm CLB 12 buổi: <strong>900k – 1,5 triệu</strong> | Kèm riêng 1-1: <strong>2,5 – 3,0 triệu</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Điện thoại quầy vé</strong></td>
+        <td><strong>028.3517.3631</strong> (Ban quản lý TDTT Rạch Miễu)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg" alt="Toàn cảnh hồ bơi 50m tại Trung tâm TDTT Rạch Miễu ban ngày" width="850" height="638" loading="eager" />
+    <figcaption>Mặt hồ 50m ngoài trời tại <strong>Hồ bơi Rạch Miễu</strong> với dãy mái che nghỉ chờ dọc bên hông thành bể.</figcaption>
+  </figure>
+
+  <h2 id="lich-hoc-gio-mo-cua">2. Lịch học bơi Rạch Miễu &amp; Giờ mở cửa từng suất (Nghỉ Thứ 2)</h2>
+  <p><strong>Lịch học bơi Rạch Miễu</strong> và giờ bơi tự do được tổ chức <strong>theo từng suất kéo dài 1 tiếng đến 1 tiếng 45 phút</strong>, áp dụng từ <strong>Thứ Ba đến Chủ nhật</strong> hàng tuần. Riêng <strong>Thứ Hai hàng tuần hồ đóng cửa cả ngày</strong> để hút cặn, kiểm tra hệ thống lọc và thay nước định kỳ.</p>
+
+  <p>Trước khi xuất phát, bạn hãy kiểm tra kỹ bảng khung giờ các suất dưới đây để đến trước giờ mở cổng 10–15 phút (soát vé ngay sát cửa xuống hồ nên bạn có thể tranh thủ khởi động bên ngoài trong lúc chờ suất trước lên bờ):</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Khung thời gian</th>
+        <th>Lịch suất bơi tham khảo</th>
+        <th>Gợi ý chọn suất học bơi / bơi tự do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Buổi sáng (Thứ 3 – Thứ 5)</strong></td>
+        <td>05:30 – 10:00 (suất sáng kéo dài)</td>
+        <td>Thích hợp người lớn bơi sớm trước giờ làm hoặc lớp kèm riêng vắng người</td>
+      </tr>
+      <tr>
+        <td><strong>Buổi sáng (Thứ 7 – Chủ nhật)</strong></td>
+        <td>Suất 1: 05:30 – 07:45 | Suất 2: 08:00 – 10:00</td>
+        <td>Suất 08:00 cuối tuần đông phụ huynh và bé học bơi; nên mua vé sớm</td>
+      </tr>
+      <tr>
+        <td><strong>Buổi chiều (Thứ 3 – Chủ nhật)</strong></td>
+        <td>Suất 1: 13:30 – 15:15<br />Suất 2: 15:30 – 17:15<br />Suất 3: 17:30 – 19:00/19:45</td>
+        <td>Suất 17:30 – 19:00 có hệ thống đèn cao áp sáng rõ, mát mẻ, hợp người đi làm sau giờ tan ca</td>
+      </tr>
+      <tr>
+        <td><strong>Thứ Hai hàng tuần</strong></td>
+        <td>Đóng cửa bảo trì</td>
+        <td>Không bán vé bơi tự do; các lớp học có lịch Thứ 2 sẽ đổi sang Thứ 3–Chủ nhật</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-3-ho-02.jpg" alt="Hồ bơi Rạch Miễu buổi tối với hệ thống đèn cao áp phục vụ người đi làm" width="850" height="638" loading="lazy" />
+    <figcaption>Suất bơi buổi tối tại <strong>Hồ bơi Rạch Miễu</strong> rất sáng và thoáng, thuận tiện cho người đi làm học kèm sau 17h30.</figcaption>
+  </figure>
+
+  <h2 id="bang-gia-ve-hoc-phi">3. Bảng giá vé &amp; Học phí học bơi ở Hồ bơi Rạch Miễu mới nhất</h2>
+  <p><strong>Bảng giá học bơi Rạch Miễu</strong> gồm hai khoản riêng biệt: vé vào cổng theo quy định Trung tâm TDTT và học phí khóa học tùy theo hình thức <strong>lớp nhóm CLB</strong> hay <strong>kèm riêng 1-1</strong>. Nhờ mô hình công lập quận Phú Nhuận, mức giá tại đây thuộc nhóm dễ tiếp cận nhất khu vực trung tâm Sài Gòn:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Hạng mục chi phí</th>
+        <th>Mức giá tham khảo</th>
+        <th>Quy định &amp; Lưu ý thực tế</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Vé lượt trẻ em (cao dưới 1m3)</strong></td>
+        <td><strong>15.000 – 20.000đ/suất</strong></td>
+        <td>Áp dụng cho trẻ tập bơi ở hồ thiếu nhi hoặc hồ 25m đi kèm người lớn</td>
+      </tr>
+      <tr>
+        <td><strong>Vé lượt người lớn (từ 1m3 trở lên)</strong></td>
+        <td><strong>25.000 – 30.000đ/suất</strong></td>
+        <td>Bán theo từng suất cố định tại quầy vé Số 1 Hoa Phượng</td>
+      </tr>
+      <tr>
+        <td><strong>Vé tháng / Vé nhiều lượt</strong></td>
+        <td><strong>~320.000đ / 15 lượt</strong> (hạn 2 tháng)</td>
+        <td>Có thêm gói ưu đãi riêng cho người cao tuổi (~120.000đ / 20 lượt, xác nhận tại quầy)</td>
+      </tr>
+      <tr>
+        <td><strong>Lớp nhóm cơ bản CLB Rạch Miễu (12 buổi)</strong></td>
+        <td><strong>900.000 – 1.500.000đ/khóa</strong></td>
+        <td>Học bơi ếch/sải/ngửa theo lớp nhóm (~1,5 triệu nếu là khóa bơi bướm nâng cao)</td>
+      </tr>
+      <tr>
+        <td><strong>Lớp học bơi kèm riêng tại hồ Rạch Miễu</strong></td>
+        <td><strong>2.500.000 – 3.000.000đ/khóa</strong></td>
+        <td>Kèm 1-1 hoặc 1-2 (12–14 buổi), linh hoạt chọn suất học sáng/chiều/tối</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><em>Kinh nghiệm tiết kiệm chi phí:</em> Trước khi đóng <strong>giá học bơi ở Hồ bơi Rạch Miễu</strong>, hãy hỏi kỹ nhân viên tư vấn xem học phí đó đã bao gồm vé vào cổng của học viên chưa (đa số các khóa học ở hồ công lập vé 25k/suất học viên tự mua thêm tại quầy để chủ động chi phí). Đối chiếu thêm mặt bằng <a href="/bang-gia/">bảng giá học bơi tại TP.HCM</a> để cân đối ngân sách.</p>
+
+  <h2 id="review-3-ho-rach-mieu">4. Review 3 hồ tách biệt: Hồ 50m (2m), Hồ 25m &amp; Hồ bé 0,6m</h2>
+  <p>Tương tự mô hình chuẩn của <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a>, điểm giúp người học ở Rạch Miễu tiến bộ rất nhanh là <strong>3 bể có độ sâu tăng tiến tách rời hoàn toàn</strong>:</p>
+  <ul>
+    <li><strong>Hồ thiếu nhi bán nguyệt (độ sâu 0,6m):</strong> Đặt ngay gần khu mái che phụ huynh và có <strong>lưới lan che nắng</strong> phía trên giúp giảm tia UV đáng kể vào buổi sáng muộn. Mực nước 0,6m giúp trẻ 4–6 tuổi đứng chạm đáy vững vàng khi tập thổi bong bóng và làm quen nước.</li>
+    <li><strong>Hồ bơi trung bình 25m x 15m (độ sâu 0,8m – 1,6m):</strong> Đây là hồ lý tưởng nhất để tập <strong>bơi ếch và bơi sải cơ bản</strong> cho cả người lớn mới học lẫn học sinh 7–15 tuổi. Bạn bắt đầu từ đầu 0,8m–1,0m để thả nổi rồi bơi dần về phía đầu sâu 1,6m.</li>
+    <li><strong>Hồ thi đấu chuẩn Olympic 50m x 25m (10 làn, sâu 2,0m):</strong> Nước xanh trong vắt, phao chia làn căng thẳng tắp và có <strong>2 làn bơi riêng dành cho nữ</strong> để tránh va chạm giờ đông. Tuy nhiên toàn hồ sâu ~2m nên chỉ dành cho người đã đứng nước vững và biết bơi tốt.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-cuu-ho-03.jpg" alt="Hồ bơi trẻ em độ sâu 0.6m có lưới che nắng tại Hồ bơi Rạch Miễu" width="850" height="638" loading="lazy" />
+    <figcaption>Hồ thiếu nhi hình bán nguyệt có biển báo <strong>ĐỘ SÂU 0.6m</strong> và giàn lưới che nắng bảo vệ làn da cho các bé mới tập làm quen nước.</figcaption>
+  </figure>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-tap-luyen-06.jpg" alt="10 làn bơi 50m nước xanh trong tại Hồ bơi Rạch Miễu Phú Nhuận" width="850" height="478" loading="lazy" />
+    <figcaption>Cận cảnh mặt nước và hệ thống phao chia làn chuẩn 50m tại <strong>Hồ bơi Rạch Miễu</strong> phục vụ luyện sức bền và kỹ thuật nâng cao.</figcaption>
+  </figure>
+
+  <h2 id="co-nen-cho-be-hoc-boi">5. Có nên cho bé &amp; người lớn học bơi ở Hồ Rạch Miễu?</h2>
+  <p>Câu trả lời là <strong>rất nên</strong> nếu bạn ở khu vực <a href="/hoc-boi-tphcm/phu-nhuan/">Phú Nhuận</a>, <a href="/hoc-boi-tphcm/binh-thanh/">Bình Thạnh</a>, <a href="/hoc-boi-tphcm/quan-3/">Quận 3</a> hoặc <a href="/hoc-boi-tphcm/tan-binh/">Tân Bình</a> và ưu tiên hồ sạch, thoáng, học phí hợp lý. Tuy nhiên, để quá trình học đạt hiệu quả cao nhất, bạn nên chọn đúng lớp theo nhóm tuổi và thể trạng:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nhóm người học</th>
+        <th>Nên chọn hình thức nào tại Rạch Miễu?</th>
+        <th>Lưu ý từ HLV Swim For Life</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Trẻ nhỏ 4–6 tuổi nhát nước</strong></td>
+        <td>Học <strong>kèm riêng 1-1</strong> tại hồ 0,6m</td>
+        <td>Nên chọn suất sáng sớm (08:00) hoặc đầu chiều (15:30) khi hồ chưa quá ồn ào</td>
+      </tr>
+      <tr>
+        <td><strong>Học sinh 7–15 tuổi</strong></td>
+        <td><strong>Lớp nhóm CLB</strong> tại hồ 25m (0,8m–1,6m)</td>
+        <td>Nếu bé từng bị sặc nước hoảng sợ, nên học kèm 1-1 khoảng 3–4 buổi đầu trước</td>
+      </tr>
+      <tr>
+        <td><strong>Người lớn bận rộn / sợ nước</strong></td>
+        <td><strong>Kèm riêng 1-1</strong> ca 17h30–19h00 hoặc 05h30 sáng</td>
+        <td>Tránh các suất cuối tuần quá đông dễ mất tập trung khi học thở và thả nổi</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Huấn luyện viên Swim For Life và lớp học bơi trẻ em tại TP.HCM" width="1920" height="1081" loading="lazy" />
+    <figcaption>Phân nhóm đúng độ tuổi giúp trẻ em và người mới học tiếp thu kỹ thuật nhanh hơn và giảm bớt tâm lý sợ nước ban đầu.</figcaption>
+  </figure>
+
+  <h2 id="cach-dang-ky-rach-mieu">6. Cách đăng ký học bơi ở Hồ bơi Rạch Miễu &amp; Lưu ý thực tế</h2>
+  <p>Để <strong>đăng ký học bơi ở Hồ bơi Rạch Miễu</strong> nhanh chóng không bị nhầm lịch nghỉ Thứ Hai, bạn có 2 kênh đăng ký chính thức:</p>
+  <ol>
+    <li><strong>Đăng ký trực tiếp tại quầy vé CLB Rạch Miễu (Số 1 Hoa Phượng):</strong> Phù hợp khi bạn muốn vào lớp nhóm cố định của Trung tâm TDTT Rạch Miễu (gọi trước số quầy vé <strong>028.3517.3631</strong> để hỏi ngày khai giảng lớp mới theo tháng).</li>
+    <li><strong>Đăng ký lớp kèm riêng 1-1 qua tổ HLV liên kết tại bể:</strong> Phù hợp với người đi làm cần đổi lịch linh hoạt hoặc trẻ nhỏ cần HLV xuống nước kèm sát. Ví dụ: đội ngũ <a href="https://saigonswimming.com/hoc-boi-ho-boi-rach-mieu-quan-phu-nhua.html" target="_blank" rel="noopener noreferrer">Sài Gòn Swimming phụ trách Hồ Rạch Miễu</a> (Hotline <strong>0903.612.897</strong>) hoặc tham khảo lộ trình <a href="/hoc-boi-tre-em/">học bơi trẻ em</a> / <a href="/hoc-boi-nguoi-lon/">học bơi người lớn</a> của Swim For Life tại TP.HCM.</li>
+  </ol>
+
+  <p><strong>4 lưu ý thực tế giúp đi bơi ở Rạch Miễu thoải mái hơn:</strong> (1) Chú ý khu vực bãi giữ xe gần đường Hoa Phượng rất đông vào suất 17h30, nên đến sớm 15 phút; (2) Quy định hồ bơi nghiêm túc — bắt buộc mặc đồ bơi và không dùng phao quá khổ giờ đông người; (3) Mang theo khăn tắm và dầu gội vì phòng tắm tráng sạch sẽ nhưng không phát sẵn đồ cá nhân; (4) Kết hợp tự tập thêm 1 suất cuối tuần nếu đang học lớp nhóm 3 buổi/tuần.</p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn lớp học bơi kèm riêng khu vực Phú Nhuận – TP.HCM</h2>
+    <p>Bạn muốn tìm <a href="/khoa-hoc-boi/" style="color: #fff; text-decoration: underline;">khóa học bơi cho người mới</a> hoặc lớp <strong>kèm 1-1 cho bé</strong> tại các hồ khu vực Phú Nhuận, Bình Thạnh, Tân Bình? Liên hệ ngay Swim For Life để được tư vấn lịch phù hợp.</p>
+    <div class="btn-group">
+      <a href="tel:0979121097" class="btn btn-accent btn-lg">Gọi tư vấn: 0979.121.097</a>
+      <a href="/hoc-boi-tphcm/" class="btn btn-white btn-lg">Xem Danh Bạ Hồ Bơi TP.HCM</a>
+    </div>
+  </div>
+
+  <h2 id="hoi-dap-rach-mieu">7. Câu hỏi thường gặp khi đi bơi tại Nhà thi đấu Rạch Miễu</h2>
+
+  <h3>1. Người lớn học bơi ở Hồ bơi Rạch Miễu mất bao lâu thì biết bơi?</h3>
+  <p>Với người trưởng thành khỏe mạnh và đi học đều 3 buổi/tuần, đa số tự bơi được cơ bản kiểu bơi ếch sau <strong>8–12 buổi</strong> tại hồ 25m (độ sâu 0,8m–1,6m). Nếu chọn kèm riêng 1-1, tốc độ tiến bộ thường nhanh hơn khoảng 2–4 buổi so với lớp nhóm đông.</p>
+
+  <h3>2. Hồ bơi Rạch Miễu có chỗ gửi xe ô tô và xe máy không?</h3>
+  <p>Có. Khuôn viên Trung tâm TDTT Rạch Miễu tại Số 1 Hoa Phượng có bãi giữ xe máy rộng ngay phía trước và chỗ đậu ô tô dọc khu vực nhà thi đấu. Cuối tuần và tầm 17h30–18h30 lượng xe khá đông, bạn nên trừ hao thời gian gửi xe trước giờ mở suất.</p>
+
+  <h3>3. Nếu trời mưa hoặc kẹt việc đúng Thứ 2 thì có bể nào gần Rạch Miễu thay thế không?</h3>
+  <p>Khi Rạch Miễu nghỉ bảo trì Thứ Hai hoặc trời mưa, bạn có thể tham khảo các hồ trong nhà/có mái che gần đó như Hồ bơi Trung tâm TDTT Quân khu 7 (202 Hoàng Văn Thụ) trong danh bạ <a href="/hoc-boi-tphcm/phu-nhuan/">học bơi Phú Nhuận</a> hoặc các bể ở <a href="/hoc-boi-tphcm/tan-binh/">Tân Bình</a>.</p>
+
+</BlogLayout>
