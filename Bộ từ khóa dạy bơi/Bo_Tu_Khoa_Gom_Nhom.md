@@ -92,7 +92,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện quân y | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | học chứng chỉ dạy bơi | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học bơi ở tôn đức thắng | 40 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
-| bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | mới học bơi nên học kiểu bơi nào | 30 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
 | học bơi ở bách khoa | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
 | học bơi bao lâu thì biết bơi | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
@@ -161,7 +161,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | bí quyết học bơi nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | bể bơi học viện an ninh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVAN` |
-| bể bơi học viện chính trị | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| bể bơi học viện chính trị | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | cách dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | cách làm đơn xin miễn học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | địa chỉ học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
@@ -357,7 +357,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |
 | beể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | beẻ bơi học viện quân sự | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
-| be bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| be bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | học bơi khách sạn xanh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi khách sạn hoàng anh gia lai đà nẵng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi khách sạn han river danang | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1267,7 +1267,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá khóa học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
 | giáy phép hoạt động bể bơi ở trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | giáo án tiết đọc thư viện học bơi với ếch | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| giá vé bể bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| giá vé bể bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | giá học bơi tại aquatots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá học bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | giá học bơi hồ bơi kỳ đồng quận 3 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
@@ -1435,7 +1435,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi clb bơi phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |
 | file ảnh lớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | dịch vụ lớp học bơi bơi tại resort | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
-| clb gold gym bể bơi học viện chính trị hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| clb gold gym bể bơi học viện chính trị hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | chiêu sinh lớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 
 ### Địa điểm: Hà Nội (94 từ khóa)
@@ -1460,7 +1460,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hà nội giá rẻ | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | khóa học bơi tại hà nội | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | địa chỉ học bơi ở hà nội | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
-| bể bơi học viện chính trị quốc gia hà nội | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
+| bể bơi học viện chính trị quốc gia hà nội | 20 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | giá học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi giá rẻ tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi miễn phí ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |

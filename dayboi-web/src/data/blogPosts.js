@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Chính trị Quốc gia (135 Nguyễn Phong Sắc)',
+    slug: 'be-boi-hoc-vien-chinh-tri-quoc-gia',
+    excerpt: 'Cập nhật thực tế Bể bơi Học viện Chính trị Quốc gia (135 Nguyễn Phong Sắc, Cầu Giấy): hiện trạng ngừng mở khách ngoài, giá vé cũ & bể bơi Cầu Giấy mở quanh năm.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Cầu Giấy'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'cau-giay'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Hồ bơi Đại học Tôn Đức Thắng (Quận 7): Review & Học bơi TDTU',
     slug: 'ho-boi-dai-hoc-ton-duc-thang',
     excerpt: 'Review Hồ bơi Đại học Tôn Đức Thắng (19 Nguyễn Hữu Thọ, Q.7): giải đáp không biết bơi học ở TDTU, lịch CLB Bơi lội ~200k/tháng & gợi ý hồ bơi Quận 7 cho khách ngoài.',

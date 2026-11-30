@@ -1,0 +1,238 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-chinh-tri-quoc-gia');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Chính trị Quốc gia Hồ Chí Minh (135 Nguyễn Phong Sắc) hiện nay còn mở bán vé không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo ghi nhận thực tế và các nền tảng tra cứu địa điểm tại Hà Nội, Bể bơi Học viện Chính trị Quốc gia Hồ Chí Minh (số 135 Nguyễn Phong Sắc, Cầu Giấy) đã ngừng kinh doanh bán vé dịch vụ cho khách ngoài từ nhiều năm nay để phục vụ sinh hoạt nội bộ hoặc điều chỉnh công năng. Người dân không nên tự di chuyển đến mua vé mà chưa xác nhận lại tại cổng trường."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi Học viện Chính trị Quốc gia trước đây bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giai đoạn trước khi ngừng đón khách thương mại, bể bơi 50m ngoài trời tại 135 Nguyễn Phong Sắc có mức vé tham khảo khoảng 40.000đ/lượt cho trẻ em và khoảng 80.000đ/lượt cho người lớn, chia ca sáng sớm (05h30 – 07h30) và chiều tối (15h30 – 19h30)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanh 135 Nguyễn Phong Sắc – Hoàng Quốc Việt có bể bơi nào đang mở cửa ổn định thay thế?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay gần ngã tư Nguyễn Phong Sắc – Hoàng Quốc Việt (quận Cầu Giấy), bạn có thể đến Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt, mở mùa hè) hoặc các bể bốn mùa nước ấm mở quanh năm như Bể bơi Số 7 Tôn Thất Thuyết và Trường bơi Aqua-Tots Cầu Giấy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CLB Gold Gym và bể bơi gần Học viện Chính trị khu vực II ở TP.HCM nằm ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP. Thủ Đức (TP.HCM), cụm Học viện Chính trị khu vực II nằm trên trục đường Man Thiện (phường Hiệp Phú, TP. Thủ Đức). Khu vực 99 – 109 Man Thiện hiện chủ yếu có sân bóng và các phòng tập fitness/yoga; nếu cần tìm hồ bơi đang mở cửa cho cư dân ngoài, bạn hãy tra cứu danh bạ khu vực Thủ Đức."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hien-trang-be-boi-hoc-vien-chinh-tri', text: '1. Cập nhật hiện trạng thực tế: Bể bơi Học viện Chính trị Quốc gia còn mở không?' },
+  { id: 'thong-tin-cu-be-135-nguyen-phong-sac', text: '2. Thông tin bể 135 Nguyễn Phong Sắc (Hà Nội): Quy mô, giờ mở & giá vé giai đoạn trước' },
+  { id: 'phan-biet-co-so-hcm-man-thien', text: '3. Giải đáp cụm từ "CLB Gold Gym bể bơi Học viện Chính trị HCM" (99 Man Thiện)' },
+  { id: 'be-boi-cau-giay-thay-the-gan-nhat', text: '4. Gợi ý các bể bơi Cầu Giấy mở cửa ổn định ngay gần 135 Nguyễn Phong Sắc' },
+  { id: 'chi-phi-va-dang-ky-hoc-boi-cau-giay', text: '5. Tham khảo học phí học bơi kèm riêng tại khu Cầu Giấy' },
+  { id: 'hoi-dap-be-boi-hvct', text: '6. Câu hỏi thường gặp khi tìm Bể bơi Học viện Chính trị Quốc gia' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên trực tiếp chỉnh sửa kỹ thuật lướt nước và thở đúng nhịp cho học viên tại Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều người sinh sống quanh ngã tư Nguyễn Phong Sắc – Hoàng Quốc Việt vẫn giữ thói quen tìm kiếm
+    <strong>bể bơi Học viện Chính trị Quốc gia</strong> (hoặc <em>bể bơi Học viện Chính trị Quốc gia Hà Nội</em>)
+    để đi tắm mát mùa hè hay đăng ký học bơi gần nhà. Tuy nhiên, tình trạng vận hành thực tế của bể đã thay đổi đáng kể
+    so với các bài giới thiệu cũ nhiều năm trước — dưới đây là thông tin rà soát mới nhất để bạn không đi nhầm cửa bể.
+  </p>
+
+  <h2 id="hien-trang-be-boi-hoc-vien-chinh-tri">1. Cập nhật hiện trạng thực tế: Bể bơi Học viện Chính trị Quốc gia còn mở không?</h2>
+  <p>
+    Theo kiểm tra thực tế và dữ liệu cập nhật từ các nền tảng bản đồ – đánh giá địa điểm tại Hà Nội:
+    <strong>Bể bơi Học viện Chính trị Quốc gia Hồ Chí Minh</strong> tại số <strong>135 Nguyễn Phong Sắc</strong> (giáp trục Phạm Tuấn Tài, quận Cầu Giấy)
+    hiện <strong>đã ngừng hoạt động kinh doanh bán vé bơi dịch vụ cho khách vãng lai từ lâu</strong>.
+  </p>
+  <p>
+    Là bể bơi nằm bên trong khuôn viên cơ quan giáo dục – lý luận chính trị đặc thù, khu vực bể không còn bán vé đại trà quanh năm
+    hay mở cổng tự do cho cư dân ngoài như trước. Do đó, nếu bạn cần tìm nơi đi bơi ngay hoặc đăng ký một <a href="/hoc-boi-nguoi-lon-ha-noi/">khóa học bơi người lớn</a> /
+    <a href="/hoc-boi-tre-em-ha-noi/">trẻ em ở Hà Nội</a> liền mạch trong quận Cầu Giấy, bạn nên ưu tiên các cụm bể thương mại và bể trường học đang mở cửa ổn định dưới mục 4.
+  </p>
+
+  <h2 id="thong-tin-cu-be-135-nguyen-phong-sac">2. Thông tin bể 135 Nguyễn Phong Sắc (Hà Nội): Quy mô, giờ mở &amp; giá vé giai đoạn trước</h2>
+  <p>
+    Nhiều trang web tổng hợp từ giai đoạn cũ vẫn còn lưu thông tin và bảng giá của bể bơi 135 Nguyễn Phong Sắc.
+    Bảng dưới đây tóm tắt lại đúng hiện trạng để bạn đối chiếu khi đọc phải các nguồn tin cũ:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục thông tin</th>
+          <th>Số liệu lịch sử trước đây (mang tính đối chiếu)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ cũ thường ghi nhận</strong></td>
+          <td>Số 135 Nguyễn Phong Sắc (lối vào giáp khu Phạm Tuấn Tài), quận Cầu Giấy, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Quy mô mặt bể</strong></td>
+          <td>Bể ngoài trời kích thước khoảng 50m × 12m, độ sâu từ 1,2m – 2,0m</td>
+        </tr>
+        <tr>
+          <td><strong>Ca bơi cũ vào mùa hè</strong></td>
+          <td>Ca sáng ~05h30 – 07h30; ca chiều ~15h30 – 19h30</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé bể bơi Học viện Chính trị Quốc gia cũ</strong></td>
+          <td>Trẻ em ~40.000đ/lượt; Người lớn ~40.000đ – 80.000đ/lượt (theo từng thời kỳ)</td>
+        </tr>
+        <tr>
+          <td><strong>Tình trạng hiện tại</strong></td>
+          <td><strong>Ngừng mở bán vé dịch vụ đại trà cho khách bên ngoài</strong>; vui lòng chọn bể lân cận tại Cầu Giấy</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg" alt="Bể bơi Học viện Kỹ thuật Quân sự 236 Hoàng Quốc Việt cách 135 Nguyễn Phong Sắc vài trăm mét" loading="lazy" width="750" height="563" />
+    <figcaption>Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt) là bể 50m có mái che nằm ngay sát trục Nguyễn Phong Sắc đang phục vụ rộng rãi vào mùa hè.</figcaption>
+  </figure>
+
+  <h2 id="phan-biet-co-so-hcm-man-thien">3. Giải đáp cụm từ "CLB Gold Gym bể bơi Học viện Chính trị HCM" (99 Man Thiện)</h2>
+  <p>
+    Khi tìm kiếm theo cụm tên trường, một bộ phận người dùng ở TP.HCM có nhu cầu tìm <em>"CLB Gold Gym bể bơi Học viện Chính trị HCM"</em>.
+    Thực tế, tại TP. Thủ Đức (Quận 9 cũ) có cơ sở <strong>Học viện Chính trị Khu vực II</strong> nằm trên trục đường <strong>Man Thiện</strong> (phường Hiệp Phú).
+  </p>
+  <p>
+    Tuy nhiên, cụm tiện ích thể thao tại khu vực <strong>99 – 109 Man Thiện</strong> hiện chủ yếu là sân bóng đá mini, sân cầu lông và các trung tâm phòng tập gym/yoga lân cận (như MegaFit, Q9 Fitness) chứ không có chuỗi hồ bơi mang thương hiệu "Gold Gym" hoạt động công khai tại số 99 Man Thiện.
+    Học viên khu vực Man Thiện – Hiệp Phú nên tra cứu trực tiếp danh sách hồ bơi thực tế đang mở cửa trong <a href="/hoc-boi-tphcm/thu-duc/">danh bạ học bơi Thủ Đức</a>.
+  </p>
+
+  <h2 id="be-boi-cau-giay-thay-the-gan-nhat">4. Gợi ý các bể bơi Cầu Giấy mở cửa ổn định ngay gần 135 Nguyễn Phong Sắc</h2>
+  <p>
+    Nếu bạn ở quanh trục Nguyễn Phong Sắc – Trần Quốc Hoàn – Nghĩa Tân – Dịch Vọng và cần bể bơi mở cửa rõ ràng ngay lúc này,
+    hãy tham khảo 3 cơ sở uy tín trong <a href="/hoc-boi-ha-noi/cau-giay/">danh bạ bể bơi quận Cầu Giấy</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi thay thế tại Cầu Giấy</th>
+          <th>Vị trí &amp; Khoảng cách tới 135 Nguyễn Phong Sắc</th>
+          <th>Ưu điểm chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự (HVKTQS)</a></strong></td>
+          <td>236 Hoàng Quốc Việt (chỉ cách ngã tư Nguyễn Phong Sắc ~500m)</td>
+          <td>Bể dài 50m có mái che tôn lớn, độ sâu phù hợp cả người mới và người bơi thể lực mùa hè</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa Số 7 Tôn Thất Thuyết</a></strong></td>
+          <td>Số 7 Tôn Thất Thuyết, Dịch Vọng Hậu (cách ~5 phút đi xe)</td>
+          <td>Bể bốn mùa nước ấm trong nhà, mở cửa ổn định cả mùa đông lẫn mùa hè</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/aqua-tots-cau-giay-ha-noi/">Trường bơi Aqua-Tots Cầu Giấy</a></strong></td>
+          <td>Khu vực Thăng Long / Cầu Giấy</td>
+          <td>Chuyên biệt nước ấm 30–32°C chuẩn quốc tế cho trẻ em và bé nhỏ nhát nước</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ thuật an toàn trước buổi học bơi kèm riêng cho học viên tại Hà Nội" loading="lazy" width="1920" height="1081" />
+    <figcaption>Lựa chọn bể bốn mùa gần trục Nguyễn Phong Sắc giúp việc học bơi duy trì đều đặn quanh năm không phụ thuộc thời tiết.</figcaption>
+  </figure>
+
+  <h2 id="chi-phi-va-dang-ky-hoc-boi-cau-giay">5. Tham khảo học phí học bơi kèm riêng tại khu Cầu Giấy</h2>
+  <p>
+    Khi chuyển sang các cụm bể đang hoạt động quanh Cầu Giấy (như Hoàng Quốc Việt hoặc Tôn Thất Thuyết), học viên có thể tham khảo mức học phí minh bạch tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> 2.000.000đ – 2.800.000đ/học viên (phù hợp sinh viên Học viện Báo chí, ĐH Sư phạm, ĐH Quốc gia gần Nguyễn Phong Sắc rủ nhau đi học theo nhóm, xem thêm tại <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ ở Hà Nội</a>).</li>
+    <li><strong>Lớp trẻ em 5–12 tuổi:</strong> 2.500.000đ – 3.800.000đ/khóa.</li>
+    <li><strong>Lớp kèm riêng 1 kèm 1:</strong> 3.500.000đ – 4.500.000đ/khóa cơ bản (lưu ý vé vào bể của học viên tính riêng tùy bể chọn). Liên hệ xếp lịch gần nhà qua Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> hoặc xem toàn bộ hệ thống <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-hvct">6. Câu hỏi thường gặp khi tìm Bể bơi Học viện Chính trị Quốc gia</h2>
+
+  <h3>Sinh viên quanh đường Nguyễn Phong Sắc muốn tìm bể bơi ngoài trời mùa hè giá mềm nên đi đâu?</h3>
+  <p>
+    Ngay gần đó, Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt) hoặc Bể bơi Học viện Tài chính ở trục Bắc Từ Liêm (<a href="/be-boi-hoc-vien-tai-chinh/">xem review Bể HVTC</a>) là hai bể trường học bán vé rõ ràng, mặt bể rộng và mức vé phù hợp sinh viên.
+  </p>
+
+  <h3>Tôi muốn học bơi vào buổi tối hoặc mùa đông ở khu Cầu Giấy thì chọn bể nào?</h3>
+  <p>
+    Với lịch học tối muộn sau giờ làm hoặc học vào mùa lạnh, bạn nên chọn các bể bốn mùa nước ấm trong nhà như <a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi Số 7 Tôn Thất Thuyết</a> hoặc sang cụm <a href="/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/">Green Pool 20 Thụy Khuê</a> ngay lân cận Tây Hồ.
+  </p>
+</BlogLayout>
