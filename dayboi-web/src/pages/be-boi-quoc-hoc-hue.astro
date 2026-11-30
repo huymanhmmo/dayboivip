@@ -1,0 +1,287 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-quoc-hoc-hue');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Quốc Học Huế",
+  "description": "Bể bơi trong khuôn viên Trường THPT chuyên Quốc Học Huế tại Số 1 Nguyễn Trường Tộ, phường Thuận Hóa (Vĩnh Ninh cũ), TP. Huế với 3 mực nước 1,3m - 1,5m - 1,8m và hệ thống mái che.",
+  "telephone": "+84-903-516-941",
+  "image": [
+    "https://dayboi.vip/images/locations/hue/quoc-hoc-hue/qhh-mat-nuoc-02.jpg",
+    "https://dayboi.vip/images/locations/hue/quoc-hoc-hue/qhh-tap-boi-03.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 1 Nguyễn Trường Tộ (tiếp giáp 12 Lê Lợi), phường Thuận Hóa (Vĩnh Ninh cũ)",
+    "addressLocality": "Huế",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:00",
+      "closes": "17:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Quốc Học Huế nằm ở cổng nào: 12 Lê Lợi hay 1 Nguyễn Trường Tộ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cổng chính mặt tiền Trường THPT chuyên Quốc Học Huế ở 12 Lê Lợi dành cho học tập và tham quan khuôn viên di sản. Còn lối vào khu bể bơi nằm ở Số 1 Nguyễn Trường Tộ, phường Thuận Hóa (phường Vĩnh Ninh cũ), TP. Huế."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch bể bơi Quốc Học Huế và giờ làm việc mở cửa lúc mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo thông tin tổng hợp tại Huế, giờ làm việc bể bơi Quốc Học Huế tham khảo từ khoảng 05:00 sáng đến 17:00 chiều hàng ngày, đông nhất vào ca sáng sớm và cuối buổi chiều mùa hè. Do nằm trong khuôn viên trường học, lịch mở cửa phụ thuộc vào thời khóa biểu của trường và thời tiết mùa mưa lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Quốc Học Huế có dạy bơi và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé bơi tham khảo tại Bể bơi Quốc Học Huế khoảng 20.000 - 40.000 đồng/lượt tùy đối tượng học sinh hay người lớn. Bể thường tổ chức khóa học bơi theo mùa (đặc biệt dịp hè) thông qua các giáo viên phụ trách tại bể với số điện thoại liên hệ tham khảo 0903.516.941."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa mưa lạnh ở Huế bể bơi Quốc Học Huế có nước ấm không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Quốc Học Huế có mái che chắn nắng UV tốt vào mùa hè nhưng không sử dụng hệ thống gia nhiệt nước ấm chuyên dụng. Vào mùa mưa lạnh cuối năm ở Huế, bạn nên chọn các bể nước ấm bốn mùa trong nhà như Star Fitness The Manor Crown (62 Tố Hữu) hoặc liên hệ kiểm tra trước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-qhh', text: '1. Tổng quan về Bể bơi Quốc Học Huế (1 Nguyễn Trường Tộ)' },
+  { id: 'phan-biet-cong-vao', text: '2. Địa chỉ & Cách phân biệt cổng 12 Lê Lợi với Số 1 Nguyễn Trường Tộ' },
+  { id: 'lich-gio-lam-viec', text: '3. Lịch bể bơi Quốc Học Huế & Giờ làm việc theo mùa' },
+  { id: 'review-do-sau-nuoc', text: '4. Review thực tế: 3 mực nước 1m3–1m8, mái che & chất lượng nước' },
+  { id: 'khoa-hoc-boi-qhh', text: '5. Giá vé & Khóa bơi Trường Quốc Học Huế cho học sinh, người lớn' },
+  { id: 'chon-nhanh-be-hue', text: '6. Chọn nhanh bể bơi tại Huế theo mùa nắng và mùa mưa lạnh' },
+  { id: 'hoi-dap-qhh', text: '7. Câu hỏi thường gặp về Bể bơi Quốc Học Huế' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Mặt nước xanh tại Bể bơi Quốc Học Huế với các làn bơi phân chia rõ ràng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+
+  <h2 id="tong-quan-qhh">1. Tổng quan về Bể bơi Quốc Học Huế (1 Nguyễn Trường Tộ)</h2>
+  <p><strong>Bể bơi Quốc Học Huế</strong> nằm tại <strong>Số 1 Nguyễn Trường Tộ</strong> (khuôn viên Trường THPT chuyên Quốc Học Huế, phường Thuận Hóa — trước đây là phường Vĩnh Ninh, TP. Huế). Bể trang bị <strong>hệ thống mái che nắng</strong>, <strong>3 mực nước 1,3m – 1,5m – 1,8m</strong>, giờ mở cửa tham khảo <strong>05:00 – 17:00</strong> và mức giá vé bình dân từ <strong>20.000 – 40.000 đồng/lượt</strong>.</p>
+
+  <p>Nằm ở trung tâm thành phố bên trục đường Lê Lợi – Nguyễn Trường Tộ rợp bóng cây xanh, nơi đây là địa điểm quen thuộc của học sinh, sinh viên Huế mỗi dịp hè về. Tuy nhiên, vì bể thuộc hệ thống trường phổ thông và thường điều chỉnh khung giờ theo kế hoạch năm học, rất nhiều phụ huynh và người mới đến lần đầu hay bị nhầm lẫn giữa cổng tham quan 12 Lê Lợi với lối vào bể bơi thực tế.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Thông số hồ bơi</th>
+        <th>Chi tiết tại Bể bơi Quốc Học Huế</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Địa chỉ mới (cũ)</strong></td>
+        <td>Số 1 Nguyễn Trường Tộ (cổng phụ Trường Quốc Học Huế), phường Thuận Hóa (Vĩnh Ninh cũ), TP. Huế</td>
+      </tr>
+      <tr>
+        <td><strong>Cấu trúc &amp; Mái che</strong></td>
+        <td>Bể rộng có <strong>mái che chống nắng UV</strong>, khán đài nghỉ chờ thoáng mát</td>
+      </tr>
+      <tr>
+        <td><strong>3 mức độ sâu</strong></td>
+        <td><strong>1,30m</strong> (đầu nông), <strong>1,50m</strong> (khu giữa) và <strong>1,80m</strong> (đầu sâu)</td>
+      </tr>
+      <tr>
+        <td><strong>Giờ làm việc tham khảo</strong></td>
+        <td><strong>05:00 – 17:00</strong> hàng ngày (chú ý lịch trường và ngày thời tiết xấu)</td>
+      </tr>
+      <tr>
+        <td><strong>Giá vé lượt tham khảo</strong></td>
+        <td><strong>20.000 – 40.000đ/lượt</strong> (tùy đối tượng học sinh hay người lớn)</td>
+      </tr>
+      <tr>
+        <td><strong>SĐT liên hệ tham khảo</strong></td>
+        <td><strong>0903.516.941</strong> (nên gọi xác nhận lịch mở trước khi di chuyển)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/locations/hue/quoc-hoc-hue/qhh-mat-nuoc-02.jpg" alt="Mặt nước xanh và dây phao phân làn tại Bể bơi Quốc Học Huế" width="640" height="375" loading="eager" />
+    <figcaption>Hoạt động bơi lội mùa hè tại <strong>Bể bơi Quốc Học Huế</strong> với mặt hồ rộng chia làn và đầu nông thuận tiện tập cơ bản.</figcaption>
+  </figure>
+
+  <h2 id="phan-biet-cong-vao">2. Địa chỉ &amp; Cách phân biệt cổng 12 Lê Lợi với Số 1 Nguyễn Trường Tộ</h2>
+  <p>Nhiều bạn tìm trên bản đồ địa chỉ <strong>12 Lê Lợi</strong> (cổng chính Trường THPT chuyên Quốc Học Huế) rồi ghé thẳng vào buổi trưa hoặc ngoài giờ hành chính khiến bảo vệ không thể cho vào khu thể chất. Thực tế:</p>
+  <ul>
+    <li><strong>Cổng 12 Lê Lợi:</strong> Là cổng chính di tích kiến trúc màu đỏ gạch nhìn ra Bia Quốc Học và sông Hương, phục vụ học sinh đến lớp và khách tham quan theo giờ quy định (không mở lối gửi xe du lịch tự do).</li>
+    <li><strong>Lối vào Bể bơi — Số 1 Nguyễn Trường Tộ:</strong> Nằm ở mặt hông giao giữa đường Lê Lợi và đường Nguyễn Trường Tộ (phía sát bệnh viện Trung ương Huế / trường Hai Bà Trưng đi lên). Khi muốn hỏi mua vé bơi hoặc đăng ký học bơi, bạn đi đúng hướng cổng Nguyễn Trường Tộ để gửi xe và vào quầy quản lý bể.</li>
+  </ul>
+
+  <h2 id="lich-gio-lam-viec">3. Lịch bể bơi Quốc Học Huế &amp; Giờ làm việc theo mùa</h2>
+  <p><strong>Giờ làm việc bể bơi Quốc Học Huế</strong> được công bố tham khảo từ khoảng <strong>05:00 sáng đến 17:00 chiều</strong> mỗi ngày, trong đó nhộn nhịp nhất là ca sáng sớm (05:30 – 07:30) và ca chiều mát (15:00 – 17:00). Do là bể bơi gắn với trường học và không dùng máy gia nhiệt nước ấm bốn mùa, <strong>lịch bể bơi Quốc Học Huế</strong> biến động khá rõ theo 2 mùa thời tiết đặc trưng của miền Trung:</p>
+  <ol>
+    <li><strong>Mùa nắng nóng &amp; Dịp nghỉ hè (khoảng Tháng 4 – Tháng 9):</strong> Bể hoạt động đều đặn nhất, khai giảng liên tục các lớp bơi phong trào cho học sinh và thanh thiếu niên tại TP. Huế.</li>
+    <li><strong>Mùa mưa bão &amp; Trời rét (Tháng 10 – Tháng 2):</strong> Tần suất mở cửa tự do cho khách ngoài giảm hẳn hoặc tạm ngưng bảo trì khi có mưa lớn kéo dài, nhiệt độ nước xuống thấp; học sinh chủ yếu học theo tiết Giáo dục thể chất nội bộ nếu điều kiện thời tiết cho phép.</li>
+  </ol>
+
+  <p>Để không bị mất công di chuyển giữa trưa hay ngày đầu tuần, bạn nên gọi trước số liên hệ <strong>0903.516.941</strong> (<a href="https://huetoplist.vn/top-5-be-boi-tai-hue-sach-dep-khong-gian-thoang-mat/" target="_blank" rel="noopener noreferrer">nguồn thông tin bể bơi Huế</a>) để hỏi chính xác hôm nay bể có mở bán vé tự do không.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/hue/quoc-hoc-hue/qhh-tap-boi-03.jpg" alt="Khu vực có mái che và học viên thực hành bơi tại Bể bơi Quốc Học Huế" width="640" height="382" loading="lazy" />
+    <figcaption>Không gian có mái che giúp người học và phụ huynh tránh nắng gắt khi tập luyện các ca ban ngày tại Bể bơi Quốc Học Huế.</figcaption>
+  </figure>
+
+  <h2 id="review-do-sau-nuoc">4. Review thực tế: 3 mực nước 1m3–1m8, mái che &amp; chất lượng nước</h2>
+  <p>Tổng hợp từ ghi nhận thực tế của <a href="https://huengaynay.vn/doi-song/be-boi-mua-he-noi-lo-ve-sinh-nguon-nuoc-73576.html" target="_blank" rel="noopener noreferrer">Báo Thừa Thiên Huế</a> và đánh giá người dân địa phương, <strong>Bể bơi Quốc Học Huế</strong> có những ưu điểm và hạn chế rất rõ ràng để bạn cân nhắc trước khi chọn:</p>
+  <ul>
+    <li><strong>Điểm mạnh — Có mái che chống tia UV &amp; cây xanh:</strong> Diện tích mặt nước rộng, bên trên có hệ thống mái che giảm nắng trực tiếp nên nước không bị quá hầm nóng vào đầu giờ chiều mùa hè ở Huế. Bể yêu cầu rất chặt việc <strong>tắm tráng trước khi xuống hồ</strong> để giữ vệ sinh chung.</li>
+    <li><strong>Điểm mạnh — 3 mốc độ sâu hợp lý (1,3m – 1,5m – 1,8m):</strong> Khoảng đầu nông 1,3m thuận tiện cho người lớn và học sinh cấp 2–3 tập thở nước, lướt nước; độ sâu 1,8m đủ thử thách cho bài tập đứng nước sinh tồn.</li>
+    <li><strong>Điểm cần lưu ý — Phòng thay đồ giờ cao điểm &amp; trẻ quá nhỏ:</strong> Vào khung 16h00–17h00 ngày hè đông học sinh, khu tắm tráng và gửi đồ dễ bị quá tải. Ngoài ra bể không tách riêng hồ vầy nông 0,5m–0,6m nên trẻ mầm non dưới 1m20 cần mang phao tay và có phụ huynh/HLV kèm sát 100%.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra trang bị an toàn trước buổi tập bơi cho học sinh" width="1920" height="1081" loading="lazy" />
+    <figcaption>Kiểm tra trang bị kính bơi, phao tay và khởi động kỹ là nguyên tắc bắt buộc khi cho học sinh làm quen tại các bể có độ sâu từ 1,3m.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-qhh">5. Giá vé &amp; Khóa bơi Trường Quốc Học Huế cho học sinh, người lớn</h2>
+  <p>Nhiều phụ huynh tìm kiếm <strong>trường Quốc Học Huế dạy bơi</strong> hoặc <strong>khóa bơi trường Quốc Học Huế</strong> với mong muốn tìm lớp học phí vừa phải cho con trong 3 tháng hè. Thực tế mức giá vé và học phí tại khu vực này rất dễ tiếp cận:</p>
+  <ul>
+    <li><strong>Giá vé bơi tự do:</strong> Khoảng <strong>20.000 – 40.000 đồng/lượt</strong> (ưu đãi hơn cho học sinh/sinh viên). Nếu chỉ học trong trường theo chương trình thể chất nội bộ của nhà trường thì học sinh tuân theo lịch lớp riêng.</li>
+    <li><strong>Lớp học bơi hè &amp; kèm riêng:</strong> Học phí khóa bơi cơ bản (bơi ếch, thở nước, đứng nước) tại các hồ công lập ở Huế thường dao động từ vài trăm nghìn đến hơn 1.500.000 đồng/khóa cho lớp nhóm hoặc 2.000.000 – 3.000.000 đồng nếu chọn kèm riêng 1-1 (chưa gồm vé vào cổng).</li>
+  </ul>
+
+  <p>Trước khi đăng ký bất kỳ lớp nào, học sinh mới tập có thể xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi 6 bước cơ bản</a> và <a href="/bang-gia/">bảng giá tham khảo các khóa học bơi</a> để biết cách chuẩn bị đồ dùng (kính bơi, mũ bơi, phao) và nắm rõ lộ trình học từ thở nước đến đứng nước 1,8m.</p>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học sinh luyện tập đập chân trên thành bể dưới sự hướng dẫn của huấn luyện viên" width="1920" height="1081" loading="lazy" />
+    <figcaption>Tập nhịp đập chân và điều hòa hơi thở trên thành bể giúp học sinh không bị sặc nước khi ra vùng sâu 1,5m–1,8m.</figcaption>
+  </figure>
+
+  <h2 id="chon-nhanh-be-hue">6. Chọn nhanh bể bơi tại Huế theo mùa nắng và mùa mưa lạnh</h2>
+  <p>Nếu bạn gọi tới bể Quốc Học Huế mà đúng ngày trường đóng cửa bảo trì hoặc đang vào mùa mưa lạnh cuối năm ở Huế, hãy đối chiếu ngay trong <a href="/hoc-boi-hue/">danh bạ địa điểm học bơi tại Huế</a> để chuyển sang phương án thay thế sát nhu cầu nhất:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nhu cầu học bơi tại TP. Huế</th>
+        <th>Địa điểm gợi ý phù hợp</th>
+        <th>Điểm nổi bật cần biết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Học sinh cấp 2–3 muốn vé rẻ mùa hè gần trung tâm</strong></td>
+        <td><strong>Bể bơi Quốc Học Huế (1 Nguyễn Trường Tộ)</strong></td>
+        <td>Vé 20–40k, có mái che chống nắng, gần khu trường học trung tâm</td>
+      </tr>
+      <tr>
+        <td><strong>Tìm bể lớn chuẩn thi đấu, nhiều lớp phổ cập cho trẻ</strong></td>
+        <td><strong>Bể bơi 01 Hà Huy Tập (Xuân Phú)</strong></td>
+        <td>Bể công lập quy mô lớn nhất Huế, có khu nước nông cho trẻ em</td>
+      </tr>
+      <tr>
+        <td><strong>Học bơi mùa mưa lạnh (Tháng 10–2) không sợ nước rét</strong></td>
+        <td><strong>Star Fitness – The Manor Crown (62 Tố Hữu)</strong></td>
+        <td>Bể nước ấm bốn mùa Heatpump 31°C trong nhà, dạy kèm 1-1</td>
+      </tr>
+      <tr>
+        <td><strong>Người lớn thích không gian yên tĩnh, sạch chuẩn khách sạn</strong></td>
+        <td><strong>Park View (09 Ngô Quyền) / Hương Giang Resort (51 Lê Lợi)</strong></td>
+        <td>Ngay gần trục Lê Lợi – Vĩnh Ninh, thoáng mát và ít ồn ào</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên thực hành bài tập giãn cơ khởi động trước khi xuống nước" width="1920" height="1280" loading="lazy" />
+    <figcaption>Dành 10 phút giãn cơ khớp cổ tay, cổ chân và vai trên cạn trước khi xuống bể giúp hạn chế chuột rút khi bơi.</figcaption>
+  </figure>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tìm lớp học bơi &amp; địa điểm bơi phù hợp tại Huế</h2>
+    <p>Cần tham khảo thêm danh sách hồ bơi nước ấm bốn mùa, hồ cho trẻ nhỏ hoặc chương trình <a href="/lop-hoc-boi/" style="color: #fff; text-decoration: underline;">lớp học bơi cơ bản đến nâng cao</a>? Xem trọn bộ danh bạ <a href="/hoc-boi-hue/" style="color: #fff; text-decoration: underline;">học bơi tại Huế</a> hoặc gọi tư vấn ngay.</p>
+    <div class="btn-group">
+      <a href="/hoc-boi-hue/" class="btn btn-accent btn-lg">Xem Danh Bạ Bể Bơi Huế</a>
+      <a href="/khoa-hoc-boi/" class="btn btn-white btn-lg">Xem Các Khóa Học Bơi</a>
+    </div>
+  </div>
+
+  <h2 id="hoi-dap-qhh">7. Câu hỏi thường gặp về Bể bơi Quốc Học Huế</h2>
+
+  <h3>1. Người ngoài (không phải học sinh Quốc Học) có vào Bể bơi Quốc Học Huế bơi được không?</h3>
+  <p>Vào các đợt mở cửa mùa hè và khung giờ phục vụ cộng đồng, người dân bên ngoài có thể mua vé lượt qua cổng Số 1 Nguyễn Trường Tộ. Tuy nhiên vào giai đoạn trong năm học khi trường tổ chức tiết thể chất nội bộ hoặc bảo trì bể, cổng ngoài có thể hạn chế khách vãng lai — bạn nên gọi <strong>0903.516.941</strong> xác nhận trước.</p>
+
+  <h3>2. Bể bơi Quốc Học Huế có đóng cửa buổi tối sau 17h30 không?</h3>
+  <p>Theo lịch tham khảo từ nhiều nguồn tại Huế, giờ hoạt động phổ biến kết thúc quanh <strong>17:00 – 17:30</strong>, không mở khuya đến 21h như các bể thương mại khách sạn hay tổ hợp fitness. Nếu bạn đi làm tan ca muộn sau 17h30, hãy tham khảo nhóm bể trong nhà ở <a href="/hoc-boi-hue/">danh bạ Huế</a>.</p>
+
+  <h3>3. Học bơi ở bể Quốc Học Huế có cấp chứng chỉ bơi phổ thông không?</h3>
+  <p>Tùy từng đợt liên kết đào tạo phổ cập bơi mùa hè tại địa phương. Nếu bạn cần chuẩn bị hồ sơ hoặc thi lấy chứng nhận bơi hợp lệ, xem thêm bài <a href="/chung-chi-hoc-boi/">điều kiện và quy trình cấp chứng chỉ học bơi</a> để tránh đăng ký nhầm lớp không có giá trị xác nhận.</p>
+
+</BlogLayout>

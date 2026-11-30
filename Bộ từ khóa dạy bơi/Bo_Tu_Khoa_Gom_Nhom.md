@@ -42,7 +42,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện ktqs | 260 | 14 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | học bơi ở đâu | 260 | 35 | 0.24 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
 | bể bơi học viện tài chính | 210 | 18 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-HVTC` |
-| bể bơi quốc học huế | 210 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-QHH` |
+| bể bơi quốc học huế | 210 | 16 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | học bơi đà nẵng | 170 | 19 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở gò vấp | 170 | 21 | 1.60 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi gò vấp | 170 | 22 | 1.56 | Informational | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -309,7 +309,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | kiểm tra bơi đại học bách khoa | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kế hoạch tổ chức dạy bơi cho học sinh | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi ở đại thế giới | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DTG` |
-| lịch bể bơi quốc học huế | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QHH` |
+| lịch bể bơi quốc học huế | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | lịch học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | lịch học bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi ở rainbow văn quán | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-RAINBOW` |
@@ -731,7 +731,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | sex choi em học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | sex học sinh ở bể bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | sex tất học sinh ở bể bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| truường quốc học huế dạy bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QHH` |
+| truường quốc học huế dạy bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | thuyết minh bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thuyết minh kinh tế bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | thông tin học bơi ở linh đàm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
@@ -921,7 +921,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dđưa môn bơi là môn học chính | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | dạy bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | chỗ học bơi mùa hè ở vinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
-| giờ làm việc bể bơi quốc học huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QHH` |
+| giờ làm việc bể bơi quốc học huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | gò vấp học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | coó bầu học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | cung cấp thiết bị bể bơi trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
@@ -1371,7 +1371,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học sinh lớp 5 phải có chứng chỉ bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | khóa học bơi cho ng lớn | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
 | khóa học bơi aeon mall | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
-| khóa bơi trường quốc học huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QHH` |
+| khóa bơi trường quốc học huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | khung lớp học kỹ năng bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | khóa học bơi ở phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | khóa học bơi đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |

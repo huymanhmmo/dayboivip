@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Quốc Học Huế: Lịch mở cửa, Giá vé & Lớp bơi',
+    slug: 'be-boi-quoc-hoc-hue',
+    excerpt: 'Review Bể bơi Quốc Học Huế (1 Nguyễn Trường Tộ, Thuận Hóa): lịch bơi 05h00-17h00, giá vé 20-40k, 3 mực nước 1m3-1m8 có mái che và khóa bơi trường.',
+    image: '/images/locations/hue/quoc-hoc-hue/qhh-mat-nuoc-02.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi huế', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-hue', 'dia-diem-hoc-boi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Lịch học bơi Hồ bơi Rạch Miễu: Học phí & Đăng ký',
     slug: 'dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm',
     excerpt: 'Xem lịch học bơi Rạch Miễu, giá vé lượt 15-30k, học phí kèm riêng và hướng dẫn đăng ký học bơi ở Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, Phú Nhuận).',
