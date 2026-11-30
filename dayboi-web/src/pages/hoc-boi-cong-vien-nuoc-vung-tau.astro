@@ -1,0 +1,210 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-cong-vien-nuoc-vung-tau');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Công viên nước Vũng Tàu có tổ chức lớp học bơi cơ bản không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Khu công viên nước Vũng Tàu cũ tại 36 Nguyễn Thái Học đã dừng hoạt động/thay đổi công năng theo quy hoạch, còn tổ hợp Sun World Vung Tau Aqua Adventure (khai trương 12/02/2026 trên trục đường 3 Tháng 2) là công viên nước vui chơi cảm giác mạnh với hồ tạo sóng, sông lười và máng trượt chứ không phục vụ giảng dạy bơi lội cơ bản."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tại sao người chưa biết bơi không nên vào công viên nước để tự tập bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể trong công viên nước thường có dòng chảy sông lười, hồ tạo sóng nhân tạo theo chu kỳ, khu nước tiếp đất đường trượt và lượng khách vui chơi rất đông. Người chưa biết thở nước hay đứng nước dễ bị sóng xô, va chạm hoặc hụt chân mà không có làn phân tách tĩnh như bể học bơi tiêu chuẩn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muốn học bơi tại Vũng Tàu trong năm 2026 thì nên đến hồ bơi nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Người học tại khu vực Vũng Tàu (thuộc phạm vi TP.HCM mở rộng từ năm 2025) nên chọn các bể bơi phẳng có làn tập riêng và đội ngũ dạy bơi như Hồ bơi Maxim Vũng Tàu (Phường 7), cụm bể bơi trong trường học/trung tâm thể thao địa phương hoặc bể khách sạn tiêu chuẩn tại Bãi Sau như The Imperial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em muốn đi chơi công viên nước an toàn cần trang bị kỹ năng bơi gì trước?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài việc mặc áo phao đúng kích cỡ và có người lớn giám sát 1 kèm 1 ở khu vực sóng/sông lười, trẻ em nên học trước kỹ năng thở nước không hoảng loạn, thả nổi ngửa giữ mặt trên mặt nước và bám thành bể khi bị trượt xuống nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-cong-vien-nuoc-vung-tau-2026', text: '1. Cập nhật thực tế Công viên nước Vũng Tàu 2026 (Khu cũ & Sun World mới)' },
+  { id: 'vi-sao-khong-nen-hoc-boi-o-cong-vien-nuoc', text: '2. Vì sao không nên vào công viên nước để học bơi cho người mới?' },
+  { id: 'ho-boi-hoc-boi-thay-the-tai-vung-tau', text: '3. Gợi ý địa điểm học bơi tiêu chuẩn thay thế tại Vũng Tàu' },
+  { id: 'ky-nang-an-toan-truoc-khi-di-cong-vien-nuoc', text: '4. 4 kỹ năng an toàn nước trẻ em & người lớn cần có trước khi đi công viên nước' },
+  { id: 'hoi-dap-hoc-boi-vung-tau', text: '5. Câu hỏi thường gặp khi tìm học bơi ở Vũng Tàu' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên nhỏ tuổi trang bị phao an toàn và lắng nghe huấn luyện viên trước giờ học kỹ năng nước"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh và du khách khi gõ tìm <strong>học bơi ở Công viên nước Vũng Tàu</strong> thường kỳ vọng tìm thấy một khu hồ bơi rộng có thầy dạy kèm ngay trong công viên nước.
+    Tuy nhiên, thực tế vận hành các công viên nước tại Vũng Tàu giai đoạn 2025–2026 đã thay đổi hoàn toàn, đồng thời môi trường công viên nước giải trí cũng không phù hợp cho việc học bơi cơ bản.
+    Bài viết dưới đây làm rõ từng địa điểm và hướng dẫn chọn bể tập bơi an toàn tại Vũng Tàu.
+  </p>
+
+  <h2 id="thuc-te-cong-vien-nuoc-vung-tau-2026">1. Cập nhật thực tế Công viên nước Vũng Tàu 2026 (Khu cũ &amp; Sun World mới)</h2>
+  <p>
+    Để tránh di chuyển nhầm hoặc mua vé vào nhầm mô hình dịch vụ, bạn cần phân biệt rõ hai địa danh gắn với cụm từ "công viên nước Vũng Tàu":
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở được nhắc tới</th>
+          <th>Vị trí &amp; Tình trạng cập nhật 2026</th>
+          <th>Có dạy học bơi cơ bản không?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Công viên nước Vũng Tàu (khu cũ)</strong></td>
+          <td>Số 36 Nguyễn Thái Học, Phường 7 — hiện không còn vận hành mô hình công viên nước cộng đồng như trước đây theo quy hoạch đô thị mới</td>
+          <td><strong>Không còn lớp công viên nước tại địa chỉ cũ</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Sun World Vung Tau – Aqua Adventure</strong></td>
+          <td>Khu đô thị Blanca City, đường 3 Tháng 2, phường Phước Thắng — chính thức khai trương <strong>12/02/2026</strong> quy mô ~15ha</td>
+          <td><strong>Không</strong>. Đây là công viên nước giải trí quy mô lớn tập trung trò chơi cảm giác mạnh, hồ tạo sóng và sông lười</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="vi-sao-khong-nen-hoc-boi-o-cong-vien-nuoc">2. Vì sao không nên vào công viên nước để học bơi cho người mới?</h2>
+  <p>
+    Ngay cả ở những khu vui chơi có hồ bơi rộng hay sông lười, các chuyên gia <a href="/an-toan-boi-loi/">an toàn bơi lội</a> và HLV Swim For Life đều khuyến cáo <strong>không dùng công viên nước làm nơi học bơi buổi đầu</strong> vì 4 rủi ro trực tiếp:
+  </p>
+  <ul>
+    <li><strong>Nước động, có sóng và dòng chảy nhân tạo:</strong> Hồ tạo sóng bật sóng theo nhịp và sông lười có lực đẩy dòng nước khiến người chưa biết giữ thăng bằng mất phương hướng, dễ sặc nước thay vì học được cảm giác nổi tĩnh.</li>
+    <li><strong>Đông đúc và nhiều va chạm bất ngờ:</strong> Người vui chơi nhảy nước, bơi cắt ngang hoặc dùng phao lớn phủ kín mặt hồ, giáo viên không thể thiết lập làn tập yên tĩnh 10–15m cho học viên.</li>
+    <li><strong>Khu tiếp nước đường trượt có lực đẩy mạnh:</strong> Các ống trượt tốc độ cao tạo luồng nước xoáy sâu tại điểm tiếp đất, chỉ phù hợp người đã biết tự xoay trở mặt nước hoặc mặc áo phao cài chặt khóa đúng quy định.</li>
+    <li><strong>Chi phí vé vào cổng công viên nước cao theo ngày:</strong> Vé vui chơi trọn ngày tại tổ hợp giải trí lớn đắt gấp nhiều lần vé bể bơi thể thao thông thường, không kinh tế cho lịch học 8–12 buổi.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ năng an toàn nước cho học viên trong môi trường bể bơi tĩnh tiêu chuẩn" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người mới bắt đầu nên học kỹ năng thở nước, thả nổi và đứng nước ở bể bơi tĩnh có phân làn rõ ràng trước khi tham gia trò chơi nước.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-hoc-boi-thay-the-tai-vung-tau">3. Gợi ý địa điểm học bơi tiêu chuẩn thay thế tại Vũng Tàu</h2>
+  <p>
+    Từ năm 2025 theo sắp xếp địa giới hành chính, khu vực Vũng Tàu được tổng hợp song song trong hệ thống danh bạ <a href="/hoc-boi-tphcm/">học bơi TP.HCM</a> và trang tổng hợp <a href="/hoc-boi-o-dau/">địa điểm học bơi toàn quốc</a>. Nếu đang ở Vũng Tàu cần học bơi thực chất (bơi ếch, bơi sải, đứng nước sinh tồn cho trẻ em và người lớn), bạn nên ưu tiên các bể tĩnh sau:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Địa điểm hồ bơi tại Vũng Tàu</th>
+          <th>Khu vực &amp; Đặc điểm</th>
+          <th>Phù hợp nhất cho ai?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-maxim-vung-tau-tphcm/">Hồ bơi Maxim Vũng Tàu</a></strong></td>
+          <td>Khu vực Phường 7, Vũng Tàu — hồ rộng thoáng, từng tổ chức các lớp phổ cập bơi phòng chống đuối nước cho thiếu nhi</td>
+          <td>Trẻ em và người lớn cần học bơi cơ bản 1:1 hoặc nhóm nhỏ ngay khu vực trung tâm Phường 7 cũ</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-the-imperial-hotel-vung-tau-tphcm/">Hồ bơi Khách sạn The Imperial Vũng Tàu</a></strong></td>
+          <td>Khu vực Bãi Sau (Thùy Vân) — hồ bơi tiêu chuẩn khách sạn/resort sạch đẹp</td>
+          <td>Gia đình đi nghỉ dưỡng hoặc người học cần không gian riêng tư, yên tĩnh theo điều kiện dịch vụ khách sạn</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Huấn luyện viên hướng dẫn tư thế đạp chân và thở nước chuẩn cho học viên mới" loading="lazy" width="1920" height="1280" />
+    <figcaption>Một lộ trình kèm bài bản khoảng 8–12 buổi giúp trẻ nhỏ và người lớn nắm vững kỹ năng sinh tồn trước kỳ nghỉ biển hay đi công viên nước.</figcaption>
+  </figure>
+
+  <h2 id="ky-nang-an-toan-truoc-khi-di-cong-vien-nuoc">4. 4 kỹ năng an toàn nước trẻ em &amp; người lớn cần có trước khi đi công viên nước</h2>
+  <p>
+    Trước mỗi kỳ nghỉ hè đưa con đến Sun World Aqua Adventure hoặc đi tắm biển Bãi Sau – Bãi Trước Vũng Tàu, phụ huynh nên cho trẻ học chắc 4 kỹ năng trong giáo trình <a href="/phong-chong-duoi-nuoc-tre-em/">phòng chống đuối nước trẻ em</a>:
+  </p>
+  <ol>
+    <li><strong>Bình tĩnh thở khi nước tạt vào mặt:</strong> Tập phản xạ thổi hơi nhẹ bằng mũi/miệng khi bất ngờ gặp sóng nước tạt, tránh há miệng hít nước lúc hoảng hốt.</li>
+    <li><strong>Thả nổi ngửa (Back Float) khi mệt:</strong> Giữ nguyên tư thế ngửa đầu nhẹ, ngực nở để nổi tự nhiên chờ cứu hộ hoặc người thân đến gần thay vì vùng vẫy chìm người.</li>
+    <li><strong>Đứng nước tại chỗ 30–60 giây:</strong> Kỹ năng tối quan trọng giúp giữ đầu trên mặt nước ở hồ sâu hơn chiều cao cơ thể.</li>
+    <li><strong>Không tách rời tầm mắt người lớn dù mặc áo phao:</strong> Trẻ nhỏ tham gia sông lười hay hồ tạo sóng luôn cần mặc áo phao cài đủ dây đùi/ngực vừa người và có người lớn kèm sát bên cạnh.</li>
+  </ol>
+
+  <h2 id="hoi-dap-hoc-boi-vung-tau">5. Câu hỏi thường gặp khi tìm học bơi ở Vũng Tàu</h2>
+
+  <h3>Chưa biết bơi thì đi chơi Công viên nước Sun World Vũng Tàu có an toàn không?</h3>
+  <p>
+    Bạn vẫn có thể tham gia các khu mực nước nông dành cho gia đình và sử dụng áo phao theo hướng dẫn nhân viên cứu hộ, nhưng tuyệt đối không bước vào vùng nước sâu của hồ tạo sóng hoặc máng trượt tốc độ cao khi chưa có kỹ năng xử lý hụt chân và nín thở cơ bản.
+  </p>
+
+  <h3>Nếu muốn học bơi nhanh trong vài tuần ở Vũng Tàu hoặc TP.HCM thì học phí thế nào?</h3>
+  <p>
+    Lộ trình cơ bản thường kéo dài khoảng 8–12 buổi để bạn tự tin bơi ếch và đứng nước (<a href="/hoc-boi-mat-bao-lau/">xem học bơi mất bao lâu</a>). Bạn có thể tham khảo biểu phí nhóm nhỏ từ 2.000.000đ – 2.800.000đ hoặc lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ tại <a href="/bang-gia/">bảng giá khóa học bơi</a> và gọi Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>) để được tư vấn thêm.
+  </p>
+</BlogLayout>

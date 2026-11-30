@@ -58,7 +58,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi võ thị sáu | 90 | 25 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-be-boi-vo-thi-sau/` |
 | chỗ học bơi | 90 | 21 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
 | học bơi ở hồ bơi phú thọ | 70 | 11 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| học bơi ở công viên nước vũng tàu | 70 | 9 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-CVNVT` |
+| học bơi ở công viên nước vũng tàu | 70 | 9 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-cong-vien-nuoc-vung-tau/` |
 | học bơi ở đâu sài gòn | 70 | 27 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở 20 thụy khuê | 70 | 12 | 0.00 | Transactional | ✅ Đã có bài | `/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/` |
 | lịch học bơi rạch miễu | 70 | 16 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |

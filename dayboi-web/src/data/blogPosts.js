@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Công viên nước Vũng Tàu: Thực tế 2026 & Bể bơi uy tín',
+    slug: 'hoc-boi-cong-vien-nuoc-vung-tau',
+    excerpt: 'Giải đáp học bơi ở Công viên nước Vũng Tàu 2026: lưu ý khu 36 Nguyễn Thái Học cũ, Sun World Aqua Adventure giải trí & hồ bơi dạy bơi tiêu chuẩn tại Vũng Tàu.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi tphcm', 'Địa điểm học bơi', 'An toàn bơi lội'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'an-toan-boi-loi'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi 20 Thụy Khuê (Trung tâm Phụ nữ & Phát triển): Giá vé',
     slug: 'dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi',
     excerpt: 'Review Bể bơi bốn mùa 20 Thụy Khuê (Green Pool, tầng 3 Trung tâm Phụ nữ & Phát triển, Tây Hồ): giá vé 90k-120k, giờ mở cửa 05h30-21h30, bể trẻ em & lớp học bơi.',
