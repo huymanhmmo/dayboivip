@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Tác dụng & Lợi ích của việc học bơi với trẻ em, người lớn',
+    slug: 'loi-ich-cua-viec-hoc-boi',
+    excerpt: 'Khám phá 8 tác dụng của việc học bơi toàn diện: phát triển chiều cao, bảo vệ cột sống, tăng dung tích phổi, giảm căng thẳng và kỹ năng sinh tồn cho trẻ em, người lớn.',
+    image: '/images/events/giai-boi-kinh-ngu-ocean-city-2023.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Kiến thức bơi lội', 'An toàn bơi lội'],
+    tagSlugs: ['kien-thuc-boi-loi', 'an-toan-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học bơi ở Aeon Mall (Long Biên, Tân Phú & Hà Đông)',
     slug: 'hoc-boi-aeon-mall',
     excerpt: 'Tìm hiểu học bơi ở Aeon Mall Long Biên (Renaissance chuẩn Nhật 4 mùa), Celadon cạnh Aeon Mall Tân Phú và gợi ý bể bốn mùa gần Aeon Mall Hà Đông kèm giá vé.',

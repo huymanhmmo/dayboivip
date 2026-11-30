@@ -78,7 +78,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở khách sạn la thành | 50 | 18 | 0.00 | Informational | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại hà đông | 50 | 6 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi tây thạnh | 50 | 11 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
-| tác dụng của việc học bơi | 50 | 17 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| tác dụng của việc học bơi | 50 | 17 | 0.00 | Informational | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | đăng ký học bơi trường 10 10 | 50 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
 | học bơi ở quận thanh xuân | 50 | 9 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi ở linh đàm | 50 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
@@ -128,7 +128,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | kinh nghiệm học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/` |
 | mẫu thông báo tuyển sinh học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | mẫu phiếu đăng ký học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lợi ích của việc học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lợi ích của việc học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | học bơi ở nhà thi đấu phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | mẫu đơn xin nghỉ học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | những điều cần lưu ý khi học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
@@ -322,7 +322,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | xây dựng bể bơi trường học | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | đi học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | đi học bơi bị chết đuối | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lợi ích của học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lợi ích của học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | tại sao học bơi mãi không bơi được | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
 | nên học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | nội quy bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
@@ -331,7 +331,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | sợ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | học bơi có cao không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHIEU-CAO` |
 | học bơi có giảm cân không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GIAM-CAN` |
-| học bơi có tác dụng gì | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| học bơi có tác dụng gì | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | học bơi cô như ý | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc 2018 | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi 1 kèm 1 | 10 | - | 0.65 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
@@ -623,7 +623,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | làm cách nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | làm sao để học bơi mà không bị đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
 | làm đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
-| lơi ích của việc học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lơi ích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | lơp học bơi cuối tuần | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUOI-TUAN` |
 | không biết bơi học ở tôn đức thắng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
 | khẩu hiệu học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -651,7 +651,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lop học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | loớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | loớp học bơi mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
-| lợi ích từ việc học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lợi ích từ việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | mau don xin mien học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | may hotel học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | may áo bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
@@ -667,7 +667,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lưu ý khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
 | lệ phí học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | lịch bơi bể bơi đại học hàng hải | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
-| mục đích của việc học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| mục đích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | nhaà trường chủ động dạy bơi cho học sinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nhà thi đấu cầu giấy day học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | nhà trường chủ động dạy bơi cho học sinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -759,7 +759,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tắm bể bơi học viện cảnh sát | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
 | tuự học bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tài liệu học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
-| tác dụng phụ khi chuyển sang học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| tác dụng phụ khi chuyển sang học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | tâm lý khi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tâm tít học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | trer học bơi bao lâu thì bơi được | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
@@ -1754,7 +1754,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi cho bé ở hà đông | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | nên cho trẻ học bơi khi nào | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | nên cho bé học bơi từ mấy tuổi | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| lợi ích của việc cho trẻ học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lợi ích của việc cho trẻ học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | thi bơi tiểu học | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | phổ cập bơi cho học sinh tiểu học | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | lớp học bơi cho trẻ sơ sinh | 10 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
@@ -1840,8 +1840,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi cho bé 5 tuổi ở long biên | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
 | lớp học bơi cho trẻ en | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | lớp học bơi trẻ em hà đôbg | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| lợi ích học bơi cho bé | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
-| lợi ích của trẻ sơ sinh học bơi sớm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
+| lợi ích học bơi cho bé | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
+| lợi ích của trẻ sơ sinh học bơi sớm | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | lớp học bể bơi thủy liệu trẻ em | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | mua đồ học bơi cho trẻ ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | mua bảo hiểm khi con đi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
