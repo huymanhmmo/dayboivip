@@ -1541,7 +1541,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 
 | Từ Khóa | Volume | KD (%) | CPC (USD) | Ý Định (Intent) | Trạng Thái | URL / Mã Kế Hoạch |
 | --- | --- | --- | --- | --- | --- | --- |
-| khóa học bơi cho người lớn tphcm | 110 | 44 | 0.57 | Informational | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| khóa học bơi cho người lớn tphcm | 110 | 44 | 0.57 | Informational | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi ở tân bình | 70 | 23 | 0.66 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | lớp học bơi cho bé ở tphcm | 50 | 41 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
 | học chứng chỉ cứu hộ bể bơi tphcm | 50 | 2 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
@@ -1556,9 +1556,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi trường đại học gtvt tphcm | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
 | học bơi tphcm | 30 | - | 0.68 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi tại thủ đức | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
-| lớp học bơi cho người lớn tphcm | 20 | - | 0.52 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| lớp học bơi cho người lớn tphcm | 20 | - | 0.52 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi ở nhà thiếu nhi thủ đức | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
-| học bơi người lớn tphcm | 20 | - | 1.77 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| học bơi người lớn tphcm | 20 | - | 1.77 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi tại tphcm | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở đâu tốt tphcm | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở tphcm giá rẻ 2019 | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1569,7 +1569,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi giá rẻ tại tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi giá rẻ tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi cấp tốc tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
-| học bơi cho người lớn ở tphcm | 10 | - | 1.88 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| học bơi cho người lớn ở tphcm | 10 | - | 1.88 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi quận tân bình | 10 | - | 0.66 | - | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | học bơi trẻ em tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
 | học bơi sải ở tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
@@ -1579,7 +1579,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | khóa học bơi tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học phí học bơi ở tphcm | 10 | - | 0.26 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
-| lớp học bơi cho người lớn tại tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| lớp học bơi cho người lớn tại tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | phí học bơi tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | nên học bơi ở đâu tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | trung tâm dạy học bơi quận 7 hồ chí minh | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
@@ -1623,7 +1623,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | địa chỉ học bơi ở thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | đại học văn hóa tp hcm có học bơi không | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi giá rẻ ở tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
-| chỗ học bơi ở tphcm cho người lớn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| chỗ học bơi ở tphcm cho người lớn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi cá nhân tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi cho trẻ em tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
 | học bơi cao cấp tp hcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -1651,7 +1651,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dạy học bơi cho người lớn | 50 | 21 | 0.00 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | học bơi cơ bản cho người lớn | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | kinh nghiệm học bơi cho người lớn | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
-| học bơi cho người lớn hcm | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-NGUOILON` |
+| học bơi cho người lớn hcm | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi cho người lớn ở vũng tàu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/vung-tau/` |
 | học bơi người lớn | 10 | - | 0.66 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | học bơi người lớn đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |

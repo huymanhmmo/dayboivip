@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Khóa học bơi cho người lớn TP.HCM: Hồ bơi, Học phí & Lịch',
+    slug: 'hoc-boi-nguoi-lon-tphcm',
+    excerpt: 'Tìm khóa học bơi cho người lớn ở TP.HCM: tổng hợp hồ bơi 25m-50m tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức; học phí 2,5-4,5 triệu & lịch ca tối.',
+    image: '/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-nguoi-lon-04.webp',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi tphcm', 'Học bơi người lớn'],
+    tagSlugs: ['hoc-boi-tphcm', 'hoc-boi-nguoi-lon'],
+    readTime: '11 phút đọc',
+  },
+  {
     title: 'Lớp học bơi cho bé 4 - 5 tuổi: Lộ trình, Học phí & Lưu ý',
     slug: 'be-4-5-tuoi',
     excerpt: 'Lớp học bơi cho bé 4 tuổi và trẻ 5 tuổi: xem lộ trình 12-16 buổi theo tâm sinh lý, học phí 2,5-3,8 triệu, thời gian biết bơi và tiêu chí chọn bể nước ấm.',

@@ -1,0 +1,344 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-nguoi-lon-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người lớn mới tập tại TP.HCM nên chọn hồ bơi nào ít đông và an toàn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu trung tâm TP.HCM, người lớn mới tập có thể chọn Hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3), Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, Phú Nhuận), Hồ bơi Phú Thọ (215A Lý Thường Kiệt) hoặc cụm nước mặn/căn hộ êm ả hơn như Maia Club Quận 7, Sky Garden 2 Phú Mỹ Hưng và Celadon City Tân Phú."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé vào hồ bơi và học phí khóa học bơi cho người lớn TP.HCM bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé lượt các hồ bơi trung tâm TDTT công lập tại TP.HCM dao động khoảng 20.000 - 35.000 đồng/lượt (như Yết Kiêu, Phú Thọ, Rạch Miễu, Tây Thạnh), còn hồ nước mặn hoặc resort câu lạc bộ từ 80.000 - 150.000 đồng/lượt. Học phí khóa học bơi người lớn tại Swim For Life từ 2.000.000 - 2.800.000đ (nhóm nhỏ 2-3 người) đến 3.500.000 - 4.500.000đ (kèm riêng 1-1)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người đi làm ở Sài Gòn có lớp học bơi buổi sáng sớm hoặc buổi tối không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Các hồ bơi công lập lớn ở TP.HCM mở cửa từ rất sớm (05h30 - 06h00) và đóng muộn khoảng 19h30 - 21h00 tùy điểm, rất phù hợp xếp lịch học bơi kèm riêng ca sáng trước giờ làm (06h00 - 07h30) hoặc ca tối (18h30 - 20h00) để tránh kẹt xe và tránh nắng gắt ban trưa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người lớn sợ nước ở TP.HCM học bơi mất bao lâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trung bình người lớn cần từ 8 đến 14 buổi (mỗi buổi 60 phút) để hết cảm giác hoảng khi nước ngập tai, biết thả nổi - thở nhịp nhàng và bơi ếch hoàn chỉnh tối thiểu 25m. Với hồ sâu đồng đều hoặc đông khách vào chiều, nên chọn lớp kèm 1:1 ở làn rìa nông."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dac-thu-hoc-boi-tphcm', text: '1. Đặc thù khí hậu & lựa chọn hồ bơi cho người lớn ở TP.HCM' },
+  { id: 'phan-loai-ho-boi-theo-khu-vuc', text: '2. Bản đồ chỗ học bơi người lớn TP.HCM theo cụm quận thuận tiện' },
+  { id: 'ho-cong-lap-tieu-chuan', text: '3. Top hồ bơi 25m–50m chi phí tiết kiệm cho người đi làm' },
+  { id: 'ho-nuoc-man-yen-tinh', text: '4. Cụm hồ bơi nước mặn & câu lạc bộ ít đông cho người sợ nước' },
+  { id: 'khung-gio-tranh-ket-xe', text: '5. Mẹo chọn khung giờ học bơi tránh nắng gắt & kẹt xe Sài Gòn' },
+  { id: 'bang-gia-hoc-phi-tphcm', text: '6. Bảng giá học phí & vé hồ bơi người lớn tại TP.HCM' },
+  { id: 'chon-lop-1-1-hay-nhom', text: '7. Nên đăng ký lớp kèm riêng 1:1 hay học nhóm tại TP.HCM?' },
+  { id: 'hoi-dap-tphcm', text: '8. Câu hỏi thường gặp về khóa học bơi người lớn HCM' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Khung cảnh hồ bơi người lớn tiêu chuẩn tại TP.HCM với các làn bơi thẳng hàng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khác với miền Bắc phụ thuộc bể nước ấm theo mùa, lợi thế lớn nhất khi đăng ký <strong>khóa học bơi cho người lớn TP.HCM</strong> là bạn
+    có thể tập quanh năm ở hầu hết các hồ ngoài trời lẫn hồ có mái che. Tuy nhiên, đặc thù của Sài Gòn lại nằm ở 3 bài toán thực tế:
+    <strong>chọn hồ gần trục đi làm để khỏi kẹt xe</strong>, <strong>né khung mưa giông chiều hoặc nắng trưa 12h</strong>, và phân biệt đúng
+    hồ đông học sinh luyện tập với hồ yên tĩnh dành riêng cho người lớn mới học.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh lớp học bơi người lớn TP.HCM:</strong>
+    <ul>
+      <li><strong>Lợi thế TP.HCM:</strong> Tập luyện suốt 12 tháng, hệ thống hồ TDTT công lập giá vé lượt rất dễ tiếp cận (chỉ 20.000 – 35.000đ/lượt).</li>
+      <li><strong>Khung giờ đẹp nhất cho dân văn phòng:</strong> Ca sáng <strong>06h00 – 07h30</strong> (nước sạch nhất, vắng, mát mẻ) hoặc ca tối <strong>18h30 – 20h00</strong> (tan làm đi thẳng tới hồ).</li>
+      <li><strong>Chi phí học tại Swim For Life:</strong> Lớp kèm riêng 1:1 từ <strong>3.500.000đ – 4.500.000đ</strong>; lớp nhóm 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong> (tham khảo chi tiết tại <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+    </ul>
+  </div>
+
+  <h2 id="dac-thu-hoc-boi-tphcm">1. Đặc thù khí hậu &amp; lựa chọn hồ bơi cho người lớn ở TP.HCM</h2>
+
+  <p>
+    Trước khi chọn <a href="/hoc-boi-tphcm/">chỗ học bơi ở TP.HCM</a>, người lớn mới bắt đầu nên cân nhắc 3 điểm khác biệt của thị trường hồ bơi Sài Gòn:
+  </p>
+  <ul>
+    <li><strong>Nhiều hồ công lập quy mô lớn 25m – 50m:</strong> Ở các quận nội thành như Quận 1, Quận 3, Phú Nhuận hay khu vực Phú Thọ, mật độ hồ TDTT rất dày và giá vé cực mềm. Điểm trừ là khung giờ 16h30–18h00 thường đông học sinh và các lớp thiếu nhi.</li>
+    <li><strong>Mùa mưa TP.HCM (tháng 5 – tháng 11):</strong> Mưa rào thường xuất hiện dồn dập vào 15h30–17h30. Nếu học giờ chiều muộn, hồ có mái che hoặc sảnh chờ rộng giúp buổi tập không bị gián đoạn giữa chừng.</li>
+    <li><strong>Xu hướng hồ lọc muối điện phân ở khu căn hộ &amp; Phú Mỹ Hưng:</strong> Với người da nhạy cảm, mắt dễ đỏ khi tiếp xúc clo nồng độ cao, các hồ nước mặn hoặc ozone tại Quận 7 và Tân Phú là lựa chọn dễ chịu hơn hẳn.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Huấn luyện viên Swim For Life trực tiếp chỉnh động tác thở và nổi cho học viên nữ trưởng thành"
+      width="1920"
+      height="1169"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Với người lớn mới tập hoặc sợ nước, buổi đầu luôn tập trung vào thăng bằng nổi và nhịp thở thay vì cố bơi ngay đoạn dài.
+    </figcaption>
+  </figure>
+
+  <h2 id="phan-loai-ho-boi-theo-khu-vuc">2. Bản đồ chỗ học bơi người lớn TP.HCM theo cụm quận thuận tiện</h2>
+
+  <p>
+    Kinh nghiệm thực tế của người đi làm ở TP.HCM là <strong>chọn hồ cách chỗ ở hoặc văn phòng dưới 20 phút di chuyển</strong>. Bạn có thể chọn nhanh cụm khu vực mình thường sinh hoạt dưới đây:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cụm khu vực</th>
+          <th>Hồ bơi tiêu biểu cho người lớn</th>
+          <th>Điểm mạnh nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Quận 1 – Quận 3 – Quận 10</strong></td>
+          <td>Yết Kiêu (1 Nguyễn Thị Minh Khai), Kỳ Đồng (40 Kỳ Đồng), Phú Thọ (215A Lý Thường Kiệt)</td>
+          <td>Ngay trung tâm văn phòng, đa dạng làn nông 1m2–1m4 lẫn bể 50m; dễ tra cứu trong <a href="/hoc-boi-tphcm/quan-1/">Quận 1</a>, <a href="/hoc-boi-tphcm/quan-3/">Quận 3</a>, <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a></td>
+        </tr>
+        <tr>
+          <td><strong>Phú Nhuận – Bình Thạnh – Gò Vấp</strong></td>
+          <td>Rạch Miễu (Số 1 Hoa Phượng), Quân khu 7, Đại Đồng (25A Nơ Trang Long), Hải Quân, Đạt Đức</td>
+          <td>Giáp sân bay &amp; trục Phạm Văn Đồng; không gian thoáng, nhiều HLV kèm sáng sớm và tối (<a href="/hoc-boi-tphcm/phu-nhuan/">Phú Nhuận</a>, <a href="/hoc-boi-tphcm/binh-thanh/">Bình Thạnh</a>, <a href="/hoc-boi-tphcm/go-vap/">Gò Vấp</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Quận 7 – Khu Nam</strong></td>
+          <td>Maia Club (19 Tôn Dật Tiên), Sky Garden 2 (2 Phạm Văn Nghị), Hoàng Anh Gia Lai (357 Lê Văn Lương)</td>
+          <td>Hồ nước mặn ít mùi clo, cảnh quan yên tĩnh, cực hợp người lớn sợ nước (<a href="/hoc-boi-tphcm/quan-7/">học bơi Quận 7</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Tân Phú – Khu Tây</strong></td>
+          <td>Tây Thạnh (87 Chế Lan Viên), Lý Thánh Tông (180/22 Lý Thánh Tông), Celadon Sports &amp; Resort Club</td>
+          <td>Kết hợp phân khúc bình dân (Tây Thạnh) và tổ hợp thể thao cao cấp (<a href="/hoc-boi-tphcm/tan-phu/">học bơi Tân Phú</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>TP. Thủ Đức (Thảo Điền – Q.9 cũ)</strong></td>
+          <td>Ánh Viên Swim Club (523A Đỗ Xuân Hợp), cụm hồ Thảo Điền (Quốc Hương, Nguyễn Văn Hưởng)</td>
+          <td>Phù hợp cư dân khu Đông, đường bơi sạch, nhiều lớp người lớn ngoài giờ (<a href="/hoc-boi-tphcm/thu-duc/">học bơi Thủ Đức</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ho-cong-lap-tieu-chuan">3. Top hồ bơi 25m–50m chi phí tiết kiệm cho người đi làm</h2>
+
+  <p>
+    Nếu bạn ưu tiên tối ưu tổng chi phí (học phí + vé vào hồ 12–15 buổi) hoặc cần mặt hồ dài để tập sức bền, nhóm hồ TDTT công lập là lựa chọn hàng đầu:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi Phú Thọ (215A Lý Thường Kiệt, phường Phú Thọ):</strong> Gồm hồ 50m ngoài trời sâu từ 1,4m, hồ 25m mái che và khu hồ nhỏ tách riêng. Rất phù hợp để học cơ bản ở hồ 25m rồi nâng lên bơi sải đường dài 50m. Xem chi tiết lịch suất bơi và giá vé tại bài <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">review Hồ bơi Phú Thọ</a>.</li>
+    <li><strong>Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, phường Cầu Kiệu):</strong> Ngay khu Phan Xích Long sầm uất, có cả hồ 50m thi đấu lẫn hồ 25m có mái che sạch sẽ và khu vực gửi xe gọn gàng. Tham khảo khung suất học và giá vé tại <a href="/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/">hướng dẫn học bơi Hồ bơi Rạch Miễu</a>.</li>
+    <li><strong>Hồ bơi Yết Kiêu (Số 1 Nguyễn Thị Minh Khai, Quận 1):</strong> Một trong những hồ lâu đời nhất khu trung tâm với kích thước lớn, vị trí cực tiện cho người làm việc quanh Quận 1, Quận 3, Bình Thạnh.</li>
+    <li><strong>Hồ bơi Kỳ Đồng (40 Kỳ Đồng, Quận 3):</strong> Nằm trong con đường rợp bóng cây yên tĩnh giữa trung tâm Quận 3, chia khu nông – sâu rõ ràng, dễ tiếp cận bằng xe máy lẫn xe buýt.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp"
+      alt="Hồ bơi 50m tại Trung tâm TDTT Phú Thọ TP.HCM phân làn rộng thoáng cho người lớn tập bơi"
+      width="1000"
+      height="749"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Hệ thống phân làn 25m và 50m tại các trung tâm TDTT lớn ở TP.HCM giúp người mới và người bơi sải không vướng làn nhau.
+    </figcaption>
+  </figure>
+
+  <h2 id="ho-nuoc-man-yen-tinh">4. Cụm hồ bơi nước mặn &amp; câu lạc bộ ít đông cho người sợ nước</h2>
+
+  <p>
+    Nhiều học viên nữ hoặc người từng sặc nước thường ngại các hồ công lập quá đông người vào buổi chiều. Nếu bạn thuộc nhóm này, nên cân nhắc:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi nước mặn Maia Club (19 Tôn Dật Tiên, Phú Mỹ Hưng, Quận 7):</strong> Sử dụng công nghệ nước mặn dịu nhẹ cho da và tóc, đáy cát/nước nông thoải rất thân thiện với người mới tập nổi lần đầu.</li>
+    <li><strong>Hồ bơi Sky Garden 2 (Quận 7) &amp; Celadon City (Tân Phú):</strong> Không gian gọn sạch, lượng khách cư dân ổn định, ít bị cảnh chen chúc làn bơi giờ cao điểm.</li>
+    <li><strong>Hồ bơi Khách sạn Victory (14 Võ Văn Tần, Quận 3):</strong> Gọn gàng ngay trục văn phòng Quận 3, phù hợp người đi làm cần riêng tư tuyệt đối cho buổi tập kèm 1:1.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg"
+      alt="Không gian thoáng mát tại Hồ bơi Rạch Miễu trung tâm Phú Nhuận TP.HCM"
+      width="850"
+      height="638"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Hồ bơi Rạch Miễu khu vực Phú Nhuận với mặt nước rộng và hệ thống phòng thay đồ, locker sạch sẽ.
+    </figcaption>
+  </figure>
+
+  <h2 id="khung-gio-tranh-ket-xe">5. Mẹo chọn khung giờ học bơi tránh nắng gắt &amp; kẹt xe Sài Gòn</h2>
+
+  <p>
+    Nhiều học viên bỏ dở khóa bơi ở TP.HCM không phải vì khó học, mà vì kẹt xe từ công ty ra hồ quá mệt. Để duy trì đủ 2–3 buổi/tuần, hãy áp dụng 3 khung giờ sau:
+  </p>
+  <ol>
+    <li><strong>Ca sáng sớm (06h00 – 07h15):</strong> Đường thông thoáng, ánh nắng dịu giàu vitamin D, nước hồ sau đêm lọc tuần hoàn ở trạng thái trong sạch nhất. Rất lý tưởng cho người tập quanh Quận 1, Quận 3, Phú Nhuận trước giờ vào ca lúc 08h30.</li>
+    <li><strong>Ca trưa văn phòng (12h00 – 13h00):</strong> Chỉ áp dụng tại hồ có mái che như hồ 25m Phú Thọ, hồ trong nhà Celadon hoặc hồ khách sạn gần công ty — cực kỳ vắng khách.</li>
+    <li><strong>Ca tối sau tan làm (18h45 – 20h00):</strong> Chọn hồ nằm cùng hướng đường về nhà để tránh quay đầu giờ cao điểm 17h30–18h30. Tham khảo thêm bài <a href="/hoc-boi-nguoi-lon/">lớp học bơi người lớn toàn quốc</a> để sắp lịch tối ưu sức khỏe.</li>
+  </ol>
+
+  <h2 id="bang-gia-hoc-phi-tphcm">6. Bảng giá học phí &amp; vé hồ bơi người lớn tại TP.HCM</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục chi phí</th>
+          <th>Mức giá tham khảo tại TP.HCM</th>
+          <th>Ghi chú áp dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vé vào cổng hồ công lập / TDTT</strong></td>
+          <td>20.000 – 35.000đ / lượt</td>
+          <td>Yết Kiêu, Phú Thọ, Rạch Miễu, Tây Thạnh, Đạt Đức...</td>
+        </tr>
+        <tr>
+          <td><strong>Vé hồ nước mặn / CLB cao cấp</strong></td>
+          <td>80.000 – 150.000đ / lượt</td>
+          <td>Maia Club, Celadon Sports &amp; Resort Club, hồ khách sạn...</td>
+        </tr>
+        <tr>
+          <td><strong>Khóa nhóm nhỏ 2 – 3 người lớn</strong></td>
+          <td>2.000.000 – 2.800.000đ / người</td>
+          <td>Rủ đồng nghiệp hoặc vợ/chồng học chung để tiết kiệm chi phí</td>
+        </tr>
+        <tr>
+          <td><strong>Khóa kèm riêng 1 kèm 1 cá nhân hóa</strong></td>
+          <td>3.500.000 – 4.500.000đ / khóa</td>
+          <td>HLV xuống nước kèm trực tiếp 100%, linh hoạt đổi lịch công tác</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>Lưu ý:</em> Học phí Swim For Life áp dụng cho trọn lộ trình hướng dẫn cùng HLV (chưa gồm vé vào cổng bể nếu hồ bán vé riêng cho học viên và HLV theo quy định từng nơi). Bạn có thể xem chi tiết chính sách từng gói tại <a href="/khoa-hoc-boi/nguoi-lon/">khóa học bơi người lớn Swim For Life</a>.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Đội ngũ huấn luyện viên theo sát đảm bảo an toàn trong suốt buổi thực hành dưới nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Tỷ lệ kèm sát tối đa 1:1 đến 1:3 giúp người lớn sửa dứt điểm lỗi nín thở cứng người hay ngẩng cổ cao gây đau lưng.
+    </figcaption>
+  </figure>
+
+  <h2 id="chon-lop-1-1-hay-nhom">7. Nên đăng ký lớp kèm riêng 1:1 hay học nhóm tại TP.HCM?</h2>
+  <ul>
+    <li><strong>Chọn kèm riêng 1:1 khi:</strong> Bạn từng bị ám ảnh đuối nước, hay sặc nước, lịch làm việc xoay ca bất thường hoặc muốn chốt biết bơi gấp trước chuyến đi biển.</li>
+    <li><strong>Chọn lớp nhóm nhỏ 2–3 người khi:</strong> Bạn và bạn thân/người nhà có tâm lý thoải mái dưới nước, muốn chia sẻ chi phí và dễ đi cùng khung giờ cố định 2–3 buổi/tuần.</li>
+    <li><strong>Tránh lớp đại trà 10–15 người ở hồ đông:</strong> Với người lớn cứng khớp vai và hơi thở nông, lớp quá đông khiến HLV chỉ đứng trên bờ hô khẩu lệnh mà không kịp chỉnh độ chìm hông hay góc quạt tay cho từng người.</li>
+  </ul>
+
+  <h2 id="hoi-dap-tphcm">8. Câu hỏi thường gặp về khóa học bơi người lớn HCM</h2>
+
+  <h3>Nên học bơi ếch hay bơi sải trước khi mới bắt đầu?</h3>
+  <p>
+    Đa số người lớn tại TP.HCM bắt đầu với <strong>bơi ếch</strong> vì nhịp thở ngẩng đầu thẳng dễ kiểm soát hơn bơi sải xoay mặt sang ngang, đồng thời giúp giữ sức khi bơi đường dài. Sau 8–10 buổi vững bơi ếch và đứng nước, bạn có thể học tiếp bơi sải để tăng tốc và đốt mỡ hiệu quả.
+  </p>
+
+  <h3>Không biết đường bơi nào có khu nông để tập đứng nước?</h3>
+  <p>
+    Ở Phú Thọ và Rạch Miễu đều có hồ nhỏ/hồ 25m mực nước 1m1–1m4 rất vừa vặn cho người lớn cao từ 1m50 trở lên đứng chạm đáy nghỉ giữa hiệp. Khi tư vấn qua hotline <a href="tel:0979121097">0979.121.097</a>, đội ngũ Swim For Life sẽ chọn đúng hồ có làn nông gần nhà bạn nhất.
+  </p>
+
+  <h3>Nếu phải đi công tác đột xuất có được bảo lưu buổi học không?</h3>
+  <p>
+    Với các lớp kèm riêng và nhóm nhỏ do Swim For Life sắp lịch trực tiếp, học viên báo trước cho HLV tối thiểu 4–6 tiếng trước giờ học sẽ được linh hoạt dời buổi sang ngày rảnh tiếp theo mà không bị mất quyền lợi khóa học.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Đăng ký khóa học bơi người lớn tại TP.HCM ngay hôm nay</h2>
+    <p>
+      Hỗ trợ ghép hồ bơi gần nhà hoặc gần công ty tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức — lịch linh hoạt sáng sớm, trưa hoặc tối.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/khoa-hoc-boi/nguoi-lon/" class="btn btn-accent btn-lg">Xem giáo án người lớn</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
