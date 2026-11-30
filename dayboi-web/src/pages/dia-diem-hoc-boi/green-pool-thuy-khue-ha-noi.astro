@@ -1,0 +1,266 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi bốn mùa Green Pool – 20 Thụy Khuê",
+  "description": "Bể bơi bốn mùa nước ấm trong nhà tại Tầng 3 Trung tâm Phụ nữ và Phát triển, số 20 Thụy Khuê, quận Tây Hồ, Hà Nội.",
+  "telephone": "+84-798-234-555",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-lan-boi-01.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-tre-em-02.png",
+    "https://dayboi.vip/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-tien-ich-03.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 3, Trung tâm Phụ nữ và Phát triển, số 20 Thụy Khuê, quận Tây Hồ",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "21:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi ở Trung tâm Phụ nữ 20 Thụy Khuê mở cửa mấy giờ và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi bốn mùa Green Pool tại Tầng 3 Trung tâm Phụ nữ và Phát triển (20 Thụy Khuê, Tây Hồ) mở cửa từ 05h30 đến 21h30 tất cả các ngày trong tuần. Giá vé lượt tham khảo khoảng 120.000đ/lượt cho người lớn và khoảng 90.000đ/lượt cho trẻ em (tùy chiều cao/chương trình), vé tháng khoảng 2.100.000đ (người lớn) và 1.600.000đ (trẻ em)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ở 20 Thụy Khuê có khu nước nông cho trẻ em và người sợ nước không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài bể chính kích thước khoảng 30m × 12m (360m²) có độ sâu từ 1,2m – 1,8m phân chia làn tự do và làn học bơi, cơ sở còn có bể trẻ em riêng rộng khoảng 80m² sâu 0,8m rất phù hợp cho các bé tập thở và làm quen nước an toàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tòa nhà Trung tâm Phụ nữ & Phát triển 20 Thụy Khuê gửi xe và đi thang máy lên tầng 3 thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Số 20 Thụy Khuê nằm ngay đầu phố Thụy Khuê (gần ngã tư Thanh Niên – Quán Thánh – Hoàng Hoa Thám, giáp ranh Ba Đình và Tây Hồ). Bạn đi qua cổng bảo vệ tòa nhà Trung tâm Phụ nữ và Phát triển, gửi xe trong sân/hầm rồi đi thang máy hoặc thang bộ lên Tầng 3 là sảnh lễ tân Green Pool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa đông có lớp học bơi kèm riêng tại 20 Thụy Khuê không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hệ thống gia nhiệt nước ấm bốn mùa và không gian mái vòm kín gió tại 20 Thụy Khuê giúp duy trì lớp học bơi kèm riêng 1:1 và nhóm nhỏ 2–3 học viên xuyên suốt cả 4 mùa trong năm."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-cua-20tk', text: '1. Địa chỉ, lối lên Tầng 3 Trung tâm Phụ nữ & Phát triển 20 Thụy Khuê và giờ mở cửa' },
+  { id: 'gia-ve-be-boi-20-thuy-khue', text: '2. Bảng giá vé lượt & vé tháng tham khảo tại Green Pool 20 Thụy Khuê' },
+  { id: 'danh-gia-khong-gian-va-tien-ich', text: '3. Đánh giá bể lớn 360m², bể trẻ em 80m², Jacuzzi, Sauna & Mini Gym' },
+  { id: 'hoc-phi-lop-hoc-boi-20-thuy-khue', text: '4. Lớp học bơi ở 20 Thụy Khuê: Đối tượng phù hợp & khung học phí' },
+  { id: 'kinh-nghiem-di-boi-tranh-gio-dong', text: '5. Kinh nghiệm tránh khung giờ cao điểm & so sánh bể khu vực Tây Hồ – Ba Đình' },
+  { id: 'hoi-dap-hoc-boi-20tk', text: '6. Câu hỏi thường gặp khi học bơi tại 20 Thụy Khuê' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh làn bơi phân phao tiêu chuẩn trong nhà của Bể bơi bốn mùa Green Pool tại 20 Thụy Khuê"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm tại vị trí giao giữa hai quận Tây Hồ và Ba Đình, nhu cầu tìm <strong>học bơi ở 20 Thụy Khuê</strong>
+    (nhiều phụ huynh tìm với tên gọi <strong>học bơi ở Trung tâm Phụ nữ 20 Thụy Khuê</strong>) luôn rất cao quanh năm.
+    Thực chất đây là cơ sở <strong>Bể bơi bốn mùa Green Pool Thụy Khuê</strong> đặt tại tầng 3 tòa nhà Trung tâm Phụ nữ và Phát triển.
+    Dưới đây là toàn bộ thông tin thực tế về giá vé, mặt bể và lịch học bơi để bạn sắp xếp thời gian thuận tiện nhất.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-cua-20tk">1. Địa chỉ, lối lên Tầng 3 Trung tâm Phụ nữ &amp; Phát triển 20 Thụy Khuê và giờ mở cửa</h2>
+  <p>
+    Vị trí của bể rất dễ tiếp cận cho học viên từ khu Quán Thánh, Phan Đình Phùng, Hoàng Hoa Thám, Liễu Giai và đường Thanh Niên (xem thêm toàn cụm tại <a href="/hoc-boi-ha-noi/tay-ho/">danh bạ bể bơi quận Tây Hồ</a>):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế ghi nhận</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tên cơ sở vận hành</strong></td>
+          <td>Bể bơi bốn mùa Green Pool – Cơ sở Thụy Khuê</td>
+        </tr>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Tầng 3, tòa nhà Trung tâm Phụ nữ và Phát triển (CWD), số 20 Thụy Khuê, quận Tây Hồ, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Liên hệ tham khảo</strong></td>
+          <td>SĐT quản lý/lớp học tại bể: <strong>0798.234.555</strong> (hoặc tư vấn xếp lớp kèm 1:1 Swim For Life: <strong>0979.121.097</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td><strong>05h30 – 21h30</strong> tất cả các ngày từ Thứ Hai đến Chủ Nhật (mở cả 4 mùa)</td>
+        </tr>
+        <tr>
+          <td><strong>Khung giờ vắng gợi ý</strong></td>
+          <td>06h00 – 08h30 sáng, đầu giờ chiều (13h30 – 15h30) hoặc sau 19h30 tối</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gia-ve-be-boi-20-thuy-khue">2. Bảng giá vé lượt &amp; vé tháng tham khảo tại Green Pool 20 Thụy Khuê</h2>
+  <p>
+    Là bể nước ấm bốn mùa trong nhà ngay sát trung tâm Hồ Tây, mức vé tại 20 Thụy Khuê được đánh giá dễ tiếp cận hơn đáng kể so với nhóm bể khách sạn 5 sao quanh khu vực:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Loại vé / Gói hội viên</th>
+          <th>Mức giá tham khảo</th>
+          <th>Lưu ý áp dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vé lượt người lớn</strong></td>
+          <td>~120.000đ / lượt</td>
+          <td>Áp dụng cho người lớn không giới hạn thời gian bơi trong ca</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt trẻ em</strong></td>
+          <td>~90.000đ / lượt (hoặc ưu đãi từ 60.000đ tùy đợt)</td>
+          <td>Phù hợp trẻ em đi tập hoặc vui chơi tại khu bể nông 0,8m</td>
+        </tr>
+        <tr>
+          <td><strong>Vé tháng người lớn</strong></td>
+          <td>~2.100.000đ / tháng</td>
+          <td>Tiết kiệm đáng kể cho người duy trì thói quen đi bơi 3–5 buổi/tuần</td>
+        </tr>
+        <tr>
+          <td><strong>Vé tháng trẻ em</strong></td>
+          <td>~1.600.000đ / tháng</td>
+          <td>Dành cho học sinh tập đều sau giờ tan học</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>*Lưu ý: Bảng giá mang tính tham khảo tại thời điểm tổng hợp; quầy vé tầng 3 có thể điều chỉnh theo từng chương trình khuyến mại theo mùa.</em>
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-tre-em-02.png" alt="Khu bể trẻ em uốn cong độ sâu 0,8m an toàn tách biệt trong không gian Bể bơi 20 Thụy Khuê" loading="lazy" width="1632" height="864" />
+    <figcaption>Khu bể nông rộng khoảng 80m² được thiết kế riêng cho trẻ em và người mới làm quen hơi thở dưới nước.</figcaption>
+  </figure>
+
+  <h2 id="danh-gia-khong-gian-va-tien-ich">3. Đánh giá bể lớn 360m², bể trẻ em 80m², Jacuzzi, Sauna &amp; Mini Gym</h2>
+  <p>
+    Không gian tầng 3 tại Trung tâm Phụ nữ &amp; Phát triển có tổng diện tích hơn <strong>2.000m²</strong>, nổi bật ở 4 điểm:
+  </p>
+  <ul>
+    <li><strong>Bể bơi chính 360m² (30m × 12m):</strong> Mặt nước thoáng, trần mái tôn cách nhiệt cao ráo đón ánh sáng dịu qua hệ thống cửa kính bao quanh. Độ sâu biến thiên từ <strong>1,2m đến 1,8m</strong> và căng dây phao tách riêng làn tự do – làn học bơi.</li>
+    <li><strong>Bể trẻ em 80m² (sâu ~0,8m):</strong> Thiết kế bo tròn rộng rãi, nước ấm ổn định giúp trẻ nhỏ học thở, tập nổi thoải mái mà không bị nước lạnh làm cóng cơ.</li>
+    <li><strong>Tiện ích phụ trợ đi kèm phong phú:</strong> Ngoài phòng tắm tráng nóng lạnh, tủ locker cá nhân riêng khu nam/nữ, cơ sở còn tích hợp <strong>bể sục Jacuzzi</strong> thư giãn cơ, <strong>phòng xông hơi Sauna</strong> làm ấm cơ thể mùa đông và <strong>khu mini gym</strong> với máy chạy bộ – xe đạp khởi động.</li>
+    <li><strong>Vị trí gửi xe tiện lợi trong khuôn viên Trung tâm:</strong> Có khu gửi xe máy và ô tô ngay trong sân tòa nhà 20 Thụy Khuê, rất thuận tiện cho gia đình đưa đón bé cuối tuần.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-tien-ich-03.jpg" alt="Khu vực máy chạy bộ và phòng tập mini gym hướng cửa kính tại cơ sở 20 Thụy Khuê" loading="lazy" width="1632" height="864" />
+    <figcaption>Khu vực phòng tập mini gym và máy chạy bộ bổ trợ thể lực đặt ngay cạnh không gian bể bơi trên tầng 3.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-lop-hoc-boi-20-thuy-khue">4. Lớp học bơi ở 20 Thụy Khuê: Đối tượng phù hợp &amp; khung học phí</h2>
+  <p>
+    Tại khu vực 20 Thụy Khuê, bạn có thể chọn học trực tiếp giáo trình nhóm nhỏ hoặc kèm 1:1 theo mức phí công khai tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp <a href="/hoc-boi-tre-em-ha-noi/">trẻ em Hà Nội</a> (từ 5–12 tuổi):</strong> Học phí tham khảo <strong>2.500.000đ – 3.800.000đ/khóa</strong> (tính riêng vé vào bể). Giáo trình chú trọng vượt qua nỗi sợ nước, thở bong bóng, thả nổi ngửa – sấp và đứng nước sinh tồn.</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (bạn bè, vợ chồng, sinh viên):</strong> Học phí từ <strong>2.000.000đ – 2.800.000đ/học viên</strong> — giúp giảm học phí nhưng vẫn đảm bảo thầy chỉnh sửa kỹ thuật tận tay mỗi buổi.</li>
+    <li><strong>Lớp kèm riêng 1 kèm 1 (<a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn tại Hà Nội</a>):</strong> Học phí <strong>3.500.000đ – 4.500.000đ/khóa cơ bản</strong> (hoặc nâng cao kỹ thuật Sải/Bướm tới 5.000.000đ), linh hoạt sắp xếp theo giờ làm việc sáng sớm hoặc tối muộn đến 21h30.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-di-boi-tranh-gio-dong">5. Kinh nghiệm tránh khung giờ cao điểm &amp; so sánh bể khu vực Tây Hồ – Ba Đình</h2>
+  <ul>
+    <li><strong>Giờ cao điểm cần tránh (16h00 – 18h00):</strong> Đây là khung giờ học sinh tan trường và các lớp trẻ em tập trung đông nhất tại khu bể nông và làn bên trong. Nếu bạn là người lớn tập bơi kỹ thuật hoặc mới học muốn không gian yên tĩnh, nên đi buổi sáng (06h00 – 08h30) hoặc sau 19h00 tối.</li>
+    <li><strong>So sánh với bể lân cận Ba Đình – Tây Hồ:</strong> Nếu bạn sống lệch về phía Quán Thánh, có thể cân nhắc thêm <a href="/hoc-boi-truong-10-10/">Bể bơi 115 Quán Thánh (CLB 10-10)</a> hoặc xem cụm Ba Đình (<a href="/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/">73 Vạn Bảo</a>, <a href="/hoc-boi-ha-noi/ba-dinh/">danh bạ bể bơi Ba Đình</a>) hay tổng hợp ngân sách tiết kiệm tại <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ Hà Nội</a>. Cần tư vấn lịch thầy cô gần nhà, hãy gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-hoc-boi-20tk">6. Câu hỏi thường gặp khi học bơi tại 20 Thụy Khuê</h2>
+
+  <h3>Người chưa từng biết bơi và hay bị chuột rút ở chân học ở 20 Thụy Khuê có ổn không?</h3>
+  <p>
+    Rất phù hợp. Độ ấm nước duy trì quanh năm của bể bốn mùa giúp cơ bắp giãn nở tự nhiên, giảm hẳn nguy cơ co rút cơ đột ngột so với bể ngoài trời nước lạnh. Trong 2 buổi đầu bạn chỉ cần tập ở khu nước nông 0,8m–1,2m kết hợp khởi động kỹ trên bờ.
+  </p>
+
+  <h3>Đi bơi tự do tại Trung tâm Phụ nữ 20 Thụy Khuê có cần mua vé trước hay đặt lịch không?</h3>
+  <p>
+    Bạn có thể mua vé lượt trực tiếp tại quầy lễ tân Green Pool ở tầng 3 bất kỳ ngày nào trong tuần trong khung 05h30 – 21h30. Riêng nếu đăng ký học bơi có giáo viên kèm riêng, bạn nên hẹn trước khung giờ vắng qua hotline để tránh ca đông học sinh buổi chiều.
+  </p>
+</BlogLayout>

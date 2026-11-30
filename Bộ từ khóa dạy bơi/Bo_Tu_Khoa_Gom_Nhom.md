@@ -60,7 +60,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi phú thọ | 70 | 11 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi ở công viên nước vũng tàu | 70 | 9 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-CVNVT` |
 | học bơi ở đâu sài gòn | 70 | 27 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/` |
-| học bơi ở 20 thụy khuê | 70 | 12 | 0.00 | Transactional | 🟡 Cần viết mới | `NEW-POOL-20TK` |
+| học bơi ở 20 thụy khuê | 70 | 12 | 0.00 | Transactional | ✅ Đã có bài | `/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/` |
 | lịch học bơi rạch miễu | 70 | 16 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở dĩ an | 70 | 9 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | học bơi hồ bơi phú thọ | 70 | 16 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
@@ -567,7 +567,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở thhcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở thuận an | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thuan-an/` |
 | học bơi ở thạch bàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
-| học bơi ở trugn tâm phụ nữ 20 thụy khuê | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-20TK` |
+| học bơi ở trugn tâm phụ nữ 20 thụy khuê | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/` |
 | học bơi ở tuyên quang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tuyen-quang/` |
 | học bơi ở tây hồ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tay-ho/` |
 | học bơi ở tây ninh 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1365,7 +1365,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi trung tâm văn hóa quận gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi trung tâm phạm đình hổ | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở trung tâm văn hóa gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
-| học bơi ở trung tâm phụ nữ 20 thụy khuê | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-20TK` |
+| học bơi ở trung tâm phụ nữ 20 thụy khuê | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/` |
 | học khóa dạy bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học sinh lớp 8 chết tsị hồ bơi đức trọng | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học sinh lớp 5 phải có chứng chỉ bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |

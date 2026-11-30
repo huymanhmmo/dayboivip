@@ -89,7 +89,8 @@
   "hoc-boi-ha-noi:green pool thuy khue": {
     "slug": "green-pool-thuy-khue-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:aqua tots tay ho": {
     "slug": "aqua-tots-tay-ho-ha-noi",

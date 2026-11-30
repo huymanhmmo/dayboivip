@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi 20 Thụy Khuê (Trung tâm Phụ nữ & Phát triển): Giá vé',
+    slug: 'dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi',
+    excerpt: 'Review Bể bơi bốn mùa 20 Thụy Khuê (Green Pool, tầng 3 Trung tâm Phụ nữ & Phát triển, Tây Hồ): giá vé 90k-120k, giờ mở cửa 05h30-21h30, bể trẻ em & lớp học bơi.',
+    image: '/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-lan-boi-01.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Tây Hồ'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'tay-ho'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Chính trị Quốc gia (135 Nguyễn Phong Sắc)',
     slug: 'be-boi-hoc-vien-chinh-tri-quoc-gia',
     excerpt: 'Cập nhật thực tế Bể bơi Học viện Chính trị Quốc gia (135 Nguyễn Phong Sắc, Cầu Giấy): hiện trạng ngừng mở khách ngoài, giá vé cũ & bể bơi Cầu Giấy mở quanh năm.',
