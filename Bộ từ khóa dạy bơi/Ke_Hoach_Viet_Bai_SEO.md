@@ -29,7 +29,7 @@
 | 12 | ✅ `NEW-TOPIC-BAO-LAU` | Học bơi mất bao lâu thì biết bơi? (Số buổi theo từng độ tuổi & kiểu bơi) | **người lớn học bơi bao lâu** (70) | học bơi bao lâu thì biết bơi (30), học bơi trong bao lâu (20), học bơi ếch mất bao lâu (20), học bơi mất bao lâu (10) *(+7 biến thể)* | 170 | `/hoc-boi-mat-bao-lau/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 13 | ✅ `NEW-POOL-DHTL` | Review & Giá vé Bể bơi Đại học Thủy Lợi | **bể bơi đại học thủy lợi** (170) | beể bơi đại học thủy lợi (0), lịch bơi tại bể bơi đại học thủy lợi (0), lịch bể bơi đại học thủy lợi (0), vé bơi ở đại học thủy lợi (0) *(+2 biến thể)* | 170 | `/be-boi-dai-hoc-thuy-loi/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 14 | ✅ `NEW-LOC-HN-TREEM` | Lớp học bơi cho bé & trẻ em ở Hà Nội | **học bơi trẻ em hà nội** (40) | học bơi cho bé ở hà nội (40), học bơi trẻ em ở hà nội (30), học bơi cho trẻ em ở hà nội (10), lớp học bơi cho bé ở hà nội (10) *(+6 biến thể)* | 160 | `/hoc-boi-tre-em-ha-noi/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
-| 15 | `NEW-LOC-HN-GIARE` | Học phí & Địa chỉ học bơi giá rẻ ở Hà Nội | **học bơi giá rẻ ở hà nội** (70) | học bơi ở hà nội giá rẻ (20), giá học bơi ở hà nội (10), học bơi giá rẻ tại hà nội (10), học bơi giá rẻ hà nội (10) *(+7 biến thể)* | 150 | `/hoc-boi-ha-noi/giare/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
+| 15 | ✅ `NEW-LOC-HN-GIARE` | Học phí & Địa chỉ học bơi giá rẻ ở Hà Nội | **học bơi giá rẻ ở hà nội** (70) | học bơi ở hà nội giá rẻ (20), giá học bơi ở hà nội (10), học bơi giá rẻ tại hà nội (10), học bơi giá rẻ hà nội (10) *(+7 biến thể)* | 150 | `/hoc-boi-gia-re-ha-noi/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 
 ## 3. Tier 2 — Ưu Tiên Trung Bình-Cao (Volume 50 – 140/tháng)
 

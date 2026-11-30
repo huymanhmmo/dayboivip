@@ -1444,7 +1444,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | --- | --- | --- | --- | --- | --- | --- |
 | học bơi hà nội | 480 | 20 | 0.63 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | học bơi người lớn hà nội | 170 | 18 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
-| học bơi giá rẻ ở hà nội | 70 | 15 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi giá rẻ ở hà nội | 70 | 15 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | chỗ học bơi ở hà nội | 70 | 22 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | lớp học bơi hà nội | 50 | 17 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | học bơi cho người lớn ở hà nội | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
@@ -1457,24 +1457,24 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khoá học bơi hà nội | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | lớp học bơi cho người lớn hà nội | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | khóa học bơi cho người lớn ở hà nội | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
-| học bơi ở hà nội giá rẻ | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi ở hà nội giá rẻ | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | khóa học bơi tại hà nội | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | địa chỉ học bơi ở hà nội | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | bể bơi học viện chính trị quốc gia hà nội | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
-| giá học bơi ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
-| học bơi giá rẻ tại hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| giá học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
+| học bơi giá rẻ tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi miễn phí ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
 | học bơi cho trẻ em ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
-| học bơi giá rẻ hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi giá rẻ hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi người lớn ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
-| học bơi rẻ nhất hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi rẻ nhất hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi tại bể tăng bạt hổ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tang-bat-ho/` |
 | học bơi ở hà nội cho người lớn | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | học bơi ở hà nội | 10 | - | 0.76 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | học bơi ở cầu giấy hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | học bơi sải ở hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi ở tăng bạt hổ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tang-bat-ho/` |
-| học phí học bơi ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học phí học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | khóa học bơi cho người lớn tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | khóa học bơi cho người lớn hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | lớp học bơi cho bé 4 tuổi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
@@ -1482,7 +1482,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi cho bé 2 tuổi ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BE-2-3-TUOI` |
 | khóa học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | lớp học bơi người lớn hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
-| lớp học bơi giá rẻ ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| lớp học bơi giá rẻ ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | lớp học bơi cho trẻ sơ sinh ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
 | lớp học bơi cho người lớn tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | lớp học bơi cho bé ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
@@ -1497,16 +1497,16 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | địa chỉ học bơi cho trẻ em ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | các khóa học bơi tại hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | bể bơi đại học bách khoa hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
-| học bơi rẻ nhất hà nội 1 triệu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi rẻ nhất hà nội 1 triệu | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi nâng cao hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
-| học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi và cấp chứng chỉ hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
 | học bơi ếch ở hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ở hà nội quan long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | học bơi ở hà nội chỗ nào tốt | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | khuyến mãi khóa học bơi hà nội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khóa học bơi tại bể bơi tăng bạt hổ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tang-bat-ho/` |
-| khóa học bơi giá rẻ hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| khóa học bơi giá rẻ hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | lớp học bơi cho bé sơ sinh ở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | lớp học bơi cho trẻ sơ sinh tại hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
 | lớp học bơi cho trẻ 5 tuổi tại hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
@@ -1515,7 +1515,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi vui vẻ miễn phí ở hà nội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lớp học bơi vui vẻ miễn phí tại hà nội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lớp học bơi vui vẻ hà nội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lớp học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HN-GIARE` |
+| lớp học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | tìm lơp học bơi cho ngươi lớn tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | đăng kí học bơi tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | điểm bơi đại học bách khoa hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |

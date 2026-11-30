@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi giá rẻ ở Hà Nội: Bảng học phí & Bể vé mềm',
+    slug: 'hoc-boi-gia-re-ha-noi',
+    excerpt: 'Tổng hợp địa chỉ học bơi giá rẻ ở Hà Nội và học phí học bơi thực tế: so sánh lớp nhóm từ 1-2 triệu, kèm 1-1 và mẹo chọn bể vé 20-60k giúp tiết kiệm chi phí.',
+    image: '/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-toan-canh-01.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Kiến thức bơi lội'],
+    tagSlugs: ['hoc-boi-ha-noi', 'kien-thuc-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học bơi trẻ em Hà Nội: Top bể nước ấm & Lớp cho bé',
     slug: 'hoc-boi-tre-em-ha-noi',
     excerpt: 'Tìm địa chỉ học bơi trẻ em Hà Nội và lớp cho bé từ sơ sinh đến tiểu học: tổng hợp bể bốn mùa nước ấm tại Ba Đình, Cầu Giấy, Đống Đa, Thanh Xuân, Long Biên.',

@@ -1,0 +1,306 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-gia-re-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Có thực sự có khóa học bơi rẻ nhất Hà Nội 1 triệu không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các gói quảng cáo khoảng 1 - 1,5 triệu đồng/khóa tại Hà Nội thường là lớp nhóm đại trà 6 - 10 người vào mùa hè tại bể ngoài trời/trường học (hoặc chương trình phổ cập trẻ em phường/quận), và hầu như chưa bao gồm vé vào cổng bể bơi hằng buổi (20.000 - 50.000đ/lượt). Với lớp nhóm nhỏ 2 - 3 học viên chỉnh kỹ thuật kỹ tại Swim For Life, học phí từ 2.000.000 - 2.800.000đ/người."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Hà Nội trọn gói từ đầu đến biết bơi khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tổng ngân sách gồm học phí HLV + vé bể 12 buổi tại Hà Nội chia 3 mức: khoảng 1,8 - 2,6 triệu nếu học nhóm ở bể công lập/trường đại học vé mềm; khoảng 3,0 - 4,2 triệu nếu học nhóm nhỏ 2-3 người ở bể bốn mùa; và từ 4,5 - 6,5 triệu nếu học kèm riêng 1 kèm 1 tại bể bốn mùa cao cấp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi nào ở Hà Nội có giá vé lượt rẻ để tập và học bơi mùa hè?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể trường học và trung tâm thể thao công lập có giá vé lượt tiết kiệm nhất Hà Nội gồm Bể bơi Đại học Thủy Lợi (95 Chùa Bộc, 20-50k), Bể bơi Học viện Tài chính (58 Lê Văn Hiến, 20-50k), Bể bơi Bách Khoa, Bể bơi Từ Liêm Đức Diễn và Bể 115 Quán Thánh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Làm sao học bơi giá rẻ tại Hà Nội mà vẫn biết bơi vững, không phải đóng tiền học lại?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cách tiết kiệm thật nhất là rủ 1-2 người thân/đồng nghiệp ghép lớp nhóm 2-3 người với một HLV thay vì đăng ký lớp 10 người rẻ tiền nhưng không được chỉnh thở và chân tay, kết hợp chọn bể vé lượt thấp hoặc mua vé tích điểm 30 lượt dùng chung."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'boc-tach-gia-1-trieu', text: '1. Thực hư tin rao "học bơi rẻ nhất Hà Nội 1 triệu" & chi phí ẩn cần tránh' },
+  { id: 'bang-gia-hoc-boi-ha-noi', text: '2. Bảng giá học bơi ở Hà Nội theo từng phân khúc (Nhóm, 1:1 & Vé bể)' },
+  { id: 'top-be-ve-mem-ha-noi', text: '3. Top bể bơi vé lượt mềm (20k–60k) giúp hạ tổng chi phí học bơi tại Hà Nội' },
+  { id: 'be-bon-mua-gia-hop-ly', text: '4. Bể bơi bốn mùa giá hợp lý tại Hà Nội cho mùa thu – đông' },
+  { id: 'meo-giam-chi-phi-30-phan-tram', text: '5. 4 cách tối ưu 30–40% tổng tiền học bơi mà vẫn bám sát HLV' },
+  { id: 'phan-biet-lop-re-nhung-khong-hieu-qua', text: '6. 3 dấu hiệu lớp giá rẻ kém hiệu quả khiến bạn tốn tiền học lại' },
+  { id: 'hoi-dap-hoc-boi-gia-re-hn', text: '7. Câu hỏi thường gặp về học phí & lớp học bơi giá rẻ Hà Nội' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi Học viện Tài chính quy mô 9 làn có mái che với mức vé lượt hợp lý cho sinh viên và người dân Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>học bơi giá rẻ ở Hà Nội</strong> hay so sánh <strong>giá học bơi ở Hà Nội</strong>,
+    người học thường thấy mức giá chênh nhau gấp 3–4 lần: nơi quảng cáo 1 triệu trọn mùa, nơi thu 2,5 triệu,
+    nơi báo 4,5–5 triệu/khóa. Để không mất tiền oan hoặc rơi vào cảnh "rẻ học phí nhưng đắt vé bể",
+    bài viết dưới đây bóc tách toàn bộ cấu trúc <strong>học phí học bơi ở Hà Nội</strong> cùng danh sách các bể
+    có giá vé lượt tiết kiệm nhất hiện nay.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt chi phí học bơi tiết kiệm tại Hà Nội:</strong>
+    <ul>
+      <li><strong>Lớp nhóm nhỏ 2–3 người (Swim For Life):</strong> Từ <strong>2.000.000 – 2.800.000đ/học viên</strong> (giảm đáng kể chi phí so với thuê thầy kèm riêng 1:1).</li>
+      <li><strong>Lớp kèm riêng theo độ tuổi / cơ bản:</strong> <strong>2.500.000 – 4.500.000đ/khóa</strong> tùy bể và nhu cầu cá nhân hóa (xem đầy đủ tại <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+      <li><strong>Chiến lược hạ tiền vé bể:</strong> Nếu học vào mùa nóng (tháng 4–9), chọn cụm bể trường học/công lập vé 20.000 – 50.000đ/lượt giúp tiết kiệm 1.000.000 – 1.500.000đ tiền vé so với bể khách sạn cao cấp.</li>
+    </ul>
+  </div>
+
+  <h2 id="boc-tach-gia-1-trieu">1. Thực hư tin rao "học bơi rẻ nhất Hà Nội 1 triệu" &amp; chi phí ẩn</h2>
+
+  <p>
+    Từ khóa <em>"học bơi rẻ nhất hà nội 1 triệu"</em> xuất hiện khá nhiều vào mỗi dịp đầu hè. Dưới góc độ đơn vị đào tạo lâu năm, mức giá ~1.000.000 – 1.500.000đ có tồn tại ở một số hình thức cụ thể, nhưng đi kèm điều kiện rất rõ:
+  </p>
+  <ul>
+    <li><strong>Thường là lớp đại trà 8–12 người:</strong> HLV đứng trên bờ thị phạm chung cho cả nhóm 10 người trong khung giờ chiều đông đúc, rất khó theo sát từng người sợ nước hay chỉnh sâu lỗi sai chân tay.</li>
+    <li><strong>Chưa bao gồm vé vào cổng bể cho học viên (và đôi khi cả HLV):</strong> Nếu bạn đăng ký lớp 1,2 triệu nhưng đóng tại bể bốn mùa thu vé 140.000đ/lượt x 12 buổi (= 1.680.000đ), tổng thực chi vẫn đội lên gần 3 triệu đồng.</li>
+    <li><strong>Khóa nhóm phổ cập cộng đồng ngắn ngày:</strong> Thường tổ chức 7–10 buổi cho trẻ em biết bơi sơ cấp vào dịp hè, không áp dụng cho người lớn sợ nước cần lộ trình linh hoạt giờ tan làm.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-mai-che-02.jpg"
+      alt="Bể bơi Đại học Thủy Lợi ngõ 95 Chùa Bộc với mức vé sinh viên và người lớn tiết kiệm ở trung tâm Hà Nội"
+      width="600"
+      height="450"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Chọn bể trường học có mái che và vé lượt 20–50k vào mùa hè là cách hợp lý nhất để tối ưu tổng chi phí khóa học.
+    </figcaption>
+  </figure>
+
+  <h2 id="bang-gia-hoc-boi-ha-noi">2. Bảng giá học bơi ở Hà Nội theo từng phân khúc (Học phí + Vé bể)</h2>
+
+  <p>
+    Khi tính toán ngân sách <strong>học bơi tại Hà Nội giá rẻ</strong>, bạn hãy luôn cộng gộp cả 2 khoản: <strong>Học phí HLV + 12 lần vé vào bể</strong> để so sánh chính xác:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Phân khúc lựa chọn</th>
+          <th>Học phí tham khảo</th>
+          <th>Tiền vé bể dự kiến (12 buổi)</th>
+          <th>Tổng dự trù thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 người tại bể công lập (mùa hè)</strong></td>
+          <td>2.000.000 – 2.800.000đ/người</td>
+          <td>~360.000 – 720.000đ</td>
+          <td><strong>~2,4 – 3,5 triệu</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 người tại bể bốn mùa bình dân</strong></td>
+          <td>2.000.000 – 2.800.000đ/người</td>
+          <td>~960.000 – 1.440.000đ (vé tích lượt)</td>
+          <td><strong>~3,0 – 4,2 triệu</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Kèm riêng 1 kèm 1 (bể công lập / trường học)</strong></td>
+          <td>3.500.000 – 4.500.000đ/khóa</td>
+          <td>~360.000 – 840.000đ</td>
+          <td><strong>~3,9 – 5,3 triệu</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Kèm riêng 1 kèm 1 (bể bốn mùa cao cấp / khách sạn)</strong></td>
+          <td>3.500.000 – 5.000.000đ/khóa</td>
+          <td>~1.440.000 – 2.160.000đ</td>
+          <td><strong>~5,0 – 7,1 triệu</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>So sánh với toàn quốc:</em> Xem thêm nguyên tắc đánh giá lớp tiết kiệm nhưng chất lượng ở bài pillar <a href="/hoc-boi-gia-re/">hướng dẫn học bơi giá rẻ toàn quốc</a>.
+  </p>
+
+  <h2 id="top-be-ve-mem-ha-noi">3. Top bể bơi vé lượt mềm (20k–60k) giúp hạ tổng chi phí ở Hà Nội</h2>
+
+  <p>
+    Nếu bạn đăng ký học từ tháng 4 đến tháng 9 (thời tiết Hà Nội ấm áp), danh sách các bể ngoài trời hoặc có mái che thuộc trường đại học – trung tâm TDTT dưới đây giúp giảm mạnh chi phí vé vào cổng:
+  </p>
+  <ul>
+    <li><strong><a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi (Ngõ 95 Chùa Bộc, Đống Đa)</a>:</strong> Bể tiêu chuẩn 50m có mái che sau nâng cấp, vé lượt tham khảo chỉ <strong>20.000 – 50.000đ</strong> cho trẻ em, sinh viên và người lớn.</li>
+    <li><strong><a href="/be-boi-hoc-vien-tai-chinh/">Bể bơi Học viện Tài chính (58 Lê Văn Hiến, Đông Ngạc)</a>:</strong> Mái vòm 9 làn rộng thoáng, vé tham khảo chỉ <strong>20.000 – 50.000đ/lượt</strong> — điểm tiết kiệm bậc nhất cụm Bắc Từ Liêm.</li>
+    <li><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện KTQS (236 Hoàng Quốc Việt)</a>:</strong> Bể ngoài trời 50m x 25m 9 làn, vé tham khảo <strong>50.000 – 80.000đ/lượt</strong>, rất phù hợp người lớn luyện sải dài.</li>
+    <li><strong>Bể bơi Đại học Bách Khoa (KĐT Bách Khoa, Hai Bà Trưng) &amp; Bể 115 Quán Thánh (Ba Đình):</strong> Vị trí trung tâm nội đô, mức vé lượt thuộc phân khúc dễ tiếp cận hơn nhiều so với bể thương mại.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg"
+      alt="Bể bơi Học viện Kỹ thuật Quân sự 50m tại 236 Hoàng Quốc Việt phục vụ học bơi tiết kiệm vào mùa hè"
+      width="750"
+      height="563"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Các bể bơi khuôn viên trường đại học – quân đội thường giữ giá vé dễ chịu và đường bơi dài rộng thoáng.
+    </figcaption>
+  </figure>
+
+  <h2 id="be-bon-mua-gia-hop-ly">4. Bể bơi bốn mùa giá hợp lý tại Hà Nội cho mùa thu – đông</h2>
+
+  <p>
+    Từ tháng 10 trở đi, bể ngoài trời đóng cửa hoặc nước lạnh không thể tập thoải mái. Để duy trì <strong>lớp học bơi giá rẻ ở Hà Nội</strong> vào mùa lạnh, bạn không cần vào các bể khách sạn 5 sao vé 200.000đ+/lượt mà có thể chọn nhóm bể bốn mùa giá vừa phải trong danh bạ <a href="/hoc-boi-ha-noi/">học bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Khu Đống Đa – Thanh Xuân:</strong> Bể bơi bốn mùa Đặng Tiến Đông (14 Đặng Tiến Đông) là một trong những điểm bốn mùa nước ấm có chính sách vé tích lượt/vé tháng bình dân lâu năm tại Đống Đa.</li>
+    <li><strong>Khu Bắc Từ Liêm:</strong> Bể bơi Bốn mùa Từ Liêm (Số 2 Đức Diễn) thuộc trung tâm thể thao công lập có mái che, nước ấm bốn mùa và mức vé mềm cho học sinh – sinh viên.</li>
+    <li><strong>Khu Hoàng Mai – Thanh Trì – Hà Đông:</strong> Green Pool Thanh Trì (Ngõ 673 Ngọc Hồi), Green Pool 5 Linh Đường hoặc Bể Bốn mùa Thanh Hà Cienco 5 có mức chi phí vé dễ chịu hơn đáng kể so với khu vực Hoàn Kiếm – Tây Hồ.</li>
+  </ul>
+
+  <h2 id="meo-giam-chi-phi-30-phan-tram">5. 4 cách tối ưu 30–40% tổng tiền học bơi mà vẫn bám sát HLV</h2>
+
+  <ol>
+    <li><strong>Ghép nhóm 2 – 3 người cùng trình độ:</strong> Nếu rủ 1–2 đồng nghiệp hoặc cặp vợ chồng học chung nhóm nhỏ 2–3 người tại Swim For Life, mức học phí chỉ còn <strong>2.000.000 – 2.800.000đ/người</strong> nhưng vẫn bảo toàn chất lượng từng động tác như học kèm riêng.</li>
+    <li><strong>Mua chung vé tích lượt (20–30 lượt) tại bể:</strong> Hầu hết bể bốn mùa tại Hà Nội bán thẻ tích điểm nhiều lượt không giới hạn một người dùng, giúp giảm giá vé vào cổng từ 140.000đ xuống còn khoảng 85.000 – 105.000đ/lượt.</li>
+    <li><strong>Đi học đều 3 buổi/tuần không ngắt quãng:</strong> Đi đều giúp chốt xong giáo trình chỉ trong 8–12 buổi (<a href="/hoc-boi-mat-bao-lau/">xem thống kê số buổi biết bơi</a>), không phải mua thêm vé tự tập dở dang kéo dài 2–3 tháng.</li>
+    <li><strong>Chuẩn bị sẵn kính bơi – mũ bơi cá nhân:</strong> Thuê hoặc mua đồ bơi gấp ngay tại quầy cổng bể thường đắt hơn mua sẵn trước 2–3 lần.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+      alt="Huấn luyện viên hướng dẫn nhóm nhỏ học viên chỉnh động tác tay trên cạn trước khi thực hành"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Mô hình nhóm nhỏ 2–3 người giúp tiết kiệm đáng kể học phí mà thầy cô vẫn quan sát, chỉnh tay chân cho từng học viên.
+    </figcaption>
+  </figure>
+
+  <h2 id="phan-biet-lop-re-nhung-khong-hieu-qua">6. 3 dấu hiệu lớp giá rẻ kém hiệu quả khiến bạn tốn tiền học lại</h2>
+  <ul>
+    <li><strong>HLV không xuống nước ở 3 buổi đầu:</strong> Chỉ đứng trên bờ cầm sào hoặc hô loa với 10 học viên dưới hồ khiến người sợ nước căng thẳng, dễ bỏ cuộc giữa chừng.</li>
+    <li><strong>Báo giá thấp bất thường nhưng mập mờ số buổi và phụ thu:</strong> Hỏi rõ trước khi đóng tiền xem học phí đã bao gồm vé thầy hay chưa, tối đa bao nhiêu học viên một nhóm và nếu quá 12 buổi chưa bơi vững có hỗ trợ kèm tiếp không.</li>
+    <li><strong>Đẩy học viên xuống khu sâu quá sớm khi chưa biết thở mũi:</strong> Dễ gây ám ảnh sặc nước, khiến về sau bạn phải đóng lại một khóa <a href="/khoa-hoc-boi/nguoi-so-nuoc/">chuyên biệt cho người sợ nước</a> tốn kém hơn.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát học viên dưới nước đảm bảo kỹ thuật và an toàn"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Đội ngũ Swim For Life luôn minh bạch học phí, vé bể và lộ trình ngay từ buổi tư vấn đầu tiên.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-hoc-boi-gia-re-hn">7. Câu hỏi thường gặp về học phí &amp; lớp học bơi giá rẻ Hà Nội</h2>
+
+  <h3>Sinh viên ở Hà Nội học bơi ở đâu giá mềm nhất?</h3>
+  <p>
+    Sinh viên nên chọn đăng ký lớp nhóm 2–3 bạn cùng phòng/lớp và tập vào khung sáng sớm hoặc đầu chiều tại bể trường mình hoặc các bể lân cận như Bể bơi ĐH Thủy Lợi (95 Chùa Bộc), Bể bơi Học viện Tài chính (58 Lê Văn Hiến) hay Bể bơi Bách Khoa để tận dụng vé lượt sinh viên 20.000 – 30.000đ/lượt.
+  </p>
+
+  <h3>Học phí Swim For Life đã gồm vé bể bơi chưa?</h3>
+  <p>
+    Mức học phí niêm yết tại <a href="/bang-gia/">bảng giá Swim For Life</a> là trọn gói chi phí giảng dạy của huấn luyện viên cho đến khi học viên hoàn thành mục tiêu bơi cơ bản. Tiền vé vào cửa bể bơi thường do học viên thanh toán trực tiếp theo quy định của từng bể để chủ động chọn vé lượt hay vé tháng tiết kiệm hơn.
+  </p>
+
+  <h3>Nếu có người lớn và trẻ em học cùng thì nên chọn gói nào tiết kiệm nhất?</h3>
+  <p>
+    Gia đình (bố/mẹ kèm 1–2 con, hoặc hai anh chị em) có thể đăng ký gói nhóm gia đình để HLV xếp lịch kèm chung giờ tại bể bốn mùa gần nhà (<a href="/hoc-boi-nguoi-lon-ha-noi/">xem danh sách bể người lớn Hà Nội</a> và <a href="/hoc-boi-tre-em-ha-noi/">bể trẻ em Hà Nội</a>), vừa tiện đưa đón vừa giảm mạnh chi phí trên đầu người.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Nhận báo giá trọn gói &amp; gợi ý bể vé tiết kiệm gần nhà tại Hà Nội</h2>
+    <p>
+      Gọi ngay cho Swim For Life để được tính dự trù chi phí chính xác (học phí + vé bể) theo quận bạn ở và nhu cầu học 1:1 hoặc nhóm nhỏ 2–3 người.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/bang-gia/" class="btn btn-accent btn-lg">Xem bảng học phí chi tiết</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
