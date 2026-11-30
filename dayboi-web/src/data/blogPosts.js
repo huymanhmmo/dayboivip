@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Khóa học bơi cho trẻ sơ sinh (0–12 tháng): An toàn & Cách tập',
+    slug: 'tre-so-sinh',
+    excerpt: 'Tìm hiểu khóa học bơi cho trẻ sơ sinh (float hay có HLV) tại Hà Nội và TP.HCM: độ tuổi an toàn, nhiệt độ nước 32-34°C, rủi ro cần tránh và lưu ý bác sĩ nhi.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '30/11',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Học bơi trẻ em', 'An toàn bơi lội'],
+    tagSlugs: ['hoc-boi-tre-em', 'an-toan-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Lớp học bơi cho bé 2 - 3 tuổi: Làm quen nước & An toàn',
     slug: 'be-2-3-tuoi',
     excerpt: 'Trẻ 2-3 tuổi học bơi được chưa? Xem lộ trình lớp học bơi cho bé 2 tuổi và bé 3 tuổi tại bể nước ấm 31-32°C: phản xạ nín thở, nổi ngửa & địa chỉ ở Hà Nội, Đà Nẵng.',

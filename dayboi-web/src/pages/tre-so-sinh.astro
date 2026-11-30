@@ -1,0 +1,285 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'tre-so-sinh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trẻ sơ sinh từ mấy tháng tuổi có thể tham gia khóa học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo hướng dẫn y khoa và thực tiễn giảng dạy, trẻ dưới 4 tháng chỉ phù hợp ngâm tắm ấm nhẹ tại nhà hoặc thủy liệu spa chuyên biệt khi đã rụng rốn hoàn toàn và được bác sĩ nhi đồng ý. Từ 4 - 6 tháng tuổi trở lên (khi đã cứng cổ), bé có thể tham gia các lớp học bơi có huấn luyện viên và ba mẹ xuống nước cùng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bơi thủy liệu (baby float) và khóa học bơi cho trẻ sơ sinh khác nhau điểm nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi thủy liệu tại spa cho bé nằm bồn nước ấm có phao đỡ nhẹ để vận động thư giãn và kích thích giác quan, thường kéo dài 15 - 20 phút. Trong khi đó, khóa học bơi có HLV (từ 4 tháng tuổi trở lên) có ba mẹ ôm trực tiếp trong bể ấm lớn hơn để tập phản xạ nín thở, nổi ngửa tựa vai và giữ bình tĩnh khi chạm nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tìm lớp học bơi cho trẻ sơ sinh ở TP.HCM và Hà Nội tại đâu uy tín?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ba mẹ cần tìm các trường bơi chuyên biệt kiểm soát nhiệt độ nước 31 - 33°C, lọc tia UV/ozone ít mùi clo và có khu vực vệ sinh riêng cho nhũ nhi. Tại Hà Nội có thể tham khảo hệ thống Aqua-Tots (Hoàng Cầu, Cầu Giấy, Starlake Tây Hồ Tây, Gia Lâm); tại TP.HCM có các cơ sở chuyên cho nhũ nhi và mầm non như Baby Fish Swim Academy (Thảo Điền, TP. Thủ Đức) hoặc một số mô hình thủy liệu đạt chuẩn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dùng phao đỡ cổ cho trẻ sơ sinh bơi tại nhà có an toàn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nhiều tổ chức y tế và an toàn trẻ em quốc tế khuyến cáo thận trọng với phao cổ bơm hơi dùng cho trẻ sơ sinh vì nguy cơ kẹt cằm gây cản trở đường thở, tuột khóa hoặc gây áp lực lên đốt sống cổ non nớt nếu thiếu người lớn giữ liên tục. Tuyệt đối không rời mắt hoặc rời tay khỏi trẻ dù đang đeo phao."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-thuy-lieu-va-hoc-boi', text: '1. Phân biệt Bơi thủy liệu & Khóa học bơi cho trẻ sơ sinh' },
+  { id: 'do-tuoi-phu-hop-0-12-thang', text: '2. Mốc phát triển 0–12 tháng: Khi nào bé sẵn sàng xuống bể?' },
+  { id: 'tieu-chuan-nuoc-va-co-so', text: '3. 5 tiêu chuẩn khắt khe của trung tâm dạy bơi trẻ sơ sinh' },
+  { id: 'canh-bao-phao-co-ymyl', text: '4. Cảnh báo y tế về phao cổ & chống chỉ định cần hỏi bác sĩ nhi' },
+  { id: 'trung-tam-ha-noi-tphcm', text: '5. Gợi ý lớp học bơi cho trẻ sơ sinh ở TP.HCM & Hà Nội' },
+  { id: 'chuan-bi-truoc-buoi-boi', text: '6. Checklist chuẩn bị trước & sau buổi bơi đầu tiên cho bé' },
+  { id: 'hoi-dap-tre-so-sinh', text: '7. Câu hỏi thường gặp về trẻ sơ sinh học bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Trẻ nhỏ được trang bị đồ an toàn làm quen môi trường nước ấm dưới sự quan sát trực tiếp"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhu cầu tìm <strong>khóa học bơi cho trẻ sơ sinh</strong> hay <strong>lớp học bơi cho trẻ sơ sinh ở TP.HCM</strong>
+    và <strong>Hà Nội</strong> ngày càng phổ biến nhờ lợi ích kích thích vận động thô và giấc ngủ sâu cho nhũ nhi.
+    Tuy nhiên, vì hệ hô hấp, thân nhiệt và cột sống cổ của trẻ 0–12 tháng tuổi còn cực kỳ non nớt, cha mẹ cần hiểu
+    đúng ranh giới y khoa trước khi chọn giữa bơi thủy liệu spa hay lớp có huấn luyện viên chuyên biệt.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Nguyên tắc vàng trước khi cho trẻ sơ sinh học bơi:</strong>
+    <ul>
+      <li><strong>Giai đoạn 1 – 3 tháng tuổi:</strong> Chưa xuống bể bơi công cộng. Chỉ làm quen nước ấm 35–37°C khi tắm hoặc tại bồn thủy liệu cá nhân khử khuẩn từng bé (sau khi rốn đã rụng khô hoàn toàn và không có bệnh lý sơ sinh).</li>
+      <li><strong>Giai đoạn 4 – 12 tháng tuổi:</strong> Khi bé đã giữ cứng cổ và có phản xạ kiểm soát đầu tốt, có thể học lớp nhũ nhi có ba/mẹ bế cùng HLV tại bể nước ấm chuyên biệt <strong>31 – 33°C</strong>.</li>
+      <li><strong>Mục tiêu thật sự:</strong> Làm quen nước vui vẻ, duy trì phản xạ nín thở tự nhiên và thư giãn — không nhằm mục đích để trẻ sơ sinh "tự bơi chống đuối nước một mình".</li>
+    </ul>
+  </div>
+
+  <h2 id="phan-biet-thuy-lieu-va-hoc-boi">1. Phân biệt Bơi thủy liệu &amp; Khóa học bơi cho trẻ sơ sinh</h2>
+
+  <p>
+    Rất nhiều phụ huynh nhầm lẫn giữa hai mô hình dịch vụ khi gõ từ khóa <strong>học bơi cho trẻ sơ sinh</strong>:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>Bơi thủy liệu (Baby Float Spa)</th>
+          <th>Lớp học bơi nhũ nhi có HLV (Parent &amp; Baby)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Độ tuổi thường nhận</strong></td>
+          <td>Khoảng 2 – 12 tháng tuổi</td>
+          <td>Từ <strong>4 tháng trở lên</strong> (đến 3 tuổi, xem tiếp <a href="/be-2-3-tuoi/">lớp bé 2–3 tuổi</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Không gian &amp; nước</strong></td>
+          <td>Bồn kính nhỏ thay nước mới sau mỗi bé, nhiệt độ 34 – 37°C</td>
+          <td>Hồ bơi trong nhà chuyên trẻ em, nước ấm 31 – 33°C lọc UV/ozone liên tục</td>
+        </tr>
+        <tr>
+          <td><strong>Vai trò của ba mẹ</strong></td>
+          <td>Đứng bên ngoài quan sát kỹ thuật viên massage &amp; thả bồn</td>
+          <td>Ba hoặc mẹ trực tiếp mặc đồ bơi xuống nước ôm bé theo khẩu lệnh HLV</td>
+        </tr>
+        <tr>
+          <td><strong>Kỹ năng tiếp thu</strong></td>
+          <td>Thư giãn, kích thích đạp chân trong nước ấm, giúp bé ngủ ngon</td>
+          <td>Phản xạ nín thở khi nước dội trán, nằm ngửa tựa vai, bước đầu bám nắm tay</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Quy trình kiểm soát an toàn nghiêm ngặt trên thành bể trước khi đưa trẻ nhỏ xuống nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Mọi hoạt động dưới nước cho trẻ nhỏ đều đòi hỏi quy trình vệ sinh, nhiệt độ và giám sát 1 kèm 1 chặt chẽ.
+    </figcaption>
+  </figure>
+
+  <h2 id="do-tuoi-phu-hop-0-12-thang">2. Mốc phát triển 0–12 tháng: Khi nào bé sẵn sàng xuống bể?</h2>
+
+  <ul>
+    <li><strong>Từ 0 – 3 tháng tuổi:</strong> Cơ chế tự điều nhiệt của bé chưa hoàn chỉnh; rốn mới rụng và hệ miễn dịch còn yếu. Phụ huynh chỉ nên tắm nước ấm tại nhà 5–10 phút để giữ kết nối da kề da và tránh tiếp xúc nước hồ có chất khử trùng.</li>
+    <li><strong>Từ 4 – 6 tháng tuổi:</strong> Đa số trẻ đã kiểm soát tốt cơ cổ (tự ngẩng đầu vững khi nằm sấp), tiêu hóa ổn định hơn và đã tiêm các mũi vắc-xin đầu đời cơ bản. Đây là thời điểm các trường bơi quốc tế bắt đầu mở lớp Parent-Tot đầu tiên (chi tiết các mốc lớn hơn xem tại bài <a href="/tre-may-tuoi-hoc-boi/">trẻ mấy tuổi học bơi</a>).</li>
+    <li><strong>Từ 7 – 12 tháng tuổi:</strong> Bé bắt đầu biết trườn, ngồi, bò và có khả năng cầm nắm. Lớp học sẽ kết hợp tung hứng nhẹ trên mặt nước, thả đồ chơi nổi để bé với tay và luyện phản xạ khép miệng nín thở trong 1–2 giây.</li>
+  </ul>
+
+  <h2 id="tieu-chuan-nuoc-va-co-so">3. 5 tiêu chuẩn khắt khe của trung tâm dạy bơi trẻ sơ sinh</h2>
+
+  <p>
+    Khi đánh giá một <strong>trung tâm học bơi dành cho trẻ sơ sinh</strong>, ba mẹ đừng chỉ nhìn vào giá gói buổi mà hãy kiểm tra kỹ 5 yếu tố cơ sở vật chất sau:
+  </p>
+  <ol>
+    <li><strong>Nhiệt độ nước 31 – 33°C &amp; phòng sưởi kín gió:</strong> Đặc biệt quan trọng nếu bạn cho bé tập vào mùa thu – đông. Môi ấm sẽ giữ cho nhịp thở bé đều và không bị co thắt cơ.</li>
+    <li><strong>Công nghệ lọc nước ít Clo tự do dư:</strong> Ưu tiên bể dùng tia UV, Ozone hoặc điện phân muối kết hợp hệ thống tuần hoàn công suất cao để bảo vệ da nhạy cảm và phế quản nhũ nhi.</li>
+    <li><strong>Độ sâu thấp và sàn chống trượt:</strong> Bố mẹ đứng vững ngang ngực/eo trong khu vực nông để toàn bộ lực nâng đều tập trung hỗ trợ an toàn cho con.</li>
+    <li><strong>Phòng thay đồ có bàn thay bỉm (changing table) &amp; vòi tráng ấm:</strong> Đảm bảo vệ sinh tuyệt đối trước và sau khi ra khỏi hồ; bắt buộc mọi bé mang <em>bỉm bơi chống tràn</em> (swim diaper).</li>
+    <li><strong>Thời lượng buổi chỉ từ 20 – 30 phút:</strong> Nếu thấy môi bé tái nhợt, run cằm hoặc bé quấy khóc mệt mỏi, phải đưa lên lau khô và quấn khăn ủ ấm ngay lập tức, không cố kéo dài đủ phút.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Giáo viên chuyên môn hỗ trợ kiểm soát tư thế chân và khớp nhẹ nhàng cho bé"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi bé chuyển tiếp qua từng độ tuổi, động tác hỗ trợ khớp tay – chân luôn phải uyển chuyển, không giật mạnh.
+    </figcaption>
+  </figure>
+
+  <h2 id="canh-bao-phao-co-ymyl">4. Cảnh báo y tế về phao cổ &amp; chống chỉ định cần hỏi bác sĩ nhi</h2>
+
+  <p>
+    <em>Thông tin tham khảo mang tính giáo dục cộng đồng — không thay thế tư vấn y khoa cá nhân hóa.</em>
+    Cha mẹ cần lưu ý 2 rủi ro lớn thường gặp khi cho <strong>trẻ sơ sinh học bơi</strong> tự phát:
+  </p>
+  <ul>
+    <li><strong>Thận trọng với phao cổ bơm hơi (Neck Float):</strong> Cơ quan Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (FDA) cùng nhiều hiệp hội nhi khoa từng cảnh báo về nguy cơ phao cổ bị xì hơi đột ngột, tuột khóa hoặc chèn ép vùng cổ – đường thở ở trẻ sơ sinh có khiếm khuyết phát triển hoặc cân nặng nhỏ. Nếu dùng dụng cụ hỗ trợ trong bồn thủy liệu, phải luôn có tay người hướng dẫn túc trực liên tục và dùng đúng kích cỡ theo hướng dẫn an toàn.</li>
+    <li><strong>Nhóm trường hợp cần hoãn xuống nước &amp; hỏi bác sĩ nhi khoa:</strong> Trẻ sinh non chưa đạt cân nặng khuyến nghị, bé đang sốt/tiêm chủng trong 48 giờ gần nhất, có vết thương hở, viêm da cơ địa cấp tính, viêm tai giữa hoặc có bệnh lý tim bẩm sinh/hô hấp cần được bác sĩ khám sàng lọc trước khi tham gia.</li>
+  </ul>
+
+  <h2 id="trung-tam-ha-noi-tphcm">5. Gợi ý lớp học bơi cho trẻ sơ sinh ở TP.HCM &amp; Hà Nội</h2>
+
+  <p>
+    Vì đòi hỏi công nghệ gia nhiệt và lọc khuẩn đạt chuẩn, mô hình đào tạo bơi bài bản cho lứa tuổi dưới 12 tháng chủ yếu tập trung tại các trường bơi chuyên biệt cho trẻ nhỏ ở hai thành phố lớn:
+  </p>
+  <ul>
+    <li><strong>Lớp học bơi cho trẻ sơ sinh ở Hà Nội:</strong> Hệ thống trường bơi chuyên biệt chuẩn Mỹ <strong>Aqua-Tots</strong> hiện có các cơ sở tại Hoàng Cầu (Đống Đa), Cầu Giấy, Starlake Tây Hồ Tây và Vinhomes Ocean Park (Gia Lâm) nhận bé từ <strong>4 tháng tuổi</strong> với nước ấm kiểm soát quanh 32°C. Khi bé lớn hơn (từ 3–4 tuổi), phụ huynh có thể lựa chọn thêm nhiều bể bốn mùa trong danh sách <a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a>.</li>
+    <li><strong>Lớp học bơi cho trẻ sơ sinh ở TP.HCM:</strong> Có các trung tâm chuyên cho nhũ nhi và mầm non như <strong>Baby Fish Swim Academy</strong> (76/10 Quốc Hương, Thảo Điền, TP. Thủ Đức) tập trung vào làm quen nước và an toàn sinh tồn cho bé từ nhỏ; cùng một số bể nước mặn sạch trong danh bạ <a href="/hoc-boi-tphcm/">học bơi TP.HCM</a> cho giai đoạn 3 tuổi trở lên.</li>
+  </ul>
+  <p>
+    <em>Lưu ý từ Swim For Life:</em> Hiện nay các khóa trực tiếp của Swim For Life tiếp nhận bé từ giai đoạn chập chững biết đi/mầm non (từ 2,5–3 tuổi trở lên với điều kiện phụ huynh kiểm soát tốt sức khỏe của bé — xem chi tiết tại <a href="/khoa-hoc-boi/tre-em/">khóa bơi trẻ em</a> và <a href="/bang-gia/">bảng giá</a>). Với trẻ sơ sinh dưới 6 tháng tuổi, chúng tôi khuyến nghị phụ huynh tìm đúng cơ sở thủy liệu đạt chuẩn y tế hoặc trường chuyên nhũ nhi có bồn riêng cho bé.
+  </p>
+
+  <h2 id="chuan-bi-truoc-buoi-boi">6. Checklist chuẩn bị trước &amp; sau buổi bơi đầu tiên cho bé</h2>
+  <ol>
+    <li><strong>Không cho bé bú quá no ngay trước giờ xuống nước:</strong> Cho bé ăn/bú trước buổi bơi ít nhất 45–60 phút để tránh ọc trớ khi vận động vùng bụng.</li>
+    <li><strong>Mang đủ 2 khăn bông lớn + bỉm bơi chuyên dụng:</strong> Khăn ủ ấm đầu ngay khi lên khỏi nước và khăn khô lau kẽ tai, nếp cổ, kẽ chân.</li>
+    <li><strong>Chuẩn bị sẵn sữa ấm hoặc nước điện giải phù hợp độ tuổi:</strong> Vận động dưới nước tiêu hao năng lượng khá nhiều, bé thường nhanh đói và ngủ sâu ngay sau khi tắm tráng ấm.</li>
+    <li><strong>Theo dõi phản ứng tai &amp; da sau 24 giờ:</strong> Nếu bé có dấu hiệu dụi tai nhiều, ho hoặc nổi mẩn đỏ do kích ứng nước bể, cần tạm dừng và kiểm tra lại cơ sở bể bơi.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Đội ngũ huấn luyện viên luôn giám sát sát sao trong tầm tay với để bảo đảm an toàn dưới hồ"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Từ tuổi nhũ nhi đến tuổi mẫu giáo, nguyên tắc "luôn trong tầm tay với" là hàng rào bảo vệ quan trọng nhất bên cạnh mọi lớp kỹ năng nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-tre-so-sinh">7. Câu hỏi thường gặp về trẻ sơ sinh học bơi</h2>
+
+  <h3>Cho trẻ sơ sinh đi học bơi có hết sợ nước và tự biết bơi trước 1 tuổi không?</h3>
+  <p>
+    Không. Theo Viện Nhi khoa Hoa Kỳ (AAP), trẻ dưới 1 tuổi chưa có đủ khả năng phát triển thần kinh – vận động để tự học các động tác bơi phối hợp có chủ đích nhằm thoát hiểm khi rơi xuống nước. Lớp bơi giai đoạn 4–12 tháng chỉ tạo tiền đề làm quen tự nhiên, giúp con bước sang giai đoạn <a href="/be-4-5-tuoi/">4–5 tuổi</a> học bơi nhanh và nhẹ nhàng hơn.
+  </p>
+
+  <h3>Nếu ở tỉnh không có hồ nước ấm chuyên nhũ nhi thì ba mẹ nên làm gì?</h3>
+  <p>
+    Cha mẹ có thể tập làm quen nước ấm 35–36°C ngay trong bồn tắm sạch tại nhà bằng cách vỗ nhẹ nước lên vai – gáy và hát chơi cùng con để bé không sợ cảm giác nước dính mặt, rồi chờ khi bé tròn 3–4 tuổi hãy đưa ra bể bơi cộng đồng sạch sẽ cùng HLV kèm sát (xem hướng dẫn an toàn tại <a href="/phong-chong-duoi-nuoc-tre-em/">phòng chống đuối nước trẻ em</a>).
+  </p>
+
+  <h3>Phản xạ nín thở lặn bẩm sinh của trẻ sơ sinh tồn tại bao lâu?</h3>
+  <p>
+    Trẻ sơ sinh có phản xạ đóng thanh môn (bradycardic/dive reflex) trong khoảng vài tháng đầu đời khi có nước lướt qua mặt, nhưng phản xạ này sẽ nhạt dần sau khoảng 6 tháng tuổi. Không nên lợi dụng phản xạ này để dìm đầu trẻ xuống sâu gây sặc nước và sang chấn tâm lý.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn chọn bể nước ấm &amp; lộ trình bơi phù hợp từng độ tuổi cho bé</h2>
+    <p>
+      Cần gợi ý điểm bơi sạch cho trẻ nhỏ hoặc xếp lịch học 1:1 cho bé từ 3 tuổi trở lên tại Hà Nội &amp; TP.HCM? Nhắn hoặc gọi ngay cho đội ngũ Swim For Life.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/hoc-boi-tre-em/" class="btn btn-accent btn-lg">Xem lộ trình học bơi trẻ em</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

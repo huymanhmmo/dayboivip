@@ -1483,7 +1483,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | lớp học bơi người lớn hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | lớp học bơi giá rẻ ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
-| lớp học bơi cho trẻ sơ sinh ở hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| lớp học bơi cho trẻ sơ sinh ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | lớp học bơi cho người lớn tại hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-ha-noi/` |
 | lớp học bơi cho bé ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | lớp học bơi tại hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
@@ -1508,7 +1508,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi tại bể bơi tăng bạt hổ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tang-bat-ho/` |
 | khóa học bơi giá rẻ hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | lớp học bơi cho bé sơ sinh ở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
-| lớp học bơi cho trẻ sơ sinh tại hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| lớp học bơi cho trẻ sơ sinh tại hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | lớp học bơi cho trẻ 5 tuổi tại hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
 | lớp học bơi cho trẻ 3 tuổiở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
 | lớp học bơi vui vẻ ở hà nội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1524,7 +1524,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cho bé đi học bơi ở đâu hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | học bơi cấp tốc ở hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
 | học bơi co ban hà nội 1 triệu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
-| học bơi cho trẻ sơ sinh ở hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| học bơi cho trẻ sơ sinh ở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | học bơi cho bé tại hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | học bơi kim liên hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | google học bơi hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
@@ -1563,7 +1563,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu tốt tphcm | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở tphcm giá rẻ 2019 | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở tphcm giá rẻ 2018 | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lớp học bơi cho trẻ sơ sinh ở tphcm | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| lớp học bơi cho trẻ sơ sinh ở tphcm | 20 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | chỗ học bơi ở tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi cho trẻ em ở tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
 | học bơi giá rẻ tại tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
@@ -1700,7 +1700,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mấy tuổi cho trẻ học bơi | 50 | 17 | 0.00 | Informational | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | bé 4 tuổi học bơi | 50 | 16 | 0.00 | Informational | ✅ Đã có bài | `/be-4-5-tuoi/` |
 | nên cho trẻ học bơi lúc mấy tuổi | 50 | 20 | 0.00 | Informational | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| khóa học bơi cho trẻ sơ sinh | 50 | 9 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| khóa học bơi cho trẻ sơ sinh | 50 | 9 | 0.00 | Informational | ✅ Đã có bài | `/tre-so-sinh/` |
 | học bơi cho trẻ | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | cách học bơi cho trẻ em | 40 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | lớp học bơi cho bé 5 tuổi | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
@@ -1715,9 +1715,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bé học bơi ếch | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | bé mấy tuổi có thể học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | có nên cho trẻ học bơi sớm | 20 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| học bơi trẻ sơ sinh | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| học bơi trẻ sơ sinh | 20 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | lớp học bơi cho trẻ em ở hà đông | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
-| học bơi cho trẻ sơ sinh | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| học bơi cho trẻ sơ sinh | 20 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | tìm lớp học bơi cho trẻ em | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | cách dạy trẻ học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | trẻ em học bơi từ mấy tuổi | 20 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
@@ -1757,11 +1757,11 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lợi ích của việc cho trẻ học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
 | thi bơi tiểu học | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | phổ cập bơi cho học sinh tiểu học | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| lớp học bơi cho trẻ sơ sinh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| lớp học bơi cho trẻ sơ sinh | 10 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | lớp học bơi cho trẻ 3 tuổi | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
 | nên cho trẻ học bơi từ mấy tuổi | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | tìm chỗ học bơi cho trẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| trẻ sơ sinh học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| trẻ sơ sinh học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | trẻ mấy tuổi thì học bơi được | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | trẻ mấy tuổi nên học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | trẻ mấy tuổi học bơi được | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
@@ -1810,7 +1810,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tiểu học bình lợi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi tiểu học | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi trường tiểu học dịch vọng b | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
-| học bơi trẻ sơ sinh hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| học bơi trẻ sơ sinh hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | học bơi trẻ nhỏ 5 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi trẻ em ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi trẻ em quận 7 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
@@ -1822,7 +1822,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại trường tiểu học trung văn | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi tại đà nẵng cho trẻ 15 tuổi 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học phí bơi cho bé 5 tuổi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
-| khoá học bơi cho trẻ sơ sinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| khoá học bơi cho trẻ sơ sinh | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | khóa học bơi cho trẻ em ở quận 2 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | khóa học bơi cho trẻ em ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | khóa học bơi cho trẻ em hồ bơi phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
@@ -1870,7 +1870,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | trẻ 7 tháng học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | trẻ 3 tuổi học bơi được chưa | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
 | trường tiểu học phước vĩnh b bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| trung tâm học bơi dành cho trẻ sơ sinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TRE-SO-SINH` |
+| trung tâm học bơi dành cho trẻ sơ sinh | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | tuổi học bơi ở chẻ nhỏ | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | trẻ nên học bơi khi nào | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | trẻ mấy tuổi thì cho học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
