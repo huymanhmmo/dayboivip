@@ -142,7 +142,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi đại học thể dục thể thao | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTDTT` |
 | học bơi ở sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở times city | 20 | - | 0.00 | - | ✅ Đã có | `/` |
-| học chứng chỉ cứu hộ bể bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| học chứng chỉ cứu hộ bể bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học bơi nhà thi đấu phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi quận 3 | 20 | - | 1.27 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-3/` |
 | học bơi quận 6 | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
@@ -577,9 +577,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bổng bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bổng bơi lội của các trường đại học mỹ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học chứng chỉ bơi khu linh đàm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
-| học chứng chỉ cứu hộ bể bơi tại huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| học chứng chỉ cứu hộ bể bơi tại huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học cách xủ lý nước bể bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học cứu hộ hồ bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| học cứu hộ hồ bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học dạy bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học em bơi an toàn ở đâu tại đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học mãi mà không biết bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
@@ -1344,7 +1344,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi vui vẻ | 40 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lớp học bơi đà nẵng | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | lớp học cứu hộ bơi lội 2019 | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lớp học cứu hộ bơi lội | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| lớp học cứu hộ bơi lội | 20 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | lớp học bơi sinh tồn | 20 | - | 0.00 | - | ✅ Đã có | `/phong-chong-duoi-nuoc-tre-em/` |
 | lớp học bơi cô hương điệp | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khóa học bơi cơ bản | 20 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
@@ -1414,7 +1414,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi nữ | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học yoga ở hồ bơi hàng hải | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | lớp học cứu hộ bơi lội 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lớp học cứu hộ bơi lội 2017 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| lớp học cứu hộ bơi lội 2017 | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | lớp học bơi ở thạch bàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | lớp học bơi ở bể bơi vĩnh tuy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/vinh-tuy/` |
 | lớp học bơi ở bể bơi hapu swimming pool | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
@@ -1544,7 +1544,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi cho người lớn tphcm | 110 | 44 | 0.57 | Informational | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi ở tân bình | 70 | 23 | 0.66 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | lớp học bơi cho bé ở tphcm | 50 | 41 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
-| học chứng chỉ cứu hộ bể bơi tphcm | 50 | 2 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
+| học chứng chỉ cứu hộ bể bơi tphcm | 50 | 2 | 0.00 | Commercial | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học bơi ở thủ đức | 50 | 14 | 0.52 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | học bơi ở đâu tốt nhất tphcm | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | cho bé học bơi ở đâu tphcm | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |

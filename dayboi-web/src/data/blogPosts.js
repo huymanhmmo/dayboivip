@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học chứng chỉ cứu hộ bể bơi: Hồ sơ, Học phí & Nơi cấp',
+    slug: 'chung-chi-cuu-ho-be-boi',
+    excerpt: 'Hướng dẫn học chứng chỉ cứu hộ bể bơi chuẩn Thông tư 03/2018 tại TP.HCM, Hà Nội, Huế: điều kiện đầu vào 100m, hồ sơ, thời gian tập huấn và học phí tham khảo.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '30/11',
+    category: 'An Toàn Bơi Lội',
+    categorySlug: 'an-toan-boi-loi',
+    tags: ['An toàn bơi lội', 'Kiến thức bơi lội'],
+    tagSlugs: ['an-toan-boi-loi', 'kien-thuc-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Đăng ký học bơi Trường 10-10 (115 Quán Thánh): Review',
     slug: 'hoc-boi-truong-10-10',
     excerpt: 'Hướng dẫn đăng ký học bơi Trường Thể thao 10-10 & Bể bơi 115 Quán Thánh (Ba Đình): đánh giá chất lượng dạy, học phí, vé lượt 80-120k và SĐT liên hệ 0965.898.998.',

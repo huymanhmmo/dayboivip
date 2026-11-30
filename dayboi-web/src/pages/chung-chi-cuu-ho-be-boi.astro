@@ -1,0 +1,306 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'chung-chi-cuu-ho-be-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Chứng chỉ cứu hộ bể bơi hợp pháp do cơ quan nào cấp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo Thông tư 03/2018/TT-BVHTTDL của Bộ Văn hóa, Thể thao và Du lịch, nhân viên cứu hộ tại cơ sở bơi lặn bắt buộc phải có Giấy chứng nhận tập huấn chuyên môn do Cục Thể dục thể thao, Sở Văn hóa Thể thao và Du lịch/Sở Văn hóa và Thể thao cấp tỉnh, Liên đoàn Thể thao dưới nước hoặc Trường Đại học TDTT được ủy quyền cấp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học chứng chỉ cứu hộ bể bơi ở TP.HCM và Huế đăng ký ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, bạn theo dõi thông báo mở lớp bồi dưỡng nghiệp vụ của Liên đoàn Thể thao Dưới nước TP.HCM (HASA, thường phối hợp tổ chức tại CLB Bơi lặn Phú Thọ) hoặc các lớp tập huấn nghiệp vụ tại Trung tâm TTDN Yết Kiêu trực thuộc Sở VHTT. Tại Huế và các tỉnh khác, đăng ký theo đợt tuyển sinh hằng năm của Sở Văn hóa và Thể thao địa phương hoặc Trung tâm Huấn luyện & Thi đấu Thể thao tỉnh/thành phố."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Điều kiện đầu vào để thi chứng chỉ cứu hộ hồ bơi là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học viên phải từ đủ 18 tuổi trở lên, có giấy khám sức khỏe tốt (không mắc bệnh tim mạch, huyết áp, động kinh) và vượt qua bài kiểm tra kỹ năng bơi đầu vào: bơi thành thạo ít nhất 2 kiểu (ếch và sải) cự ly tối thiểu 100m liên tục không phao cùng kỹ năng lặn cơ bản."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí và thời gian học lớp cứu hộ bơi lội mất bao lâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Một khóa tập huấn cấp giấy chứng nhận cứu hộ bể bơi thường kéo dài từ 3 đến 10 ngày tập trung (tùy cấp mới hay tái bồi dưỡng hằng năm), học phí tham khảo dao động khoảng 1.500.000 - 4.000.000đ/khóa tùy quy định của từng Sở VHTT hoặc Liên đoàn địa phương."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-so-phap-ly-thong-tu-03', text: '1. Quy định pháp lý theo Thông tư 03/2018 & Đơn vị cấp bằng hợp pháp' },
+  { id: 'phan-biet-chung-chi-hoc-sinh-vs-cuu-ho', text: '2. Phân biệt chứng chỉ học bơi phổ thông & Giấy chứng nhận cứu hộ' },
+  { id: 'dieu-kien-ho-so-dang-ky', text: '3. Điều kiện sức khỏe, bài test bơi 100m & Hồ sơ chuẩn bị' },
+  { id: 'noi-dung-hoc-va-sat-hach', text: '4. Nội dung khóa học cứu hộ bơi lội & Sát hạch CPR dưới nước' },
+  { id: 'dia-diem-tphcm-ha-noi-hue', text: '5. Nơi học chứng chỉ cứu hộ bể bơi ở TP.HCM, Hà Nội & Huế' },
+  { id: 'thoi-gian-va-hoc-phi', text: '6. Thời lượng khóa học & Học phí tham khảo' },
+  { id: 'hoi-dap-cuu-ho-be-boi', text: '7. Câu hỏi thường gặp khi học cứu hộ hồ bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Đội ngũ chuyên môn hướng dẫn kỹ năng an toàn nước và quy trình giám sát hồ bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi bể bơi chung cư, trường học, khu nghỉ dưỡng hoặc cơ sở kinh doanh thể thao đi vào vận hành, quy định pháp luật
+    bắt buộc phải bố trí nhân sự túc trực có <strong>chứng chỉ cứu hộ bể bơi</strong> hợp lệ. Tuy nhiên, nhiều ứng viên
+    tìm kiếm <strong>học chứng chỉ cứu hộ bể bơi TP.HCM</strong>, Hà Nội hay tại Huế thường nhầm giữa khóa dạy bơi nâng cao thông thường
+    với lớp tập huấn nghiệp vụ theo <strong>Thông tư 03/2018/TT-BVHTTDL</strong>. Bài viết dưới đây tổng hợp đầy đủ điều kiện,
+    hồ sơ, nội dung thi sát hạch và đầu mối cấp chứng nhận đúng thẩm quyền.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh thông tin chứng chỉ cứu hộ bể bơi:</strong>
+    <ul>
+      <li><strong>Cơ sở pháp lý:</strong> Thông tư <strong>03/2018/TT-BVHTTDL</strong> của Bộ VHTTDL quy định điều kiện nhân viên chuyên môn cứu hộ môn bơi, lặn.</li>
+      <li><strong>Đơn vị có thẩm quyền cấp:</strong> Cục Thể dục thể thao, Sở VHTT/Sở VHTTDL tỉnh thành, Liên đoàn Thể thao dưới nước (như HASA TP.HCM) hoặc Trường ĐH TDTT được ủy quyền.</li>
+      <li><strong>Điều kiện đầu vào:</strong> Đủ <strong>18 tuổi</strong>, đủ sức khỏe, bơi thành thạo tối thiểu <strong>100m liên tục</strong> không phao và biết lặn cơ bản.</li>
+      <li><strong>Thời gian &amp; Học phí tham khảo:</strong> Tập trung <strong>3 – 10 ngày</strong> (tùy đơn vị và cấp mới/tái bồi dưỡng); lệ phí tham khảo <strong>1.500.000 – 4.000.000đ/khóa</strong>.</li>
+    </ul>
+  </div>
+
+  <h2 id="co-so-phap-ly-thong-tu-03">1. Quy định pháp lý theo Thông tư 03/2018 &amp; Đơn vị cấp bằng hợp pháp</h2>
+
+  <p>
+    Theo <strong>Thông tư 03/2018/TT-BVHTTDL</strong> quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn bơi, lặn:
+    mọi bể bơi hoạt động kinh doanh hoặc phục vụ công cộng đều phải có nhân viên cứu hộ thường trực sở hữu giấy chứng nhận tập huấn chuyên môn cứu hộ do cơ quan có thẩm quyền cấp.
+  </p>
+  <p>
+    <em>Cảnh báo tránh "tiền mất tật mang":</em> Chứng chỉ tự in của công ty tư nhân, trung tâm thương mại tự phát không có xác nhận liên kết của <strong>Cục Thể dục thể thao</strong>, <strong>Sở Văn hóa &amp; Thể thao</strong> hoặc <strong>Liên đoàn Thể thao dưới nước</strong> sẽ <strong>không có giá trị pháp lý</strong> khi đoàn kiểm tra liên ngành thẩm định hồ sơ hoạt động bể bơi.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-cuu-ho-03.jpg"
+      alt="Vị trí chòi trực cứu hộ và phao cứu sinh tiêu chuẩn bên thành hồ bơi"
+      width="850"
+      height="638"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Ghế cao quan sát, phao cứu sinh tròn và sào cứu hộ tại bể bơi đạt chuẩn đều phải đi kèm nhân viên cứu hộ có chứng nhận nghiệp vụ.
+    </figcaption>
+  </figure>
+
+  <h2 id="phan-biet-chung-chi-hoc-sinh-vs-cuu-ho">2. Phân biệt chứng chỉ học bơi phổ thông &amp; Giấy chứng nhận cứu hộ</h2>
+
+  <p>
+    Nhiều bạn học sinh hoặc sinh viên tìm "chứng chỉ bơi" nhưng lại bấm nhầm sang thông tin chứng chỉ cứu hộ nghề nghiệp. Bạn nên phân biệt rõ hai loại giấy tờ hoàn toàn khác nhau này:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Chứng chỉ biết bơi học sinh (Bơi an toàn)</th>
+          <th>Giấy chứng nhận Nghiệp vụ Cứu hộ bể bơi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Đối tượng mục tiêu</strong></td>
+          <td>Học sinh tiểu học, THCS, sinh viên thi chuẩn thể chất (<a href="/chung-chi-hoc-boi/">xem bài chứng chỉ học bơi</a>)</td>
+          <td>Người đi làm ứng tuyển nhân viên cứu hộ bể bơi, giáo viên thể chất, quản lý hồ bơi (đủ 18 tuổi)</td>
+        </tr>
+        <tr>
+          <td><strong>Yêu cầu chuyên môn</strong></td>
+          <td>Biết bơi 25m – 50m, nổi ngửa hoặc đứng nước cơ bản</td>
+          <td>Bơi cứu đuối ≥100m, kỹ thuật dìu nạn nhân, gỡ khóa tay khi bị ôm ghì &amp; sơ cấp cứu CPR</td>
+        </tr>
+        <tr>
+          <td><strong>Giá trị sử dụng</strong></td>
+          <td>Xác nhận năng lực biết bơi cá nhân, nộp hồ sơ trường học</td>
+          <td>Chứng nhận hành nghề đáp ứng điều kiện pháp lý vận hành bể bơi theo Thông tư 03/2018</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="dieu-kien-ho-so-dang-ky">3. Điều kiện sức khỏe, bài test bơi 100m &amp; Hồ sơ chuẩn bị</h2>
+
+  <p>
+    Để tham dự <strong>lớp học cứu hộ bơi lội</strong> cấp chứng nhận, học viên bắt buộc đáp ứng đầy đủ điều kiện đầu vào trước khi được phát phiếu dự thi:
+  </p>
+  <ul>
+    <li><strong>Độ tuổi &amp; Sức khỏe:</strong> Từ đủ <strong>18 tuổi trở lên</strong>, có giấy khám sức khỏe xác nhận không mắc bệnh truyền nhiễm, tim mạch, huyết áp hoặc động kinh.</li>
+    <li><strong>Năng lực bơi đầu vào:</strong> Bơi thành thạo ít nhất 2 kiểu (thường là <a href="/ky-thuat-boi/hoc-boi-ech/">bơi ếch</a> và <a href="/ky-thuat-boi/hoc-boi-sai/">bơi sải</a>) cự ly tối thiểu <strong>100m liên tục không chạm đáy</strong>, kèm khả năng lặn vớt vật nặng và <a href="/ky-thuat-boi/ky-nang-dung-nuoc/">đứng nước</a> tại khu vực sâu 2m.</li>
+    <li><strong>Hồ sơ nộp trước khai giảng:</strong>
+      <ol>
+        <li>Đơn đăng ký tham gia lớp tập huấn nghiệp vụ (theo mẫu của Sở VHTT hoặc Liên đoàn ban hành).</li>
+        <li>Bản sao Căn cước công dân (CCCD).</li>
+        <li>Giấy khám sức khỏe còn thời hạn (thường trong vòng 6 tháng).</li>
+        <li>Ảnh thẻ kích thước 3x4 hoặc 4x6 (thường 2–4 tấm nền xanh/trắng theo thông báo từng khóa).</li>
+        <li>Công văn cử đi học của cơ quan/đơn vị (nếu đăng ký theo doanh nghiệp quản lý bể bơi).</li>
+      </ol>
+    </li>
+  </ul>
+
+  <h2 id="noi-dung-hoc-va-sat-hach">4. Nội dung khóa học cứu hộ bơi lội &amp; Sát hạch CPR dưới nước</h2>
+
+  <p>
+    Chương trình của <strong>lớp học cứu hộ bơi lội</strong> tập trung vào thực hành xử lý tai nạn nước thật thay vì chỉ bơi đẹp trên làn:
+  </p>
+  <ol>
+    <li><strong>Lý thuyết pháp luật &amp; Tổ chức an toàn bể:</strong> Nắm Thông tư 03/2018, cách bố trí biển báo độ sâu, mật độ cứu hộ theo diện tích hồ, quan sát điểm mù dưới đáy và nhận biết "nạn nhân đuối nước thầm lặng".</li>
+    <li><strong>Kỹ thuật tiếp cận &amp; giải thoát dưới nước:</strong> Bơi trườn sấp đầu cao quan sát nạn nhân, ném phao cứu sinh/sào kéo từ bờ (nguyên tắc ưu tiên cứu gián tiếp trước khi nhảy xuống nước), kỹ thuật thoát khỏi vòng ôm ghì hoảng loạn của người bị nạn và tư thế dìu kéo về thành hồ.</li>
+    <li><strong>Thực hành sơ cấp cứu ban đầu (CPR):</strong> Đưa nạn nhân lên thành bể đúng tư thế bảo vệ cột sống cổ, kiểm tra đường thở, thực hiện ép tim ngoài lồng ngực và thổi ngạt đúng tần suất trong khi chờ cấp cứu 115.</li>
+    <li><strong>Thi sát hạch cuối khóa:</strong> Thí sinh phải đạt phần thi lý thuyết nghiệp vụ lẫn bài thực hành kéo dìu nạn nhân + sơ cấp cứu mới được cấp giấy chứng nhận.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp"
+      alt="Hồ bơi tiêu chuẩn 50m tại Trung tâm TDTT Phú Thọ nơi thường diễn ra các khóa tập huấn nghiệp vụ bơi cứu hộ"
+      width="1000"
+      height="749"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Các hồ tiêu chuẩn 50m tại trung tâm TDTT lớn là địa điểm kiểm tra cự ly bơi cứu đuối và bài thi lặn vớt người nộm thực tế.
+    </figcaption>
+  </figure>
+
+  <h2 id="dia-diem-tphcm-ha-noi-hue">5. Nơi học chứng chỉ cứu hộ bể bơi ở TP.HCM, Hà Nội &amp; Huế</h2>
+
+  <p>
+    Mỗi địa phương đều có cơ quan chủ quản riêng đứng ra thông báo tuyển sinh định kỳ (thường tập trung nhiều vào tháng 3–6 trước cao điểm mùa hè):
+  </p>
+  <ul>
+    <li><strong>Học chứng chỉ cứu hộ bể bơi TP.HCM:</strong> Ứng viên theo dõi thông báo từ <strong>Liên đoàn Thể thao Dưới nước TP.HCM (HASA)</strong> — đơn vị thường xuyên tổ chức lớp bồi dưỡng nhân viên chuyên môn cứu hộ tại cụm <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">CLB Bơi lặn Phú Thọ</a> (Quận 11 cũ) — hoặc liên hệ <strong>Trung tâm Thể thao Dưới nước Yết Kiêu</strong> (Quận 1, trực thuộc Sở VHTT TP.HCM).</li>
+    <li><strong>Tại Hà Nội:</strong> Theo dõi cổng thông tin của <strong>Sở Văn hóa và Thể thao Hà Nội</strong> phối hợp với các trường Đại học TDTT (như Trường ĐH TDTT Bắc Ninh) mở các lớp tập huấn nhân viên cứu hộ và hướng dẫn viên bơi lặn định kỳ hằng năm.</li>
+    <li><strong>Học chứng chỉ cứu hộ bể bơi tại Huế &amp; các tỉnh thành:</strong> Liên hệ trực tiếp phòng Quản lý Thể thao thuộc <strong>Sở Văn hóa và Thể thao / Sở VHTTDL địa phương</strong> hoặc <strong>Trung tâm Huấn luyện &amp; Thi đấu Thể thao tỉnh/thành phố</strong> (tại Huế xem thêm danh sách hồ tiêu chuẩn trong mục <a href="/hoc-boi-hue/">học bơi Huế</a>) để đăng ký đúng đợt tập huấn được cấp phép trong năm.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/coaches/giam-doc-nguyen-huy-manh.jpg"
+      alt="Giám đốc đào tạo Nguyễn Huy Mạnh trao đổi tiêu chuẩn an toàn huấn luyện tại Swim For Life"
+      width="1920"
+      height="1461"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Trước khi nộp hồ sơ thi nghiệp vụ cứu hộ, ứng viên chưa vững bơi ếch – bơi sải 100m nên luyện kỹ thuật và sức bền trước 2–4 tuần.
+    </figcaption>
+  </figure>
+
+  <h2 id="thoi-gian-va-hoc-phi">6. Thời lượng khóa học &amp; Học phí tham khảo</h2>
+
+  <ul>
+    <li><strong>Thời lượng khóa học:</strong> Tùy theo chương trình cấp mới hay bồi dưỡng lại định kỳ, thời gian học tập trung thường kéo dài <strong>3 đến 10 ngày</strong> (tương đương khoảng 30–35 tiết lý thuyết và thực hành).</li>
+    <li><strong>Học phí tham khảo:</strong> Dao động từ <strong>1.500.000đ đến 4.000.000đ/học viên/khóa</strong> (khác biệt tùy chi phí thuê hồ tập huấn và quy định lệ phí từng địa phương/liên đoàn).</li>
+  </ul>
+
+  <p>
+    <em>Lưu ý chuẩn bị trước khi thi:</em> Nếu bạn muốn làm nhân viên cứu hộ hoặc thi nghiệp vụ nhưng mới chỉ biết bơi 25m mau hụt hơi, chưa thành thạo lặn sâu hay đứng nước lâu, bạn có thể tham gia trước các buổi bổ trợ kỹ thuật <a href="/lop-hoc-boi/">bơi nâng cao &amp; đứng nước tại Swim For Life</a> trước khi đăng ký vào lớp sát hạch của Sở/Liên đoàn.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/events/giai-boi-kinh-ngu-ocean-city-2023.jpg"
+      alt="Đội ngũ huấn luyện viên Swim For Life đồng hành công tác an toàn mặt nước tại giải bơi phong trào"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Đội ngũ chuyên môn Swim For Life luôn tuân thủ quy chuẩn giám sát an toàn và nâng cao kỹ năng sinh tồn nước bài bản.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-cuu-ho-be-boi">7. Câu hỏi thường gặp khi học cứu hộ hồ bơi</h2>
+
+  <h3>Chứng chỉ cứu hộ bể bơi có thời hạn bao lâu?</h3>
+  <p>
+    Theo quy định quản lý hành nghề chuyên môn bơi lặn và thông lệ kiểm tra của Sở VHTT địa phương, nhân viên chuyên môn cứu hộ cần cập nhật kiến thức, tập huấn bổ sung hoặc cấp đổi định kỳ theo thời hạn ghi trên giấy chứng nhận (thường từ 1 đến 3–5 năm tùy đơn vị cấp và thông báo cập nhật mới).
+  </p>
+
+  <h3>Tôi chưa biết bơi sải, chỉ biết bơi ếch 50m có đăng ký thi cứu hộ được không?</h3>
+  <p>
+    Đa số các lớp sát hạch yêu cầu bơi liên tục tối thiểu 100m (cộng cả kỹ năng bơi trườn sấp tốc độ để tiếp cận nhanh nạn nhân và kéo dìu ngược trở lại thành bể). Vì vậy bạn nên tập bổ sung bơi sải và rèn thể lực đứng nước trước khi nộp hồ sơ để tránh trượt vòng kiểm tra đầu vào.
+  </p>
+
+  <h3>Swim For Life có trực tiếp cấp chứng chỉ cứu hộ thay Sở VHTT không?</h3>
+  <p>
+    Không. Theo pháp luật hiện hành (Thông tư 03/2018/TT-BVHTTDL), chứng chỉ hành nghề cứu hộ hợp pháp chỉ do cơ quan nhà nước/liên đoàn/trường đại học TDTT được giao thẩm quyền trực tiếp cấp sau kỳ sát hạch. Swim For Life hỗ trợ đào tạo thể lực, chuẩn hóa kỹ thuật bơi – đứng nước – lặn cho học viên có nền tảng vững trước khi tham dự kỳ thi tại Sở/Liên đoàn.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Cần rèn thể lực bơi 100m – Đứng nước trước khi thi chứng chỉ cứu hộ?</h2>
+    <p>
+      Đăng ký lớp chỉnh kỹ thuật bơi ếch, bơi sải, lặn và đứng nước 1 kèm 1 cùng HLV Swim For Life tại TP.HCM &amp; Hà Nội để tự tin vượt qua vòng sát hạch đầu vào.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/lop-hoc-boi/" class="btn btn-accent btn-lg">Xem khóa rèn kỹ thuật bơi</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
