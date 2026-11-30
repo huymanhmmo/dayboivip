@@ -28,7 +28,8 @@
   "hoc-boi-ha-noi:be boi dai hoc bach khoa ha noi": {
     "slug": "be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua vinhomes times city": {
     "slug": "be-boi-bon-mua-vinhomes-times-city-ha-noi",

@@ -94,7 +94,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở tôn đức thắng | 40 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | mới học bơi nên học kiểu bơi nào | 30 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
-| học bơi ở bách khoa | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| học bơi ở bách khoa | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi bao lâu thì biết bơi | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | chứng chỉ học bơi | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
 | bể bơi học viện cảnh sát | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
@@ -282,7 +282,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở mỹ đình | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
 | học bơi ở nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | học bơi ở bình thạnh | 10 | - | 0.55 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
-| học bơi ở bể bơi bách khoa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| học bơi ở bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi ở thái bình | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hung-yen/thai-binh/` |
 | hồ bơi trường đại học tài chính marketing | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
 | hồ bơi đại học giao thông vận tải | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
@@ -338,7 +338,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi aeon mall | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi buổi tối | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
-| học bơi bể bơi bách khoa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| học bơi bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | dạy học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | chỗ học bơi ở đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
@@ -911,11 +911,11 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dđịa chỉ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | dđịa điểm học bơi khu vực thụy khuê | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | dđồ đi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| dạy bơi gần đại học bách khoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| dạy bơi gần đại học bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | dạy học bơi ở hà đông | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | dịa chỉ khu bể bơi trường ddại học bachs khoa | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | gay nam sinh trung học chiếc quần bơi màu đỏ | 0 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
-| dđăng ký học bơi ở bách khoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| dđăng ký học bơi ở bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | dđăng ký học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
 | dđăng ký học bơi ở tuyên quang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tuyen-quang/` |
 | dđưa môn bơi là môn học chính | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -956,7 +956,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | câu chuyện học bơi với ếch | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | câu chuyện học bơi với ếch lơp 1 | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bể bơi trường trung học cơ sở nghĩa tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/nghia-do/` |
-| bể bơi trường đại học bách khoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| bể bơi trường đại học bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | bể bơi đại học hàng hải gio mo cua | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | bể bơi đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
 | bệnh viện miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
@@ -1496,7 +1496,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | địa điểm học bơi ở hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | địa chỉ học bơi cho trẻ em ở hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
 | các khóa học bơi tại hà nội | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
-| bể bơi đại học bách khoa hà nội | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| bể bơi đại học bách khoa hà nội | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi rẻ nhất hà nội 1 triệu | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | học bơi nâng cao hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
@@ -1518,7 +1518,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi tại hà nội giá rẻ | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-ha-noi/` |
 | tìm lơp học bơi cho ngươi lớn tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | đăng kí học bơi tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
-| điểm bơi đại học bách khoa hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
+| điểm bơi đại học bách khoa hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | địa điểm học bơi quận đống đa hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dong-da/` |
 | địa chỉ học bơi uy tín tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | cho bé đi học bơi ở đâu hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |

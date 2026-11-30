@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bể bơi Đại học Bách khoa Hà Nội: Giá vé & Lịch học',
+    slug: 'dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi',
+    excerpt: 'Review Bể bơi Đại học Bách khoa Hà Nội (40 Tạ Quang Bửu, Hai Bà Trưng): vé SV từ 30k, khách ngoài 50k-80k, ca bơi & kinh nghiệm đăng ký học bơi gần Bách Khoa.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Hai Bà Trưng'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'hai-ba-trung'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Bể bơi Trường Tiểu học Dịch Vọng B (Cầu Giấy): Giá vé & SĐT',
     slug: 'be-boi-tieu-hoc-dich-vong-b',
     excerpt: 'Review Bể bơi Trường Tiểu học Dịch Vọng B (Số 1 Nguyễn Khánh Toàn, Cầu Giấy): SĐT 024.3767.5490, giờ mở cửa, giá vé tham khảo & gợi ý bể bơi Cầu Giấy mở quanh năm.',

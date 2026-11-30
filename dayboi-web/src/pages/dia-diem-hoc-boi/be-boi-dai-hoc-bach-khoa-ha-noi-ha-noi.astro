@@ -1,0 +1,285 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Đại học Bách khoa Hà Nội",
+  "description": "Bể bơi thể thao ngoài trời dài 50m trong khuôn viên Đại học Bách khoa Hà Nội tại số 1 ngõ 40 Tạ Quang Bửu, phường Bách Khoa, quận Hai Bà Trưng, Hà Nội.",
+  "telephone": "+84-936-190-510",
+  "image": [
+    "https://dayboi.vip/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg",
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg",
+    "https://dayboi.vip/images/classes/dam-bao-an-toan.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 1, ngõ 40 Tạ Quang Bửu, phường Bách Khoa, quận Hai Bà Trưng",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "19:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Đại học Bách khoa Hà Nội nằm ở cổng nào và giá vé hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Đại học Bách khoa nằm tại số 1, ngõ 40 phố Tạ Quang Bửu (thuận tiện đi từ cả Tạ Quang Bửu và phố Trần Đại Nghĩa, quận Hai Bà Trưng, Hà Nội). Giá vé tham khảo khoảng 30.000đ/lượt cho sinh viên trường (mang thẻ SV), khoảng 50.000đ – 80.000đ/lượt cho khách ngoài/người lớn và 30.000đ – 50.000đ/lượt cho trẻ em; phí gửi xe khoảng 5.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Bách khoa Hà Nội mở cửa vào khung giờ nào trong ngày?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Bách khoa hoạt động theo 2 ca chính trong mùa ấm: ca sáng khoảng 05h30 – 09h00 và ca chiều khoảng 15h00 – 19h30/20h00. Vì là bể ngoài trời không có mái che kín, bể thường đóng cửa tạm thời khi trời mưa bão lớn hoặc vào mùa đông lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới hoàn toàn không biết bơi có nên học bơi ở Bể bơi Bách khoa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể Bách khoa có độ sâu khoảng 1,2m – 2,0m, phù hợp người biết bơi hoặc người học bơi mùa hè muốn tiết kiệm chi phí vé. Tuy nhiên, nếu bạn sợ nước, thấp hơn 1,45m, đưa trẻ nhỏ đi học hoặc muốn học xuyên mùa đông, nên chọn bể bốn mùa nước ấm ngay gần đó như Bể bơi Tăng Bạt Hổ (Số 3 Tăng Bạt Hổ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần Đại học Bách khoa có bể bơi bốn mùa nào mở cửa cả mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay trong quận Hai Bà Trưng sát khu Bách Khoa – Xây Dựng – Kinh Tế Quốc Dân, bạn có thể sang Bể bơi bốn mùa Tăng Bạt Hổ (Số 3 Tăng Bạt Hổ) hoặc Bể bơi Times City (458 Minh Khai) để duy trì việc học bơi không phụ thuộc thời tiết."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-cua-bach-khoa', text: '1. Địa chỉ điểm bơi Đại học Bách khoa Hà Nội, lối vào & giờ mở cửa' },
+  { id: 'bang-gia-ve-be-boi-bach-khoa', text: '2. Bảng giá vé lượt & vé gửi xe tại Bể bơi Trường Đại học Bách khoa' },
+  { id: 'review-thuc-te-mat-be-50m', text: '3. Đánh giá thực tế mặt bể 50m ngoài trời & lưu ý khu vực nam – nữ' },
+  { id: 'kinh-nghiem-dang-ky-hoc-boi-bach-khoa', text: '4. Kinh nghiệm đăng ký học bơi ở Bách khoa & tìm lớp dạy bơi gần ĐH Bách khoa' },
+  { id: 'so-sanh-be-bon-mua-hai-ba-trung', text: '5. Khi nào nên chọn Bể bơi Bách khoa vs bể bốn mùa gần đó tại Hai Bà Trưng?' },
+  { id: 'hoi-dap-be-boi-bach-khoa', text: '6. Câu hỏi thường gặp khi đi bơi & học bơi tại Bách khoa' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật bơi đúng tư thế cho học viên khu vực Hai Bà Trưng Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Đối với sinh viên cụm trường Bách – Kinh – Xây (ĐH Bách khoa, ĐH Kinh tế Quốc dân, ĐH Xây dựng) lẫn người dân quận Hai Bà Trưng – Đống Đa,
+    <strong>bể bơi Đại học Bách khoa Hà Nội</strong> từ lâu là <strong>điểm bơi</strong> quen thuộc với mức vé bình dân và mặt bể dài tiêu chuẩn 50m.
+    Tuy nhiên, vì là bể ngoài trời gắn với khu thể thao đại học, không ít người bỡ ngỡ về giờ đóng/mở giữa mùa nóng – mùa lạnh và cách đăng ký
+    <strong>học bơi ở Bách khoa</strong> sao cho hiệu quả. Bài viết này tổng hợp thông tin thực tế mới nhất để bạn chuẩn bị kỹ trước khi tới.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-cua-bach-khoa">1. Địa chỉ điểm bơi Đại học Bách khoa Hà Nội, lối vào &amp; giờ mở cửa</h2>
+  <p>
+    Thông tin địa điểm và đầu mối liên hệ được tổng hợp trong <a href="/hoc-boi-ha-noi/hai-ba-trung/">danh bạ bể bơi Hai Bà Trưng</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin ghi nhận tại Bể bơi Bách khoa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tên đầy đủ</strong></td>
+          <td>Bể bơi Trường Đại học Bách khoa Hà Nội (Khu Liên hợp Thể thao ĐH Bách khoa)</td>
+        </tr>
+        <tr>
+          <td><strong>Địa chỉ</strong></td>
+          <td>Số 1, ngõ 40 phố Tạ Quang Bửu (gần ngã tư Tạ Quang Bửu – Trần Đại Nghĩa), phường Bách Khoa, Hai Bà Trưng, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Đầu mối liên hệ tham khảo</strong></td>
+          <td>Ban Quản lý bể / CLB Bơi lội Bách Khoa – ĐT tham khảo: <strong>0936.190.510</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Ca bơi sáng (mùa ấm)</strong></td>
+          <td>Khoảng <strong>05h30/06h00 – 09h00</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Ca bơi chiều (mùa ấm)</strong></td>
+          <td>Khoảng <strong>15h00/15h30 – 19h30/20h00</strong> (nghỉ giữa trưa tránh nắng gắt)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Mẹo tìm đúng cổng bể:</strong> Nếu đi từ phố Lê Thanh Nghị rẽ vào Trần Đại Nghĩa rồi sang ngõ 40 Tạ Quang Bửu (gần khu Ký túc xá và Sân vận động Bách Khoa), bạn sẽ thấy biển chỉ dẫn vào bãi gửi xe ngay gần khu bể bơi mà không phải đi vòng qua cổng Parabol Đại Cồ Việt.
+  </p>
+
+  <h2 id="bang-gia-ve-be-boi-bach-khoa">2. Bảng giá vé lượt &amp; vé gửi xe tại Bể bơi Trường Đại học Bách khoa</h2>
+  <p>
+    Điểm cộng lớn nhất của <strong>bể bơi Trường Đại học Bách khoa</strong> là giá vé rất mềm so với các cụm bể dịch vụ nội đô (xem so sánh mặt bằng chung tại <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ ở Hà Nội</a>):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Đối tượng khách bơi</th>
+          <th>Giá vé lượt tham khảo</th>
+          <th>Ghi chú áp dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sinh viên ĐH Bách khoa</strong></td>
+          <td>~30.000đ / lượt</td>
+          <td>Xuất trình thẻ sinh viên trường tại quầy vé khi vào cổng</td>
+        </tr>
+        <tr>
+          <td><strong>Khách ngoài / Người lớn</strong></td>
+          <td>~50.000đ – 80.000đ / lượt</td>
+          <td>Thay đổi nhẹ theo từng đợt điều chỉnh hoặc ngày cao điểm hè</td>
+        </tr>
+        <tr>
+          <td><strong>Trẻ em</strong></td>
+          <td>~30.000đ – 50.000đ / lượt</td>
+          <td>Tùy chiều cao và quy định bán vé từng mùa</td>
+        </tr>
+        <tr>
+          <td><strong>Phí gửi xe máy</strong></td>
+          <td>~5.000đ / lượt</td>
+          <td>Bãi xe ngay cạnh khuôn viên khu thể thao</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên chỉnh kỹ thuật đạp chân và động tác tay cho học viên mới tập bơi" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người mới tập nên chú ý độ sâu phân tầng 1,2m – 2,0m của bể Bách khoa để chọn đúng khu vực tập an toàn.</figcaption>
+  </figure>
+
+  <h2 id="review-thuc-te-mat-be-50m">3. Đánh giá thực tế mặt bể 50m ngoài trời &amp; lưu ý khu vực nam – nữ</h2>
+  <ul>
+    <li><strong>Bể ngoài trời thoáng rộng 50m:</strong> Mặt nước rộng (~400m²+ theo chiều dài 50m), độ sâu từ <strong>1,2m đến 2,0m</strong>. Đây là cự ly lý tưởng cho sinh viên bơi thể lực, rèn kỹ thuật sải – ngửa – ếch đường dài và luyện thi chuẩn đầu ra thể chất.</li>
+    <li><strong>Có phân tách khu vực nam và nữ:</strong> Theo phản hồi thực tế của người đi bơi lâu năm, bể có bố trí phân khu tắm/bơi và phòng thay đồ riêng biệt, có tủ gửi đồ cá nhân cho người tập.</li>
+    <li><strong>Điểm hạn chế cần cân nhắc:</strong> Vì công trình xây dựng nhiều năm và hoạt động ngoài trời không mái che kín, cơ sở vật chất phòng tắm tráng ở mức cơ bản (bình dân, không sang trọng như bể chung cư/khách sạn), trời mưa bão phải tạm dừng và buổi chiều 16h30 – 18h30 mùa hè thường khá đông sinh viên và người dân.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-dang-ky-hoc-boi-bach-khoa">4. Kinh nghiệm đăng ký học bơi ở Bách khoa &amp; tìm lớp dạy bơi gần ĐH Bách khoa</h2>
+  <p>
+    Khi có nhu cầu <strong>đăng ký học bơi ở Bách khoa</strong> (cho bản thân hoặc tìm lớp <strong>dạy bơi gần Đại học Bách khoa</strong>), bạn cần phân rõ 2 hình thức:
+  </p>
+  <ol>
+    <li><strong>Học theo lớp CLB mùa hè tại bể Bách Khoa:</strong> Chi phí vé mềm, hợp với sinh viên đã quen nước muốn học ghép nhóm phong trào hoặc tập qua môn Giáo dục Thể chất. Tuy nhiên cần tự chủ động đi sớm ca sáng 06h00 để mặt nước thông thoáng.</li>
+    <li><strong>Đăng ký lớp nhóm nhỏ 2–3 người hoặc kèm 1:1 Swim For Life gần khu Bách – Kinh – Xây:</strong> Với <a href="/hoc-boi-nguoi-lon-ha-noi/">người lớn sợ nước</a>, phụ nữ hoặc <a href="/hoc-boi-tre-em-ha-noi/">trẻ em Hà Nội</a> cần giáo viên xuống nước chỉnh từng nhịp thở và học được cả mùa đông, bạn có thể tham khảo biểu phí minh bạch tại <a href="/bang-gia/">bảng giá khóa học bơi</a> (nhóm nhỏ 2–3 người <strong>2.000.000đ – 2.800.000đ</strong>; trẻ em <strong>2.500.000đ – 3.800.000đ</strong>; kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ</strong>).</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Huấn luyện viên kiểm tra kỹ thuật an toàn nước cho học viên trước khi vào bài tập dài" loading="lazy" width="1920" height="1081" />
+    <figcaption>Nếu bạn ngại bể ngoài trời nắng gió hoặc muốn học xuyên mùa đông, khu vực Hai Bà Trưng có sẵn các bể bốn mùa nước ấm lân cận.</figcaption>
+  </figure>
+
+  <h2 id="so-sanh-be-bon-mua-hai-ba-trung">5. Khi nào nên chọn Bể bơi Bách khoa vs bể bốn mùa gần đó tại Hai Bà Trưng?</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Nhu cầu thực tế</th>
+          <th>Lựa chọn tối ưu quanh khu Bách khoa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sinh viên tập thể lực mùa hè, ưu tiên vé rẻ 30k–80k &amp; bể dài 50m</strong></td>
+          <td><strong>Bể bơi Đại học Bách khoa</strong> (Số 1 ngõ 40 Tạ Quang Bửu)</td>
+        </tr>
+        <tr>
+          <td><strong>Học bơi bốn mùa (mùa thu – đông), có trẻ nhỏ hoặc người sợ lạnh</strong></td>
+          <td><strong><a href="/hoc-boi-tang-bat-ho/">Bể bơi bốn mùa Tăng Bạt Hổ</a></strong> (Số 3 Tăng Bạt Hổ, ngay cạnh công viên Thống Nhất – cách Bách Khoa ~7 phút)</td>
+        </tr>
+        <tr>
+          <td><strong>Gia đình cần không gian bể bốn mùa cao cấp trong khu đô thị</strong></td>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-vinhomes-times-city-ha-noi/">Bể bơi bốn mùa Vinhomes Times City</a></strong> (458 Minh Khai)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Cần tư vấn xếp lớp kèm riêng gần khu vực Bách khoa – Tạ Quang Bửu – Giải Phóng hay chọn giờ học phù hợp lịch học/làm việc,
+    bạn có thể xem hệ thống <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>).
+  </p>
+
+  <h2 id="hoi-dap-be-boi-bach-khoa">6. Câu hỏi thường gặp khi đi bơi &amp; học bơi tại Bách khoa</h2>
+
+  <h3>Sinh viên Bách khoa chưa biết bơi học trước vào mùa hè mất bao lâu?</h3>
+  <p>
+    Đa số sinh viên chưa biết bơi chỉ cần khoảng 7–10 buổi tập đều đặn (3 buổi/tuần) để thuần thục Bơi Ếch 25m–50m và đứng nước tự tin (<a href="/hoc-boi-mat-bao-lau/">xem chi tiết học bơi mất bao lâu</a>).
+  </p>
+
+  <h3>Cuối thu hoặc mùa đông Bể bơi Bách khoa có mở cửa không?</h3>
+  <p>
+    Do bể Bách khoa là bể ngoài trời không gia nhiệt nước nóng, bể hoạt động chủ yếu trong mùa ấm (khoảng tháng 4 – tháng 9/10) và thường tạm ngừng bán vé khách ngoài khi bước vào mùa lạnh. Mùa đông bạn hãy chuyển sang <a href="/hoc-boi-tang-bat-ho/">Bể bơi Tăng Bạt Hổ</a> để học bình thường.
+  </p>
+</BlogLayout>
