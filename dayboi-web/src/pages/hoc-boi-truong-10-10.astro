@@ -1,0 +1,321 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-truong-10-10');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "CLB Bơi Lặn Ba Đình 10-10 – Bể bơi 115 Quán Thánh",
+  "description": "Điểm đào tạo bơi phổ cập và năng khiếu gắn với CLB 10-10 Ba Đình tại Bể bơi 115 Quán Thánh (quy mô bể chính 50m 9 làn trong nhà nước ấm 29-31°C và bể trẻ em 0,8m-1m).",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/truong-10-10/quan-thanh-toan-canh-01.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/truong-10-10/quan-thanh-lan-boi-02.jpg"
+  ],
+  "telephone": "+84965898998",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 115 phố Quán Thánh, phường Quán Thánh / Ba Đình",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "06:00",
+      "closes": "21:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi Trường 10-10 ở địa chỉ nào, C5A Giảng Võ hay 115 Quán Thánh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trường Thể thao Thiếu niên 10-10 được thành lập từ năm 1974 có trụ sở truyền thống tại khu vực C5A Giảng Võ (Ba Đình) đào tạo đa môn thể thao, còn hoạt động dạy bơi hè, tuyển chọn năng khiếu và các lớp phổ cập của CLB Bơi Lặn Ba Đình 10-10 tổ chức tập luyện chính tại Bể bơi 115 Quán Thánh, Ba Đình, Hà Nội."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi tại Trường Thể thao 10-10 có tốt không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể 115 Quán Thánh và tổ HLV CLB 10-10 có thế mạnh lớn về chuyên môn kỹ thuật cơ bản (đặc biệt cho học sinh cấp 1-2 làm quen ếch/sải chuẩn thể thao) trên mặt hồ 50m trong nhà nước ấm 29-31°C và lọc ozone sạch. Điểm hạn chế cần lưu ý là khung giờ chiều hè 16h30-18h30 rất đông học sinh và các đoàn tập luyện."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé vào bể 115 Quán Thánh và học phí học bơi ở Trường 10-10 bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé lượt bơi tự do tại bể 115 Quán Thánh tham khảo khoảng 80.000đ/lượt cho trẻ em và 100.000 - 120.000đ/lượt cho người lớn. Học phí các khóa học bơi cơ bản (ếch) qua các đơn vị giảng dạy tại bể dao động khoảng 3.800.000 - 5.000.000đ/khóa tùy hình thức kèm riêng hay nhóm nhỏ và chính sách gộp vé bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Số điện thoại đăng ký học bơi tại Bể bơi 115 Quán Thánh (CLB 10-10) là số nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phụ huynh có thể liên hệ Ban Huấn luyện CLB 10-10 Ba Đình qua số 0965.898.998 (chiêu sinh lớp bơi hè thiếu niên nhi đồng) hoặc gọi tổng đài Ban Quản lý Bể bơi 115 Quán Thánh 024.3927.1852 để kiểm tra giờ mở cửa và vé bơi tự do."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-giang-vo-va-quan-thanh', text: '1. Phân biệt trụ sở Trường Thể thao 10-10 (Giảng Võ) & Bể bơi 115 Quán Thánh' },
+  { id: 'hoc-boi-truong-10-10-co-tot-khong', text: '2. Đánh giá thực tế: Học bơi tại Trường Thể thao 10-10 có tốt không?' },
+  { id: 'co-so-vat-chat-115-quan-thanh', text: '3. Cơ sở vật chất Bể bơi 115 Quán Thánh (Bể 50m & bể trẻ em riêng)' },
+  { id: 'cach-dang-ky-va-lien-he', text: '4. Hướng dẫn cách đăng ký học bơi Trường 10-10 & SĐT xác nhận' },
+  { id: 'gia-ve-va-hoc-phi-1010', text: '5. Tham khảo giá vé bơi 115 Quán Thánh & học phí khóa học bơi' },
+  { id: 'ai-phu-hop-1010-vs-kem-1-1', text: '6. Ai nên học lớp CLB phổ cập vs ai nên học kèm riêng 1:1?' },
+  { id: 'hoi-dap-truong-10-10', text: '7. Câu hỏi thường gặp khi đăng ký học bơi ở Trường 10-10' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh hồ bơi 50m trong nhà tại 115 Quán Thánh nơi tổ chức các lớp bơi của CLB 10-10 Ba Đình"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh tại Hà Nội tìm cách <strong>đăng ký học bơi Trường 10-10</strong> hoặc đặt câu hỏi
+    <strong>học bơi tại Trường Thể thao 10-10 có tốt không</strong> vì đây là cái tên quen thuộc gắn với phong trào
+    bơi lội thiếu nhi quận Ba Đình suốt nhiều thập kỷ. Tuy nhiên, khi đi tìm địa điểm thực tế, không ít người bị nhầm lẫn
+    giữa trụ sở lịch sử ở <strong>Giảng Võ</strong> và điểm bể bơi thực hành tại <strong>115 Quán Thánh</strong>.
+    Dưới đây là review khách quan giúp bạn chọn đúng cổng đăng ký và hình thức học phù hợp.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh thông tin học bơi Trường 10-10 &amp; Bể 115 Quán Thánh:</strong>
+    <ul>
+      <li><strong>Địa chỉ bể tập luyện thực tế:</strong> Số <strong>115 phố Quán Thánh</strong>, phường Quán Thánh / Ba Đình, Hà Nội (cách trụ sở Trường Thể thao Thiếu niên 10-10 tại C5A Giảng Võ khoảng 3km).</li>
+      <li><strong>Số điện thoại liên hệ ghi nhận:</strong> CLB Bơi Lặn Ba Đình 10-10: <code>0965.898.998</code> | Ban Quản lý Bể 115 Quán Thánh: <code>024.3927.1852</code>.</li>
+      <li><strong>Giờ mở cửa bể 115 Quán Thánh:</strong> <strong>06h00 – 21h00</strong> tất cả các ngày trong tuần (nước ấm ~29–31°C, lọc ozone).</li>
+      <li><strong>Giá vé bơi tự do tham khảo:</strong> Trẻ em ~80.000 – 100.000đ/lượt | Người lớn ~100.000 – 120.000đ/lượt.</li>
+    </ul>
+  </div>
+
+  <h2 id="phan-biet-giang-vo-va-quan-thanh">1. Phân biệt trụ sở Trường Thể thao 10-10 (Giảng Võ) &amp; Bể 115 Quán Thánh</h2>
+
+  <p>
+    Được thành lập ngày 10/10/1974, <strong>Trường Thể thao Thiếu niên 10-10</strong> có cơ sở lịch sử lâu năm tại khu vực
+    <strong>C5A Giảng Võ</strong> (Ba Đình), đào tạo hàng chục bộ môn từ cầu lông, bóng bàn, võ thuật đến thể dục dụng cụ.
+    Riêng đối với bộ môn bơi lội và các đợt tuyển sinh lớp bơi hè, hoạt động huấn luyện phổ biến gắn liền với
+    <strong>CLB Bơi Lặn Ba Đình 10-10</strong> đặt tại cụm <a href="/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/">Bể bơi 115 Quán Thánh</a> (thuộc Trung tâm VHTT Ba Đình).
+  </p>
+  <p>
+    Vì vậy, khi phụ huynh tìm <strong>học bơi ở Trường 10-10</strong> hay <strong>học bơi ở 10-10</strong> cho con đi tập bơi thực tế,
+    điểm cần di chuyển tới hằng buổi là bể trong nhà tại <strong>115 Quán Thánh</strong>, ngay gần Đền Quán Thánh và giao lộ Thanh Niên – Phan Đình Phùng.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/truong-10-10/quan-thanh-toan-canh-01.jpg"
+      alt="Bể bơi trong nhà 50m với 9 bục xuất phát và mái che kín tại 115 Quán Thánh"
+      width="1000"
+      height="749"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Không gian bể bơi thi đấu trong nhà 50m tại 115 Quán Thánh với dàn bục xuất phát chuẩn và ánh sáng thông thoáng.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-truong-10-10-co-tot-khong">2. Đánh giá thực tế: Học bơi tại Trường Thể thao 10-10 có tốt không?</h2>
+
+  <p>
+    Câu trả lời phụ thuộc lớn vào <strong>độ tuổi, tâm lý dạn nước của học viên</strong> và <strong>hình thức lớp</strong> bạn đăng ký:
+  </p>
+  <ul>
+    <li><strong>Điểm mạnh nổi bật:</strong> Đội ngũ huấn luyện viên xuất thân thể thao bài bản, rất chuẩn chỉnh về kỹ thuật đạp chân, quạt tay và khả năng phát hiện tố chất năng khiếu để bồi dưỡng thi đấu phong trào thiếu nhi quận/thành phố. Cơ sở vật chất ở 115 Quán Thánh có bể nước ấm trong nhà quanh năm và tách riêng bể vầy trẻ em.</li>
+    <li><strong>Điểm cần cân nhắc:</strong> Vào mùa cao điểm hè (tháng 6–8) và khung giờ chiều 16h30–18h30, lượng học sinh lớp nhóm hè tại đây khá đông; nếu bé nhà bạn thuộc nhóm 4–5 tuổi nhát nước hoặc người lớn từng sợ nước nặng, lớp phổ cập nhóm đông có thể khiến học viên hồi hộp và tiến bộ chậm hơn so với học kèm riêng 1:1.</li>
+  </ul>
+
+  <h2 id="co-so-vat-chat-115-quan-thanh">3. Cơ sở vật chất Bể bơi 115 Quán Thánh (Bể 50m &amp; bể trẻ em riêng)</h2>
+
+  <p>
+    Trong nhóm <a href="/hoc-boi-ha-noi/ba-dinh/">bể bơi quận Ba Đình</a>, cơ sở 115 Quán Thánh có diện tích gần 1.300m² với ưu thế hiếm có ở nội đô:
+  </p>
+  <ul>
+    <li><strong>Bể chính dài 50m x 20m (9 làn bơi):</strong> Độ sâu từ <strong>1,25m đến 2,0m</strong>, lắp bục xuất phát chuẩn thi đấu — lý tưởng để trẻ lớn và người biết bơi rèn sức bền đường dài.</li>
+    <li><strong>Bể bơi trẻ em tách biệt:</strong> Độ sâu an toàn khoảng <strong>0,8m – 1,0m</strong> giúp các bé lớp nhỏ tập thở và nổi nước không bị sóng tạt từ làn bơi nhanh.</li>
+    <li><strong>Hệ thống gia nhiệt 29–31°C &amp; lọc Ozone:</strong> Nước giữ ấm ổn định cả mùa thu đông tại Hà Nội, hạn chế mùi clo nồng, có khu tắm tráng, locker và đội ngũ cứu hộ túc trực.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/truong-10-10/quan-thanh-lan-boi-02.jpg"
+      alt="Các làn bơi phân dây phao rõ ràng và nước trong xanh tại Bể bơi 115 Quán Thánh"
+      width="1000"
+      height="563"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Hệ thống lọc ozone tuần hoàn giữ mặt nước trong và giảm kích ứng mắt mũi cho học viên mới tập.
+    </figcaption>
+  </figure>
+
+  <h2 id="cach-dang-ky-va-lien-he">4. Hướng dẫn cách đăng ký học bơi Trường 10-10 &amp; SĐT xác nhận</h2>
+
+  <p>
+    Để tránh đăng ký nhầm qua các bên trung gian tự xưng không rõ địa chỉ, phụ huynh muốn tìm <strong>lớp học bơi Trường 10-10</strong> nên liên hệ qua 3 kênh trực tiếp:
+  </p>
+  <ol>
+    <li><strong>Liên hệ Ban Huấn luyện CLB Bơi Lặn Ba Đình 10-10:</strong> Số điện thoại ghi nhận công khai <code>0965.898.998</code> để hỏi lịch khai giảng các lớp thiếu niên nhi đồng dịp hè và lớp năng khiếu.</li>
+    <li><strong>Tới trực tiếp quầy lễ tân Bể bơi 115 Quán Thánh hoặc gọi Ban Quản lý <code>024.3927.1852</code>:</strong> Hỏi trực tiếp lịch trống làn bơi, giờ các đoàn năng khiếu tập để tránh trùng khung giờ quá đông.</li>
+    <li><strong>Đăng ký lớp kèm riêng 1:1 linh hoạt giờ học tại khu Ba Đình:</strong> Nếu phụ huynh muốn chủ động hoàn toàn giờ học (sáng sớm, tối sau 18h30 hoặc cuối tuần) thay vì phụ thuộc lịch khóa hè cố định, có thể chọn mô hình kèm sát từ Swim For Life qua hotline <a href="tel:0979121097">0979.121.097</a>.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Trẻ em tham gia lớp học bơi bài bản với dụng cụ phao an toàn và giáo viên kèm sát"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Với trẻ mới làm quen nước, kiểm soát sĩ số nhỏ giúp từng bé tập thở và lướt nước đúng kỹ thuật ngay từ đầu.
+    </figcaption>
+  </figure>
+
+  <h2 id="gia-ve-va-hoc-phi-1010">5. Tham khảo giá vé bơi 115 Quán Thánh &amp; học phí khóa học bơi</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục chi phí</th>
+          <th>Mức tham khảo tại cụm Quán Thánh / Ba Đình</th>
+          <th>Ghi chú thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vé lượt bơi tự do trẻ em</strong></td>
+          <td>~80.000 – 100.000đ / lượt</td>
+          <td>Áp dụng tại quầy vé Bể bơi 115 Quán Thánh</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt bơi tự do người lớn</strong></td>
+          <td>~100.000 – 120.000đ / lượt</td>
+          <td>Có gói vé tháng nếu bơi luyện thể lực đều đặn</td>
+        </tr>
+        <tr>
+          <td><strong>Khóa học bơi ếch cơ bản (tham khảo)</strong></td>
+          <td>~3.800.000 – 5.000.000đ / khóa</td>
+          <td>Tùy lớp nhóm/kèm riêng và chính sách bao gồm hay tách riêng vé bể</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng / Nhóm nhỏ Swim For Life tại Ba Đình</strong></td>
+          <td>2.000.000 – 4.500.000đ / khóa</td>
+          <td>Nhóm 2–3 người từ 2,0–2,8tr; kèm 1:1 từ 3,5–4,5tr (<a href="/bang-gia/">xem bảng giá</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát hỗ trợ từng học viên giữ thăng bằng dưới nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi học kèm sát, thầy cô đứng trực tiếp dưới nước đỡ hông – vai giúp người học vượt tâm lý sợ chìm trong 2 buổi đầu.
+    </figcaption>
+  </figure>
+
+  <h2 id="ai-phu-hop-1010-vs-kem-1-1">6. Ai nên học lớp CLB phổ cập vs ai nên học kèm riêng 1:1?</h2>
+  <ul>
+    <li><strong>Nên chọn lớp nhóm CLB tại 115 Quán Thánh khi:</strong> Trẻ 7–13 tuổi dạn nước, thích sinh hoạt tập thể theo khóa hè cố định và có nền tảng thể chất khá để theo kịp tiến độ cả lớp.</li>
+    <li><strong>Nên chọn lớp kèm riêng 1:1 / nhóm nhỏ 2–3 người khi:</strong> Bé nhỏ 4–6 tuổi còn rụt rè (<a href="/hoc-boi-tre-em-ha-noi/">xem địa chỉ trẻ em Hà Nội</a>), người lớn đi làm cần giờ linh hoạt sáng sớm – tối muộn (<a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn Hà Nội</a>), hoặc người từng bị sặc nước cần ghép giáo án riêng.</li>
+  </ul>
+
+  <h2 id="hoi-dap-truong-10-10">7. Câu hỏi thường gặp khi đăng ký học bơi ở Trường 10-10</h2>
+
+  <h3>Người lớn có đăng ký học bơi ở bể 115 Quán Thánh được không?</h3>
+  <p>
+    Có. Ngoài các khóa thiếu nhi mùa hè, bể 115 Quán Thánh mở cửa bán vé đến 21h00 và có nhiều HLV dạy kèm riêng 1:1 bơi ếch, bơi sải cho người lớn quanh khu vực Ba Đình – Tây Hồ – Hoàn Kiếm.
+  </p>
+
+  <h3>Đi bơi ở 115 Quán Thánh có dễ gửi xe máy và ô tô không?</h3>
+  <p>
+    Phố Quán Thánh có mặt tiền rộng gần nút giao Hùng Vương – Thanh Niên, khu thể thao 115 Quán Thánh có bãi giữ xe máy riêng; tuy nhiên nếu đi ô tô vào giờ cao điểm cuối tuần, bạn nên kiểm tra chỗ đỗ lân cận trước khi đến.
+  </p>
+
+  <h3>Có lựa chọn bể bốn mùa nào khác gần đó nếu bể 115 Quán Thánh quá đông không?</h3>
+  <p>
+    Trong bán kính 2–3km quanh Ba Đình, bạn có thể tham khảo thêm <a href="/hoc-boi-ha-noi/ba-dinh/">Bể bơi bốn mùa 73 Vạn Bảo, Bể bơi La Thành (226 Vạn Phúc) hoặc Bể Khăn Quàng Đỏ (267 Hoàng Hoa Thám)</a> hoặc xem toàn bộ <a href="/hoc-boi-ha-noi/">danh bạ học bơi Hà Nội</a>.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn lớp học bơi kèm riêng tại Ba Đình – Quán Thánh – Vạn Bảo</h2>
+    <p>
+      Hỗ trợ chọn bể bốn mùa ít đông gần nhà và sắp xếp HLV 1:1 theo khung giờ linh hoạt cho cả trẻ em lẫn người đi làm.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/hoc-boi-ha-noi/ba-dinh/" class="btn btn-accent btn-lg">Xem bể bơi khu Ba Đình</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

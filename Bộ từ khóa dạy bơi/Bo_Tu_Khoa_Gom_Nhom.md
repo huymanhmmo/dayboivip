@@ -79,7 +79,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại hà đông | 50 | 6 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi tây thạnh | 50 | 11 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | tác dụng của việc học bơi | 50 | 17 | 0.00 | Informational | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
-| đăng ký học bơi trường 10 10 | 50 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
+| đăng ký học bơi trường 10 10 | 50 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi ở quận thanh xuân | 50 | 9 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi ở linh đàm | 50 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-LINHDAM` |
 | học bơi phú nhuận | 50 | 12 | 1.27 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
@@ -88,7 +88,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở biên hòa | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
 | địa chỉ học bơi ở hà đông | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | video học bơi | 40 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
-| học bơi ở trường 10 10 | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
+| học bơi ở trường 10 10 | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | bể bơi học viện quân y | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
 | học chứng chỉ dạy bơi | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học bơi ở tôn đức thắng | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
@@ -465,8 +465,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại trường sĩ quan thông tin khánh hòa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-SQTT` |
 | học bơi tại trường sĩ quan thông tin nha trang | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-SQTT` |
 | học bơi tại trường thể dục thể thao đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| học bơi tại trường thể thao 10-10 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
-| học bơi tại trường thể thao 10-10 có tốt không | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
+| học bơi tại trường thể thao 10-10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
+| học bơi tại trường thể thao 10-10 có tốt không | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi tại trường thể thao 10-10 webtretho | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại trại hè bán trú có gì tốt | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại việt trì | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-phu-tho/viet-tri/` |
@@ -521,7 +521,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hcm sun swimming | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HIENNHAN` |
 | học bơi ở | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi ở 10 10 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
+| học bơi ở 10 10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi ở 115 quán thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
 | học bơi ở hoàng mai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
 | học bơi ở hương khê ha ti nh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1408,7 +1408,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi vui vẻ hoa mặt trời | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lớp học bơi tại quận hải châu đa nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi trường ams | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
-| lớp học bơi trường 10 10 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-1010` |
+| lớp học bơi trường 10 10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | lớp học bơi thanh xuân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | lớp học bơi quận 7 ở trung tâm dạy | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | lớp học bơi nữ | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |

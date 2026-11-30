@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Đăng ký học bơi Trường 10-10 (115 Quán Thánh): Review',
+    slug: 'hoc-boi-truong-10-10',
+    excerpt: 'Hướng dẫn đăng ký học bơi Trường Thể thao 10-10 & Bể bơi 115 Quán Thánh (Ba Đình): đánh giá chất lượng dạy, học phí, vé lượt 80-120k và SĐT liên hệ 0965.898.998.',
+    image: '/images/locations/ha-noi/truong-10-10/quan-thanh-toan-canh-01.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Tác dụng & Lợi ích của việc học bơi với trẻ em, người lớn',
     slug: 'loi-ich-cua-viec-hoc-boi',
     excerpt: 'Khám phá 8 tác dụng của việc học bơi toàn diện: phát triển chiều cao, bảo vệ cột sống, tăng dung tích phổi, giảm căng thẳng và kỹ năng sinh tồn cho trẻ em, người lớn.',
