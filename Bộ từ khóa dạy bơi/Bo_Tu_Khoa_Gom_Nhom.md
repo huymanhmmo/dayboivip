@@ -62,7 +62,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu sài gòn | 70 | 27 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở 20 thụy khuê | 70 | 12 | 0.00 | Transactional | 🟡 Cần viết mới | `NEW-POOL-20TK` |
 | lịch học bơi rạch miễu | 70 | 16 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi ở dĩ an | 70 | 9 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| học bơi ở dĩ an | 70 | 9 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | học bơi hồ bơi phú thọ | 70 | 16 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi tân phú | 70 | 13 | 0.60 | Commercial | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi ở thủ dầu một bình dương | 70 | 14 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
@@ -138,7 +138,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi yết kiêu | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
 | học bơi cần thơ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi ở bà rịa | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BARIA` |
-| hồ bơi làng đại học | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| hồ bơi làng đại học | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | hồ bơi đại học thể dục thể thao | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTDTT` |
 | học bơi ở sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở times city | 20 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -430,7 +430,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại công viên hải nam | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại công viên nguyên công hoan | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại công viên phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |
-| học bơi tại dĩ an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| học bơi tại dĩ an | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | học bơi tại ecopark | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ECOPARK` |
 | học bơi tại fosco | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại hai bà trưng và hoàng mai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
@@ -597,7 +597,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học viện bơi lội anime | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học đường bơi lội anime hay | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi cho học sinh đẹp | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| hồ bơi gần làng đại học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| hồ bơi gần làng đại học | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | hồ bơi gần đại học công nghiệp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
 | học như bơi thuyền ngược nước không tiến sẽ lùi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học nhảy cầu tại hồ bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1605,7 +1605,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học nhảy cầu hồ bơi tại tphcm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hội khỏe phù đổng cấp tiểu học tphcm bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | hồ bơi đại học giao thông vận tải tp hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
-| hồ bơi làng đại học thủ đức | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| hồ bơi làng đại học thủ đức | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | khóa học bơi cho thiếu nhi thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | lớp học bơi cho bé tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | lớp học bơi cho be 4 tuổi ở tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -1906,7 +1906,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho bé ở thanh hóa | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-thanh-hoa/` |
 | học bơi cho bé ở sầm sơn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho bé ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
-| học bơi cho bé tại dĩ an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
+| học bơi cho bé tại dĩ an | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | học bơi cho bé 3 tuổi ở đà nẵng | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
 | học bơi 2000 trẻ miễn phí đà nẵng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
 | hình ảnh trẻ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |

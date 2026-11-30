@@ -2136,5 +2136,25 @@
     "slug": "ho-boi-the-western-capital-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-the-western-capital-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi hoang hung trung tam hanh chinh di an": {
+    "slug": "ho-boi-hoang-hung-trung-tam-hanh-chinh-di-an-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-hoang-hung-trung-tam-hanh-chinh-di-an-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi nha khach dhqg tp hcm lang dai hoc": {
+    "slug": "ho-boi-nha-khach-dhqg-tp-hcm-lang-dai-hoc-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-nha-khach-dhqg-tp-hcm-lang-dai-hoc-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi binh nguyen sat lang dai hoc": {
+    "slug": "ho-boi-binh-nguyen-sat-lang-dai-hoc-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-binh-nguyen-sat-lang-dai-hoc-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi lam vien linh trung gan lang dai hoc": {
+    "slug": "ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm/",
+    "indexable": false
   }
 }

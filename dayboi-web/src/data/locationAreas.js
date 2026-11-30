@@ -214,6 +214,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp gia đình tại khu vực Bình Dương cũ, nhất là Thuận An và Dĩ An, cần lớp phổ cập bơi hoặc kỹ năng an toàn nước.',
     localAdvice: 'Trang dùng tên Bình Dương quen thuộc để tra cứu trong phạm vi TP.HCM sau sắp xếp; hãy kiểm tra địa chỉ phường và đơn vị quản lý hiện hành.',
   },
+  'di-an': {
+    name: 'Dĩ An – Làng Đại Học', shortName: 'Dĩ An', seoPlace: 'Dĩ An – Làng Đại Học, TP.HCM',
+    nearbyAreas: ['TTHC Dĩ An', 'Làng Đại học ĐHQG', 'KĐT Bình Nguyên', 'Linh Trung'],
+    relatedSlugs: ['thu-duc', 'binh-duong', 'binh-thanh', 'quan-12'],
+    audienceFocus: 'Phù hợp sinh viên Làng Đại học ĐHQG cần hồ 25m luyện tập (Hồ bơi Nhà khách ĐHQG, Bình Nguyên, Lâm Viên) và gia đình tại Dĩ An tìm lớp cho bé tại Hồ bơi Hoàng Hùng.',
+    localAdvice: 'Từ năm 2025 khu vực Dĩ An – Đông Hòa thuộc TP.HCM mới; lưu ý Nhà Văn hóa Sinh viên không tích hợp hồ bơi mà sinh viên Làng Đại học thường qua Hồ bơi Nhà khách ĐHQG hoặc KĐT Bình Nguyên sát cạnh.',
+  },
 };
 
 const hasSpecificSource = (sourceUrl) => {
