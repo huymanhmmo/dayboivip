@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Đại học Thủy Lợi: Giá vé, Lịch bơi & Đánh giá',
+    slug: 'be-boi-dai-hoc-thuy-loi',
+    excerpt: 'Review Bể bơi Đại học Thủy Lợi (95 Chùa Bộc, Đống Đa): giá vé 20-50k, lịch bơi sáng 05h30 & chiều 13h30, bể 50m có mái che, khu trẻ em và lớp học bơi.',
+    image: '/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-nang-cap-01.webp',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học bơi mất bao lâu thì biết bơi? (Theo tuổi & kiểu bơi)',
     slug: 'hoc-boi-mat-bao-lau',
     excerpt: 'Giải đáp học bơi mất bao lâu thì biết bơi: bảng số buổi cho người lớn (8-12 buổi), trẻ em, học bơi ếch, bơi sải và sự thật về mẹo học trong 30 phút.',

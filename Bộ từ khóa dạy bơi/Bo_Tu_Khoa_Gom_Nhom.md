@@ -46,7 +46,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi đà nẵng | 170 | 19 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở gò vấp | 170 | 21 | 1.60 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi gò vấp | 170 | 22 | 1.56 | Informational | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
-| bể bơi đại học thủy lợi | 170 | 19 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| bể bơi đại học thủy lợi | 170 | 19 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | có 30 học sinh đang tập bơi | 140 | 10 | 0.00 | Commercial | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | đơn xin miễn học bơi | 110 | 5 | 0.00 | Commercial | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi bình thạnh | 110 | 16 | 1.22 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
@@ -353,7 +353,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bài học kinh nghiemj dạy môn bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bà bầu học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BA-BAU` |
 | biển học là vô cùng ai không bơi sẽ chìm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| beể bơi đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| beể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |
 | beể bơi học viên quân y | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
 | beẻ bơi học viện quân sự | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
@@ -635,10 +635,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khoá học bơi yoga | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khu hồ bơi đại học giao thông | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khuyến mãi học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| lịch bơi tại bể bơi đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| lịch bơi tại bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | lịch bể bơi đại học dân lập hải phòng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
 | lịch bể bơi đại học hàng hải hải phòng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
-| lịch bể bơi đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| lịch bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | lịch học bơi bể bơi khách sạn la thành | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lịch học bơi cho người mới bắt đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | lịch học bơi hè ở bể bơi ciputra | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CIPUTRA` |
@@ -793,8 +793,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | viết đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | voucher học bơi 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | voucher học bơi 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| vé bơi ở đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
-| vé vào bể bơi đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| vé bơi ở đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
+| vé vào bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | địa điểm học bơi ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | địa điểm học bơi ở thanh xuân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | đăng ký học bơi tại gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -896,7 +896,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giải bơi lội học sinh quận 1 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-1/` |
 | giải bơi lội học sinh quận 1 năm 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| giải bơi truyền thống đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
+| giải bơi truyền thống đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | giấy đăng kí học bơi trường thcs nguyễn cao | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | giấy đăng ký học bơi trường thcs nguyễn cao | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | hiep dam em học sinh tập bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |

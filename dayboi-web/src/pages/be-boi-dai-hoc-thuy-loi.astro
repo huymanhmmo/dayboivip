@@ -1,0 +1,319 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-dai-hoc-thuy-loi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Đại học Thủy Lợi",
+  "description": "Bể bơi tiêu chuẩn 50m x 25m với 6 làn bơi, khu trẻ em sâu khoảng 1m và khu người lớn 1,4m - 2,0m trong khuôn viên thể thao 3.141m² tại ngõ 95 Chùa Bộc, Đống Đa, Hà Nội.",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-nang-cap-01.webp",
+    "https://dayboi.vip/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-mai-che-02.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-giai-boi-03.jpg"
+  ],
+  "telephone": "+84988162203",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ngõ 95 Chùa Bộc (phường Trung Liệt, quận Đống Đa cũ — nay thuộc khu vực Đống Đa / Kim Liên)",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "19:15"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Đại học Thủy Lợi nằm ở ngõ nào, đi cổng nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm trong Khu giáo dục thể chất của Trường Đại học Thủy Lợi tại ngõ 95 Chùa Bộc (cạnh sân bóng Thủy Lợi, phường Trung Liệt, quận Đống Đa cũ — nay thuộc khu vực phường Kim Liên / Đống Đa), Hà Nội. Bạn đi từ phố Chùa Bộc rẽ vào ngõ 95 đi qua ngã ba là thấy khu bể và sân thể thao."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vé vào bể bơi Đại học Thủy Lợi bao nhiêu tiền một lượt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé bơi ở Đại học Thủy Lợi thuộc nhóm tiết kiệm tại trung tâm Đống Đa: vé lượt người lớn tham khảo khoảng 30.000 - 50.000đ/lượt, vé trẻ em khoảng 20.000đ/lượt và vé ưu đãi sinh viên trong trường khoảng 15.000 - 25.000đ/lượt tùy thời điểm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch bể bơi Đại học Thủy Lợi mở cửa mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lịch bơi tại bể bơi Đại học Thủy Lợi tham khảo gồm ca sáng từ 05h30 đến 11h30 (hoặc chia suất đến 08h15 tùy đợt học phần) và ca chiều từ 13h30 đến khoảng 17h30 - 19h15 vào mùa hè. Giữa buổi có thể nghỉ ngắn để vệ sinh lọc nước. Trước khi qua nên gọi số 0988.162.203 để kiểm tra giờ mở cửa thực tế theo ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Đại học Thủy Lợi có mái che và bể nước ấm mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể đã được nâng cấp lắp đặt hệ thống mái che giảm nắng mưa hiệu quả, tuy nhiên đây không phải bể nước nóng bốn mùa chuyên dụng cho mùa đông rét đậm ở Hà Nội. Thời gian bơi thoải mái nhất là từ tháng 4 đến tháng 10."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-chung-dhtl', text: '1. Tổng quan thông tin Bể bơi Đại học Thủy Lợi (95 Chùa Bộc)' },
+  { id: 'lich-bo-i-gio-mo-cua', text: '2. Lịch bể bơi Đại học Thủy Lợi & Giờ đi bơi ít đông nhất' },
+  { id: 've-vao-be-thuy-loi', text: '3. Giá vé vào bể bơi Đại học Thủy Lợi & Quy định mua vé' },
+  { id: 'kich-thuoc-do-sau', text: '4. Kích thước 50m, độ sâu 1m–2m và hạ tầng sau nâng cấp' },
+  { id: 'giai-boi-truyen-thong', text: '5. Giải bơi truyền thống Đại học Thủy Lợi & Phong trào học bơi' },
+  { id: 'danh-gia-uu-nhuoc-dhtl', text: '6. Review thực tế: Điểm mạnh & Lưu ý trước khi đi bơi' },
+  { id: 'hoi-dap-dhtl', text: '7. Câu hỏi thường gặp về bể bơi Đại học Thủy Lợi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lễ khánh thành dự án nâng cấp Bể bơi Trường Đại học Thủy Lợi với bục xuất phát và vạch độ sâu 2,0m"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc tới địa điểm tập bơi giá mềm ở trung tâm quận Đống Đa cũ, <strong>bể bơi Đại học Thủy Lợi</strong> tại
+    ngõ 95 Chùa Bộc luôn nằm trong top đầu tìm kiếm nhờ sở hữu chiều dài chuẩn 50m, khuôn viên thể thao rộng hơn
+    3.141m² và chi phí vé lượt dễ chịu cho sinh viên lẫn người đi làm. Dưới đây là toàn bộ thông tin mới nhất về
+    lịch bơi, vé vào bể và đánh giá trải nghiệm thực tế dành cho bạn trước khi xuống hồ.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh Bể bơi Đại học Thủy Lợi:</strong>
+    <ul>
+      <li><strong>Địa chỉ:</strong> Ngõ 95 phố Chùa Bộc (gần sân bóng Thủy Lợi), khu vực phường Trung Liệt, Đống Đa cũ — nay thuộc cụm <strong>phường Kim Liên / Đống Đa</strong>, Hà Nội.</li>
+      <li><strong>Hotline tham khảo tại bể:</strong> <code>0988.162.203</code> (nên gọi kiểm tra lịch mở từng mùa/tháng trước khi di chuyển).</li>
+      <li><strong>Lịch mở cửa tham khảo:</strong> Sáng <strong>05h30 – 11h30</strong> | Chiều <strong>13h30 – 19h15</strong> (có đợt cao điểm hè tới 20h00–20h30; nghỉ ngắn cuối buổi để vệ sinh).</li>
+      <li><strong>Giá vé lượt tham khảo:</strong> Sinh viên ~15.000 – 25.000đ | Trẻ em ~20.000đ | Người lớn ~30.000 – 50.000đ.</li>
+      <li><strong>Thông số:</strong> Khuôn viên 3.141m², lòng bể lớn <strong>50m x 25m (6 làn bơi)</strong>, độ sâu <strong>1,4m – 2,0m</strong> + bể trẻ em sâu ~1,0m, có mái che nắng mưa.</li>
+    </ul>
+  </div>
+
+  <h2 id="thong-tin-chung-dhtl">1. Tổng quan thông tin Bể bơi Đại học Thủy Lợi (95 Chùa Bộc)</h2>
+
+  <p>
+    Nằm trong quần thể Khu giáo dục thể chất của Trường Đại học Thủy Lợi cùng sân vận động 11.808m² và nhà thi đấu đa năng,
+    bể bơi phục vụ song song công tác giảng dạy môn bơi lội cho sinh viên và mở cửa đón người dân khu vực
+    <a href="/hoc-boi-ha-noi/dong-da/">quận Đống Đa</a>, Chùa Bộc, Tây Sơn, Tam Khương, Khương Thượng.
+  </p>
+  <p>
+    <strong>Cách đi nhanh:</strong> Từ mặt phố Chùa Bộc, bạn rẽ vào <strong>ngõ 95 Chùa Bộc</strong> (hoặc đi theo trục ngõ 43 từ phía Tôn Thất Tùng sang),
+    đi thẳng qua ngã ba là thấy khu cổng bể bơi ngay sát sân bóng Thủy Lợi. Điểm cộng lớn là đường vào có chỗ gửi xe máy gọn gàng và hàng loạt tuyến xe buýt chạy qua mặt đường Chùa Bộc – Tây Sơn (12, 18, 21, 23, 26, 35, 44, 51).
+  </p>
+
+  <h2 id="lich-bo-i-gio-mo-cua">2. Lịch bể bơi Đại học Thủy Lợi &amp; Giờ đi bơi ít đông nhất</h2>
+
+  <p>
+    Rất nhiều người tìm <strong>lịch bể bơi Đại học Thủy Lợi</strong> hoặc <strong>lịch bơi tại bể bơi Đại học Thủy Lợi</strong>
+    để tránh khung giờ sinh viên học thể chất hoặc giờ cao điểm quá tải:
+  </p>
+  <ul>
+    <li><strong>Ca sáng (05h30 – 11h30):</strong> Khung 05h30–08h00 cực kỳ thoáng, chủ yếu là người đi làm tập sức bền sáng sớm và hội bơi lâu năm; từ 08h30–11h00 một số ngày trong tuần có lớp học phần sinh viên.</li>
+    <li><strong>Ca chiều (13h30 – 17h30 / 19h15):</strong> Đầu ca chiều (13h30–15h30) mặt hồ yên và dễ tập; từ 16h30–18h30 vào những ngày nắng nóng mùa hè là khung đông nhất khi trẻ em và sinh viên cùng xuống nước.</li>
+    <li><strong>Mùa hoạt động trong năm:</strong> Dù đã được nâng cấp lắp đặt mái che rộng phía trên giúp giảm nắng gắt, bể không sử dụng hệ thống gia nhiệt nước nóng cho mùa đông miền Bắc, nên hoạt động nhộn nhịp nhất từ khoảng <strong>tháng 4 đến tháng 10</strong>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-mai-che-02.jpg"
+      alt="Toàn cảnh Bể bơi Đại học Thủy Lợi có mái che khung thép và 6 làn phao chia thẳng hàng"
+      width="600"
+      height="450"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Hệ thống mái che khung thép và dây phao 6 làn sau nâng cấp giúp giảm nắng rát ban ngày và đủ sáng cho ca bơi chiều muộn.
+    </figcaption>
+  </figure>
+
+  <h2 id="ve-vao-be-thuy-loi">3. Giá vé vào bể bơi Đại học Thủy Lợi &amp; Quy định mua vé</h2>
+
+  <p>
+    So với mặt bằng bể bốn mùa thương mại quanh trục Chùa Bộc – Nguyễn Chí Thanh – Hoàng Cầu (thường 120.000 – 180.000đ/lượt),
+    mức <strong>vé vào bể bơi Đại học Thủy Lợi</strong> rẻ hơn từ 2 đến 4 lần:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Đối tượng khách bơi</th>
+          <th>Giá vé lượt tham khảo</th>
+          <th>Lưu ý thực tế tại quầy vé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sinh viên trường / Học sinh ưu đãi</strong></td>
+          <td>~15.000 – 25.000đ / lượt</td>
+          <td>Mang theo thẻ sinh viên khi mua vé hoặc vé tích lượt</td>
+        </tr>
+        <tr>
+          <td><strong>Trẻ em</strong></td>
+          <td>~20.000đ / lượt</td>
+          <td>Áp dụng tại khu vực bể nông riêng hoặc đi kèm phụ huynh</td>
+        </tr>
+        <tr>
+          <td><strong>Người lớn bên ngoài</strong></td>
+          <td>~30.000 – 50.000đ / lượt</td>
+          <td>Mua trực tiếp tại cửa bể; có suất vé tháng tùy giai đoạn trong hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>Khuyến nghị:</em> Mức giá vé bơi ở Đại học Thủy Lợi có thể điều chỉnh nhẹ theo từng năm khai thác. Nếu bạn muốn hỏi vé tháng đầu mùa hoặc kiểm tra lịch đóng/mở ngày mưa bão, hãy gọi <code>0988.162.203</code> trước khi ra cổng. Nếu muốn đối chiếu thêm chi phí các khóa học kèm trong vùng, xem tại <a href="/bang-gia/">bảng giá Swim For Life</a>.
+  </p>
+
+  <h2 id="kich-thuoc-do-sau">4. Kích thước 50m, độ sâu 1m–2m và hạ tầng sau nâng cấp</h2>
+
+  <p>
+    Theo thông tin công bố khi khánh thành dự án nâng cấp bể bơi của Trường Đại học Thủy Lợi, quần thể bể có tổng diện tích
+    khuôn viên khoảng <strong>3.141m²</strong>, tách biệt 2 phần mặt nước rõ ràng:
+  </p>
+  <ul>
+    <li><strong>Bể chính tiêu chuẩn 50m x 25m (6 làn bơi):</strong> Độ sâu tăng dần từ <strong>1,4m đến 1,8m – 2,0m</strong>, có vạch báo độ sâu rõ trên thành gạch và dàn bục xuất phát cố định cho vận động viên và người tập sải dài.</li>
+    <li><strong>Khu vực bể trẻ em riêng biệt:</strong> Độ sâu khoảng <strong>1,0m</strong>, giúp các bé lớp nhỏ tập thở, đạp chân và làm quen nước an toàn mà không bị va chạm với người bơi nhanh ở làn 50m.</li>
+    <li><strong>Khán đài và tiện ích đi kèm:</strong> Giữ nguyên khu khán đài bậc thang thoáng rộng bên sườn cho phụ huynh ngồi quan sát, phòng tắm tráng, locker gửi đồ và quầy giải khát ngay cạnh khu thể chất.</li>
+  </ul>
+
+  <h2 id="giai-boi-truyen-thong">5. Giải bơi truyền thống Đại học Thủy Lợi &amp; Phong trào học bơi</h2>
+
+  <p>
+    Không chỉ phục vụ việc dạy học phần bơi cho hàng nghìn lượt sinh viên mỗi năm, vào mỗi dịp đầu năm học mới, nhà trường còn tổ chức
+    <strong>Giải bơi truyền thống Đại học Thủy Lợi</strong> dành cho cán bộ, giảng viên và sinh viên các khoa (kèm nhiều giải phong trào cấp quận và thành phố từng đăng cai tại đây). Nhờ có bục xuất phát chuẩn và dây phao 6 làn, đây là một trong số ít bể học đường tại nội đô đáp ứng tốt nhu cầu rèn tốc độ xuất phát và quay vòng cho người đã biết bơi.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-giai-boi-03.jpg"
+      alt="Vận động viên xuất phát từ bục thi đấu tại Giải bơi truyền thống Đại học Thủy Lợi"
+      width="600"
+      height="450"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Không khí tranh tài tại Giải bơi truyền thống Đại học Thủy Lợi với đầy đủ bục xuất phát và phao chia làn.
+    </figcaption>
+  </figure>
+
+  <h2 id="danh-gia-uu-nhuoc-dhtl">6. Review thực tế: Điểm mạnh &amp; Lưu ý trước khi đi bơi</h2>
+
+  <h3>Điểm cộng khiến nhiều người chọn Thủy Lợi lâu năm</h3>
+  <ul>
+    <li><strong>Chiều dài 50m cực sướng cho người tập sức bền:</strong> Ở khu Đống Đa rất hiếm bể dài trọn 50m giá vé bình dân. Nếu bạn cần tập bơi 1.000m–2.000m liên tục mà ngại quay đầu nhiều lần như bể 25m, đây là điểm sáng giá nhất.</li>
+    <li><strong>Kinh tế khi bơi hằng ngày:</strong> Với tần suất 4–5 buổi/tuần suốt mùa hè, tiền vé tại đây tiết kiệm hơn rất nhiều so với bể khách sạn quanh Đống Đa.</li>
+  </ul>
+
+  <h3>Hạn chế cần lưu ý để tránh thất vọng</h3>
+  <ul>
+    <li><strong>Khu tắm tráng phong cách bình dân:</strong> Dù bể đã được nâng cấp mái che và hệ thống lọc, khu vực thay đồ và nhà vệ sinh mang tính thể thao học đường lâu năm, không sang trọng như các tổ hợp thương mại 4 sao (như <a href="/hoc-boi-ha-noi/dong-da/">Bể bơi Bảo Sơn 50 Nguyễn Chí Thanh hay Aqua-Tots Hoàng Cầu</a>).</li>
+    <li><strong>Rất đông vào khung 16h30 – 18h15 mùa nắng:</strong> Người mới tập chưa biết nổi hoặc người lớn sợ nước nên đi khung sáng sớm 06h00–07h30 hoặc 14h00 chiều để có không gian tập thoải mái ở đầu nông 1,4m.</li>
+    <li><strong>Mùa đông lạnh không có nước nóng:</strong> Từ tháng 11 đến tháng 3, học viên học kèm 1:1 tại Đống Đa – Thanh Xuân thường chuyển sang cụm bể bốn mùa trong nhà trong danh bạ <a href="/hoc-boi-ha-noi/">học bơi Hà Nội</a> (như Đặng Tiến Đông, Việt Đức Complex hoặc Hapu Vũ Trọng Phụng).</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát học viên thực hành bơi an toàn dưới hồ"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi mới học ở bể 50m có đầu sâu tới 2,0m, cần giữ khoảng tập ở khu nông 1m4 cùng HLV kèm sát để giữ tâm lý vững.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-dhtl">7. Câu hỏi thường gặp về bể bơi Đại học Thủy Lợi</h2>
+
+  <h3>Sinh viên trường khác hoặc người đi làm có được vào bơi không?</h3>
+  <p>
+    Có. Bể bơi Đại học Thủy Lợi mở cửa bán vé lượt công khai cho cả người dân, học sinh và sinh viên trường ngoài ngoài giờ học phần nội bộ.
+  </p>
+
+  <h3>Người chưa biết bơi có học ở bể Thủy Lợi được không?</h3>
+  <p>
+    Hoàn toàn được vào mùa xuân – hè (tháng 4–10), tập ở vùng nông 1,4m của bể lớn hoặc bể phụ 1m. Tuy nhiên nếu bạn cần lịch học vào mùa đông lạnh hoặc muốn không gian nước ấm 30–32°C ít người qua lại để vượt sợ nước, hãy cân nhắc đăng ký lớp <a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn tại Hà Nội</a> ở các bể bốn mùa lân cận Đống Đa.
+  </p>
+
+  <h3>Đi bơi tại ĐH Thủy Lợi cần mang theo đồ gì?</h3>
+  <p>
+    Bạn nên chuẩn bị sẵn kính bơi, mũ bơi, khăn tắm và sữa tắm cá nhân từ nhà, đồng thời hạn chế mang nhiều đồ có giá trị hoặc chủ động khóa kỹ trong tủ đồ trước khi xuống nước.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Đăng ký học bơi kèm riêng tại Đống Đa – Chùa Bộc – Thanh Xuân</h2>
+    <p>
+      Hỗ trợ ghép lịch cùng HLV Swim For Life tại các bể bơi khu vực Đống Đa (cả bể tiêu chuẩn mùa hè lẫn bể nước ấm bốn mùa quanh năm).
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/lop-hoc-boi/" class="btn btn-accent btn-lg">Xem khóa học bơi</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
