@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Aeon Mall (Long Biên, Tân Phú & Hà Đông)',
+    slug: 'hoc-boi-aeon-mall',
+    excerpt: 'Tìm hiểu học bơi ở Aeon Mall Long Biên (Renaissance chuẩn Nhật 4 mùa), Celadon cạnh Aeon Mall Tân Phú và gợi ý bể bốn mùa gần Aeon Mall Hà Đông kèm giá vé.',
+    image: '/images/locations/ha-noi/aeon-mall/renaissance-aeon-02.png',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Địa điểm học bơi', 'Học bơi hà nội'],
+    tagSlugs: ['dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học bơi trẻ em TP.HCM: Top hồ bơi sạch & Lớp cho bé',
     slug: 'hoc-boi-tre-em-tphcm',
     excerpt: 'Tìm lớp học bơi cho bé ở TP.HCM theo quận: tổng hợp hồ bơi có khu vầy nông, nước mặn ít clo tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức & học phí.',

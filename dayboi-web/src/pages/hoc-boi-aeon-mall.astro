@@ -1,0 +1,324 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-aeon-mall');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Renaissance – AEON Mall Long Biên",
+  "description": "Câu lạc bộ Thể thao & Bể bơi bốn mùa Renaissance chuẩn Nhật Bản (nước ấm 30°C quanh năm, 6 làn bơi, phòng xông hơi) nằm ngay tầng 1-2 TTTM AEON Mall Long Biên, 27 Cổ Linh, Hà Nội.",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/aeon-mall/renaissance-aeon-02.png"
+  ],
+  "telephone": "+842432026633",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 1–2, TTTM AEON Mall Long Biên, Số 27 đường Cổ Linh, Long Biên",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "10:00",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "09:00",
+      "closes": "22:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AEON Mall nào có bể bơi bên trong trung tâm thương mại?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Việt Nam, AEON Mall Long Biên (27 Cổ Linh, Hà Nội) là cơ sở có tổ hợp bể bơi bốn mùa Renaissance Japan tích hợp ngay tầng 1-2 bên trong tòa nhà. AEON Mall Tân Phú (TP.HCM) có tổ hợp thể thao - hồ bơi 50m Celadon Sports & Resort Club nằm sát cạnh khuôn viên. Riêng AEON Mall Hà Đông không có bể bơi bên trong tòa nhà."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá học bơi ở AEON Mall Long Biên và vé bơi Renaissance bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Renaissance tại AEON Mall Long Biên hoạt động chủ yếu theo thẻ hội viên (1, 2, 3, 6 hoặc 12 tháng, có gói sinh viên/ngày thường/cuối tuần) và khóa bơi trẻ em Junior Swimming báo giá trực tiếp theo đợt; một số nguồn ghi nhận vé lẻ tham khảo khoảng 60.000đ/trẻ em và 100.000đ/người lớn tùy chính sách từng thời điểm. Bạn nên gọi hotline 024.3202.6633 trước khi đến."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần AEON Mall Hà Đông có bể bơi nào học bơi bốn mùa nước ấm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do bên trong AEON Mall Hà Đông chưa có bể bơi thương mại, học viên khu vực Dương Nội - Hà Đông thường chọn các bể bốn mùa lân cận như Bể bơi bốn mùa An Hưng Dương Nội, Bể bơi Hồ Gươm Plaza (102 Trần Phú) hoặc cụm bể khu Văn Quán - Tố Hữu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi sát AEON Mall Tân Phú có bán vé lượt cho người ngoài không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Celadon Sports & Resort Club ngay sát AEON Mall Tân Phú (Số 2 đường D2, KĐT Celadon City) chủ yếu phục vụ hội viên đăng ký thẻ tháng/quý/năm (từ khoảng 499.000 - 700.000đ/tháng tùy ưu đãi) thay vì bán vé lượt lẻ tự do. Nếu cần vé lượt 20.000 - 30.000đ/buổi tại Tân Phú, bạn có thể chọn Hồ bơi Tây Thạnh (87 Chế Lan Viên)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-3-aeon', text: '1. Tổng quan nhanh: AEON Mall nào có bể bơi thực tế?' },
+  { id: 'aeon-long-bien-renaissance', text: '2. Học bơi ở AEON Mall Long Biên (CLB Renaissance chuẩn Nhật)' },
+  { id: 'chi-phi-aeon-long-bien', text: '3. Giá vé & chi phí học bơi AEON Long Biên cập nhật mới' },
+  { id: 'aeon-tan-phu-celadon', text: '4. Hồ bơi sát AEON Mall Tân Phú (Celadon Sports Club & lựa chọn vé lượt)' },
+  { id: 'aeon-ha-dong-gan-nhat', text: '5. Học bơi quanh khu vực AEON Mall Hà Đông (Dương Nội – Trần Phú)' },
+  { id: 'chon-hinh-thuc-hoc-phu-hop', text: '6. Nên đăng ký theo CLB hội viên hay thuê HLV kèm riêng 1:1?' },
+  { id: 'hoi-dap-aeon-mall', text: '7. Câu hỏi thường gặp khi tìm lớp học bơi AEON Mall' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Khu vực đón tiếp Câu lạc bộ Bể bơi bốn mùa Renaissance bên trong TTTM AEON Mall Long Biên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh và người đi làm tìm kiếm cụm từ <strong>học bơi ở AEON Mall</strong> hoặc
+    <strong>giá học bơi ở AEON Mall</strong> vì muốn kết hợp đưa con đi tập bơi ngay trong trung tâm thương mại
+    sạch sẽ, có bãi gửi xe rộng và nhiều tiện ích gia đình. Tuy nhiên, không phải TTTM AEON nào tại Hà Nội và TP.HCM
+    cũng có bể bơi bên trong. Bài viết dưới đây phân biệt chính xác cả 3 khu vực:
+    <strong>AEON Mall Long Biên</strong>, <strong>AEON Mall Tân Phú</strong> và <strong>AEON Mall Hà Đông</strong>.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Trả lời nhanh theo từng chi nhánh AEON Mall:</strong>
+    <ul>
+      <li><strong>AEON Mall Long Biên (27 Cổ Linh, Hà Nội):</strong> <strong>CÓ bể bơi ngay bên trong</strong> (Tầng 1–2, do <em>CLB Swimming &amp; Fitness Renaissance Japan</em> vận hành, nước ấm bốn mùa ~30°C). Hotline CLB: <code>024.3202.6633</code>.</li>
+      <li><strong>AEON Mall Tân Phú (Quận Tân Phú, TP.HCM):</strong> Nằm sát vách là tổ hợp <strong>Celadon Sports &amp; Resort Club</strong> (Số 2 đường D2, KĐT Celadon City) có hồ bơi 50m ngoài trời + hồ trẻ em + Jacuzzi (chủ yếu nhận hội viên theo tháng).</li>
+      <li><strong>AEON Mall Hà Đông (Dương Nội, Hà Nội):</strong> <strong>KHÔNG có bể bơi bên trong tòa nhà</strong> — học viên khu vực này thường tập tại các bể bốn mùa lân cận thuộc <a href="/hoc-boi-ha-noi/ha-dong/">quận Hà Đông</a> như Bể bốn mùa An Hưng (Dương Nội) hoặc Hồ Gươm Plaza (102 Trần Phú).</li>
+    </ul>
+  </div>
+
+  <h2 id="tong-quan-3-aeon">1. Tổng quan nhanh: AEON Mall nào có bể bơi thực tế?</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực TTTM AEON</th>
+          <th>Tên bể bơi gắn liền</th>
+          <th>Giờ mở cửa tham khảo</th>
+          <th>Hình thức vé / tập luyện</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AEON Mall Long Biên</strong> (Hà Nội)</td>
+          <td>CLB Bể bơi Renaissance (Tầng 1–2 trong TTTM)</td>
+          <td>T2–T6: 10h00–22h00 | T7–CN: 09h00–22h00</td>
+          <td>Gói hội viên 1–12 tháng, khóa Junior Swimming; vé lẻ tham khảo ~60k–100k tùy đợt</td>
+        </tr>
+        <tr>
+          <td><strong>AEON Mall Tân Phú</strong> (TP.HCM)</td>
+          <td>Celadon Sports &amp; Resort Club (Số 2 D2, sát AEON)</td>
+          <td>06h00 – 22h00 hàng ngày</td>
+          <td>Gói hội viên tháng/quý/năm (~499k–700k/tháng tùy ưu đãi), hạn chế vé lẻ</td>
+        </tr>
+        <tr>
+          <td><strong>AEON Mall Hà Đông</strong> (Hà Nội)</td>
+          <td>Không tích hợp bể trong tòa nhà (dùng bể Dương Nội – Hà Đông)</td>
+          <td>Tùy bể bốn mùa lân cận (05h30–21h00)</td>
+          <td>Vé lượt 50k–150k hoặc khóa kèm riêng 1:1 linh hoạt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="aeon-long-bien-renaissance">2. Học bơi ở AEON Mall Long Biên (CLB Renaissance chuẩn Nhật)</h2>
+
+  <p>
+    Khi tìm <strong>học bơi AEON Mall</strong> tại miền Bắc, địa điểm chính xác bạn đang tìm là
+    <strong>Câu lạc bộ Swimming &amp; Fitness Renaissance Japan</strong> đặt tại <strong>Tầng 1–2, TTTM AEON Mall Long Biên, số 27 đường Cổ Linh</strong>.
+  </p>
+  <ul>
+    <li><strong>Cơ sở vật chất chuẩn Nhật Bản:</strong> Bể bơi bốn mùa trong nhà chia khoảng 6–7 làn bơi cho người lớn, làn đi bộ dưới nước riêng và khu nông an toàn cho trẻ em. Nhiệt độ nước ổn định quanh mức <strong>30°C ± 1°C</strong> suốt 4 mùa.</li>
+    <li><strong>Chất lượng nước &amp; dịch vụ phụ trợ:</strong> Hệ thống lọc tuần hoàn kiểm tra chỉ số định kỳ trong ngày, kèm khu phòng tập gym, xông hơi và bồn tắm thư giãn phong cách Nhật.</li>
+    <li><strong>Chương trình học bơi tại chỗ:</strong> Nổi bật với lớp <strong>Junior Swimming</strong> cho trẻ em và lớp người lớn, tập trung sự thoải mái giúp trẻ không sợ nước và tiến bộ theo từng cấp độ bài kiểm tra.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/aeon-mall/renaissance-aeon-02.png"
+      alt="Sảnh đón khách CLB Renaissance Japan tại TTTM AEON Mall Long Biên số 27 Cổ Linh"
+      width="750"
+      height="468"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Quầy sảnh chính CLB Swimming &amp; Fitness Renaissance nằm ngay trong khuôn viên TTTM AEON Mall Long Biên.
+    </figcaption>
+  </figure>
+
+  <h2 id="chi-phi-aeon-long-bien">3. Giá vé &amp; chi phí học bơi AEON Long Biên cập nhật mới</h2>
+
+  <p>
+    Với thắc mắc phổ biến <strong>chi phí học bơi AEON Long Biên</strong> hoặc <strong>giá học bơi ở AEON Mall</strong>, bạn cần nắm rõ cách tính chi phí đặc thù của mô hình câu lạc bộ thể thao:
+  </p>
+  <ul>
+    <li><strong>Chính sách thẻ hội viên Renaissance:</strong> CLB phân chia đa dạng gói 1, 2, 3, 6, 12 tháng cùng nhóm gói ưu đãi riêng (Sinh viên, Giờ hành chính, Cuối tuần). Ngoài ra một số nguồn khu vực ghi nhận mức vé trải nghiệm/vé lẻ tham khảo khoảng <strong>60.000đ/trẻ em</strong> và <strong>100.000đ/người lớn</strong> (cần xác nhận trước qua số <code>024.3202.6633</code> hoặc tổng đài AEON <code>0243.269.3000 ext 211</code> vì chính sách bán vé lẻ thay đổi theo từng giai đoạn).</li>
+    <li><strong>Chi phí lớp học bơi tại khu vực Long Biên nói chung:</strong> Nếu bạn cần khóa học kèm riêng 1:1 linh hoạt không phải đóng gói thành viên dài hạn, có thể tham khảo các bể bốn mùa lân cận trong danh bạ <a href="/hoc-boi-ha-noi/long-bien/">học bơi quận Long Biên</a> (như Bể bơi Bốn mùa Mai Phúc, Olympia Việt Hưng hay Green House CT17 Việt Hưng) với mức học phí 1 kèm 1 hoặc nhóm nhỏ từ <strong>2.000.000 – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá Swim For Life</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Các học viên nhỏ làm quen bể bơi nước ấm cùng huấn luyện viên chuyên trẻ em"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Trẻ em mới học cần ưu tiên bể nước ấm 29–31°C và tỷ lệ giáo viên theo sát để giữ an toàn nhịp thở.
+    </figcaption>
+  </figure>
+
+  <h2 id="aeon-tan-phu-celadon">4. Hồ bơi sát AEON Mall Tân Phú (Celadon Sports &amp; Resort Club)</h2>
+
+  <p>
+    Tại TP.HCM, nhiều khách quen mua sắm gọi khu vực bơi cạnh AEON Tân Phú là "bể bơi AEON Mall Tân Phú". Thực chất đó là
+    tổ hợp <strong>Hồ bơi Celadon Sports &amp; Resort Club</strong> (Số 2 đường D2, KĐT Celadon City, phường Tân Sơn Nhì, Quận Tân Phú), chỉ cách cửa TTTM vài phút đi bộ:
+  </p>
+  <ul>
+    <li><strong>Quy mô:</strong> Hồ bơi ngoài trời chuẩn 50m nằm giữa khuôn viên xanh rộng rãi, có bể trẻ em riêng và hồ sục Jacuzzi; mở cửa từ <strong>06h00 – 22h00</strong>.</li>
+    <li><strong>Lưu ý vé vào cổng:</strong> Nơi đây ưu tiên thẻ hội viên tháng/năm (từ ~499.000 – 700.000đ/tháng tùy ưu đãi từng đợt) và <strong>ít mở bán vé lượt đơn lẻ cho khách vãng lai</strong>.</li>
+    <li><strong>Phương án vé lượt tiết kiệm ngay Tân Phú:</strong> Nếu muốn mua vé lượt 20.000 – 30.000đ/buổi để học bơi 1 kèm 1 hoặc nhóm nhỏ mà không cần thẻ hội viên, gia đình có thể chọn <strong>Hồ bơi Tây Thạnh</strong> (87 Chế Lan Viên) hoặc <strong>Hồ bơi Lý Thánh Tông</strong> trong danh bạ <a href="/hoc-boi-tphcm/tan-phu/">học bơi quận Tân Phú</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Huấn luyện viên trực tiếp chỉnh động tác nổi sấp và lấy hơi cho học viên người lớn"
+      width="1920"
+      height="1169"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi học kèm riêng tại các bể khu đô thị sạch sẽ, học viên người lớn sợ nước dễ thả lỏng cổ và hông hơn hẳn.
+    </figcaption>
+  </figure>
+
+  <h2 id="aeon-ha-dong-gan-nhat">5. Học bơi quanh khu vực AEON Mall Hà Đông (Dương Nội – Trần Phú)</h2>
+
+  <p>
+    Nếu bạn ở khu vực Dương Nội, La Khê hay An Hưng và tìm nơi tập bơi gần <strong>AEON Mall Hà Đông</strong>, đừng mất công tìm bể bên trong TTTM vì cơ sở Hà Đông không tích hợp hồ bơi. Thay vào đó, chỉ mất 5–12 phút di chuyển ra các bể bốn mùa lân cận trong mục <a href="/hoc-boi-ha-noi/ha-dong/">học bơi Hà Đông</a>:
+  </p>
+  <ul>
+    <li><strong>Bể bơi bốn mùa An Hưng (Dương Nội):</strong> Ngay gần trục khu đô thị Dương Nội – AEON Hà Đông, nước ấm bốn mùa tiện lợi cho cả trẻ em lẫn người đi làm.</li>
+    <li><strong>Bể bơi Hồ Gươm Plaza (Tầng 5, 102 Trần Phú, Mộ Lao):</strong> Bể trong nhà tiêu chuẩn cao cấp, nước lọc ozone, di chuyển thuận tiện dọc trục Tố Hữu – Trần Phú.</li>
+    <li><strong>Bể bơi bốn mùa Sapphire (Vinhomes Smart City) &amp; Bể Thanh Hà Cienco 5:</strong> Phù hợp cho cư dân phía Tây và phía Nam Hà Đông cần không gian bơi sạch quanh năm.</li>
+  </ul>
+
+  <h2 id="chon-hinh-thuc-hoc-phu-hop">6. Nên đăng ký theo CLB hội viên hay thuê HLV kèm riêng 1:1?</h2>
+  <ul>
+    <li><strong>Chọn khóa nội bộ của CLB (như Renaissance Long Biên):</strong> Phù hợp khi bạn đã có sẵn thẻ hội viên tập Gym/Fitness tại đây, muốn đi theo khung giờ cố định và cho con học lộ trình nhiều tháng liền theo lớp thiếu nhi định kỳ.</li>
+    <li><strong>Chọn lớp kèm riêng 1:1 / nhóm nhỏ bên ngoài tại bể gần nhà:</strong> Phù hợp khi bạn cần biết bơi gọn trong 8–12 buổi trước chuyến du lịch, lịch làm việc hay thay đổi, hoặc muốn tối ưu tổng chi phí mà không cần đóng gói hội viên dài hạn (<a href="/lop-hoc-boi/">xem các khóa học bơi Swim For Life</a>).</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát học viên suốt buổi thực hành dưới nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Swim For Life hỗ trợ xếp HLV kèm riêng tại bể nước ấm phù hợp nhất gần nhà bạn ở Long Biên, Hà Đông hoặc Tân Phú.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-aeon-mall">7. Câu hỏi thường gặp khi tìm lớp học bơi AEON Mall</h2>
+
+  <h3>Cuối tuần đi bơi ở AEON Mall Long Biên gửi xe ở đâu và có đông không?</h3>
+  <p>
+    Bạn gửi xe thẳng trong bãi xe máy/ô tô rộng của TTTM AEON Mall Long Biên rồi lên tầng 1–2 tới quầy CLB Renaissance. Cuối tuần gia đình và trẻ nhỏ đi chơi kết hợp bơi đông hơn ngày thường, nên đi vào khung sáng 09h00–11h00 để đường bơi thoáng nhất.
+  </p>
+
+  <h3>Nếu không phải cư dân Celadon City có đăng ký tập ở Celadon Sports Club cạnh AEON Tân Phú được không?</h3>
+  <p>
+    Có. Tổ hợp mở bán thẻ hội viên cho cả cư dân khu đô thị lẫn khách ngoài có nhu cầu sử dụng hồ bơi và phòng gym, bạn có thể liên hệ trực tiếp số <code>028.6252.8999</code> để hỏi chính sách thẻ ngắn hạn hiện hành.
+  </p>
+
+  <h3>Tôi ở khu vực Long Biên hoặc Hà Đông muốn tìm lớp bơi trẻ em nước ấm theo buổi thì liên hệ ai?</h3>
+  <p>
+    Bạn có thể gọi hotline <a href="tel:0979121097">0979.121.097</a> hoặc tham khảo danh sách bể bốn mùa cho trẻ em tại <a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a> để được ghép lịch kèm riêng gần nhà nhất.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn lớp học bơi kèm riêng gần AEON Long Biên, Hà Đông &amp; Tân Phú</h2>
+    <p>
+      Hỗ trợ gợi ý bể bốn mùa nước ấm sạch sẽ không cần thẻ hội viên dài hạn, linh hoạt lịch học sáng – tối cho người lớn và trẻ em.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/lop-hoc-boi/" class="btn btn-accent btn-lg">Xem khóa học bơi</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

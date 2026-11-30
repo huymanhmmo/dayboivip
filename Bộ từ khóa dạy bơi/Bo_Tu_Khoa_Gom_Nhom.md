@@ -51,7 +51,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đơn xin miễn học bơi | 110 | 5 | 0.00 | Commercial | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi bình thạnh | 110 | 16 | 1.22 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi quận 12 | 110 | 15 | 0.74 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
-| học bơi ở aeon mall | 90 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| học bơi ở aeon mall | 90 | 16 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi tại nhà | 90 | 13 | 0.00 | Informational | ✅ Đã có | `/` |
 | mẫu đơn xin miễn học bơi | 90 | 5 | 0.00 | Informational | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi ở quận 6 | 90 | 17 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-HCM-Q6` |
@@ -335,7 +335,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cô như ý | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc 2018 | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi 1 kèm 1 | 10 | - | 0.65 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
-| học bơi aeon mall | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| học bơi aeon mall | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi buổi tối | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
 | học bơi bể bơi bách khoa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
@@ -491,7 +491,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi và da ngăm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
 | học bơi vĩnh trụ hà nam | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ninh-binh/ha-nam/` |
 | học bơi vạn bảo | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANBAO` |
-| học bơi ở aeon | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| học bơi ở aeon | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi ở bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bến cát bình dương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BENCAT` |
 | học bơi ở bể bơi 75 tam trinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-75TT` |
@@ -1209,7 +1209,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá học bơi ở phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi đà nẵng gia rẻ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | giá học bơi ở kỳ đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYDONG` |
-| giá học bơi ở aeon mall | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| giá học bơi ở aeon mall | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | giá học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá 1 khoá học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá vé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1288,7 +1288,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá 1 khoá học bơi tại bể bơi bốn mùa | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | chi phí xây dựng bể bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | chi phí học bơi aoen long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
-| chi phí học bơi aeon long biên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| chi phí học bơi aeon long biên | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | 1 khóa bơi học bao nhiêu buổi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | bảng giá học bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | bảng giá học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1370,7 +1370,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học sinh lớp 8 chết tsị hồ bơi đức trọng | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học sinh lớp 5 phải có chứng chỉ bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | khóa học bơi cho ng lớn | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
-| khóa học bơi aeon mall | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
+| khóa học bơi aeon mall | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | khóa bơi trường quốc học huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | khung lớp học kỹ năng bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | khóa học bơi ở phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
