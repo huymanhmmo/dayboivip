@@ -123,6 +123,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp học viên nội đô muốn so sánh bể thể thao công cộng với bể khách sạn quanh Kỳ Đồng, Võ Văn Tần và Bà Huyện Thanh Quan.',
     localAdvice: 'Bể công cộng và bể khách sạn có chính sách khách ngoài rất khác nhau; hãy hỏi rõ vé vào cửa, ca hoạt động và điều kiện thuê HLV.',
   },
+  'quan-5': {
+    name: 'Quận 5', shortName: 'Quận 5', seoPlace: 'Quận 5, TP.HCM',
+    nearbyAreas: ['Hồ bơi Lam Sơn', 'Hồ bơi Tản Đà', 'Chợ Lớn', 'Trần Bình Trọng'],
+    relatedSlugs: ['quan-6', 'quan-10', 'quan-3', 'quan-1'],
+    audienceFocus: 'Phù hợp học sinh và người lớn khu Chợ Lớn cần bể 50m công lập vé mềm tại Hồ bơi Lam Sơn (242 Trần Bình Trọng), bể có mái che tại Hồ bơi Tản Đà (69 Tản Đà) hoặc bể nước mặn Equatorial.',
+    localAdvice: 'Lưu ý Công viên nước & Hồ bơi Đại Thế Giới (1106 Võ Văn Kiệt) đã ngừng hoạt động lâu nay; phụ huynh tìm lớp cho bé tại Quận 5 nên chọn Hồ bơi Tản Đà (có mái che) hoặc Hồ bơi Lam Sơn (nghỉ bảo trì Thứ Hai).',
+  },
   'quan-10': {
     name: 'Quận 10', shortName: 'Quận 10',
     nearbyAreas: ['Đồng Nai', 'Thành Thái', 'Lê Thị Riêng', 'Cách Mạng Tháng Tám'],

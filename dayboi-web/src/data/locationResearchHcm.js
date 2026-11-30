@@ -223,7 +223,7 @@ export const hcmResearch = {
     {
       id: 'quan-5',
       label: 'Khu vực Quận 5 (Chợ Lớn)',
-      description: 'Tổ hợp hồ bơi thể thao tiêu chuẩn Lam Sơn và hồ bơi có mái che Tản Đà phục vụ nhu cầu học bơi thiếu nhi và người lớn khu vực Chợ Lớn.',
+      description: 'Tổ hợp hồ bơi thể thao tiêu chuẩn Lam Sơn, hồ bơi có mái che Tản Đà và bể nước mặn Equatorial phục vụ học bơi khu vực Chợ Lớn (lưu ý Công viên nước Đại Thế Giới cũ đã ngừng hoạt động).',
       venues: [
         {
           name: 'Hồ bơi Lam Sơn (CLB Thể thao Dưới nước Lam Sơn)',
@@ -272,10 +272,10 @@ export const hcmResearch = {
           venueContact: {
             role: 'Bộ phận Bán vé & Quản lý Hồ bơi Tản Đà',
             name: 'Lễ tân Hồ bơi Tản Đà',
-            phone: '028.3859.1089 / 0332.736.089',
-            note: 'Mua vé bơi tự do, đặt lịch bơi gia đình có mái che râm mát',
-            exactSourceUrl: 'https://dayboithesun.com/',
-            sourceTitle: 'Địa điểm dạy bơi Hồ bơi Tản Đà Quận 5 - The Sun',
+            phone: '028.3855.7417 / 028.3859.1089',
+            note: 'Mua vé bơi tự do (khoảng 35.000đ/lượt, không giới hạn giờ), đặt lịch bơi gia đình có mái che râm mát',
+            exactSourceUrl: 'https://daotaoboiloivietnam.com/ho-boi-quan-5',
+            sourceTitle: 'Tổng hợp hồ bơi Quận 5 (Lam Sơn & Tản Đà)',
           },
           instructors: [
             {
@@ -283,13 +283,42 @@ export const hcmResearch = {
               contactPerson: 'Thầy Khoa (Chủ nhiệm Dạy Bơi The Sun)',
               phone: '0332.736.089',
               courseTypes: 'Lớp học bơi nhóm nhỏ tối đa 3 học viên, dạy bơi cấp tốc cho người lớn và trẻ nhỏ, chỉnh kỹ thuật bơi chuẩn',
-              exactSourceUrl: 'https://dayboithesun.com/khoa-hoc-boi-cho-tre-em/',
-              sourceTitle: 'Khóa học bơi Hồ Tản Đà Quận 5 - The Sun',
+              exactSourceUrl: 'https://daotaoboiloivietnam.com/ho-boi-quan-5',
+              sourceTitle: 'Khóa học bơi Hồ Tản Đà Quận 5',
             },
           ],
           services: 'Hồ bơi có mái che lớn chắn nắng gió, độ sâu an toàn từ 1.0m đến 1.6m, phù hợp cho trẻ em và người sợ nắng khi học bơi.',
           detail: 'Địa điểm bơi lội mát mẻ, thuận tiện cho cư dân Quận 5 và các quận lân cận.',
           missing: 'Diện tích hồ tầm trung, cần đăng ký lịch học sớm vào dịp hè.',
+        },
+        {
+          name: 'Hồ bơi Nước mặn Khách sạn Equatorial',
+          address: 'Tầng 4, Khách sạn Equatorial, Số 242 Trần Bình Trọng, Phường 4 (Phường Chợ Quán mới), Quận 5, TP.HCM',
+          area: 'Chợ Quán - Trần Bình Trọng',
+          access: 'Hồ bơi khách sạn 5 sao / Hội viên & Khách lưu trú',
+          entityType: 'Hồ bơi khách sạn dịch vụ cao cấp',
+          environment: 'Ngoài trời tầng 4 / Nước mặn xử lý muối-clo dịu nhẹ da & mắt / Có khu nước nông trẻ em',
+          venueContact: {
+            role: 'Bộ phận Equinox Wellness & Lễ tân Khách sạn Equatorial',
+            name: 'Quầy Lễ tân Equinox Fitness & Wellness',
+            phone: '028.3839.7777',
+            note: 'Mở cửa 06:00 – 22:00 hằng ngày; xác nhận điều kiện khách lưu trú, thẻ hội viên hoặc quy định vé ngày trước khi sử dụng bể',
+            exactSourceUrl: 'https://www.hochiminhcity.equatorial.com/vi/wellness/saltwater-swimming-pool/',
+            sourceTitle: 'Hồ bơi nước mặn - Khách sạn Equatorial TP.HCM',
+          },
+          instructors: [
+            {
+              unitName: 'Tư vấn Học bơi Kèm riêng khu Quận 5 (Swim For Life)',
+              contactPerson: 'Bộ phận Tư vấn Lịch học Swim For Life',
+              phone: '0979.121.097',
+              courseTypes: 'Hỗ trợ sắp xếp lớp kèm riêng 1:1 theo điều kiện bể hội viên/khách sạn hoặc chuyển sang bể công lập có mái che Tản Đà – Lam Sơn ngay sát cạnh',
+              exactSourceUrl: 'https://www.hochiminhcity.equatorial.com/vi/wellness/saltwater-swimming-pool/',
+              sourceTitle: 'Thông tin hồ bơi nước mặn Equatorial TP.HCM',
+            },
+          ],
+          services: 'Hồ bơi nước mặn tầng 4 yên tĩnh, ít hóa chất kích ứng mắt, trang bị ghế thư giãn và khu trẻ em tách riêng.',
+          detail: 'Phục vụ chủ yếu khách lưu trú và hội viên Fitness; nằm sát cạnh Hồ bơi công cộng Lam Sơn trên cùng trục Trần Bình Trọng.',
+          missing: 'Không bán vé bơi đại trà giá rẻ cho khách vãng lai; khách ngoài cần hỏi rõ chính sách vé ngày tại quầy Equinox.',
         },
       ],
     },
