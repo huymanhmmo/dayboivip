@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lớp học bơi cho bé 4 - 5 tuổi: Lộ trình, Học phí & Lưu ý',
+    slug: 'be-4-5-tuoi',
+    excerpt: 'Lớp học bơi cho bé 4 tuổi và trẻ 5 tuổi: xem lộ trình 12-16 buổi theo tâm sinh lý, học phí 2,5-3,8 triệu, thời gian biết bơi và tiêu chí chọn bể nước ấm.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '30/11',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Học bơi trẻ em', 'Kiến thức bơi lội'],
+    tagSlugs: ['hoc-boi-tre-em', 'kien-thuc-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Tài chính: Giá vé, Lịch bơi & Đánh giá',
     slug: 'be-boi-hoc-vien-tai-chinh',
     excerpt: 'Review Bể bơi Học viện Tài chính (58 Lê Văn Hiến, Đông Ngạc): giá vé 20-50k, giờ mở cửa 08h00-11h30 & 15h00-19h00, 9 làn có mái che và lớp học bơi 1 kèm 1.',

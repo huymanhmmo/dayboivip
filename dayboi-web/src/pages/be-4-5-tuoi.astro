@@ -1,0 +1,336 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-4-5-tuoi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bé 5 tuổi học bơi có lâu không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với lớp kèm 1:1 hoặc nhóm nhỏ 2-3 bạn tại bể phù hợp, đa số trẻ 5 tuổi cần khoảng 12 - 16 buổi (mỗi buổi 35 - 45 phút) để làm quen nước, kiểm soát hơi thở, nổi ngửa an toàn và bơi ếch cơ bản đoạn ngắn. Trẻ nhát nước hoặc sợ úp mặt có thể cần thêm 3 - 5 buổi làm quen ban đầu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bé 4 tuổi học bơi và bé 5 tuổi khác nhau điểm nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ở tuổi lên 4, độ tập trung của bé còn ngắn (khoảng 10 - 15 phút mỗi hiệp) và lực chân tay chưa đồng đều, nên mục tiêu trọng tâm là thở nước, nổi ngửa, xoay người bám thành bể. Sang 5 tuổi, khả năng nghe hiểu hiệu lệnh tăng rõ rệt, bé có thể phối hợp nhịp chân - tay bơi ếch hoặc bơi sải sơ cấp hiệu quả hơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí bơi cho bé 4 - 5 tuổi khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo bảng học phí Swim For Life, lớp kèm riêng theo năng lực cho trẻ 4 - 5 tuổi dao động từ 2.500.000đ - 3.800.000đ/khóa tùy độ tuổi và bể bơi; lớp nhóm 2 - 3 bé khoảng 2.000.000đ - 2.800.000đ/học viên (chưa bao gồm vé vào cổng bể nếu bể thu riêng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bé 4 tuổi học bơi ở đâu an toàn tại Hà Nội, TP.HCM và Đà Nẵng?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ba mẹ nên ưu tiên bể nước ấm trong nhà (nhiệt độ 29 - 32°C), có khu vực mực nước nông 0,6m - 0,9m hoặc bục kê chuyên dụng cho mầm non và tỷ lệ HLV kèm sát 1:1 hoặc 1:2. Hệ thống cơ sở liên kết của Swim For Life hiện bố trí các điểm dạy ở Hà Nội (bao gồm khu vực Long Biên, Cầu Giấy, Thanh Xuân...), TP.HCM (bao gồm Quận 12, Gò Vấp, Quận 7...) và Đà Nẵng."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dac-diem-4-5-tuoi', text: '1. Vì sao 4 - 5 tuổi là giai đoạn chuyển tiếp quan trọng khi học bơi?' },
+  { id: 'so-sanh-4-vs-5', text: '2. So sánh khả năng tiếp thu giữa bé 4 tuổi và trẻ 5 tuổi' },
+  { id: 'lo-trinh-15-buoi', text: '3. Lộ trình 3 chặng trong lớp học bơi cho bé 4 - 5 tuổi' },
+  { id: 'be-5-tuoi-bao-lau', text: '4. Bé 5 tuổi học bơi có lâu không & yếu tố quyết định tốc độ' },
+  { id: 'hoc-phi-dia-diem', text: '5. Học phí bơi cho bé 4 - 5 tuổi & Gợi ý địa điểm theo khu vực' },
+  { id: 'luu-y-chuan-bi', text: '6. 5 lưu ý an toàn y tế & tâm lý ba mẹ cần nhớ' },
+  { id: 'hoi-dap-4-5-tuoi', text: '7. Câu hỏi thường gặp về lớp bơi cho bé 4 - 5 tuổi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các bé mầm non trang bị phao an toàn lắng nghe huấn luyện viên hướng dẫn trước khi xuống nước"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh phân vân khi tìm <strong>lớp học bơi cho trẻ 5 tuổi</strong> hay cho <strong>bé 4 tuổi học bơi</strong>:
+    nên cho con làm quen sinh tồn từ 4 tuổi hay đợi tròn 5 tuổi mới học đúng kỹ thuật? Thực tế huấn luyện cho thấy,
+    giai đoạn <strong>4 – 5 tuổi</strong> là bước chuyển từ phản xạ làm quen nước sang vận động phối hợp nhịp nhàng,
+    nên giáo án cho từng độ tuổi này cần tách bạch hoàn toàn khỏi giáo án của học sinh tiểu học.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh cho ba mẹ có con 4 – 5 tuổi:</strong>
+    <ul>
+      <li><strong>Mục tiêu trọng tâm tuổi lên 4:</strong> Hết sợ úp mặt xuống nước, thổi bóng thở mũi miệng, nổi ngửa 15–30 giây và xoay người quay lại bám thành bể.</li>
+      <li><strong>Mục tiêu trọng tâm tuổi lên 5:</strong> Tự tin lặn lấy đồ vật dưới 0,8m, đứng nước ngắn và phối hợp tay – chân – thở để bơi ếch hoặc bơi sải quãng ngắn 10–15m.</li>
+      <li><strong>Thời gian trung bình:</strong> <strong>12 – 16 buổi</strong> (35–45 phút/buổi), hình thức ưu tiên 1 kèm 1 hoặc nhóm tối đa 2–3 bé.</li>
+      <li><strong>Học phí tham khảo tại Swim For Life:</strong> Từ <strong>2.000.000đ – 2.800.000đ</strong> (nhóm nhỏ) hoặc <strong>2.500.000đ – 3.800.000đ</strong> (kèm theo độ tuổi bé), xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>.</li>
+    </ul>
+  </div>
+
+  <h2 id="dac-diem-4-5-tuoi">1. Vì sao 4 – 5 tuổi là giai đoạn chuyển tiếp quan trọng khi học bơi?</h2>
+
+  <p>
+    Nếu ba mẹ đã xem tổng quan <a href="/tre-may-tuoi-hoc-boi/">trẻ mấy tuổi học bơi là phù hợp</a>, độ tuổi 4–5 nằm ngay điểm giao giữa hai mục tiêu:
+    <strong>kỹ năng sinh tồn chống đuối nước</strong> và <strong>kỹ thuật bơi thể thao cơ bản</strong>.
+  </p>
+  <ul>
+    <li><strong>Hệ hô hấp và phản xạ nín thở chủ động:</strong> Ở tuổi 4–5, trẻ đã biết tự kiểm soát việc nín thở khi úp mặt và thổi bong bóng bằng mũi/miệng theo hiệu lệnh trò chơi, thay vì chỉ phản xạ bị động như trẻ 2–3 tuổi.</li>
+    <li><strong>Cấu trúc cơ – khớp đủ vững cho động tác đạp chân ếch:</strong> Khớp háng, cổ chân và cơ lưng của bé 5 tuổi phát triển ổn định hơn nhiều so với bé 3 tuổi, giúp việc gập bàn chân đạp nước ít bị sai trục.</li>
+    <li><strong>Tâm lý dễ hợp tác qua trò chơi:</strong> Bé ở độ tuổi mẫu giáo nhỡ và mẫu giáo lớn tiếp thu tốt nhất khi huấn luyện viên lồng ghép bài tập qua câu chuyện, thổi bong bóng hoặc nhặt vòng màu dưới nước thay vì ép tập theo khuôn mẫu người lớn.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Trẻ em mầm non ngồi trên thành bể lắng nghe huấn luyện viên hướng dẫn quy tắc an toàn nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Buổi học cho bé 4 – 5 tuổi luôn bắt đầu bằng 5 phút quy tắc an toàn trên thành bể trước khi chạm nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="so-sanh-4-vs-5">2. So sánh khả năng tiếp thu giữa bé 4 tuổi và trẻ 5 tuổi</h2>
+
+  <p>
+    Dù chỉ cách nhau một năm tuổi, tốc độ tiếp nhận kỹ thuật trong <strong>lớp học bơi cho bé 4 tuổi</strong> và
+    <strong>lớp học bơi cho bé 5 tuổi</strong> có sự khác biệt rõ rệt về sức bền và khả năng phối hợp:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí huấn luyện</th>
+          <th>Bé 4 tuổi (Mẫu giáo nhỡ)</th>
+          <th>Trẻ 5 tuổi (Chuẩn bị vào lớp 1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Thời lượng tập trung tốt nhất</strong></td>
+          <td>30 – 35 phút (chia 3 hiệp nghỉ ngắn)</td>
+          <td>40 – 45 phút với chuỗi bài liên hoàn</td>
+        </tr>
+        <tr>
+          <td><strong>Mực nước bể lý tưởng</strong></td>
+          <td>0,6m – 0,8m hoặc có bục kê chân an toàn</td>
+          <td>0,8m – 1,1m (ngang ngực hoặc ngang vai bé)</td>
+        </tr>
+        <tr>
+          <td><strong>Sĩ số lớp khuyến nghị</strong></td>
+          <td>Tối đa 1 HLV : 1–2 bé để đỡ lưng liên tục</td>
+          <td>1:1 hoặc nhóm nhỏ 1:2–3 bé đồng đều thể lực</td>
+        </tr>
+        <tr>
+          <td><strong>Kỹ năng đầu ra ưu tiên</strong></td>
+          <td>Thở nước, nổi ngửa, đạp chân sải ngắn, xoay về thành bể</td>
+          <td>Bơi ếch hoặc bơi sải thô 10–15m kèm kỹ năng nổi ngửa lấy hơi</td>
+        </tr>
+        <tr>
+          <td><strong>Thời gian hoàn thành cơ bản</strong></td>
+          <td>14 – 20 buổi tùy mức dạn nước</td>
+          <td>12 – 16 buổi đối với bé hợp tác tốt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>Khuyến nghị thực tế:</em> Nếu ba mẹ muốn con thành thạo kiểu bơi hoàn chỉnh trong 1 khóa hè ngắn ngày, độ tuổi 5 tuổi cho tỷ lệ hoàn thành bài nhanh hơn. Còn nếu gia đình ở khu vực nhiều sông hồ, có bể bơi chung cư hoặc chuẩn bị đi du lịch biển, cho <strong>bé 4 tuổi học bơi</strong> sinh tồn sớm vẫn mang lại giá trị bảo vệ lớn, xem thêm tại <a href="/phong-chong-duoi-nuoc-tre-em/">hướng dẫn phòng chống đuối nước trẻ em</a>.
+  </p>
+
+  <h2 id="lo-trinh-15-buoi">3. Lộ trình 3 chặng trong lớp học bơi cho bé 4 – 5 tuổi</h2>
+
+  <p>
+    Tại hệ thống đào tạo <a href="/khoa-hoc-boi/tre-em/">khóa học bơi trẻ em</a> và chương trình chung trong bài
+    <a href="/lop-hoc-boi-cho-be/">lớp học bơi cho bé</a>, giáo án cho lứa tuổi 4–5 được chia làm 3 chặng rõ ràng để không gây tâm lý sợ hãi:
+  </p>
+
+  <h3>Chặng 1 (Buổi 1 – 4): Vượt sợ nước &amp; Tự chủ nhịp thở</h3>
+  <ul>
+    <li>Làm quen nhiệt độ nước, học cách ngồi thành bể vẫy chân và bước xuống bậc thang có kiểm soát.</li>
+    <li>Tập phản xạ hít hơi bằng miệng trên mặt nước, nín thở 3–5 giây rồi thổi bong bóng mạnh bằng mũi khi úp mặt (không bóp mũi, không dụi mắt).</li>
+    <li>Làm quen tư thế nằm ngửa thả lỏng trên tay HLV để tai ngập nước tự nhiên mà không giãy giụa.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+      alt="Các bé tập đập chân trên thành bể dưới sự quan sát trực tiếp của huấn luyện viên"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Bài tập đạp chân duỗi thẳng cổ chân trên thành bể giúp trẻ 4 – 5 tuổi cảm nhận lực đẩy nước trước khi rời thành.
+    </figcaption>
+  </figure>
+
+  <h3>Chặng 2 (Buổi 5 – 10): Tự nổi sinh tồn &amp; Phối hợp chân – tay có phao trợ lực</h3>
+  <ul>
+    <li>Tập lướt nước từ bục/thành bể về phía HLV (tăng dần cự ly từ 1,5m lên 3–4m) với ánh mắt nhìn xuống đáy bể.</li>
+    <li>Tập động tác đạp chân ếch hoặc vẫy chân sải kết hợp cầm phao ván phía trước.</li>
+    <li>Thực hành bài tình huống rơi xuống nước: lật người nằm ngửa hít hơi hoặc xoay 180 độ bơi ngược lại bám thành bể gần nhất.</li>
+  </ul>
+
+  <h3>Chặng 3 (Buổi 11 – 16): Bỏ phao, ngoi lên thở &amp; Bơi đoạn độc lập</h3>
+  <ul>
+    <li>Giảm dần hỗ trợ tay HLV, kết hợp quạt tay nhỏ với đạp chân và ngẩng đầu lấy hơi nhịp 1–2.</li>
+    <li>Ghép nối thành chuỗi 10–15m ở mực nước nông–trung bình mà không dùng phao lưng hay phao tay.</li>
+    <li>Ôn lại thói quen chỉ xuống bể khi có người lớn quan sát, không chạy quanh thành bể trơn trượt.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Huấn luyện viên trực tiếp nắn chỉnh tư thế khớp cổ chân và hông cho học viên nhỏ"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Trẻ 4 – 5 tuổi cần HLV chỉnh trực tiếp góc bẻ bàn chân và độ thả lỏng vai trên cạn lẫn dưới nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="be-5-tuoi-bao-lau">4. Bé 5 tuổi học bơi có lâu không &amp; Yếu tố quyết định tốc độ</h2>
+
+  <p>
+    Câu hỏi phổ biến nhất của phụ huynh là <strong>"bé 5 tuổi học bơi có lâu ko?"</strong>. Câu trả lời trung thực phụ thuộc vào 3 yếu tố thực tế thay vì lời hứa rút ngắn buổi:
+  </p>
+  <ol>
+    <li><strong>Trải nghiệm nước trước đó:</strong> Bé đã quen gội đầu dội nước lên mặt, không hoảng khi nước dính tai thường vượt qua Chặng 1 chỉ sau 2 buổi. Bé từng bị sặc nước sẽ cần thêm 3–4 buổi lấy lại niềm tin.</li>
+    <li><strong>Tần suất đi học đều đặn:</strong> Lịch lý tưởng là <strong>2 – 3 buổi/tuần</strong>. Nếu tuần chỉ đi 1 buổi hoặc nghỉ ngắt quãng 2 tuần vì ốm vặt, trẻ mầm non rất dễ quên cảm giác nổi nước.</li>
+    <li><strong>Nhiệt độ nước và không gian bể:</strong> Trẻ 4–5 tuổi rất ít mỡ dưới da nên dễ run lạnh sau 20 phút ở bể ngoài trời lộng gió. Học ở bể nước ấm trong nhà (29–32°C) giúp bé tập trung trọn buổi mà không bị tím môi mất sức.</li>
+  </ol>
+
+  <h2 id="hoc-phi-dia-diem">5. Học phí bơi cho bé 4 – 5 tuổi &amp; Gợi ý bể bơi theo khu vực</h2>
+
+  <p>
+    Về chi phí (<strong>học phí bơi cho bé 5 tuổi</strong> hoặc 4 tuổi), mức đầu tư phụ thuộc vào hình thức lớp:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng cá nhân hóa 1:1:</strong> Thường trong khung <strong>2.500.000đ – 3.800.000đ/khóa</strong> (tùy độ tuổi và yêu cầu giáo án; gói 1 kèm 1 chuyên sâu từ 3.500.000đ – 4.500.000đ), chưa gồm vé vào cửa bể nếu chọn bể dịch vụ bên ngoài.</li>
+    <li><strong>Lớp nhóm nhỏ 2 – 3 bé cùng lứa tuổi:</strong> Khoảng <strong>2.000.000đ – 2.800.000đ/bé</strong> — phù hợp khi hai anh em hoặc nhóm bạn cùng mẫu giáo đi học chung để tạo hứng thú thi đua.</li>
+  </ul>
+
+  <p>
+    Khi tìm <strong>bé 4 tuổi học bơi ở đâu</strong> hoặc <strong>lớp học bơi cho trẻ 5 tuổi tại Hà Nội, TP.HCM, Đà Nẵng</strong>, ba mẹ có thể tra cứu nhanh theo danh bạ khu vực:
+  </p>
+  <ul>
+    <li><strong>Tại Hà Nội:</strong> Xem danh sách bể nước ấm có mái che và làn nông trong mục <a href="/hoc-boi-ha-noi/">học bơi Hà Nội</a>; riêng khu vực phía Đông có cụm bể bốn mùa trong <a href="/hoc-boi-ha-noi/long-bien/">học bơi quận Long Biên</a> (Việt Hưng, Mai Phúc, Vincom/Vinhomes Riverside lân cận).</li>
+    <li><strong>Tại TP.HCM:</strong> Tham khảo các hồ có khu vầy trẻ em và độ sâu tăng dần trong danh bạ <a href="/hoc-boi-tphcm/">học bơi TP.HCM</a> hoặc các lớp gần nhà tại <a href="/hoc-boi-tphcm/quan-12/">học bơi Quận 12</a> và các quận lân cận.</li>
+    <li><strong>Tại Đà Nẵng:</strong> Tìm bể mái che sạch nước và sân tập an toàn cho mầm non tại <a href="/hoc-boi-da-nang/">danh bạ học bơi Đà Nẵng</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg"
+      alt="Huấn luyện viên đỡ tay dưới nước hướng dẫn bé 5 tuổi phối hợp nhịp thở và đạp chân ếch"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi bé 5 tuổi bắt đầu ghép tay – chân – thở, HLV luôn đứng kề bên để giữ thăng bằng đầu và tránh sặc nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="luu-y-chuan-bi">6. 5 lưu ý an toàn y tế &amp; tâm lý ba mẹ cần nhớ</h2>
+  <ol>
+    <li><strong>Không dùng phao tay/phao tròn quá lâu trong lớp học:</strong> Phao tròn kẹp nách làm trẻ quen tư thế đứng thẳng thay vì nằm ngang nổi trên mặt nước, gây cản trở khi tập bơi thật. Chỉ dùng các dụng cụ nổi hỗ trợ có chủ đích của HLV.</li>
+    <li><strong>Kiểm tra sức khỏe tai – mũi – họng trước buổi học:</strong> Nếu bé đang sốt, viêm tai giữa cấp hoặc sổ mũi nặng, nên xin bảo lưu buổi học cho đến khi khỏi hẳn. <em>(Bài viết mang tính hướng dẫn đào tạo thể chất; các trường hợp bệnh lý hô hấp, tim mạch hoặc da liễu cần tham khảo ý kiến bác sĩ nhi khoa trước khi xuống hồ).</em></li>
+    <li><strong>Chuẩn bị kính bơi trẻ em vừa vặn &amp; mũ bơi:</strong> Kính bị vào nước hoặc lỏng dây khiến bé 4–5 tuổi phải liên tục dừng giữa hồ lau mắt, rất dễ tụt tinh thần.</li>
+    <li><strong>Cho ăn nhẹ trước giờ bơi 45–60 phút:</strong> Tránh để bé quá đói dễ hạ đường huyết run lạnh, hoặc ăn quá no ngay trước giờ xuống nước gây tức bụng.</li>
+    <li><strong>Không đứng sát thành bể la mắng hay thúc giục:</strong> Trẻ mẫu giáo dễ bị phân tâm khi thấy ba mẹ lo âu hoặc trách mắng; hãy ngồi ở khu vực quan sát để con tập trung nghe hiệu lệnh từ 1 giáo viên duy nhất.</li>
+  </ol>
+
+  <h2 id="hoi-dap-4-5-tuoi">7. Câu hỏi thường gặp về lớp bơi cho bé 4 – 5 tuổi</h2>
+
+  <h3>Nên dạy bé 4–5 tuổi bơi ếch hay bơi sải trước?</h3>
+  <p>
+    Với lứa tuổi 4–5, các HLV thường bắt đầu bằng <strong>kỹ năng nổi ngửa + đạp chân sải kết hợp chèo tay sinh tồn</strong> (giúp bé giữ mặt thoáng thở nhanh), sau đó mới chuyển sang hoàn thiện <a href="/hoc-boi-tre-em/">bơi ếch hoặc bơi sải</a> tùy theo độ khéo khớp cổ chân và khả năng giữ nhịp của từng bé.
+  </p>
+
+  <h3>Bé 4 tuổi học bơi xong nhưng nghỉ đông có bị quên không?</h3>
+  <p>
+    Kỹ năng vận động thô dưới nước giống như đi xe đạp nhưng trẻ mầm non tăng trưởng chiều cao nhanh nên cảm giác trọng tâm cơ thể sẽ thay đổi sau 6 tháng. Nếu nghỉ quá lâu, đầu mùa hè năm sau ba mẹ nên cho con đi bơi lại cùng người lớn 2–3 buổi để ôn phản xạ thở và nổi.
+  </p>
+
+  <h3>Chưa xác định được con hợp bể nào thì đăng ký thế nào?</h3>
+  <p>
+    Ba mẹ có thể liên hệ trực tiếp Swim For Life qua hotline <a href="tel:0979121097">0979.121.097</a>, cung cấp địa chỉ nhà, độ tuổi (4 hay 5 tuổi) và mức độ dạn nước của bé để được gợi ý bể nước ấm gần nhất kèm buổi đánh giá làm quen đầu tiên.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Đăng ký lớp học bơi cho bé 4 – 5 tuổi kèm sát an toàn</h2>
+    <p>
+      Giáo án riêng cho độ tuổi mầm non tại bể nước ấm có khu vực nông phù hợp — tập trung vượt sợ nước, tự nổi sinh tồn và bơi cơ bản cùng HLV chuyên trẻ em.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/khoa-hoc-boi/tre-em/" class="btn btn-accent btn-lg">Xem khóa bơi trẻ em</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
