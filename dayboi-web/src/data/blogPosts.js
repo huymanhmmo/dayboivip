@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lớp học bơi cho bé 2 - 3 tuổi: Làm quen nước & An toàn',
+    slug: 'be-2-3-tuoi',
+    excerpt: 'Trẻ 2-3 tuổi học bơi được chưa? Xem lộ trình lớp học bơi cho bé 2 tuổi và bé 3 tuổi tại bể nước ấm 31-32°C: phản xạ nín thở, nổi ngửa & địa chỉ ở Hà Nội, Đà Nẵng.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '30/11',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Học bơi trẻ em', 'An toàn bơi lội'],
+    tagSlugs: ['hoc-boi-tre-em', 'an-toan-boi-loi'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Học bơi giá rẻ ở Hà Nội: Bảng học phí & Bể vé mềm',
     slug: 'hoc-boi-gia-re-ha-noi',
     excerpt: 'Tổng hợp địa chỉ học bơi giá rẻ ở Hà Nội và học phí học bơi thực tế: so sánh lớp nhóm từ 1-2 triệu, kèm 1-1 và mẹo chọn bể vé 20-60k giúp tiết kiệm chi phí.',

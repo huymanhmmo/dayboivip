@@ -1,0 +1,289 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-2-3-tuoi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trẻ 3 tuổi học bơi được chưa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có thể bắt đầu làm quen nước từ 2 - 3 tuổi. Tuy nhiên ở độ tuổi này, mục tiêu không phải dạy bơi ếch hay bơi sải đường dài như trẻ lớn mà tập trung vào 3 kỹ năng làm quen nước và an toàn đầu đời: kiểm soát nín thở khi úp mặt, lật nổi ngửa giữ bình tĩnh và xoay người bám vào thành bể gần nhất."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bé 2 tuổi và 3 tuổi học bơi ở bể nhiệt độ bao nhiêu thì an toàn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trẻ 2 - 3 tuổi rất dễ mất thân nhiệt khi ngâm nước lâu, nên bắt buộc chọn bể bơi trong nhà chắn gió có gia nhiệt nước ấm ổn định ở mức 30 - 32°C, dùng hệ thống lọc UV hoặc ozone ít mùi clo gắt và có khu vực nước nông 0,5m - 0,7m hoặc bục kê chuyên dụng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mỗi buổi tập bơi cho bé 2 - 3 tuổi nên kéo dài bao lâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thời lượng khuyến nghị là 25 - 35 phút mỗi buổi với tần suất 2 buổi/tuần. Nếu ép trẻ tập quá 45 phút, bé dễ mệt mỏi, run lạnh và sinh tâm lý sợ bể bơi ở các buổi tiếp theo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tìm lớp học bơi cho bé 2 - 3 tuổi ở Hà Nội và Đà Nẵng như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội, phụ huynh có thể tham khảo các cơ sở trường bơi chuyên biệt mầm non - sơ sinh như hệ thống Aqua-Tots (Hoàng Cầu, Cầu Giấy, Starlake Tây Hồ Tây, Gia Lâm) hoặc lớp kèm 1-1 cho bé 3 tuổi tại các bể bốn mùa nước ấm. Tại Đà Nẵng và các tỉnh thành khác, phụ huynh có thể liên hệ hotline 0979.121.097 để được gợi ý bể nước ấm có khu vầy nông gần nhà."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'be-3-tuoi-co-nen-hoc-boi', text: '1. Giải đáp y khoa & sư phạm: Trẻ 2 – 3 tuổi học bơi được chưa?' },
+  { id: 'muc-tieu-2-tuoi-vs-3-tuoi', text: '2. Mục tiêu lớp học bơi cho bé 2 tuổi và bé 3 tuổi (Không chạy theo thành tích)' },
+  { id: 'tieu-chuan-be-nuoc-am', text: '3. 4 tiêu chuẩn bắt buộc của hồ bơi cho lứa tuổi 2 – 3' },
+  { id: 'giao-trinh-lam-quen-nuoc', text: '4. Lộ trình 3 bước làm quen nước cho bé 2 – 3 tuổi' },
+  { id: 'dia-chi-ha-noi-da-nang', text: '5. Gợi ý lớp học bơi cho bé 2 – 3 tuổi ở Hà Nội, Đà Nẵng & TP.HCM' },
+  { id: 'quy-tac-giam-sat-an-toan', text: '6. Cảnh báo an toàn YMYL: Biết nổi sớm KHÔNG thay thế giám sát 100%' },
+  { id: 'hoi-dap-2-3-tuoi', text: '7. Câu hỏi thường gặp khi cho bé 2 – 3 tuổi đi học bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các bé mầm non ngồi lắng nghe hướng dẫn an toàn trên thành bể trước khi làm quen nước"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều bậc cha mẹ băn khoăn <strong>bé 3 tuổi có nên học bơi</strong> hay <strong>trẻ 3 tuổi học bơi được chưa</strong>,
+    và nếu đăng ký <strong>lớp học bơi cho bé 2 tuổi</strong> hoặc <strong>lớp học bơi cho bé 3 tuổi</strong> thì con
+    sẽ học được những gì? Khác hoàn toàn với lứa tuổi mẫu giáo lớn hay tiểu học, chương trình dành cho trẻ 2–3 tuổi đặt
+    <strong>làm quen nước nhẹ nhàng, phản xạ thở không sặc và an toàn sinh tồn</strong> làm trung tâm.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh cho ba mẹ có con 2 – 3 tuổi:</strong>
+    <ul>
+      <li><strong>Khả năng tiếp thu:</strong> Bé 2–3 tuổi CÓ THỂ làm quen bể bơi từ sớm, nhưng chưa phải độ tuổi ghép kỹ thuật <a href="/ky-thuat-boi/hoc-boi-ech/">bơi ếch</a> hay bơi sải hoàn chỉnh (việc phối hợp tay – chân chuẩn thường phù hợp hơn từ <a href="/be-4-5-tuoi/">lớp 4–5 tuổi</a> trở lên).</li>
+      <li><strong>Thời lượng buổi tập chuẩn:</strong> Tối đa <strong>25 – 35 phút/buổi</strong>, ưu tiên nước ấm trong nhà <strong>30 – 32°C</strong>.</li>
+      <li><strong>Hình thức lớp:</strong> Lớp Parent-Tot (ba mẹ cùng xuống nước dưới sự hướng dẫn của HLV) cho bé 2 tuổi, hoặc lớp 1:1 / nhóm tối đa 2 bé cho bé 3 tuổi dạn nước.</li>
+    </ul>
+  </div>
+
+  <h2 id="be-3-tuoi-co-nen-hoc-boi">1. Giải đáp y khoa &amp; sư phạm: Trẻ 2 – 3 tuổi học bơi được chưa?</h2>
+
+  <p>
+    Theo khuyến nghị của Viện Nhi khoa Hoa Kỳ (AAP) đã được đề cập trong bài tổng quan <a href="/tre-may-tuoi-hoc-boi/">trẻ mấy tuổi học bơi là tốt nhất</a>,
+    trẻ từ 1 đến 4 tuổi có thể bắt đầu tham gia các bài học làm quen nước và an toàn sinh tồn tùy thuộc vào độ sẵn sàng thể chất và tâm lý của từng bé.
+  </p>
+  <p>
+    Khi trả lời câu hỏi <strong>bé 3 tuổi có nên học bơi</strong>, phụ huynh cần phân biệt rõ hai khái niệm:
+  </p>
+  <ul>
+    <li><strong>Học làm quen &amp; sinh tồn (Rất nên):</strong> Giúp con yêu thích môi trường nước, biết ngậm miệng nín thở khi mặt chạm nước, tự quay đầu về thành bể và nằm ngửa thư giãn thay vì vùng vẫy hoảng loạn.</li>
+    <li><strong>Ép tập bơi đường dài như trẻ lớp 1 (Không nên):</strong> Ở tuổi 2–3, độ tập trung ngắn (chỉ khoảng 5–10 phút mỗi trò chơi) và lực cơ tay chân còn yếu; việc ép bé tập đạp chân đúng form quá sớm dễ gây mỏi khớp, sặc nước và sợ hồ bơi.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Các bé trang bị phao an toàn làm quen với nước dưới sự theo sát của huấn luyện viên"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Buổi học của trẻ nhỏ cần giữ không khí vui vẻ như trò chơi tương tác, tuyệt đối không thúc ép khi bé mệt hoặc sợ nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="muc-tieu-2-tuoi-vs-3-tuoi">2. Mục tiêu lớp học bơi cho bé 2 tuổi và bé 3 tuổi</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Độ tuổi của bé</th>
+          <th>Hình thức đồng hành</th>
+          <th>Kỹ năng đầu ra thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bé 2 tuổi (24 – 35 tháng)</strong></td>
+          <td>Ba/mẹ hoặc người thân xuống hồ ôm đỡ cùng HLV hướng dẫn</td>
+          <td>Quen nước dội lên mặt không khóc, thổi bong bóng bằng miệng, ôm giữ chắc thành bể và nổi ngửa tựa vai người lớn</td>
+        </tr>
+        <tr>
+          <td><strong>Bé 3 tuổi (36 – 47 tháng)</strong></td>
+          <td>Ba mẹ đồng hành giai đoạn đầu hoặc học 1 kèm 1 với HLV dịu dàng tại khu vực nông</td>
+          <td>Chủ động nín thở úp mặt 3 giây, nhảy nhẹ xuống nước từ tư thế ngồi rồi xoay 180 độ tự bò lên thành bể, bước đầu tập lướt ngắn</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tieu-chuan-be-nuoc-am">3. 4 tiêu chuẩn bắt buộc của hồ bơi cho lứa tuổi 2 – 3</h2>
+
+  <p>
+    Không phải bể bơi người lớn nào cũng đưa trẻ 2–3 tuổi xuống tập được. Trước khi đăng ký <strong>lớp học bơi cho trẻ 3 tuổi</strong>, ba mẹ hãy kiểm tra trực tiếp 4 yếu tố:
+  </p>
+  <ol>
+    <li><strong>Nhiệt độ nước ấm 30 – 32°C &amp; không gian kín gió:</strong> Bể ngoài trời gió lùa hoặc nước dưới 27°C khiến bé 2–3 tuổi run lập cập chỉ sau 10–15 phút.</li>
+    <li><strong>Nước lọc Ozone / Tia UV ít mùi Clo:</strong> Làn da và niêm mạc mắt mũi của trẻ nhà trẻ rất mỏng manh; bể quá nồng hóa chất dễ gây chàm khô da hoặc kích ứng mũi họng.</li>
+    <li><strong>Mực nước nông 0,5m – 0,7m hoặc sử dụng bục kê ngập nước:</strong> Bé đứng lên được trong vùng tập sẽ bớt cảm giác chơi vơi hụt hẫng.</li>
+    <li><strong>Khu thay tã/quần áo ấm ngay sát sảnh hồ &amp; quy định vệ sinh bỉm bơi:</strong> Trẻ 2 tuổi chưa chủ động kiểm soát vệ sinh hoàn toàn cần dùng <em>bỉm bơi chống thấm chuyên dụng</em> (swim diaper) để giữ vệ sinh chung cho toàn hồ.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-vien-khoi-dong.jpg"
+      alt="Bé gái thực hiện động tác khởi động làm nóng khớp tay chân trước khi xuống hồ"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khởi động nhẹ nhàng qua các bài hát, vỗ tay và vận động khớp vai trên thành bể giúp trẻ 2 – 3 tuổi vào tâm thế sẵn sàng.
+    </figcaption>
+  </figure>
+
+  <h2 id="giao-trinh-lam-quen-nuoc">4. Lộ trình 3 bước làm quen nước cho bé 2 – 3 tuổi</h2>
+
+  <p>
+    Trong hệ thống đào tạo <a href="/hoc-boi-tre-em/">học bơi trẻ em</a> và <a href="/khoa-hoc-boi/tre-em/">khóa học bơi cho trẻ nhỏ</a>, giáo án cho lứa tuổi 2–3 diễn ra từ tốn qua 3 bước:
+  </p>
+  <ul>
+    <li><strong>Bước 1 — Tin tưởng nước qua trò chơi trên bờ và bậc thềm:</strong> Tạt nước nhẹ lên tay chân, dùng cốc nhỏ đổ nhẹ nước lên vai rồi mới lướt qua trán khi bé đã quen mỉm cười hợp tác.</li>
+    <li><strong>Bước 2 — Hít thở kiểm soát &amp; nổi ngửa thư giãn:</strong> Luyện trò chơi "thổi tắt nến trên mặt nước" bằng miệng và "nghe tiếng cá dưới biển" (áp tai xuống mặt nước khi nằm ngửa trên tay HLV/ba mẹ).</li>
+    <li><strong>Bước 3 — Kỹ năng quay về thành bể (Monkey Walk &amp; Turn-back):</strong> Tập bám lần tay dọc theo mép thành bể và tập phản xạ xoay người quay ngược lại vươn tay bám thành mỗi khi trượt người về phía trước 1–1,5m.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Huấn luyện viên nhẹ nhàng hỗ trợ chỉnh tư thế chân và tạo cảm giác an tâm cho bé"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Sự kiên nhẫn và giọng nói điềm tĩnh của giáo viên giúp trẻ nhỏ xóa bỏ phản xạ co rụt khi chạm nước lạnh hoặc nước tràn mặt.
+    </figcaption>
+  </figure>
+
+  <h2 id="dia-chi-ha-noi-da-nang">5. Gợi ý lớp học bơi cho bé 2 – 3 tuổi ở Hà Nội, Đà Nẵng &amp; TP.HCM</h2>
+
+  <p>
+    Nhiều phụ huynh tìm kiếm <strong>lớp học bơi cho bé 3 tuổi ở Hà Nội</strong>, <strong>lớp học bơi cho bé 2 tuổi ở Hà Nội</strong>
+    hay <strong>học bơi cho bé 3 tuổi ở Đà Nẵng</strong> thường gặp khó vì phần lớn bể công lập thiếu nước ấm và khu vầy quá nông. Dưới đây là gợi ý tìm điểm tập phù hợp:
+  </p>
+  <ul>
+    <li><strong>Tại Hà Nội:</strong> Với bé 2 tuổi, ba mẹ nên tìm hệ thống trường bơi trẻ em chuẩn quốc tế nước ấm ~32°C (như các cơ sở Aqua-Tots tại Hoàng Cầu, Cầu Giấy, Starlake Tây Hồ Tây, Vinhomes Ocean Park Gia Lâm). Với bé 3 tuổi đã quen dạn nước, có thể học kèm riêng 1:1 tại các bể bốn mùa trong bài <a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a> (như 73 Vạn Bảo, Hapu Vũ Trọng Phụng, Green Pool...).</li>
+    <li><strong>Tại Đà Nẵng:</strong> Phụ huynh tra cứu cụm bể nước sạch có mái che hoặc khu vực dành riêng cho thiếu nhi trong danh bạ <a href="/hoc-boi-da-nang/">học bơi Đà Nẵng</a>, ưu tiên khung giờ sáng 08h00–09h30 khi thời tiết ấm áp và bể vắng khách.</li>
+    <li><strong>Tại TP.HCM:</strong> Tham khảo các hồ nước mặn hoặc hồ có khu nông 0,6m–0,8m trong danh bạ <a href="/hoc-boi-tphcm/">học bơi TP.HCM</a> và xem mức học phí khóa trẻ nhỏ tại <a href="/bang-gia/">bảng giá Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="quy-tac-giam-sat-an-toan">6. Cảnh báo an toàn YMYL: Biết nổi sớm KHÔNG thay thế giám sát 100%</h2>
+
+  <p>
+    <em>Lưu ý y tế và an toàn trẻ nhỏ:</em> Dù bé 2–3 tuổi đã hoàn thành khóa làm quen nước hay biết lật nổi ngửa,
+    phụ huynh <strong>tuyệt đối không để trẻ tự chơi gần bể bơi, chậu nước hay ao hồ dù chỉ 30 giây</strong>.
+    Ở lứa tuổi nhà trẻ, chỉ một cú trượt chân bất ngờ hay tâm lý hoảng sợ khi mặc nguyên quần áo dài cũng khiến phản xạ nổi không phát huy kịp. Luôn áp dụng quy tắc <strong>"giám sát trong tầm tay với"</strong> theo hướng dẫn <a href="/phong-chong-duoi-nuoc-tre-em/">phòng chống đuối nước trẻ em</a>; trẻ có bệnh lý tim mạch, hô hấp, động kinh hoặc viêm tai giữa cần có xác nhận của bác sĩ nhi khoa trước khi tham gia lớp bơi.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+      alt="Các bé ngồi thành bể thực hành đập chân nhẹ nhàng dưới sự quan sát liên tục của người hướng dẫn"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi xuống nước, giáo viên và phụ huynh luôn duy trì khoảng cách tầm tay với và quan sát biểu cảm giữ ấm của trẻ.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-2-3-tuoi">7. Câu hỏi thường gặp khi cho bé 2 – 3 tuổi đi học bơi</h2>
+
+  <h3>Cho bé 3 tuổi học bơi cần chuẩn bị những đồ gì?</h3>
+  <p>
+    Ba mẹ cần chuẩn bị đồ bơi dài tay giữ nhiệt nhẹ (rashguard giúp bé đỡ lạnh và trầy da), kính bơi trẻ em vòng đệm silicone mềm, mũ bơi thoải mái (không quá chật đầu), khăn trùm đầu giữ ấm ngay khi lên bờ, cùng <em>bỉm bơi chuyên dụng</em> nếu bé chưa hoàn toàn tự chủ vệ sinh.
+  </p>
+
+  <h3>Nếu buổi đầu bé 2–3 tuổi khóc không chịu xuống nước thì có nên ép không?</h3>
+  <p>
+    Không nên ép. Buổi đầu có thể cho con ngồi thềm bậc nông thả đồ chơi xuống nước 10–15 phút để bé tự giảm cảnh giác. Nếu ép kéo bé xuống giữa hồ ngay khi con đang hoảng khóc, nỗi sợ có thể kéo dài nhiều năm về sau.
+  </p>
+
+  <h3>Học xong lớp làm quen ở tuổi 3 thì khi nào bé nên học bơi ếch/sải?</h3>
+  <p>
+    Thông thường khi bé bước sang <a href="/be-4-5-tuoi/">giai đoạn 4 – 5 tuổi</a> hoặc 5 – 6 tuổi với hệ cơ xương và khả năng nghe hiểu hiệu lệnh tốt hơn, con có thể chuyển tiếp lên lớp học kỹ thuật bơi ếch – bơi sải rất nhanh nhờ đã không còn sợ nước từ nhỏ.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn lớp làm quen nước &amp; an toàn cho bé 2 – 3 tuổi</h2>
+    <p>
+      Liên hệ Swim For Life để được kiểm tra độ sẵn sàng của bé và gợi ý bể nước ấm trong nhà có khu nông phù hợp gần nhà bạn.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/khoa-hoc-boi/tre-em/" class="btn btn-accent btn-lg">Xem chương trình trẻ em</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
