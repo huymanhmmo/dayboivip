@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hướng dẫn học bơi trên cạn: Bơi Ếch & Bơi Sải cho người mới',
+    slug: 'hoc-boi-tren-can',
+    excerpt: 'Hướng dẫn chi tiết cách học bơi trên cạn đúng kỹ thuật: bài tập nhịp thở, tư thế bơi ếch và bơi sải trên cạn cho người mới và học sinh trước khi xuống nước.',
+    image: '/images/techniques/tap-tho-boi-ech-tren-can.jpg',
+    date: '30/11',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Hướng dẫn học bơi', 'Tự học bơi'],
+    tagSlugs: ['ky-thuat-boi', 'huong-dan-hoc-boi', 'tu-hoc-boi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học phí & Lớp học bơi giá rẻ tại TP.HCM (Cập nhật 2026)',
     slug: 'hoc-boi-gia-re-tphcm',
     excerpt: 'Bóc tách học phí học bơi ở TP.HCM từ 2 triệu, vé hồ bơi công lập Yết Kiêu, Kỳ Đồng, Phú Thọ, Lam Sơn, Rạch Miễu và mẹo chọn lớp học bơi giá rẻ đúng chuẩn.',

@@ -1,0 +1,241 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-tren-can');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Chỉ học bơi trên cạn ở nhà có giúp xuống hồ biết bơi ngay không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tập bơi trên cạn giúp cơ thể ghi nhớ chính xác quỹ đạo tay, chân và nhịp thở, rút ngắn đáng kể thời gian bỡ ngỡ khi mới học. Tuy nhiên, để thực sự biết bơi an toàn, bạn vẫn bắt buộc phải xuống vùng nước nông tập cảm giác đẩy của nước, thả nổi và thổi hơi dưới sự quan sát của giáo viên hoặc người bảo hộ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ếch trên cạn cần tập trung sửa lỗi gì nhiều nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai lỗi phổ biến nhất khi tập bơi ếch trên cạn là duỗi thẳng mũi chân thay vì bẻ gập cổ chân chữ V khi đạp nước, và kéo tay quá rộng ra sau vai làm mất lực nâng đầu lấy hơi. Tập chậm trước gương hoặc trên ghế tựa giúp phát hiện và sửa hai lỗi này rất nhanh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khi tập các tư thế học bơi sải trên cạn có cần gập gối mạnh như bơi ếch không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Động tác chân bơi sải xuất phát từ khớp hông, hai chân duỗi thẳng tự nhiên, gối hơi mềm và vẫy nhịp nhàng với biên độ khoảng 30–40cm. Gập gối quá nhiều trên cạn sẽ hình thành thói quen 'đạp xe đạp' khiến chân bị chìm khi xuống nước thật."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học sinh học bơi trên cạn mỗi ngày nên tập bao lâu trước kỳ học thực hành?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học sinh tiểu học hoặc THCS chỉ cần dành 10–15 phút mỗi buổi tập các bài mô phỏng nhịp thở, đạp chân chữ V và đứng quạt tay kết hợp khởi động khớp vai – hông trước khi đến tiết bơi thực hành tại bể."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tai-sao-can-hoc-boi-tren-can', text: '1. Vì sao người mới và học sinh nên tập bơi trên cạn trước khi xuống hồ?' },
+  { id: 'khoi-dong-va-tap-tho-tren-can', text: '2. Khởi động khớp và bài tập nhịp thở trên cạn cho người mới' },
+  { id: 'huong-dan-hoc-boi-ech-tren-can', text: '3. Hướng dẫn học bơi ếch trên cạn: Chi tiết tư thế chân, tay & phối hợp' },
+  { id: 'cac-tu-the-hoc-boi-sai-tren-can', text: '4. Các tư thế học bơi sải trên cạn chuẩn quỹ đạo' },
+  { id: 'giao-an-15-phut-va-luu-y-an-toan', text: '5. Giáo án 15 phút tự tập tại nhà & ranh giới an toàn khi chuyển xuống nước' },
+  { id: 'hoi-dap-hoc-boi-tren-can', text: '6. Câu hỏi thường gặp khi thực hành cách học bơi trên cạn' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên thực hành động tác tay và nhịp thở bơi ếch trên cạn theo hướng dẫn"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều người mới học bơi dù hiểu lý thuyết nhưng ngay khi vừa thả người xuống hồ lại tay chân luống cuống, sặc nước và nhanh hụt hơi.
+    Nguyên nhân phổ biến là não bộ phải xử lý cùng lúc áp lực giữ thăng bằng dưới nước và ghi nhớ động tác tay chân hoàn toàn mới.
+    Thực hành bài bản <strong>cách học bơi trên cạn</strong> từ 10–15 phút mỗi ngày giúp cơ thể tạo phản xạ "ghi nhớ cơ bắp" (muscle memory)
+    trước, để khi xuống bể bạn tập trung trọn vẹn vào cảm giác lướt nước và hơi thở.
+  </p>
+
+  <h2 id="tai-sao-can-hoc-boi-tren-can">1. Vì sao người mới và học sinh nên tập bơi trên cạn trước khi xuống hồ?</h2>
+  <p>
+    Trong <a href="/giao-trinh-hoc-boi/">giáo trình học bơi chuẩn</a> tại trường học lẫn các câu lạc bộ bơi lội chuyên nghiệp, phần tập khô trên bờ (dryland drills) luôn chiếm 10–15 phút đầu giờ vì bốn giá trị thực tế:
+  </p>
+  <ul>
+    <li><strong>Tách riêng rào cản tâm lý khỏi kỹ thuật động tác:</strong> Khi tập trên bờ, học viên đứng hoặc ngồi vững vàng, không lo chìm hay sặc nước nên nhìn rõ góc cổ chân, đường đi cánh tay và dễ điều chỉnh theo lời thầy.</li>
+    <li><strong>Chỉnh nhanh các lỗi sai khó thấy dưới nước:</strong> Dưới hồ có khúc xạ ánh sáng và bọt nước che khuất, trong khi tập trước gương ở nhà hoặc trên thành bể giúp nhận ra ngay lỗi đạp chân không bẻ cổ chân hay kéo tay lệch trục.</li>
+    <li><strong>Tối ưu thời gian xuống bể thực hành:</strong> Thay vì mất 2–3 buổi đóng tiền vé bể chỉ để học động tác chân ếch hay đập chân sải, bạn đã thuộc quỹ đạo ở nhà và chỉ cần tinh chỉnh lực đẩy khi xuống nước.</li>
+    <li><strong>Phù hợp cho chương trình học sinh học bơi trên cạn:</strong> Trẻ em thường hiếu động và dễ mất tập trung dưới bể đông; việc mô phỏng động tác đồng bộ trên bờ giúp các em thuộc nhịp đếm "1 - 2 - 3" an toàn hơn nhiều.</li>
+  </ul>
+
+  <h2 id="khoi-dong-va-tap-tho-tren-can">2. Khởi động khớp và bài tập nhịp thở trên cạn cho người mới</h2>
+  <p>
+    Trước khi vào bài mô phỏng <strong>học bơi ếch trên cạn</strong> hay <strong>học bơi sải trên cạn</strong>, hãy thực hiện đủ 2 bước làm nóng và tập thở dưới đây:
+  </p>
+  <ol>
+    <li><strong>Khởi động kỹ 5 nhóm khớp trọng yếu (5 phút):</strong> Xoay khớp cổ nhẹ nhàng, xoay rộng vòng vai trước/sau để mở khớp bả vai, gập duỗi khuỷu tay, xoay hông, làm nóng đầu gối và đặc biệt là xoay dẻo cổ chân. Cổ chân cứng là lý do chính khiến người mới đạp chân ếch không đi.</li>
+    <li><strong>Tập nhịp thở "Há miệng hít – Mím môi thổi" (3–5 phút):</strong> Bơi lội sử dụng quy trình ngược với sinh hoạt hằng ngày: khi mặt ở trên không bạn phải <strong>há miệng hít nhanh một hơi sâu</strong> (không hít bằng mũi để tránh sặc nước đọng quanh mặt), giữ nhẹ 1 giây rồi <strong>thở ra đều và dài qua mũi hoặc miệng mím nhỏ</strong> khi tưởng tượng mặt đã úp xuống nước. Có thể dùng một thau/chậu nước sạch đặt ngang tầm tay tại nhà để luyện úp mặt thở bong bóng cho hết phản xạ nhắm tịt mắt hay nín thở cứng người.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/techniques/mo-phong-dong-tac-tho-boi-ech.jpg" alt="Học viên nhỏ tuổi ngồi bên thành bể thực hành bài mô phỏng nhịp thổi hơi trên cạn" loading="lazy" width="1920" height="1280" />
+    <figcaption>Luyện phản xạ hít hơi nhanh bằng miệng và thổi ra đều trên cạn giúp trẻ em và học viên mới tự tin hơn khi úp mặt xuống nước.</figcaption>
+  </figure>
+
+  <h2 id="huong-dan-hoc-boi-ech-tren-can">3. Hướng dẫn học bơi ếch trên cạn: Chi tiết tư thế chân, tay &amp; phối hợp</h2>
+  <p>
+    Với người chưa từng biết bơi, <a href="/boi-ech-hay-boi-sai/">Bơi Ếch</a> là kiểu bơi an toàn và dễ áp dụng bài tập khô nhất. Bạn thực hành lần lượt 3 tư thế sau:
+  </p>
+
+  <h3>Tư thế 1: Ngồi mép ghế hoặc thành bể tập chân ếch (Co – Bẻ – Đạp – Khép)</h3>
+  <p>
+    Ngồi hơi ngả lưng ra sau, hai tay chống nhẹ ra phía sau làm điểm tựa, hai chân duỗi thẳng nhấc cách mặt đất khoảng 15–20cm (tư thế giống bài khởi động trên thành bể). Tập theo đúng 4 nhịp đếm rõ ràng:
+  </p>
+  <ul>
+    <li><strong>Nhịp 1 (Co chân):</strong> Từ từ co hai gót chân kéo về gần mông, hai đầu gối tách mở vừa bằng hoặc rộng hơn vai một chút (tránh mở gối quá rộng làm mất dáng lướt).</li>
+    <li><strong>Nhịp 2 (Bẻ bàn chân chữ V):</strong> Đây là bước quyết định lực đẩy mà đa số người tự tập hay quên. Hãy gập cổ chân hết cỡ để mũi bàn chân hướng ra hai bên thành hình chữ V, lòng bàn chân quay ra ngoài sẵn sàng "tát" nước.</li>
+    <li><strong>Nhịp 3 (Đạp vòng rộng &amp; khép thẳng):</strong> Vẽ hai nửa vòng tròn đối xứng sang hai bên rồi đẩy mạnh hai cẳng chân khép khít lại với nhau về vị trí duỗi thẳng ban đầu.</li>
+    <li><strong>Nhịp 4 (Nghỉ lướt 1–2 giây):</strong> Giữ hai chân khít thẳng đếm thầm "1 – 2" trước khi co nhịp tiếp theo. Không đạp vội liên hoàn.</li>
+  </ul>
+
+  <h3>Tư thế 2: Đứng gập thân 45 độ tập tay ếch</h3>
+  <p>
+    Đứng hai chân rộng bằng vai, gập nhẹ lưng khoảng 45 độ về phía trước sao cho lưng phẳng, hai tay duỗi thẳng về trước chạm nhẹ hai ngón cái vào nhau. Thực hiện quỹ đạo <strong>quạt tay ếch hình trái tim nhỏ</strong>:
+  </p>
+  <ul>
+    <li>Tách hai bàn tay mở ngang rộng vừa bằng hoặc nhỉnh hơn vai một chút (lòng bàn tay hơi chếch ra ngoài).</li>
+    <li>Gập khuỷu tay quạt ôm tròn xuống phía dưới ngực — tuyệt đối không kéo khuỷu tay tuột quá sâu xuống ngang hông.</li>
+    <li>Khép nhanh hai khuỷu tay và chắp hai bàn tay trước ức rồi duỗi phóng thẳng về phía trước trở lại tư thế xuất phát.</li>
+  </ul>
+
+  <h3>Tư thế 3: Phối hợp nhịp thở với tay và chân trên cạn</h3>
+  <p>
+    Thuộc câu khẩu quyết cổ điển của các HLV Swim For Life: <strong>"Tay quạt + Đầu ngẩng hít hơi -> Phóng tay + Đầu cúi -> Chân đạp + Lướt"</strong>. Đứng tại chỗ làm chậm liên tục 15 chu kỳ tay + hít thở để nhịp thở tách khỏi lúc tay duỗi. Bạn có thể đối chiếu thêm từng bước tại bài viết <a href="/cach-hoc-boi/">cách học bơi cho người mới</a>.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/techniques/hoc-boi-tren-can-khoi-dong.jpg" alt="Nhóm học viên ngồi duỗi chân đồng loạt trên bờ khởi động và thực hành nhịp chân trên cạn" loading="lazy" width="1920" height="1230" />
+    <figcaption>Khởi động cổ chân, khớp gối và tập nhịp chân trên cạn giúp học sinh nắm vững biên độ co – bẻ – khép trước khi vào làn nước.</figcaption>
+  </figure>
+
+  <h2 id="cac-tu-the-hoc-boi-sai-tren-can">4. Các tư thế học bơi sải trên cạn chuẩn quỹ đạo</h2>
+  <p>
+    Nếu bạn đã hết sợ nước hoặc muốn luyện thân hình săn chắc, khỏe khoắn như phân tích trong bài <a href="/con-gai-nen-hoc-boi-kieu-nao/">con gái nên học bơi kiểu nào</a>, hãy thực hành thêm 3 <strong>tư thế học bơi sải trên cạn</strong> dưới đây:
+  </p>
+  <ul>
+    <li><strong>Đập chân sải (nằm sấp trên thảm tập hoặc mép giường):</strong> Nằm sấp để phần đùi nhô nhẹ ngoài mép thảm, hai chân duỗi thẳng tự nhiên, mũi chân hơi xoay nhẹ vào trong, đánh luân phiên lên xuống xuất phát lực từ <strong>khớp hông</strong> (chứ không co gập vuông góc ở khớp gối). Biên độ vẫy giữa hai bàn chân vừa phải khoảng 30–40cm, nhịp đều đặn liên tục.</li>
+    <li><strong>Quạt tay bơi sải (đứng gập lưng 60 độ trước gương):</strong> Giữ đầu nhìn xuống sàn nhà như đang nhìn đáy bể. Một tay vươn thẳng phía trước, tay còn lại kéo mạnh sát đường trục thân người xuống qua hông (giữ khuỷu tay hơi gập cao khi kéo), rồi nhấc khuỷu tay cao vung vòng qua trên không đưa về phía trước cắm vào nước giả định. Hai tay đổi nhịp luân phiên liên tục như guồng máy.</li>
+    <li><strong>Tập nghiêng đầu lấy hơi 2 bên trên cạn:</strong> Khi tay phải kéo qua ngang hông để chuẩn bị nhấc khuỷu lên khỏi không khí, bạn xoay nhẹ trục vai và nghiêng đầu sang bên phải sao cho một bên má tựa sát vai phải để há miệng hít nhanh, mắt nhìn ngang chứ không ngửa cằm ra phía trước. Thực hành nhịp thở 3 nhịp quạt tay = 1 lần xoay đầu giúp bạn cân đối cả hai bên vai.</li>
+  </ul>
+
+  <h2 id="giao-an-15-phut-va-luu-y-an-toan">5. Giáo án 15 phút tự tập tại nhà &amp; ranh giới an toàn khi chuyển xuống nước</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Giai đoạn tập khô</th>
+          <th>Thời lượng</th>
+          <th>Nội dung thực hành khuyến nghị</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Khởi động khớp</td>
+          <td>4 phút</td>
+          <td>Xoay vai, cổ tay, hông, đầu gối, gập duỗi cổ chân kỹ</td>
+        </tr>
+        <tr>
+          <td>2. Thở nước với chậu / không khí</td>
+          <td>3 phút</td>
+          <td>20 nhịp há miệng hít sâu – úp mặt thổi hơi dài từ từ</td>
+        </tr>
+        <tr>
+          <td>3. Kỹ thuật chân trên bờ</td>
+          <td>4 phút</td>
+          <td>3 hiệp × 15 nhịp chân ếch chữ V (hoặc 30 giây vẫy chân sải từ hông)</td>
+        </tr>
+        <tr>
+          <td>4. Kỹ thuật tay + xoay/ngẩng thở</td>
+          <td>4 phút</td>
+          <td>3 hiệp × 12 vòng tay trước gương kết hợp đúng nhịp hít thở</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Lưu ý quan trọng về an toàn thực hành:</strong> Tài liệu hướng dẫn hoặc <strong>video học bơi trên cạn</strong> chỉ giúp chuẩn hóa động tác khớp trước khi ra bể.
+    Ở dưới nước thực tế có lực đẩy Archimedes, lực cản nước và áp suất lên lồng ngực hoàn toàn khác không khí; vì vậy <strong>không tự ý nhảy xuống hồ sâu hay sông suối</strong> để thử kỹ thuật vừa tập trên cạn.
+    Hãy bắt đầu ở mực nước ngang ngực có giáo viên hướng dẫn hoặc sử dụng giáo trình <a href="/tu-hoc-boi/">tự học bơi an toàn ở vùng nước nông</a> và xem trực quan qua mục <a href="/video-hoc-boi/">video học bơi</a>.
+    Nếu cần huấn luyện viên kèm sửa tận tay ngay tại bể gần nhà để biết bơi vững chỉ sau một khóa, bạn có thể tham khảo <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-tren-can">6. Câu hỏi thường gặp khi thực hành cách học bơi trên cạn</h2>
+
+  <h3>Tập bơi trên cạn khoảng bao nhiêu ngày thì nên xuống hồ thực hành?</h3>
+  <p>
+    Bạn chỉ cần tập 3–5 buổi liên tiếp (mỗi buổi 15 phút) trước khi đi học buổi đầu ở bể bơi là đã thuộc nhịp tay chân. Nếu kết hợp song song buổi tập trên bờ vào những ngày không đi bể, tổng thời gian trong lộ trình <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a> sẽ rút ngắn rõ rệt.
+  </p>
+
+  <h3>Không có thảm tập hoặc bể nước thì người lớn có tập chân sải, chân ếch ở nhà được không?</h3>
+  <p>
+    Hoàn toàn được. Với chân ếch, bạn chỉ cần một chiếc ghế tựa chắc chắn ngồi hơi ngả lưng để hai chân duỗi ra khoảng trống phía trước. Với chân sải, bạn có thể nằm sấp trên đệm cứng hoặc thảm yoga, hai cổ chân đặt ra ngoài mép đệm để vẫy nhịp nhàng mà không bị cấn mu bàn chân.
+  </p>
+
+  <h3>Tại sao khi tự tập tay trên cạn thấy ổn nhưng xuống nước lại nhanh chìm phần hông?</h3>
+  <p>
+    Phần lớn học viên mới quên mất bước <strong>giữ cằm cúi nhẹ, mắt nhìn thẳng xuống đáy bể lúc duỗi tay lướt nước</strong>. Nếu đầu ngẩng cao hoặc nhìn về trước quá sớm trên nước, phần hông và chân phía sau lập tức bị kéo chìm xuống khiến động tác mất lực.
+  </p>
+</BlogLayout>

@@ -232,7 +232,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi thanh xuân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi thầy quang anh | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trong nhà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
-| học bơi trên cạn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| học bơi trên cạn | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | học bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi qua youtube | 10 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
 | học bơi tại quận 7 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
@@ -589,7 +589,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở tô ký | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TOKY` |
 | học sinh bơi qua suối | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh bể bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| học sinh học bơi trên cạn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| học sinh học bơi trên cạn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | học sinh làm giấy bệnh giả nghỉ bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh thi bơi của trường kiêng lương 3 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học tín chỉ dạy bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -775,7 +775,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tỉnh quảng bình đăng ký học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | từ học bơi tiếng anh là gì | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | video dạy học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
-| video học bơi trên cạn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| video học bơi trên cạn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | vieêm mũi dị ứng có nên học bơi không | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | viết đơn học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tôi học bơi từ khi 10 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -950,7 +950,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | các lý thuyết về học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | các lưu ý khi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | các trường đại học có bể bơi đẹp | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| các tư thế học bơi trên cạn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| các tư thế học bơi trên cạn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | cách làm vệ sinh trong bể bơi trong trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cách trốn học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | câu chuyện học bơi với ếch | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1038,7 +1038,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi sải | 70 | 2 | 0.00 | Informational | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | tự học bơi sải freestyle | 40 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | cách học bơi sải | 30 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
-| học bơi sải trên cạn | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| học bơi sải trên cạn | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | hướng dẫn cách học bơi sải | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | hướng dẫn học bơi sải cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi trườn sấp | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
@@ -1068,7 +1068,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giới thiệu chung về khoác học bơi sải | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | cách học bơi sải nhanh | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | cách bơi sải cho người mới học | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
-| các tư thế học bơi sải trên cạn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| các tư thế học bơi sải trên cạn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 
 ### Kỹ thuật: Bơi Ếch (38 từ khóa)
 
@@ -1079,7 +1079,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cách học bơi ếch nhanh nhất | 70 | 7 | 0.00 | Informational | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | video học bơi ếch | 50 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | kinh nghiệm học bơi ếch | 30 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
-| học bơi ếch trên cạn | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| học bơi ếch trên cạn | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | cách học bơi ếch hiệu quả | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | cách học bơi ếch cơ bản | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch chuẩn | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
@@ -1127,7 +1127,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | các cách học bơi hiệu quả | 40 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | bể bơi trường học viện kỹ thuật quân sự | 30 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | học cách bơi đứng nước | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/ky-nang-dung-nuoc/` |
-| cách học bơi trên cạn | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TREN-CAN` |
+| cách học bơi trên cạn | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | cách học bơi nhanh chóng | 20 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | hướng dẫn học bơi cho người mới bắt đầu | 20 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học cách bơi | 20 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
