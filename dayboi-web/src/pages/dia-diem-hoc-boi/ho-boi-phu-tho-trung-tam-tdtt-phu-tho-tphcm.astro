@@ -1,0 +1,338 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Phú Thọ - Câu lạc bộ Bơi lặn Phú Thọ",
+  "description": "Tổ hợp 3 hồ bơi gồm hồ thi đấu 50m Olympic, hồ tập luyện 25m và hồ thiếu nhi tại 215A Lý Thường Kiệt, phường Phú Thọ (Quận 11 cũ), TP.HCM.",
+  "telephone": "+84-28-3864-6095",
+  "image": [
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-phu-tho/phu-tho-cong-vao-01.webp",
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp",
+    "https://dayboi.vip/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-tre-em-03.webp"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 215A Lý Thường Kiệt, phường Phú Thọ (Phường 15, Quận 11 cũ)",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "18:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi ở Hồ bơi Phú Thọ giá bao nhiêu tiền một khóa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí tại Hồ bơi Phú Thọ (215A Lý Thường Kiệt) dao động từ khoảng 1.500.000 – 2.500.000 đồng/khóa 12 buổi đối với lớp phổ cập theo nhóm, và khoảng 2.500.000 – 4.500.000 đồng/khóa đối với lớp dạy kèm riêng 1 kèm 1 cho trẻ em hoặc người lớn sợ nước (vé vào cổng tính riêng từ 25.000 – 35.000 đồng/lượt tùy gói)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Phú Thọ nằm ở cổng nào của Nhà thi đấu Phú Thọ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Câu lạc bộ Bơi lặn Phú Thọ nằm tại số 215A Lý Thường Kiệt, phường Phú Thọ (Phường 15, Quận 11 cũ), gần ngã tư Lý Thường Kiệt giao đường Ba Tháng Hai. Bạn chạy thẳng vào sân giữ xe ngay trước tòa nhà CLB Bơi lặn Phú Thọ thay vì vào cổng chính nhà thi đấu phía Lữ Gia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch học bơi và giờ mở cửa tại Hồ bơi Phú Thọ như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi mở cửa phục vụ khách bơi tự do và học bơi từ 05:30 đến 18:30 theo từng suất (mỗi suất khoảng 1,5 – 2 tiếng). Khung giờ 18:30 – 22:00 chủ yếu dành cho đội tuyển và vận động viên tập luyện; một số tuần hồ nghỉ ngày Thứ Hai để vệ sinh thay nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em mới học bơi ở Hồ bơi Phú Thọ có an toàn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ bơi Phú Thọ tách riêng hoàn toàn 3 khu vực: hồ thiếu nhi mực nước nông cho trẻ nhỏ, hồ 25m vừa sức cho thanh thiếu niên/người mới tập, và hồ 50m Olympic (sâu 1,8m – 2,5m) chỉ dành cho người đã bơi tốt hoặc VĐV. Khu hồ trẻ em có hàng ghế mái che sát bên để phụ huynh ngồi quan sát trực tiếp."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-phu-tho', text: '1. Tổng quan nhanh về Hồ bơi Phú Thọ (215A Lý Thường Kiệt)' },
+  { id: 'dia-chi-cong-vao', text: '2. Hồ bơi Phú Thọ ở đâu? Đường đi & Phân biệt cổng Nhà thi đấu' },
+  { id: 'lich-suat-bo-tri', text: '3. Giờ mở cửa, các suất bơi & lịch học bơi tại Phú Thọ' },
+  { id: 'gia-ve-hoc-phi', text: '4. Giá vé bơi & Học phí học bơi ở Hồ bơi Phú Thọ mới nhất' },
+  { id: 'cau-truc-3-ho', text: '5. Review thực tế 3 hồ bơi tách biệt: Hồ 50m, 25m & Hồ thiếu nhi' },
+  { id: 'chon-nhanh-phu-tho', text: '6. Chọn nhanh theo nhu cầu: Nên học lớp nhóm hay kèm 1-1 tại Phú Thọ?' },
+  { id: 'kinh-nghiem-hlv', text: '7. Lộ trình chuyển hồ từ 25m lên 50m sâu 2m5 từ HLV Swim For Life' },
+  { id: 'hoi-dap-phu-tho', text: '8. Câu hỏi thường gặp khi đăng ký học bơi ở Phú Thọ' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh hồ bơi 50m chuẩn thi đấu Olympic tại Câu lạc bộ Bơi lặn Phú Thọ Quận 11"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+
+  <h2 id="tong-quan-phu-tho">1. Tổng quan nhanh về Hồ bơi Phú Thọ (215A Lý Thường Kiệt)</h2>
+  <p><strong>Học bơi ở Hồ bơi Phú Thọ</strong> (Câu lạc bộ Bơi lặn Phú Thọ) là lựa chọn hàng đầu tại khu vực Quận 11 – Quận 10 cũ nhờ sở hữu <strong>3 hồ bơi tách biệt</strong> (hồ 50m chuẩn Olympic, hồ tập 25m và hồ thiếu nhi nông an toàn) cùng <strong>giá vé lượt chỉ 25.000 – 35.000 đồng</strong>. Địa chỉ chính xác nằm tại <strong>215A Lý Thường Kiệt, phường Phú Thọ, TP.HCM</strong>.</p>
+
+  <p>Nằm trong cụm thể thao gắn liền với Nhà thi đấu Phú Thọ, nơi đây vừa là cái nôi đào tạo nhiều lứa vận động viên bơi lội của thành phố, vừa tổ chức đều đặn các khóa phổ cập bơi hè, bơi sinh tồn trẻ em và dạy kèm riêng cho người lớn quanh khu vực Chợ Lớn.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Thông số hồ bơi</th>
+        <th>Chi tiết tại Câu lạc bộ Bơi lặn Phú Thọ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Địa chỉ mới (cũ)</strong></td>
+        <td>Số 215A Lý Thường Kiệt, phường Phú Thọ (Phường 15, Quận 11 cũ), TP.HCM</td>
+      </tr>
+      <tr>
+        <td><strong>Quy mô 3 hồ bơi</strong></td>
+        <td>1 hồ thi đấu 50m (sâu 1,8m – 2,5m), 1 hồ tập 25m (1,2m – 1,4m) &amp; 1 hồ thiếu nhi</td>
+      </tr>
+      <tr>
+        <td><strong>Giờ mở cửa bơi tự do</strong></td>
+        <td><strong>05:30 – 18:30</strong> hàng ngày theo suất (18:30 – 22:00 dành cho VĐV &amp; đội tuyển)</td>
+      </tr>
+      <tr>
+        <td><strong>Giá vé bơi tự do</strong></td>
+        <td>Vé lượt: <strong>25.000 – 35.000đ/suất</strong> | Vé tháng: <strong>500.000 – 600.000đ/tháng</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Học phí khóa bơi</strong></td>
+        <td>Lớp nhóm 12 buổi: <strong>1.500.000 – 2.500.000đ</strong> | Kèm 1-1: <strong>2.500.000 – 4.500.000đ</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Liên hệ quầy vé / CLB</strong></td>
+        <td><strong>028.3864.6095</strong> / <strong>0937.399.640</strong> (Thầy Dũng CLB Phú Thọ)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-cong-vao-01.webp" alt="Cổng vào Câu lạc bộ Bơi lặn Phú Thọ tại 215A Lý Thường Kiệt Quận 11" width="1000" height="751" loading="eager" />
+    <figcaption>Mặt tiền tòa nhà <strong>Câu lạc bộ Bơi lặn Phú Thọ</strong> cùng khoảng sân đậu ô tô và khu giữ xe máy ngay cổng 215A Lý Thường Kiệt.</figcaption>
+  </figure>
+
+  <h2 id="dia-chi-loi-vao">2. Hồ bơi Phú Thọ ở đâu? Đường đi &amp; Phân biệt cổng Nhà thi đấu</h2>
+  <p><strong>Hồ bơi Phú Thọ tọa lạc tại số 215A Lý Thường Kiệt, phường Phú Thọ</strong> (trước đây là Phường 15, Quận 11), ngay sát ngã tư Lý Thường Kiệt giao đường Ba Tháng Hai. Lưu ý quan trọng cho người lần đầu đến: bạn rẽ trực tiếp vào cổng <strong>CLB Bơi lặn Phú Thọ bên mặt tiền Lý Thường Kiệt</strong>, không đi vòng ra cổng Nhà thi đấu Phú Thọ ở đường Lữ Gia.</p>
+
+  <p>Với tên gọi quen thuộc từ lâu, nhiều học viên vẫn tìm kiếm cụm từ <strong>học bơi ở nhà thi đấu Phú Thọ</strong> nhưng khi gửi xe bên Lữ Gia phải đi bộ khá xa để vòng sang khu hồ. Nếu bạn di chuyển bằng xe máy hoặc ô tô, đi từ hướng ngã tư Bảy Hiền xuống hoặc từ giao lộ 3/2 rẽ vào Lý Thường Kiệt khoảng 150m sẽ thấy ngay biển hiệu xanh <strong>&ldquo;Câu Lạc Bộ Bơi Lặn Phú Thọ&rdquo;</strong> với bãi giữ xe rộng nằm ngay trước sảnh quầy vé.</p>
+
+  <h2 id="lich-suat-bo-tri">3. Giờ mở cửa, các suất bơi &amp; lịch học bơi tại Phú Thọ</h2>
+  <p><strong>Lịch học bơi Phú Thọ</strong> và giờ bơi tự do hoạt động xuyên suốt từ <strong>05:30 đến 18:30</strong> hàng ngày, chia thành các suất bơi cố định kéo dài từ <strong>1,5 đến 2 tiếng mỗi suất</strong> để đảm bảo vệ sinh và kiểm soát mật độ người dưới nước. Riêng khung giờ tối <strong>18:30 – 22:00</strong> chủ yếu phục vụ vận động viên năng khiếu và các đội tuyển tập chuyên sâu.</p>
+
+  <p>Một điểm cần lưu ý trước khi sắp xếp lịch: <strong>Hồ bơi Phú Thọ có thể tạm đóng một buổi hoặc cả ngày Thứ Hai hàng tuần</strong> (tùy đợt vận hành của Ban quản lý) để xả lọc, hút cặn và tổng vệ sinh mặt bể. Khi đăng ký học bơi kèm riêng hoặc bơi tự do đầu tuần, bạn nên gọi trước số quầy vé <strong>028.3864.6095</strong> để chắc chắn lịch mở cửa trong ngày.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp" alt="Hồ bơi 50m chuẩn thi đấu Olympic tại CLB Bơi lặn Phú Thọ với phao chia làn" width="1000" height="749" loading="lazy" />
+    <figcaption>Bể 50m chuẩn thi đấu Olympic được chia làn rõ ràng, luôn có ghế cứu hộ túc trực trong suốt các suất bơi.</figcaption>
+  </figure>
+
+  <h2 id="gia-ve-hoc-phi">4. Giá vé bơi &amp; Học phí học bơi ở Hồ bơi Phú Thọ mới nhất</h2>
+  <p><strong>Giá học bơi tại Hồ bơi Phú Thọ</strong> được chia làm 2 phần rõ ràng: <strong>vé vào cổng</strong> (25.000 – 35.000 đồng/suất hoặc 500.000 – 600.000 đồng/tháng) và <strong>học phí giáo viên</strong> (từ 1.500.000 đồng/khóa lớp nhóm đến 2.500.000 – 4.500.000 đồng/khóa kèm riêng 1-1). So với các hồ bơi dịch vụ tư nhân tại khu trung tâm TP.HCM, chi phí tổng tại Phú Thọ tiết kiệm hơn từ 30% đến 40%.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Loại hình đăng ký</th>
+        <th>Mức giá tham khảo</th>
+        <th>Đặc điểm &amp; Đối tượng phù hợp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Vé lượt trẻ em / Học sinh</strong></td>
+        <td><strong>20.000 – 25.000đ/suất</strong></td>
+        <td>Áp dụng cho trẻ em dưới 1m3 hoặc học sinh theo quy định quầy vé từng thời điểm.</td>
+      </tr>
+      <tr>
+        <td><strong>Vé lượt người lớn</strong></td>
+        <td><strong>25.000 – 35.000đ/suất</strong></td>
+        <td>Mức giá công lập dễ tiếp cận cho sinh viên, người đi làm bơi tự do mỗi suất.</td>
+      </tr>
+      <tr>
+        <td><strong>Vé tháng bơi tự do</strong></td>
+        <td><strong>500.000 – 600.000đ/tháng</strong></td>
+        <td>Phù hợp người đã biết bơi muốn tập sức bền 4–6 buổi/tuần.</td>
+      </tr>
+      <tr>
+        <td><strong>Khóa học bơi lớp nhóm (12 buổi)</strong></td>
+        <td><strong>1.500.000 – 2.500.000đ/khóa</strong></td>
+        <td>Phổ biến vào mùa hè hoặc lớp CLB 5–8 học viên; thường chưa gồm vé vào cổng.</td>
+      </tr>
+      <tr>
+        <td><strong>Khóa học bơi kèm riêng 1 kèm 1</strong></td>
+        <td><strong>2.500.000 – 4.500.000đ/khóa</strong></td>
+        <td>Linh hoạt giờ học sáng/chiều theo lịch cá nhân, phù hợp người sợ nước hoặc bé nhỏ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Khi hỏi đăng ký <strong>học phí hồ bơi Phú Thọ</strong> qua các đơn vị khác nhau, bạn nên đối chiếu trước 3 mục: học phí đã bao gồm vé vào cửa của học viên và HLV chưa, thời lượng mỗi buổi là 60 phút hay 90 phút, và số buổi tối đa được học bù nếu trời mưa bão hoặc có việc bận đột xuất. Tham khảo thêm mặt bằng <a href="/bang-gia/">bảng giá khóa học bơi tại TP.HCM và toàn quốc</a> để so sánh quyền lợi giữa lớp nhóm và lớp kèm 1-1.</p>
+
+  <h2 id="cau-truc-3-ho">5. Review thực tế 3 hồ bơi tách biệt: Hồ 50m, 25m &amp; Hồ thiếu nhi</h2>
+  <p>Ưu điểm lớn nhất khiến phụ huynh ưu tiên chọn <strong>khóa học bơi cho trẻ em Hồ bơi Phú Thọ</strong> là tổ hợp này được thiết kế <strong>3 bể riêng biệt hoàn toàn</strong> theo từng cấp độ độ sâu, không dùng chung một bể sâu nguy hiểm cho trẻ nhỏ như nhiều hồ trường học khác.</p>
+
+  <h3>Khu 1: Hồ thiếu nhi nông an toàn (có mái che khu phụ huynh)</h3>
+  <p>Nằm tách riêng bên hông khu phức hợp, hồ thiếu nhi có mực nước nông phù hợp cho trẻ từ 4 đến 7 tuổi tập thổi bong bóng, làm quen mặt nước và đạp chân ếch. Điểm cộng rất thiết thực là <strong>dọc thành hồ có hàng mái che dài và ghế đá</strong> để ba mẹ ngồi theo dõi trực tiếp từng buổi học mà không bị nắng gắt.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-tre-em-03.webp" alt="Khu vực hồ bơi thiếu nhi nông an toàn và hàng ghế có mái che tại Hồ bơi Phú Thọ" width="1000" height="562" loading="lazy" />
+    <figcaption>Hồ thiếu nhi tách riêng tại Phú Thọ giúp các bé mới tập làm quen nước thoải mái cùng dãy ghế ngồi có mái che cho phụ huynh.</figcaption>
+  </figure>
+
+  <h3>Khu 2: Hồ tập luyện 25m (sâu 1,2m – 1,4m)</h3>
+  <p>Đây là khu vực diễn ra phần lớn các lớp <strong>học bơi tại Hồ bơi Phú Thọ</strong> cho học sinh tiểu học, thiếu niên và người lớn mới bắt đầu. Độ sâu vừa tầm ngực giúp người học dễ dàng đứng vững nghỉ lấy hơi sau mỗi chặng quạt tay, rèn kỹ năng thả nổi và phối hợp nhịp thở bơi ếch chuẩn trước khi chuyển sang bể dài.</p>
+
+  <h3>Khu 3: Hồ thi đấu 50m chuẩn Olympic (sâu 1,8m – 2,5m)</h3>
+  <p>Hồ lớn ngoài trời dài 50m trang bị đầy đủ bục xuất phát số làn, cờ báo quay đầu và hệ thống lọc tuần hoàn công suất lớn. Tuy nhiên do <strong>cả hai đầu đều sâu từ 1,8m đến 2,5m</strong>, người chưa biết đứng nước tốt không nên tự ý xuống hồ này nếu chưa có huấn luyện viên đi cùng.</p>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-nguoi-lon-04.webp" alt="Các làn bơi dài 50m tại Hồ bơi Phú Thọ vào buổi chiều" width="1000" height="751" loading="lazy" />
+    <figcaption>Mặt hồ 50m thoáng rộng tại <strong>Hồ bơi Phú Thọ Lý Thường Kiệt</strong> vào buổi chiều muộn, phù hợp cho người tập sức bền và hoàn thiện kỹ thuật bơi sải.</figcaption>
+  </figure>
+
+  <h2 id="chon-nhanh-phu-tho">6. Chọn nhanh theo nhu cầu: Nên học lớp nhóm hay kèm 1-1 tại Phú Thọ?</h2>
+  <p>Do quy mô lớn và có tới 2 mô hình giảng dạy song song (lớp phổ cập của CLB và giáo viên kèm riêng), bạn chỉ cần đối chiếu đúng nhu cầu bản thân theo bảng dưới đây để không chọn nhầm lớp:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nhu cầu của bạn / gia đình</th>
+        <th>Hình thức khuyên chọn</th>
+        <th>Khu vực hồ tập &amp; Lý do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bé 4–6 tuổi nhát nước, chưa từng xuống hồ lớn</strong></td>
+        <td><strong>Kèm riêng 1-1</strong> hoặc nhóm 2–3 bé</td>
+        <td>Học tại <strong>hồ thiếu nhi</strong> vào ca sáng 7h30–9h30 để tránh ồn ào.</td>
+      </tr>
+      <tr>
+        <td><strong>Học sinh 7–15 tuổi muốn rèn sức khỏe dịp hè</strong></td>
+        <td><strong>Lớp phổ cập CLB (nhóm)</strong></td>
+        <td>Học ở <strong>hồ 25m</strong> giúp các con có bạn đồng trang lứa thi đua vui vẻ, chi phí nhẹ.</td>
+      </tr>
+      <tr>
+        <td><strong>Người lớn sợ nước, bận việc văn phòng</strong></td>
+        <td><strong>Kèm riêng 1-1 linh hoạt giờ</strong></td>
+        <td>Chọn ca sáng sớm 6h–7h30 hoặc 17h–18h30 tại hồ 25m để tập trung tháo gỡ tâm lý nhanh.</td>
+      </tr>
+      <tr>
+        <td><strong>Người đã biết bơi ếch muốn học bơi sải / bơi bướm chuẩn</strong></td>
+        <td><strong>Lớp nâng cao kỹ thuật</strong></td>
+        <td>Chuyển thẳng lên <strong>hồ 50m</strong> để rèn nhịp thở 2 bên, lướt nước đường dài và đứng nước 2m5.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="kinh-nghiem-hlv">7. Lộ trình chuyển hồ từ 25m lên 50m sâu 2m5 từ HLV Swim For Life</h2>
+  <p>Kinh nghiệm thực tế của đội ngũ huấn luyện viên khi kèm học viên tại <a href="/hoc-boi-tphcm/">TP.HCM</a> và các cụm hồ lớn như Phú Thọ cho thấy: khoảng <strong>60% người mới bị chững lại ở buổi thứ 8–9</strong> vì chỉ bơi quen ở hồ 25m nông 1,3m, nhưng khi bước sang hồ 50m sâu 1,8m – 2,5m lại bị căng cơ và hụt hơi ngay giữa bể.</p>
+
+  <p>Để xử lý dứt điểm rào cản tâm lý nước sâu này ngay tại <strong>Hồ bơi Phú Thọ</strong>, chương trình huấn luyện chuẩn của <a href="/huong-dan-hoc-boi/">Swim For Life</a> luôn áp dụng lộ trình chuyển giao 3 bước:</p>
+  <ol>
+    <li><strong>Hoàn thiện chu kỳ thở nước trên hồ 25m (Buổi 1–5):</strong> Tập thả lỏng vai gáy, hít miệng – thở mũi liên tục và lướt nước được ít nhất 10–12m mỗi lần đạp tường mà không đạp chân gấp gáp.</li>
+    <li><strong>Luyện đứng nước không chạm đáy trước khi sang hồ 50m (Buổi 6–8):</strong> Giáo viên hướng dẫn kỹ thuật đạp chân ếch kết hợp xoa nước bằng lòng bàn tay tại đầu sâu 1,4m–1,6m sao cho đầu nổi trên mặt nước nhẹ nhàng suốt 60 giây.</li>
+    <li><strong>Chinh phục 50m hồ Olympic có HLV bơi kèm song song (Buổi 9–12):</strong> Thay vì bắt học viên tự bơi ra giữa, HLV di chuyển ngay ở làn bên cạnh (hoặc bám dây phao làn 1 sát thành bể) để học viên hoàn thành cự ly 50m liên tục trong tâm thế chủ động và bình tĩnh.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-khong-gian-05.webp" alt="Học viên xuất phát từ bục thi đấu tại Hồ bơi Phú Thọ Quận 11" width="1000" height="666" loading="lazy" />
+    <figcaption>Học viên thực hành kỹ thuật xuất phát từ bục nhảy sau khi đã làm chủ hoàn toàn nhịp thở và độ sâu tại bể 50m Phú Thọ.</figcaption>
+  </figure>
+
+  <h3>Thông tin liên hệ đăng ký học bơi tại Hồ bơi Phú Thọ</h3>
+  <ul>
+    <li><strong>Quầy vé &amp; Ban quản lý CLB Bơi lặn Phú Thọ:</strong> <strong>028.3864.6095</strong> (xác nhận suất bơi, lịch bảo trì Thứ Hai và mua vé tháng).</li>
+    <li><strong>CLB Bơi lội Phú Thọ (Thầy Dũng — HLV Trưởng CLB):</strong> <strong>0937.399.640</strong> — đăng ký các khóa phổ cập bơi, bơi năng khiếu và đào tạo cứu hộ (<a href="https://hocboisaigon.com/blog/ho-boi-phu-tho/" target="_blank" rel="noopener noreferrer">Chi tiết hồ bơi Phú Thọ</a>).</li>
+    <li><strong>Trung tâm Sài Gòn Swimming (Thầy Hùng — dạy kèm 1-1):</strong> <strong>0903.612.897</strong> — <a href="https://saigonswimming.com/hoc-boi-ho-boi-phu-tho-uy-tin-so-1-tai-tphcm.html" target="_blank" rel="noopener noreferrer">Lớp kèm riêng tại Hồ bơi Phú Thọ</a>.</li>
+    <li><strong>Khảo sát thêm các quận lân cận:</strong> Xem danh sách <a href="/hoc-boi-tphcm/quan-10/">học bơi Quận 10</a> (công viên Lê Thị Riêng, Kỳ Hòa) hoặc <a href="/hoc-boi-tphcm/tan-binh/">học bơi Tân Bình</a> để chọn bể gần nhà nhất.</li>
+  </ul>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Đăng ký học bơi bài bản cho trẻ em &amp; người lớn tại TP.HCM</h2>
+    <p>Cần tư vấn chọn lộ trình <a href="/hoc-boi-tre-em/" style="color: #fff; text-decoration: underline;">học bơi trẻ em</a> hoặc lớp <a href="/hoc-boi-nguoi-lon/" style="color: #fff; text-decoration: underline;">học bơi người lớn sợ nước</a> phù hợp khu vực Quận 11 – Quận 10 – Tân Bình? Kết nối ngay với HLV Swim For Life.</p>
+    <div class="btn-group">
+      <a href="tel:0979121097" class="btn btn-accent btn-lg">Gọi tư vấn: 0979.121.097</a>
+      <a href="/khoa-hoc-boi/" class="btn btn-white btn-lg">Xem Khóa Học Bơi</a>
+    </div>
+  </div>
+
+  <h2 id="hoi-dap-phu-tho">8. Câu hỏi thường gặp khi đăng ký học bơi ở Phú Thọ</h2>
+
+  <h3>1. Người chưa biết bơi muốn đăng ký học bơi ở Hồ bơi Phú Thọ vào khung giờ nào vắng nhất?</h3>
+  <p>Khung giờ thoáng và lý tưởng nhất để tập trung học kỹ thuật là <strong>buổi sáng từ 06:00 – 08:30</strong> hoặc <strong>đầu giờ chiều 14:00 – 15:30</strong>. Từ 16:30 đến 18:00 thường rất đông học sinh và các lớp nhóm phổ cập.</p>
+
+  <h3>2. Đi bơi tự do ở Hồ bơi Phú Thọ cần chuẩn bị đồ dùng gì?</h3>
+  <p>Bạn cần mang theo đồ bơi đúng chuẩn (tránh quần áo chất liệu thấm nước nặng), kính bơi, mũ bơi (đặc biệt bắt buộc với người tóc dài), khăn tắm, dầu gội/sữa tắm và một ít tiền lẻ để mua vé giữ xe máy ngay cổng 215A Lý Thường Kiệt.</p>
+
+  <h3>3. Nếu muốn học sau 18h30 tối ở khu vực Quận 11 thì nên sang hồ nào?</h3>
+  <p>Vì sau 18:30 Hồ bơi Phú Thọ thường ưu tiên đường bơi cho vận động viên và CLB, người đi làm bận tăng ca có thể tham khảo các hồ mở cửa đến 19h30–21h00 quanh khu vực lân cận trong danh bạ <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a> hoặc <a href="/hoc-boi-tphcm/quan-3/">Quận 3</a>.</p>
+
+</BlogLayout>

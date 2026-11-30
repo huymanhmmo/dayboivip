@@ -363,7 +363,8 @@
   "hoc-boi-tphcm:ho boi phu tho trung tam tdtt phu tho": {
     "slug": "ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi rach mieu trung tam tdtt rach mieu": {
     "slug": "ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm",

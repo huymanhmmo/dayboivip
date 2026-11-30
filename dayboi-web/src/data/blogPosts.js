@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi Phú Thọ Quận 11: Lịch học & Giá vé',
+    slug: 'dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm',
+    excerpt: 'Học bơi ở Hồ bơi Phú Thọ 215A Lý Thường Kiệt Quận 11: lịch học bơi, giá vé lượt 25-35k, học phí kèm riêng, hồ 50m Olympic và hồ trẻ em an toàn.',
+    image: '/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-50m-02.webp',
+    date: '29/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi tphcm', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi'],
+    readTime: '12 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Kỹ thuật Quân sự: Giá vé & Giờ mở',
     slug: 'be-boi-hoc-vien-ky-thuat-quan-su',
     excerpt: 'Review bể bơi Học viện Kỹ thuật Quân sự (KTQS) 236 Hoàng Quốc Việt: bảng giá vé lượt, vé tháng, giờ mở cửa, độ sâu 1m3-2m và lớp học bơi kèm riêng.',
