@@ -1,0 +1,243 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-quan-y');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Quân y 103 nằm ở đâu tại Hà Đông?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học viện Quân y đặt trụ sở tại số 160 đường Phùng Hưng, phường Phúc La, quận Hà Đông, Hà Nội (khu vực liền kề Bệnh viện Quân y 103). Bể bơi nằm trong khuôn viên khu thể lực của nhà trường và phục vụ chính cho nhiệm vụ rèn luyện của học viên quân y."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người dân bên ngoài có được vào tắm hoặc học bơi tại Bể bơi Học viện Quân y không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do nằm trong cơ sở đào tạo quân sự trực thuộc Bộ Quốc phòng, quy định đón khách ngoài tại Bể bơi Học viện Quân y không cố định quanh năm mà phụ thuộc lịch huấn luyện từng đợt (thường linh hoạt hơn vào mùa hè và có thể hạn chế vào mùa đông hoặc kỳ tập huấn). Bạn nên hỏi trực tiếp bảo vệ cổng 160 Phùng Hưng trước khi mang đồ đến bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Quân y khác gì với Bể bơi Học viện Kỹ thuật Quân sự?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai địa điểm này ở hai quận hoàn toàn khác nhau: Học viện Quân y nằm tại 160 Phùng Hưng (quận Hà Đông, gắn với Bệnh viện 103), còn Bể bơi Học viện Kỹ thuật Quân sự nằm tại 236 Hoàng Quốc Việt (quận Cầu Giấy) mở cửa dịch vụ rõ ràng vào mùa hè."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanh khu vực Phùng Hưng – Bệnh viện 103 Hà Đông có bể bơi nào mở ổn định quanh năm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay quanh trục Phùng Hưng – Văn Quán – Trần Phú (Hà Đông), bạn có thể chọn Bể bơi Học viện An ninh Nhân dân C500 (nước ấm bốn mùa, rất gần HVQY), Bể bơi Hồ Gươm Plaza (102 Trần Phú) hoặc Bể bơi bốn mùa KĐT Thanh Hà Cienco 5."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-va-vi-tri-hvqy', text: '1. Địa chỉ & quy mô Bể bơi Học viện Quân y 103 Hà Đông' },
+  { id: 'phan-biet-tranh-di-nham', text: '2. Tránh đi nhầm: Phân biệt Học viện Quân y (Hà Đông) với HVKTQS (Cầu Giấy)' },
+  { id: 'hien-trang-mo-cua-va-gia-ve', text: '3. Hiện trạng mở cửa cho khách ngoài, ca bơi & giá vé tham khảo' },
+  { id: 'luu-y-khi-hoc-boi-khu-phung-hung', text: '4. Lưu ý thực tế cho người dân muốn học bơi quanh Phùng Hưng – Hà Đông' },
+  { id: 'be-boi-ha-dong-thay-the-on-dinh', text: '5. Gợi ý các bể bơi gần Bệnh viện 103 (Hà Đông) hoạt động ổn định quanh năm' },
+  { id: 'hoi-dap-be-boi-hvqy', text: '6. Câu hỏi thường gặp về Bể bơi Học viện Quân y' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Đội ngũ huấn luyện viên Swim For Life kiểm tra an toàn khu vực bể tập bơi cho học viên tại Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm hiểu thông tin <strong>bể bơi Học viện Quân y</strong> (nhiều người quen gọi là <strong>bể bơi Học viện Quân y 103</strong>
+    hoặc nhầm dấu thành <em>bể bơi học viên quân y</em>), học viên tại khu vực Phùng Hưng – Văn Quán (Hà Đông) thường băn khoăn:
+    bể có bán vé cho người ngoài không, giờ mở cửa thế nào và có thể đăng ký lớp học bơi cho trẻ em, người lớn tại đây hay không?
+    Bài viết dưới đây rà soát thực tế trước khi bạn di chuyển đến cổng trường.
+  </p>
+
+  <h2 id="dia-chi-va-vi-tri-hvqy">1. Địa chỉ &amp; quy mô Bể bơi Học viện Quân y 103 Hà Đông</h2>
+  <p>
+    <strong>Học viện Quân y</strong> tọa lạc tại <strong>số 160 đường Phùng Hưng, phường Phúc La, quận Hà Đông, Hà Nội</strong>,
+    ngay liền kề Bệnh viện Quân y 103 và trục đường Nguyễn Khuyến – Văn Quán.
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí kiểm tra</th>
+          <th>Thông tin thực tế ghi nhận</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ khuôn viên</strong></td>
+          <td>Số 160 Phùng Hưng, phường Phúc La, quận Hà Đông, Hà Nội (cạnh Bệnh viện Quân y 103)</td>
+        </tr>
+        <tr>
+          <td><strong>Tính chất cơ sở</strong></td>
+          <td>Cơ sở giáo dục &amp; rèn luyện thể lực quân đội trong khuôn viên Học viện</td>
+        </tr>
+        <tr>
+          <td><strong>Mục đích ưu tiên</strong></td>
+          <td>Đào tạo thể lực, huấn luyện bơi lội quân sự cho học viên quân y; từng giai đoạn mở linh hoạt theo mùa cho cư dân lân cận</td>
+        </tr>
+        <tr>
+          <td><strong>Khung giờ tham khảo (khi mở dịch vụ)</strong></td>
+          <td>Thường chia ca sáng (~05h30 – 08h30) và ca chiều (~15h30 – 19h00) theo mùa nắng nóng</td>
+        </tr>
+        <tr>
+          <td><strong>Mức vé tham khảo nhóm bể đoàn thể Hà Đông</strong></td>
+          <td>Khoảng 40.000đ – 60.000đ/lượt (tùy đợt mở cửa; không cố định thương mại quanh năm)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Khác với các tổ hợp dịch vụ thương mại có fanpage bán vé tháng công khai mỗi ngày, <strong>Bể bơi Học viện Quân y Hà Đông</strong>
+    không phải bể kinh doanh thuần túy nên quy định vào cổng dành cho người ngoài có thể thay đổi theo kế hoạch quân sự, kỳ thi hoặc lịch bảo dưỡng từng thời điểm.
+  </p>
+
+  <h2 id="phan-biet-tranh-di-nham">2. Tránh đi nhầm: Phân biệt Học viện Quân y (Hà Đông) với HVKTQS (Cầu Giấy)</h2>
+  <p>
+    Trên công cụ tìm kiếm, rất nhiều phụ huynh và người mới học bơi hay nhầm lẫn tên 3 bể bơi thuộc hệ thống trường quân đội – công an tại Hà Nội:
+  </p>
+  <ul>
+    <li><strong>Bể bơi Học viện Quân y (160 Phùng Hưng, Hà Đông):</strong> Gắn với Bệnh viện 103, ưu tiên rèn luyện nội bộ, cần kiểm tra trực tiếp tình trạng đón khách ngoài ở cổng 160 Phùng Hưng trước khi đến.</li>
+    <li><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự</a> (236 Hoàng Quốc Việt, Cầu Giấy):</strong> Bể bơi 50m ngoài trời có mái che lớn, bán vé lượt rộng rãi cho sinh viên và người dân khu Cầu Giấy – Bắc Từ Liêm vào mùa hè.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh Nhân dân C500</a> (khu vực Trần Phú – Văn Quán, Hà Đông):</strong> Cách Bệnh viện 103 chỉ hơn 1km, nhưng là <strong>bể nước ấm bốn mùa</strong> có khung giờ phục vụ khách ngoài và lớp dạy kèm riêng rõ ràng quanh năm.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giảng viên Swim For Life hướng dẫn kỹ thuật thở nước và động tác tay cho học viên tại bể bốn mùa" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người mới học bơi tại khu vực Hà Đông nên chọn bể có quy định mở cửa ổn định quanh năm để không bị gián đoạn lộ trình 8–12 buổi.</figcaption>
+  </figure>
+
+  <h2 id="hien-trang-mo-cua-va-gia-ve">3. Hiện trạng mở cửa cho khách ngoài, ca bơi &amp; giá vé tham khảo</h2>
+  <p>
+    Khi có nhu cầu đến <strong>bể bơi Học viện Quân y 103</strong>, bạn nên lưu ý ba điểm thực tế sau để tránh mất thời gian:
+  </p>
+  <ol>
+    <li><strong>Không mang sẵn đồ đi thẳng buổi đầu mà chưa kiểm tra:</strong> Vì cổng bảo vệ đơn vị quân đội quản lý ra vào chặt chẽ, bạn hãy đi ngang qua cổng 160 Phùng Hưng vào cuối giờ chiều (khoảng 16h00 – 17h30 ngày nắng) để hỏi trực tiếp trực ban/quầy khu thể thao xem thời điểm hiện tại có bán vé cho người dân ngoài hay chỉ mở cho cán bộ – học viên nội bộ.</li>
+    <li><strong>Hoạt động theo mùa:</strong> Các bể tập huấn quân sự ngoài trời thường chỉ vận hành nhộn nhịp từ khoảng tháng 4 – tháng 9 khi thời tiết ấm; từ cuối thu sang mùa đông gần như ngưng đón khách ngoài.</li>
+    <li><strong>Giờ ưu tiên sinh hoạt đội/học viên:</strong> Nếu trùng đợt nhà trường tổ chức huấn luyện bơi hoặc kiểm tra thể lực học viên, người ngoài sẽ không được xuống làn bơi chung.</li>
+  </ol>
+
+  <h2 id="luu-y-khi-hoc-boi-khu-phung-hung">4. Lưu ý thực tế cho người dân muốn học bơi quanh Phùng Hưng – Hà Đông</h2>
+  <p>
+    Nếu bạn đang cần tìm <strong>lớp <a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn</a> hoặc <a href="/hoc-boi-tre-em-ha-noi/">học bơi cho trẻ em</a> tại khu Phùng Hưng – Hà Đông</strong>, việc chọn đúng bể có lịch mở cửa ổn định là yếu tố quan trọng nhất để đảm bảo giáo án liền mạch 2–3 buổi/tuần:
+  </p>
+  <ul>
+    <li>Hỏi trước cổng vào, chỗ gửi xe và điều kiện người bảo hộ/phụ huynh ngồi quan sát trên bờ.</li>
+    <li>Với người mới hoàn toàn chưa biết thở nước hay đứng nước, nên ưu tiên hồ có khu vực nước nông 1,0m – 1,3m thay vì bể huấn luyện sâu đồng đều.</li>
+    <li>Tham khảo khung học phí chuẩn toàn hệ thống (từ 2.000.000đ – 2.800.000đ lớp nhóm nhỏ 2–3 người và 3.500.000đ – 4.500.000đ lớp kèm riêng 1:1) tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Huấn luyện viên trực tiếp hỗ trợ chỉnh sửa tư thế lướt nước và đạp chân cho học viên mới" loading="lazy" width="1920" height="1169" />
+    <figcaption>Học kèm sát tại vùng nước phù hợp chiều cao giúp học viên Hà Đông vượt qua nỗi sợ nước ngay từ những buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="be-boi-ha-dong-thay-the-on-dinh">5. Gợi ý các bể bơi gần Bệnh viện 103 (Hà Đông) hoạt động ổn định quanh năm</h2>
+  <p>
+    Để chủ động lịch tập cả mùa hè lẫn mùa đông mà không phụ thuộc lịch đóng/mở nội bộ của cơ quan quân sự, bạn có thể tham khảo ngay 3 bể lân cận đã được kiểm chứng trong <a href="/hoc-boi-ha-noi/ha-dong/">danh bạ bể bơi quận Hà Đông</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi thay thế tại Hà Đông</th>
+          <th>Khu vực &amp; Lợi thế</th>
+          <th>Phù hợp nhất cho ai?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh Nhân dân C500</a></strong></td>
+          <td>Khu vực Trần Phú – Văn Quán (chỉ cách BV 103 khoảng 5–7 phút đi xe), nước ấm bốn mùa</td>
+          <td>Cư dân Văn Quán, Phùng Hưng muốn học quanh năm ở bể chất lượng cao &amp; dễ sắp lớp kèm 1:1</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-ho-guom-plaza-ha-noi/">Bể bơi bốn mùa Hồ Gươm Plaza</a></strong></td>
+          <td>102 Trần Phú, Hà Đông (ngay trục đường lớn &amp; tuyến metro Cát Linh – Hà Đông)</td>
+          <td>Người đi làm bận rộn tập buổi tối, cần phòng tắm nóng lạnh và gửi xe hầm tiện lợi</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-thanh-ha-kdt-thanh-ha-cienco-5-ha-noi/">Bể bơi bốn mùa KĐT Thanh Hà Cienco 5</a></strong></td>
+          <td>Khu đô thị Thanh Hà (dễ đi thẳng trục Phùng Hưng – Xa La – đường 70)</td>
+          <td>Gia đình khu Xa La, Kiến Hưng, Phú Lương tìm bể rộng giá mềm hoặc xem thêm tại <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ Hà Nội</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Cần tư vấn xếp lịch học bơi kèm riêng ngay khu vực Phùng Hưng – Hà Đông hoặc kiểm tra bể đang mở ca vắng nhất gần nhà,
+    bạn có thể liên hệ trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> hoặc xem danh sách quận tại <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a>.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-hvqy">6. Câu hỏi thường gặp về Bể bơi Học viện Quân y</h2>
+
+  <h3>Gần Bệnh viện 103 và KĐT Xa La có lớp dạy bơi 1 kèm 1 nào không?</h3>
+  <p>
+    Có. Học viên ở khu vực Bệnh viện 103, Phùng Hưng hay KĐT Xa La thường được giáo viên Swim For Life hẹn học ngay tại bể bốn mùa lân cận như Bể bơi C500 (Văn Quán), Hồ Gươm Plaza hoặc KĐT Thanh Hà tùy theo lịch trống và ngân sách vé vào cổng.
+  </p>
+
+  <h3>Tôi muốn học bơi vào mùa đông gần đường Phùng Hưng thì chọn bể nào?</h3>
+  <p>
+    Vào mùa đông, bạn không nên chờ lịch bể ngoài trời mà nên chuyển sang bể gia nhiệt bốn mùa trong nhà như Học viện An ninh C500 hoặc Hồ Gươm Plaza để giữ nhiệt độ nước ổn định và an toàn cho đường hô hấp.
+  </p>
+</BlogLayout>

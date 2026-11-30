@@ -89,7 +89,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | địa chỉ học bơi ở hà đông | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | video học bơi | 40 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
 | học bơi ở trường 10 10 | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
-| bể bơi học viện quân y | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
+| bể bơi học viện quân y | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | học chứng chỉ dạy bơi | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học bơi ở tôn đức thắng | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
 | bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
@@ -148,13 +148,13 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận 6 | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi quận bình tân | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học bơi quận long biên | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
-| bể bơi học viện quân y 103 | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
+| bể bơi học viện quân y 103 | 20 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | hình ảnh học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở cung thể thao dưới nước mỹ đình | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
 | học bơi căn bản | 20 | - | 0.00 | - | ✅ Đã có | `/` |
 | anime học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bài học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
-| bể bơi học viện quân y hà đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
+| bể bơi học viện quân y hà đông | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | bể bơi học viện quốc phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQP` |
 | bể bơi thông minh học viện tài chính | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-tai-chinh/` |
 | bể bơi đại học hàng hải | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
@@ -355,7 +355,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | biển học là vô cùng ai không bơi sẽ chìm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | beể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |
-| beể bơi học viên quân y | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
+| beể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | beẻ bơi học viện quân sự | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
 | be bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
 | học bơi khách sạn xanh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -377,8 +377,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi quan hoa học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANHOA` |
 | bể bơi hiện đại tại trường học tại anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viên ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
-| bể bơi học viên quân y | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
-| bể bơi học viên quân y 103 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
+| bể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
+| bể bơi học viên quân y 103 | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | học bơi pride | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PRIDE` |
 | học bơi q12 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
 | học bơi q6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |

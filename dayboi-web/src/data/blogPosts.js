@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Quân y 103 (Hà Đông): Địa chỉ, Giá vé & Lưu ý',
+    slug: 'be-boi-hoc-vien-quan-y',
+    excerpt: 'Review Bể bơi Học viện Quân y 103 (160 Phùng Hưng, Hà Đông): thực tế giờ mở cửa, giá vé tham khảo, phân biệt HVKTQS và gợi ý bể bơi gần Bệnh viện 103 mở quanh năm.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Hà Đông'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'ha-dong'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Bể bơi nước mặn Hapulico (83 Vũ Trọng Phụng): Review & Giá vé',
     slug: 'dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi',
     excerpt: 'Review chi tiết Bể bơi nước mặn Hapulico (Tầng B1 tòa 21T2, 83 Vũ Trọng Phụng, Thanh Xuân): giá vé lượt 150k-180k, vé tích lượt, giờ mở cửa & học phí học bơi.',
