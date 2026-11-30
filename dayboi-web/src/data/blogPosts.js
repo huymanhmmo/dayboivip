@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Trường Tiểu học Dịch Vọng B (Cầu Giấy): Giá vé & SĐT',
+    slug: 'be-boi-tieu-hoc-dich-vong-b',
+    excerpt: 'Review Bể bơi Trường Tiểu học Dịch Vọng B (Số 1 Nguyễn Khánh Toàn, Cầu Giấy): SĐT 024.3767.5490, giờ mở cửa, giá vé tham khảo & gợi ý bể bơi Cầu Giấy mở quanh năm.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Cầu Giấy'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'cau-giay'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi ở Công viên nước Vũng Tàu: Thực tế 2026 & Bể bơi uy tín',
     slug: 'hoc-boi-cong-vien-nuoc-vung-tau',
     excerpt: 'Giải đáp học bơi ở Công viên nước Vũng Tàu 2026: lưu ý khu 36 Nguyễn Thái Học cũ, Sun World Aqua Adventure giải trí & hồ bơi dạy bơi tiêu chuẩn tại Vũng Tàu.',

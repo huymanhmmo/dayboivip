@@ -1725,11 +1725,11 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi trẻ em | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | đăng ký học bơi cho bé | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | trẻ học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| bể bơi trường tiểu học dịch vọng b | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| bể bơi trường tiểu học dịch vọng b | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | bé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| bể bơi tiểu học dịch vọng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
-| bể bơi tiểu học dịch vọng b | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
-| bể bơi trường tiểu học dịch vọng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| bể bơi tiểu học dịch vọng | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
+| bể bơi tiểu học dịch vọng b | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
+| bể bơi trường tiểu học dịch vọng | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | cho bé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | cho bé học bơi khi nào | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | cho con học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
@@ -1738,7 +1738,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho bé 3 tuổi | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
 | dạy con học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | dạy bé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| giá vé bể bơi trường tiểu học dịch vọng b | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| giá vé bể bơi trường tiểu học dịch vọng b | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | em bé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | dạy trẻ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho bé 4 tuổi | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
@@ -1773,7 +1773,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mấy tuổi cho bé học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | cho con học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | bé học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
-| bể bơi bốn mùa trường tiểu học dịch vọng b | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| bể bơi bốn mùa trường tiểu học dịch vọng b | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | bể bơi trường tiểu học nghĩa tân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/nghia-do/` |
 | bể bơi trường tiểu học nam từ liêm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
 | bé 5 tuổi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
@@ -1781,7 +1781,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bé 1 tuổi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | báo cáo hoạt động bơi cấp tiểu học | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | bể bơi cạnh tiểu học kim liên | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| bể bơi 4 mùa trường tiểu học dịch vọng b | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| bể bơi 4 mùa trường tiểu học dịch vọng b | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | bé mấy tuổi nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | bé học bơi tốt | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | bé học bơi tại bể bơi thủy lợi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
@@ -1809,7 +1809,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tiểu học bình lợi đường trục | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi tiểu học bình lợi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi tiểu học | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| học bơi trường tiểu học dịch vọng b | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| học bơi trường tiểu học dịch vọng b | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | học bơi trẻ sơ sinh hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | học bơi trẻ nhỏ 5 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi trẻ em ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -1859,7 +1859,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | phí dạy trẻ học bơi tại quận 7 hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | phí dạy trẻ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | phân tích sự học như con thuyền bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| số điện.thoại bể bơi tiểu học dịch vọng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| số điện.thoại bể bơi tiểu học dịch vọng | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | tiêu chuẩn bể bơi trường tiểu học | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | thơ bé học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | trẻ em mấy tuổi thì học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
@@ -1959,5 +1959,5 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi tiểu học đống đa cầu giấy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | bé sợ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | bé mấy tuổi thì học bơi được | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| beể bơi trường tiểu học dịch vọng b | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THDV` |
+| beể bơi trường tiểu học dịch vọng b | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-tieu-hoc-dich-vong-b/` |
 | be bơi tiểu học thanh trì | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-tri/` |

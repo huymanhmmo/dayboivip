@@ -1,0 +1,238 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-tieu-hoc-dich-vong-b');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Trường Tiểu học Dịch Vọng B nằm ở địa chỉ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trường Tiểu học Dịch Vọng B đặt tại số 1 đường Nguyễn Khánh Toàn, phường Dịch Vọng, quận Cầu Giấy, Hà Nội (gần ngã tư Nguyễn Khánh Toàn – Trần Đăng Ninh – Chùa Hà). Bể bơi nằm trong khuôn viên nhà trường."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Số điện thoại liên hệ hỏi lịch Bể bơi Tiểu học Dịch Vọng B là số nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Số điện thoại văn phòng nhà trường thường được ghi nhận là 024.3767.5490. Tuy nhiên, vì đây là bể bơi nằm trong khuôn viên trường học và lịch đón khách ngoài phụ thuộc vào kế hoạch học thể chất cùng đơn vị liên kết từng kỳ, phụ huynh nên liên hệ kiểm tra trước khi đưa bé đến."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi Trường Tiểu học Dịch Vọng B và giờ mở cửa tham khảo ra sao?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo dữ liệu tham khảo ở giai đoạn mở dịch vụ, khung giờ phục vụ thường là 06h00 – 11h30 và 13h30 – 17h30; giá vé lượt dao động từ khoảng 25.000đ – 50.000đ cho trẻ em và khoảng 30.000đ – 80.000đ cho người lớn tùy thời điểm và đối tượng học sinh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần Trường Tiểu học Dịch Vọng B có bể bơi bốn mùa nào mở cửa ổn định quanh năm cho trẻ em?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quanh khu vực Dịch Vọng – Nguyễn Khánh Toàn (Cầu Giấy), phụ huynh có thể tham khảo Bể bơi bốn mùa Nghĩa Tân (14 Tô Hiệu, ngay sát Dịch Vọng), Bể bơi bốn mùa Số 7 Tôn Thất Thuyết, Trường bơi Aqua-Tots Cầu Giấy hoặc Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt vào mùa hè)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-va-sdt-tieu-hoc-dich-vong-b', text: '1. Địa chỉ & số điện thoại Bể bơi Trường Tiểu học Dịch Vọng B' },
+  { id: 'gio-mo-cua-va-gia-ve-tham-khao', text: '2. Giờ mở cửa & giá vé bể bơi Trường Tiểu học Dịch Vọng B (tham khảo)' },
+  { id: 'thuc-te-mo-hinh-be-bon-mua-truong-hoc', text: '3. Thực tế vận hành "bể bơi bốn mùa trường học" phụ huynh cần biết trước khi tới' },
+  { id: 'be-boi-cau-giay-thay-the-quanh-dich-vong', text: '4. Gợi ý các bể bơi gần Dịch Vọng – Nguyễn Khánh Toàn hoạt động ổn định quanh năm' },
+  { id: 'luu-y-dang-ky-lop-hoc-boi-tre-em-cau-giay', text: '5. Lưu ý cho bé học bơi sinh tồn tại khu vực Cầu Giấy' },
+  { id: 'hoi-dap-be-boi-dich-vong-b', text: '6. Câu hỏi thường gặp về Bể bơi Tiểu học Dịch Vọng B' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các em học sinh tiểu học lắng nghe hướng dẫn an toàn trước giờ xuống hồ tập bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh sống quanh trục Nguyễn Khánh Toàn – Trần Đăng Ninh – Chùa Hà tìm kiếm thông tin về
+    <strong>bể bơi Trường Tiểu học Dịch Vọng B</strong> (còn gọi tắt là <strong>bể bơi Tiểu học Dịch Vọng</strong> hay
+    <em>bể bơi bốn mùa Trường Tiểu học Dịch Vọng B</em>) để tiện đưa con học bơi ngay gần trường học.
+    Dưới đây là tổng hợp địa chỉ, số điện thoại liên hệ, bảng giá tham khảo và lưu ý thực tế về lịch mở cửa cho người ngoài trước khi đưa bé đến.
+  </p>
+
+  <h2 id="dia-chi-va-sdt-tieu-hoc-dich-vong-b">1. Địa chỉ &amp; số điện thoại Bể bơi Trường Tiểu học Dịch Vọng B</h2>
+  <p>
+    Thông tin vị trí khuôn viên trường học và đầu mối hỏi lịch vận hành bể bơi:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin ghi nhận</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tên cơ sở</strong></td>
+          <td>Bể bơi Trường Tiểu học Dịch Vọng B</td>
+        </tr>
+        <tr>
+          <td><strong>Địa chỉ</strong></td>
+          <td>Số 1 đường Nguyễn Khánh Toàn, phường Dịch Vọng, quận Cầu Giấy, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại trường tham khảo</strong></td>
+          <td><strong>024.3767.5490</strong> (nên gọi kiểm tra lịch mở cổng dịch vụ bên ngoài từng đợt)</td>
+        </tr>
+        <tr>
+          <td><strong>Đặc thù khuôn viên</strong></td>
+          <td>Nằm bên trong trường tiểu học, ưu tiên phục vụ chương trình giáo dục thể chất học sinh của trường</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gio-mo-cua-va-gia-ve-tham-khao">2. Giờ mở cửa &amp; giá vé bể bơi Trường Tiểu học Dịch Vọng B (tham khảo)</h2>
+  <p>
+    Theo các nguồn tổng hợp trong giai đoạn bể mở liên kết phục vụ học sinh và cư dân quanh phường Dịch Vọng,
+    khung giờ và mức vé tham khảo ghi nhận như sau:
+  </p>
+  <ul>
+    <li><strong>Khung giờ mở cửa tham khảo:</strong> Buổi sáng <strong>06h00 – 11h30</strong>; Buổi chiều <strong>13h30 – 17h30</strong>.</li>
+    <li><strong>Giá vé lượt trẻ em tham khảo:</strong> Khoảng <strong>25.000đ – 50.000đ/lượt</strong> (một số giai đoạn có mức ưu đãi riêng cho học sinh đang theo học tại trường khi xuất trình thẻ học sinh).</li>
+    <li><strong>Giá vé lượt người lớn tham khảo:</strong> Khoảng <strong>30.000đ – 80.000đ/lượt</strong> tùy từng đợt quản lý và điều kiện cấp nhiệt nước ấm.</li>
+  </ul>
+  <p>
+    <em>*Lưu ý quan trọng: Bảng giá trên tổng hợp từ thông tin các năm trước theo mô hình bể trường học; giá vé và việc có mở bán vé cho khách tự do ngoài trường hay không hoàn toàn phụ thuộc thông báo hiện hành của nhà trường và đơn vị quản lý bể từng kỳ.</em>
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học sinh tiểu học luyện tập động tác chân trên thành bể dưới sự quan sát của giáo viên" loading="lazy" width="1920" height="1081" />
+    <figcaption>Với học sinh tiểu học, bể bơi trường học rất thuận tiện về khoảng cách nhưng cần đối chiếu kỹ giờ đón khách ngoài và sĩ số lớp.</figcaption>
+  </figure>
+
+  <h2 id="thuc-te-mo-hinh-be-bon-mua-truong-hoc">3. Thực tế vận hành "bể bơi bốn mùa trường học" phụ huynh cần biết trước khi tới</h2>
+  <p>
+    Nhiều người tìm kiếm cụm từ <strong>bể bơi 4 mùa Trường Tiểu học Dịch Vọng B</strong> vì thấy thông tin bể có mái che hoặc vận hành theo mô hình xã hội hóa.
+    Tuy nhiên, khác với các cụm bể thương mại độc lập, bể bơi đặt trong trường tiểu học tại Hà Nội luôn có 3 đặc điểm phụ huynh cần lưu ý:
+  </p>
+  <ol>
+    <li><strong>Không cố định đón khách ngoài quanh năm:</strong> Vào năm học chính khóa hoặc các đợt thay đổi nhà thầu vận hành/bảo trì, cổng trường có thể tạm dừng bán vé tự do cho người ngoài để đảm bảo an ninh học đường.</li>
+    <li><strong>Khung giờ đóng cửa sớm:</strong> Bể trong khuôn viên trường thường đóng trước 17h30 – 18h00, không thuận tiện cho phụ huynh tan làm muộn lúc 18h30 – 19h30 muốn tự đưa con đi bơi buổi tối.</li>
+    <li><strong>Sĩ số lớp hè:</strong> Nếu tham gia các lớp nhóm đông tổ chức đại trà trong kỳ nghỉ hè, bé nhát nước có thể mất nhiều buổi hơn để làm quen hơi thở so với lớp nhóm nhỏ 2–3 bé hoặc kèm 1:1.</li>
+  </ol>
+
+  <h2 id="be-boi-cau-giay-thay-the-quanh-dich-vong">4. Gợi ý các bể bơi gần Dịch Vọng – Nguyễn Khánh Toàn hoạt động ổn định quanh năm</h2>
+  <p>
+    Nếu gọi kiểm tra bể trường Tiểu học Dịch Vọng B chưa mở cửa tự do cho khách ngoài hoặc bạn cần lịch học buổi tối/cuối tuần chủ động cả mùa đông,
+    dưới đây là các bể bơi nằm ngay sát phường Dịch Vọng trong <a href="/hoc-boi-ha-noi/cau-giay/">danh bạ bể bơi quận Cầu Giấy</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Địa điểm lân cận tại Cầu Giấy</th>
+          <th>Vị trí &amp; Khoảng cách</th>
+          <th>Đặc điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bể bơi bốn mùa Nghĩa Tân</strong> (Trường THCS Nghĩa Tân)</td>
+          <td>Số 14 Tô Hiệu, Dịch Vọng (chỉ cách Tiểu học Dịch Vọng B vài trăm mét)</td>
+          <td>Bể bốn mùa trong nhà nước ấm quanh năm, mở bán vé lượt và lớp học rộng rãi hơn</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa Số 7 Tôn Thất Thuyết</a></strong></td>
+          <td>Số 7 Tôn Thất Thuyết, Dịch Vọng Hậu (cách ~5 phút chạy xe)</td>
+          <td>Bể bốn mùa nước ấm, lịch dạy học viên mở rộng đến tối muộn</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/aqua-tots-cau-giay-ha-noi/">Trường bơi Aqua-Tots Cầu Giấy</a></strong></td>
+          <td>Khu vực Dịch Vọng – Thăng Long, Cầu Giấy</td>
+          <td>Chuyên biệt nước ấm 30–32°C chuẩn Mỹ dành riêng cho <a href="/day-boi-hoc-sinh-tieu-hoc/">dạy bơi học sinh tiểu học</a> &amp; mầm non</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự (HVKTQS)</a></strong></td>
+          <td>236 Hoàng Quốc Việt (ngay đầu Nguyễn Khánh Toàn giao Hoàng Quốc Việt)</td>
+          <td>Bể 50m có mái che tôn lớn, vé mềm vào mùa hè cho cả học sinh và người lớn</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Huấn luyện viên kiểm tra kỹ thuật nổi và thở cho học sinh tiểu học tại bể bốn mùa Cầu Giấy" loading="lazy" width="1920" height="1081" />
+    <figcaption>Chọn bể bốn mùa gần trục Nguyễn Khánh Toàn giúp trẻ tiểu học duy trì đều 2–3 buổi mỗi tuần mà không lo nước lạnh.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-dang-ky-lop-hoc-boi-tre-em-cau-giay">5. Lưu ý cho bé học bơi sinh tồn tại khu vực Cầu Giấy</h2>
+  <p>
+    Khi đăng ký lớp <strong>học bơi tại Cầu Giấy</strong> (<a href="/hoc-boi-tre-em-ha-noi/">chương trình học bơi trẻ em Hà Nội</a>) cho bé từ 6–11 tuổi, phụ huynh nên ưu tiên nhóm nhỏ 2–3 bé hoặc kèm 1:1 nếu bé từng sợ nước.
+    Mức học phí minh bạch toàn hệ thống là <strong>2.500.000đ – 3.800.000đ/bé</strong> cho lớp trẻ em (xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>; vé vào cổng hồ tính riêng tùy bể chọn).
+    Để được tư vấn lịch học phù hợp gần khu Nguyễn Khánh Toàn – Dịch Vọng, bạn có thể gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> hoặc tham khảo thêm bài <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ Hà Nội</a>.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-dich-vong-b">6. Câu hỏi thường gặp về Bể bơi Tiểu học Dịch Vọng B</h2>
+
+  <h3>Học sinh không học ở Trường Dịch Vọng B có được đăng ký học bơi tại đây không?</h3>
+  <p>
+    Điều này phụ thuộc vào quy chế mở cửa của nhà trường và đơn vị quản lý bể ở từng thời điểm. Bạn hãy gọi SĐT tham khảo 024.3767.5490 trong giờ hành chính hoặc hỏi trực tiếp bảo vệ cổng số 1 Nguyễn Khánh Toàn để xác nhận chắc chắn trước khi đưa con đến.
+  </p>
+
+  <h3>Trẻ tiểu học chưa biết bơi nên học bao nhiêu buổi để tự bơi an toàn?</h3>
+  <p>
+    Trung bình các bé 6–11 tuổi cần khoảng 10–12 buổi tập đều để nắm vững nhịp thở nước, thả nổi ngửa, đứng nước 30 giây và bơi ếch cơ bản 20–25m (<a href="/hoc-boi-mat-bao-lau/">xem học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>
