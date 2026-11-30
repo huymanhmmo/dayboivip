@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Con gái nên học bơi kiểu nào? So sánh Bơi Ếch, Sải & Ngửa',
+    slug: 'con-gai-nen-hoc-boi-kieu-nao',
+    excerpt: 'Giải đáp con gái nên học bơi kiểu nào cho người mới: so sánh bơi ếch, bơi sải, bơi ngửa về vóc dáng, đốt mỡ, giải đáp nỗi lo vai to và lưu ý cho nữ.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '30/11',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Học bơi người lớn', 'Góc tư vấn'],
+    tagSlugs: ['ky-thuat-boi', 'hoc-boi-nguoi-lon', 'goc-tu-van'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bể bơi Võ Thị Sáu (Hà Nội & TP.HCM): Giá vé',
     slug: 'hoc-boi-be-boi-vo-thi-sau',
     excerpt: 'Phân biệt Bể bơi Võ Thị Sáu (99 Võ Thị Sáu, Hai Bà Trưng, Hà Nội, vé 60-80k) và cụm hồ bơi tại Phường Võ Thị Sáu (Quận 3) / Trường Võ Thị Sáu (Q.12, TP.HCM).',

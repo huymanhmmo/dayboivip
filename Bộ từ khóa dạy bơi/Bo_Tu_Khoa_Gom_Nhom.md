@@ -1689,7 +1689,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | --- | --- | --- | --- | --- | --- | --- |
 | học bơi trẻ em | 320 | 36 | 0.84 | Commercial | ✅ Đã có | `/hoc-boi-tre-em/` |
 | lớp học bơi cho bé | 140 | 29 | 0.29 | Commercial | ✅ Đã có | `/hoc-boi-tre-em/` |
-| con gái nên học bơi kiểu nào | 90 | 3 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-TOPIC-CON-GAI` |
+| con gái nên học bơi kiểu nào | 90 | 3 | 0.00 | Informational | ✅ Đã có bài | `/con-gai-nen-hoc-boi-kieu-nao/` |
 | bé mấy tuổi học bơi | 90 | 21 | 0.00 | Informational | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | trẻ mấy tuổi có thể học bơi | 90 | 20 | 0.00 | Informational | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | lớp học bơi cho bé 3 tuổi | 90 | 4 | 0.00 | Informational | ✅ Đã có bài | `/be-2-3-tuoi/` |
