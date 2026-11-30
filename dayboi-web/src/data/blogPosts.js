@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Mẫu đơn xin miễn học bơi & Các bệnh được miễn học',
+    slug: 'don-xin-mien-hoc-boi',
+    excerpt: 'Tổng hợp mẫu đơn xin miễn học bơi (trường tiểu học, phổ thông, đại học), danh sách các bệnh được miễn học bơi và hướng dẫn xin giấy xác nhận bệnh viện.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['An toàn bơi lội', 'Học bơi học đường'],
+    tagSlugs: ['an-toan-boi-loi', 'hoc-boi-co-ban'],
+    readTime: '12 phút đọc',
+  },
+  {
     title: 'Học bơi cho người lớn ở Hà Nội: Lớp học & Bể bơi',
     slug: 'hoc-boi-nguoi-lon-ha-noi',
     excerpt: 'Tổng hợp lớp học bơi người lớn Hà Nội 2026: bể bơi bốn mùa nước ấm 30-32°C theo quận, ca tối sau 18h cho người đi làm, học phí và lộ trình kèm 1-1.',

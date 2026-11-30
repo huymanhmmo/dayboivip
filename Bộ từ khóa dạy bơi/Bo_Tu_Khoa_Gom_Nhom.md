@@ -48,12 +48,12 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi gò vấp | 170 | 22 | 1.56 | Informational | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | bể bơi đại học thủy lợi | 170 | 19 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
 | có 30 học sinh đang tập bơi | 140 | 10 | 0.00 | Commercial | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| đơn xin miễn học bơi | 110 | 5 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| đơn xin miễn học bơi | 110 | 5 | 0.00 | Commercial | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi bình thạnh | 110 | 16 | 1.22 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi quận 12 | 110 | 15 | 0.74 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
 | học bơi ở aeon mall | 90 | 16 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-AEON` |
 | học bơi tại nhà | 90 | 13 | 0.00 | Informational | ✅ Đã có | `/` |
-| mẫu đơn xin miễn học bơi | 90 | 5 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| mẫu đơn xin miễn học bơi | 90 | 5 | 0.00 | Informational | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | học bơi ở quận 6 | 90 | 17 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-HCM-Q6` |
 | học bơi ở bể bơi võ thị sáu | 90 | 25 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-VTS` |
 | chỗ học bơi | 90 | 21 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
@@ -130,7 +130,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mẫu phiếu đăng ký học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lợi ích của việc học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
 | học bơi ở nhà thi đấu phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| mẫu đơn xin nghỉ học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| mẫu đơn xin nghỉ học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | những điều cần lưu ý khi học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
 | học bơi ở quy nhơn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-binh-dinh/quy-nhon/` |
 | học bơi đà lạt | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
@@ -163,7 +163,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện an ninh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVAN` |
 | bể bơi học viện chính trị | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
 | cách dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
-| cách làm đơn xin miễn học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| cách làm đơn xin miễn học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | địa chỉ học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | đồ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | đồ học bơi nữ | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
@@ -343,7 +343,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dạy học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | chỗ học bơi ở đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | đăng ký học bơi tại hồ bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| các bệnh được miễn học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| các bệnh được miễn học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | thông báo học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | tiêu chuẩn bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
 | các bước học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
@@ -604,8 +604,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học nổi người khi bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-NOI` |
 | học phần bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khuyến mại học bơi hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| khám bệnh xin giấy miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
-| khám bệnhxin giấy miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| khám bệnh xin giấy miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
+| khám bệnhxin giấy miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | hồ bơi gần đại học đồng nai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/` |
 | hồ bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | hồ bơi học viên hải quân nha trang | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
@@ -622,7 +622,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | làm các nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | làm cách nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | làm sao để học bơi mà không bị đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
-| làm đơn xin miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| làm đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | lơi ích của việc học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
 | lơp học bơi cuối tuần | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUOI-TUAN` |
 | không biết bơi học ở tôn đức thắng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
@@ -697,7 +697,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mũ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/dung-cu-hoc-boi/` |
 | mẫu thư ngỏ mời học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | mẫu thẻ học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| mẫu đơn xin miễn học bơi ở trường | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| mẫu đơn xin miễn học bơi ở trường | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | mặc gì khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | phí học bơi tại nha trang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | phí học bơi yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
@@ -766,8 +766,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | vì sao học mãi không biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | vì sao nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | wefit học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| xin giấy miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
-| xin giấy tờ miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| xin giấy miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
+| xin giấy tờ miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | xây bể bơi trong trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | yêu cầu học sinh về bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | áo học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -790,7 +790,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng kí học bơi ở hồ bơi đạt đức | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi hồ bơi rạch miễu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-RACHMIEU` |
 | đăng ký học bơi tại bể bơi bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
-| viết đơn xin miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| viết đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | voucher học bơi 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | voucher học bơi 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | vé bơi ở đại học thủy lợi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL` |
@@ -805,9 +805,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi ở hồ bơi đạt đức | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi ở tỉnh quảng bình | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng kỹ học bơi hồ bơi rạch miễu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-RACHMIEU` |
-| đơn miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| đơn miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | đơn xin không tham dự học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| đơn xin miễn học bơi cho tieu ho c | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| đơn xin miễn học bơi cho tieu ho c | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | đơn xin phép miễn học môn bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | đưa môn bơi vào trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | đại học ngành bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -959,7 +959,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi trường đại học bách khoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
 | bể bơi đại học hàng hải gio mo cua | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | bể bơi đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
-| bệnh viện miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| bệnh viện miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | bể bơi thông minh nguyễn thái học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cho be học bơi ở hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | chuẩn bị học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -968,7 +968,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | chương trình dạy bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bị viêm xoang có học bơi được không | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bịt tai học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| cach viết đơn xin miễn học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-BOI` |
+| cach viết đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | chỗ học bơi khu thái thịnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | chỗ học bơi quận thanh khê đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi imperial | 0 | - | 0.00 | - | ✅ Đã có | `/` |

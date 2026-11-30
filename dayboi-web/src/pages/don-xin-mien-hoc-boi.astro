@@ -1,0 +1,296 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'don-xin-mien-hoc-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Những bệnh nào được miễn học bơi ở trường phổ thông và đại học?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các nhóm bệnh thường được nhà trường xem xét miễn hoặc tạm hoãn học bơi gồm bệnh tim mạch và huyết áp nặng, hen phế quản/hô hấp mãn tính, viêm tai giữa thủng màng nhĩ hoặc viêm xoang nặng, bệnh da liễu dễ lây nhiễm hoặc dị ứng clo nặng, chấn thương cơ xương khớp đang điều trị, người khuyết tật và trường hợp sợ nước nặng có xác nhận từ bác sĩ chuyên khoa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khám bệnh xin giấy miễn học bơi ở bệnh viện nào mới hợp lệ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hầu hết các trường tiểu học, THCS, THPT và đại học yêu cầu giấy chứng nhận sức khỏe hoặc tóm tắt bệnh án từ bệnh viện đa khoa cấp quận/huyện/tỉnh trở lên hoặc bệnh viện chuyên khoa công lập có dấu mộc tròn, ghi rõ tình trạng bệnh lý không phù hợp tập luyện dưới nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Xin miễn học bơi ở đại học có phải học môn thể chất thay thế không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy quy chế đào tạo từng trường. Đa số các trường đại học có chuẩn đầu ra bơi lội sẽ bố trí môn Giáo dục thể chất thay thế (như cầu lông, bóng bàn, cờ vua hoặc lý thuyết thể chất) để sinh viên đủ tín chỉ tốt nghiệp thay vì bỏ trống học phần."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nếu chỉ dị ứng nhẹ clo hoặc sợ nước thì có nên xin miễn học bơi hẳn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bác sĩ không cấm tuyệt đối xuống nước, bạn không nên bỏ hẳn kỹ năng bơi sinh tồn. Với người dị ứng clo nhẹ có thể chọn bể lọc muối điện phân/ozone và tắm sạch ngay sau buổi tập; với học sinh sợ nước có thể xin tạm hoãn 1 học kỳ để học kèm 1-1 riêng trước khi kiểm tra lại tại trường."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'quy-dinh-mien-boi', text: '1. Khi nào học sinh, sinh viên được xin miễn hoặc nghỉ học bơi?' },
+  { id: 'cac-benh-duoc-mien', text: '2. Danh sách các bệnh được miễn học bơi phổ biến hiện nay' },
+  { id: 'mau-don-pho-thong', text: '3. Mẫu đơn xin miễn / nghỉ học bơi cho tiểu học & phổ thông' },
+  { id: 'mau-don-dai-hoc', text: '4. Mẫu đơn xin miễn học phần bơi cho sinh viên đại học' },
+  { id: 'huong-dan-kham-xin-giay', text: '5. Cách làm đơn & khám bệnh xin giấy miễn học bơi tại bệnh viện' },
+  { id: 'luu-y-ymyl-chuyen-mon', text: '6. Phân biệt miễn bắt buộc vì bệnh lý với trường hợp chỉ sợ nước' },
+  { id: 'hoi-dap-mien-boi', text: '7. Câu hỏi thường gặp về thủ tục miễn học bơi ở trường' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="HLV kiểm tra an toàn cho học sinh trước khi tham gia lớp học bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+
+  <h2 id="quy-dinh-mien-boi">1. Khi nào học sinh, sinh viên được xin miễn hoặc nghỉ học bơi?</h2>
+  <p><strong>Đơn xin miễn học bơi</strong> được nhà trường chấp thuận khi học sinh hoặc sinh viên có <strong>lý do sức khỏe không đảm bảo an toàn dưới nước</strong> (kèm giấy xác nhận của cơ sở y tế có thẩm quyền) hoặc thuộc diện <strong>người khuyết tật</strong>. Với các trường hợp ốm sốt, chấn thương tạm thời, bạn sẽ làm <strong>mẫu đơn xin nghỉ học bơi</strong> có thời hạn hoặc xin chuyển sang môn thay thế.</p>
+
+  <p>Hiện nay chương trình phổ cập bơi phòng chống đuối nước tại các trường tiểu học, THCS, THPT và chuẩn đầu ra môn Bơi lội ở nhiều trường đại học ngày càng phổ biến. Nắm đúng quy trình nộp hồ sơ giúp phụ huynh và sinh viên xử lý thủ tục nhanh gọn, tránh bị đánh trượt học phần hoặc vắng mặt không phép.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tình trạng thực tế</th>
+        <th>Hình thức đơn phù hợp</th>
+        <th>Giấy tờ bắt buộc đi kèm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mắc bệnh lý mạn tính / chống chỉ định xuống nước</strong></td>
+        <td>Đơn xin miễn học bơi (hoặc miễn học phần bơi)</td>
+        <td>Giấy khám sức khỏe / bệnh án có dấu tròn bệnh viện công lập</td>
+      </tr>
+      <tr>
+        <td><strong>Người khuyết tật vận động / thị giác / thính giác</strong></td>
+        <td>Đơn xin miễn giảm môn Giáo dục thể chất</td>
+        <td>Giấy xác nhận khuyết tật theo quy định hiện hành</td>
+      </tr>
+      <tr>
+        <td><strong>Đang ốm cấp tính, mới phẫu thuật, gãy xương</strong></td>
+        <td>Đơn xin tạm hoãn / xin nghỉ học bơi theo đợt</td>
+        <td>Sổ khám bệnh / giấy ra viện / đơn thuốc của bác sĩ điều trị</td>
+      </tr>
+      <tr>
+        <td><strong>Phụ nữ đang trong kỳ kinh nguyệt hoặc cảm lạnh ngắn ngày</strong></td>
+        <td>Đơn xin phép nghỉ 1–2 buổi thực hành</td>
+        <td>Xác nhận trực tiếp của phụ huynh hoặc thông báo với GV bộ môn</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Đội ngũ giáo viên kiểm tra thể trạng và chuẩn bị đồ bảo hộ trước giờ xuống hồ" width="1920" height="1081" loading="eager" />
+    <figcaption>Kiểm tra sức khỏe và trang bị bảo hộ trước khi xuống nước là bước bắt buộc trong mọi chương trình dạy bơi học đường.</figcaption>
+  </figure>
+
+  <h2 id="cac-benh-duoc-mien">2. Danh sách các bệnh được miễn học bơi phổ biến hiện nay</h2>
+  <p><strong>Các bệnh được miễn học bơi</strong> ở trường học không cố định chung một danh mục duy nhất cho toàn quốc mà phụ thuộc vào <strong>kết luận y khoa của bác sĩ</strong> về khả năng vận động dưới nước kết hợp quy chế đào tạo của từng trường. Tuy nhiên, đa số hội đồng chuyên môn các trường phổ thông và đại học đều xem xét miễn hoặc bố trí môn thay thế cho 6 nhóm bệnh lý sau:</p>
+
+  <ol>
+    <li><strong>Nhóm bệnh tim mạch và tuần hoàn nặng:</strong> Bệnh tim bẩm sinh chưa can thiệp ổn định, rối loạn nhịp tim nặng, suy tim, tăng huyết áp nặng hoặc từng có tiền sử ngất xỉu khi gắng sức. Áp lực nước và thay đổi nhiệt độ đột ngột có thể gây nguy hiểm trực tiếp cho người bệnh.</li>
+    <li><strong>Nhóm bệnh hô hấp mạn tính:</strong> Hen phế quản (hen suyễn) nặng dễ lên cơn co thắt khi gặp nước lạnh hoặc hít hơi ẩm hồ bơi, suy hô hấp mạn tính, lao phổi đang trong giai đoạn điều trị.</li>
+    <li><strong>Nhóm bệnh Tai – Mũi – Họng đang tiến triển hoặc mạn tính:</strong> Viêm tai giữa có <strong>thủng màng nhĩ</strong> (nước hồ dễ tràn vào gây nhiễm trùng nặng), viêm xoang mủ nặng, rối loạn tiền đình nặng.</li>
+    <li><strong>Nhóm bệnh da liễu và dị ứng:</strong> Viêm da cơ địa nặng bùng phát khi gặp nước hồ bơi chứa clo, chàm lan rộng, các bệnh ngoài da có nguy cơ lây nhiễm cho người bơi chung hoặc vết thương hở chưa liền da.</li>
+    <li><strong>Nhóm bệnh thần kinh và tâm lý đặc thù:</strong> Động kinh (co giật mất kiểm soát ý thức cực kỳ nguy hiểm dưới nước), hoặc chứng sợ nước nặng (Aquaphobia) sau sang chấn tâm lý có hồ sơ chẩn đoán từ bác sĩ chuyên khoa tâm thần/tâm lý.</li>
+    <li><strong>Chấn thương cơ xương khớp &amp; Người khuyết tật:</strong> Đang cố định xương gãy, tổn thương cột sống nặng, hoặc có giấy xác nhận khuyết tật không thể thực hiện động tác bơi.</li>
+  </ol>
+
+  <p><em>Lưu ý y tế quan trọng (YMYL):</em> Danh sách trên chỉ mang tính tham khảo thủ tục học đường. Việc một học sinh hay sinh viên có đủ điều kiện xuống nước hay phải ngừng tập luyện hoàn toàn <strong>phải do bác sĩ chuyên khoa trực tiếp thăm khám và kết luận bằng văn bản</strong> dựa trên tình trạng bệnh tại thời điểm nộp đơn.</p>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Học sinh lắng nghe huấn luyện viên phổ biến quy tắc an toàn trước khi học bơi" width="1920" height="1081" loading="lazy" />
+    <figcaption>Học sinh được phổ biến kỹ quy tắc an toàn sức khỏe trước khi bước vào buổi học bơi chính thức.</figcaption>
+  </figure>
+
+  <h2 id="mau-don-pho-thong">3. Mẫu đơn xin miễn / nghỉ học bơi cho tiểu học &amp; phổ thông</h2>
+  <p>Dưới đây là <strong>mẫu đơn xin miễn học bơi cho tiểu học</strong>, THCS và THPT được trình bày chuẩn thể thức hành chính để phụ huynh viết tay hoặc đánh máy in ra ký xác nhận trước khi gửi giáo viên chủ nhiệm:</p>
+
+  <pre><code>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập – Tự do – Hạnh phúc
+--------------------------
+
+..., ngày .... tháng .... năm 20...
+
+ĐƠN XIN MIỄN (HOẶC TẠM NGHỈ) HỌC BƠI
+
+Kính gửi:
+- Ban Giám hiệu Trường ......................................................
+- Giáo viên chủ nhiệm lớp ............ và Tổ Giáo dục thể chất
+
+Tôi tên là: ..................................................................
+Là phụ huynh của em: .........................................................
+Học sinh lớp: ............ Trường: ...........................................
+Số điện thoại liên hệ của phụ huynh: .........................................
+
+Nay tôi làm đơn này kính đề nghị Ban Giám hiệu và quý thầy cô xem xét cho cháu .................... được miễn (hoặc tạm hoãn) tham gia học phần môn Bơi lội trong học kỳ .... năm học 20... - 20....
+
+Lý do xin miễn:
+Hiện tại cháu đang mắc bệnh / gặp vấn đề sức khỏe là: .........................
+..............................................................................
+Theo kết luận khám bệnh của Bác sĩ tại Bệnh viện ............................., tình trạng sức khỏe hiện tại của cháu không đảm bảo an toàn khi tiếp xúc và vận động dưới môi trường nước hồ bơi.
+
+Hồ sơ y tế đính kèm gồm:
+1. Giấy xác nhận sức khỏe / Tóm tắt bệnh án ngày ..../..../20...
+2. Sổ khám bệnh / Giấy xác nhận khuyết tật (nếu có).
+
+Gia đình xin cam kết hoàn toàn chịu trách nhiệm về tính xác thực của hồ sơ và sẽ phối hợp cùng nhà trường để cháu hoàn thành các nội dung học tập khác theo quy định.
+
+Kính mong Ban Giám hiệu xem xét và tạo điều kiện. Trân trọng cảm ơn!
+
+                                        Ý kiến của Phụ huynh học sinh
+                                           (Ký và ghi rõ họ tên)</code></pre>
+
+  <h2 id="mau-don-dai-hoc">4. Mẫu đơn xin miễn học phần bơi cho sinh viên đại học</h2>
+  <p>Đối với các trường đại học quy định môn Bơi lội là học phần bắt buộc hoặc điều kiện chuẩn đầu ra, sinh viên không tự ý bỏ học mà phải nộp <strong>mẫu đơn xin miễn học bơi ở trường</strong> tới Phòng Đào tạo hoặc Trung tâm Giáo dục thể chất kèm đề xuất chuyển đổi học phần tương đương:</p>
+
+  <pre><code>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập – Tự do – Hạnh phúc
+--------------------------
+
+..., ngày .... tháng .... năm 20...
+
+ĐƠN XIN MIỄN HỌC PHẦN BƠI LỘI VÀ ĐỀ NGHỊ HỌC MÔN THAY THẾ
+
+Kính gửi:
+- Ban Giám hiệu Trường Đại học ..............................................
+- Phòng Đào tạo / Trung tâm Giáo dục thể chất và Quốc phòng
+
+Em tên là: ..................................... Mã số sinh viên: ............
+Ngày sinh: ..../..../...... Lớp: ............... Khoa/Viện: .................
+Số điện thoại liên hệ: .......................................................
+
+Nay em viết đơn này kính mong Nhà trường xem xét cho phép em được miễn học phần thực hành môn Bơi lội (Mã học phần nếu có: ..........) trong học kỳ .... năm học 20... - 20....
+
+Lý do xin miễn:
+Do tình trạng sức khỏe cá nhân (mắc bệnh ...............................), em có chỉ định chuyên môn của bác sĩ không đủ điều kiện tham gia bơi lội trong môi trường nước hồ bơi. Kính đề nghị Nhà trường hướng dẫn cho em đăng ký môn học Giáo dục thể chất thay thế theo quy chế đào tạo hiện hành để đảm bảo đủ tín chỉ xét tốt nghiệp.
+
+Hồ sơ đính kèm:
+- Bản sao công chứng hoặc bản chính Giấy xác nhận bệnh lý / Giấy chứng nhận sức khỏe do Bệnh viện ........................ cấp ngày ..../..../20....
+
+Em xin cam đoan những thông tin trên là đúng sự thật và chấp hành nghiêm quy định phân công môn học của Nhà trường.
+
+Em xin chân thành cảm ơn!
+
+  Xác nhận của Cố vấn học tập / Khoa                 Người làm đơn
+       (Ký và ghi rõ họ tên)                      (Ký và ghi rõ họ tên)</code></pre>
+
+  <h2 id="huong-dan-kham-xin-giay">5. Cách làm đơn &amp; khám bệnh xin giấy miễn học bơi tại bệnh viện</h2>
+  <p>Nhiều phụ huynh và sinh viên bị trả lại hồ sơ dù bệnh hoàn toàn có thật chỉ vì nộp giấy khám không đúng thẩm quyền hoặc nội dung kết luận quá chung chung. Để <strong>cách làm đơn xin miễn học bơi</strong> được duyệt ngay trong một lần nộp, bạn hãy thực hiện đủ 4 bước sau:</p>
+
+  <ol>
+    <li><strong>Bước 1 — Hỏi mẫu riêng của trường (nếu có):</strong> Một số trường đại học lớn có sẵn biểu mẫu nội bộ tại cổng thông tin sinh viên hoặc văn phòng bộ môn thể chất. Nếu trường không có mẫu riêng, hãy dùng trực tiếp 2 mẫu chuẩn ở trên.</li>
+    <li><strong>Bước 2 — Chọn đúng bệnh viện miễn học bơi hợp lệ:</strong> Nên đi khám tại <strong>bệnh viện đa khoa cấp quận/huyện/tỉnh trở lên</strong> hoặc bệnh viện chuyên khoa công lập (Tim mạch, Tai mũi họng, Da liễu, Phổi...) đúng nơi có bệnh lý. Tránh dùng giấy khám từ phòng khám tư nhân nhỏ không có tư cách pháp nhân xác nhận miễn giảm học phần.</li>
+    <li><strong>Bước 3 — Xin kết luận y khoa rõ ràng:</strong> Khi gặp bác sĩ, hãy trao đổi thẳng nhu cầu cần xác nhận tình trạng sức khỏe để nộp cho nhà trường xem xét môn bơi lội. Kết luận trên phiếu khám/bệnh án cần nêu rõ tên bệnh và khuyến nghị <strong>&ldquo;không đủ điều kiện sức khỏe tham gia môn bơi lội&rdquo;</strong> hoặc <strong>&ldquo;tránh tiếp xúc nước hồ bơi&rdquo;</strong>, kèm dấu mộc tròn của bệnh viện.</li>
+    <li><strong>Bước 4 — Nộp sớm trước khi khai giảng học phần:</strong> Nộp đầy đủ bản gốc + bản photo sổ khám bệnh cho giáo viên chủ nhiệm hoặc phòng đào tạo ngay từ tuần đầu nhận lịch để trường kịp xét duyệt hoặc chuyển sang lớp lý thuyết/môn thay thế.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học sinh tiểu học được trang bị phao tay và phao lưng khi tham gia lớp học bơi" width="1920" height="1081" loading="lazy" />
+    <figcaption>Với học sinh đủ điều kiện sức khỏe nhưng còn nhát nước, trang bị phao hỗ trợ chuẩn kỹ thuật giúp con tiếp cận mặt nước nhẹ nhàng.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-ymyl-chuyen-mon">6. Phân biệt miễn bắt buộc vì bệnh lý với trường hợp chỉ sợ nước</h2>
+  <p>Dưới góc độ chuyên môn huấn luyện tại Swim For Life, chúng tôi thường gặp hai nhóm phụ huynh tìm đến thủ tục xin miễn học bơi: nhóm thứ nhất <strong>bắt buộc phải miễn</strong> theo chỉ định bác sĩ để bảo vệ sức khỏe; nhóm thứ hai là các em học sinh tiểu học, THCS <strong>hoàn toàn khỏe mạnh nhưng từng bị sặc nước, sợ độ sâu hoặc dị ứng nhẹ với nước clo ở bể đông người</strong>.</p>
+
+  <p>Nếu con bạn hoặc chính bạn thuộc nhóm thứ hai và được bác sĩ khẳng định đủ sức khỏe xuống nước, đừng vội bỏ qua môn bơi vĩnh viễn vì bơi lội là kỹ năng tự cứu sinh quan trọng suốt đời:</p>
+  <ul>
+    <li><strong>Nếu sợ nước do lớp học ở trường quá đông:</strong> Trường học thường dạy 1 thầy 20–30 em khiến trẻ sợ nước dễ hoảng loạn khi bị thúc xuống bể. Phụ huynh có thể xin tạm hoãn 1 học kỳ, cho con đi học kèm trước ở <a href="/day-boi-hoc-sinh-tieu-hoc/">lớp dạy bơi học sinh tiểu học</a> nhóm nhỏ hoặc kèm 1-1 để vượt qua nỗi sợ rồi mới quay lại thi đạt <a href="/chung-chi-hoc-boi/">chứng chỉ học bơi</a> tại trường.</li>
+    <li><strong>Nếu bị khô da, rát mắt hoặc viêm mũi nhẹ khi vào bể clo nồng:</strong> Chuyển sang học tại các bể bơi xử lý muối điện phân/ozone nước ấm bốn mùa, đeo kính bơi kín nước và kẹp mũi chuyên dụng, đồng thời xịt rửa mũi bằng nước muối sinh lý và tắm lại nước ấm ngay sau 5 phút lên bờ.</li>
+    <li><strong>Nếu không biết bơi vì phương pháp cũ chưa phù hợp:</strong> Xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi 6 bước cơ bản</a> để hiểu cách làm quen thở nước trên cạn trước khi xuống bể.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học sinh ngồi trên thành bể tập làm quen nước dưới sự hướng dẫn sát sao của nhiều huấn luyện viên" width="1920" height="1081" loading="lazy" />
+    <figcaption>Mô hình chia nhóm nhỏ có nhiều HLV đứng trực tiếp dưới nước hỗ trợ từng học viên mới vượt qua cảm giác lo lắng ban đầu.</figcaption>
+  </figure>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên hướng dẫn học sinh khởi động cổ chân và kiểm tra tư thế trên bờ trước khi xuống nước" width="1920" height="1280" loading="lazy" />
+    <figcaption>Khởi động kỹ cơ khớp trên thành bể giúp hạn chế chuột rút và giảm nguy cơ chấn thương trong các buổi thực hành.</figcaption>
+  </figure>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Con sợ nước hoặc cần luyện thi chuẩn đầu ra bơi lội?</h2>
+    <p>Nếu bác sĩ xác nhận đủ điều kiện sức khỏe nhưng bé hoặc sinh viên vẫn sợ nước, áp lực thi chuẩn đầu ra ở trường, hãy tham khảo lộ trình <a href="/lop-hoc-boi/" style="color: #fff; text-decoration: underline;">lớp học bơi kèm sát 1-1</a> hoặc <a href="/hoc-boi-nguoi-lon/" style="color: #fff; text-decoration: underline;">lớp người lớn sợ nước</a> tại Swim For Life.</p>
+    <div class="btn-group">
+      <a href="tel:0979121097" class="btn btn-accent btn-lg">Gọi HLV tư vấn: 0979.121.097</a>
+      <a href="/khoa-hoc-boi/" class="btn btn-white btn-lg">Xem Khóa Học Phù Hợp</a>
+    </div>
+  </div>
+
+  <h2 id="hoi-dap-mien-boi">7. Câu hỏi thường gặp về thủ tục miễn học bơi ở trường</h2>
+
+  <h3>1. Đơn xin miễn học bơi có cần công chứng hay xác nhận của phường không?</h3>
+  <p>Thông thường <strong>không cần xác nhận của UBND phường/xã</strong>. Nhà trường chỉ cần đơn viết đúng mẫu có chữ ký phụ huynh (nếu là học sinh) hoặc cố vấn học tập (nếu là sinh viên), đi kèm bản chính hoặc bản sao hợp lệ <strong>giấy khám sức khỏe / bệnh án có dấu đỏ của bệnh viện</strong>.</p>
+
+  <h3>2. Bị cận thị nặng có được miễn học bơi không?</h3>
+  <p>Cận thị đơn thuần thường <strong>không thuộc danh mục bệnh được miễn học bơi</strong> vì học viên hoàn toàn có thể đeo kính bơi có độ cận. Chỉ những trường hợp bệnh lý mắt nặng (như bong võng mạc, sau phẫu thuật mắt chưa hồi phục, viêm giác mạc cấp) có chỉ định kiêng nước từ bác sĩ nhãn khoa mới được xem xét miễn hoặc tạm hoãn.</p>
+
+  <h3>3. Bị viêm mũi dị ứng hoặc viêm xoang nhẹ có xin miễn học bơi được không?</h3>
+  <p>Tùy mức độ đánh giá của bác sĩ chuyên khoa Tai – Mũi – Họng. Nếu viêm xoang nhẹ có thể tự điều trị và tập kèm kẹp mũi/kính bơi, bác sĩ thường không cấp giấy chống chỉ định hoàn toàn; ngược lại nếu đang viêm xoang mủ cấp tính hoặc viêm tai giữa có dịch/thủng màng nhĩ, bác sĩ sẽ cấp chỉ định tránh tiếp xúc nước để bạn nộp trường xin hoãn hoặc miễn.</p>
+
+</BlogLayout>
