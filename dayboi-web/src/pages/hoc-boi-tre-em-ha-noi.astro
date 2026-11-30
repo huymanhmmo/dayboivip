@@ -1,0 +1,333 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-tre-em-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cho bé đi học bơi ở đâu Hà Nội sạch nước và có nước ấm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội, trẻ em và bé mầm non nên ưu tiên các bể bốn mùa trong nhà giữ nhiệt 30-32°C và lọc ozone/UV để tránh cảm lạnh, như hệ thống Aqua-Tots (Hoàng Cầu, Cầu Giấy, Starlake Tây Hồ Tây, Gia Lâm), Hapu Swimming Pool (83 Vũ Trọng Phụng), Việt Đức Complex (39 Lê Văn Lương), Bể bơi 73 Vạn Bảo (Ba Đình), Green Pool (Thụy Khuê, Hoàng Mai, Nguyễn Cơ Thạch) và cụm Olympia - Green House Việt Hưng (Long Biên)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có lớp học bơi cho bé sơ sinh ở Hà Nội không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Tại Hà Nội, các hệ thống trường bơi chuẩn quốc tế như Aqua-Tots (cơ sở Hoàng Cầu, Cầu Giấy, Tây Hồ, Vinhomes Ocean Park) tổ chức lớp làm quen nước và sinh tồn sớm cho trẻ từ 4 tháng đến 3 tuổi với nhiệt độ nước kiểm soát quanh mức 32°C và có ba mẹ xuống nước cùng bé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi cho trẻ em ở Hà Nội bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí khóa bơi trẻ em tại Hà Nội dao động tùy độ tuổi và hình thức lớp: tại Swim For Life, lớp kèm theo độ tuổi trẻ 4-6 tuổi hoặc học sinh tiểu học từ 2.500.000 - 3.800.000đ/khóa; lớp nhóm nhỏ 2-3 bé từ 2.000.000 - 2.800.000đ/bé; lớp kèm riêng 1 kèm 1 cá nhân hóa từ 3.500.000 - 4.500.000đ/khóa (chưa gồm vé bể nếu bể thu riêng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa thu - đông ở Hà Nội trẻ em có học bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hoàn toàn được nhờ hệ thống bể bơi bốn mùa nước ấm trong nhà chắn gió kín tại các quận nội thành Hà Nội. Nước ấm duy trì 30-32°C giúp trẻ không bị run lạnh và lớp mùa thu - đông thường ít đông khách hơn mùa hè, tăng độ tập trung cho bé."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tieu-chi-be-tre-em-hn', text: '1. 4 tiêu chí chọn địa chỉ học bơi cho trẻ em ở Hà Nội' },
+  { id: 'phan-nhom-theo-do-tuoi', text: '2. Phân nhóm lớp học bơi Hà Nội theo độ tuổi (Sơ sinh, 4–5 tuổi, Tiểu học)' },
+  { id: 'ban-do-be-tre-em-theo-quan', text: '3. Địa chỉ bể bơi bốn mùa cho bé theo từng khu vực Hà Nội' },
+  { id: 'lop-so-sinh-mam-non', text: '4. Lớp học bơi cho bé sơ sinh & mẫu giáo tại Hà Nội' },
+  { id: 'bang-gia-tre-em-hn', text: '5. Chi phí & học phí lớp học bơi cho bé tại Hà Nội' },
+  { id: 'luu-y-mua-lanh-hn', text: '6. Kinh nghiệm đưa trẻ đi học bơi quanh năm tại Hà Nội' },
+  { id: 'hoi-dap-tre-em-hn', text: '7. Câu hỏi thường gặp khi cho bé đi học bơi ở Hà Nội' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tuổi đeo phao tập trung làm quen mặt nước cùng huấn luyện viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm địa điểm <strong>học bơi trẻ em Hà Nội</strong> hay chọn <strong>lớp học bơi cho bé ở Hà Nội</strong>,
+    điều phụ huynh lo lắng nhất không chỉ là con có biết bơi sau khóa học hay không, mà còn là chất lượng nước,
+    nhiệt độ bể vào ngày gió mùa, độ sâu an toàn cho trẻ nhỏ và quãng đường đưa đón có quá xa. Bài tổng hợp dưới đây
+    phân loại chi tiết địa chỉ theo từng độ tuổi (từ sơ sinh dưới 3 tuổi, mầm non đến tiểu học) và từng khu vực tại Thủ đô.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh cho phụ huynh tại Hà Nội:</strong>
+    <ul>
+      <li><strong>Với bé sơ sinh – dưới 4 tuổi:</strong> Cần bể chuyên biệt trẻ nhỏ có nước ấm ổn định ~32°C và mực nước nông (như cụm Aqua-Tots tại Đống Đa, Cầu Giấy, Tây Hồ, Gia Lâm).</li>
+      <li><strong>Với bé 4 – 12 tuổi (mầm non &amp; tiểu học):</strong> Phù hợp bể bốn mùa trong nhà nước ấm 30–32°C lọc ozone/UV hoặc bể nước mặn tại các quận trong danh bạ <a href="/hoc-boi-ha-noi/">học bơi Hà Nội</a>.</li>
+      <li><strong>Học phí tham khảo tại Swim For Life:</strong> Nhóm nhỏ 2–3 bé <strong>2.000.000 – 2.800.000đ/bé</strong>; lớp theo độ tuổi trẻ <strong>2.500.000 – 3.800.000đ</strong>; kèm riêng 1:1 <strong>3.500.000 – 4.500.000đ</strong> (<a href="/bang-gia/">xem bảng giá chi tiết</a>).</li>
+    </ul>
+  </div>
+
+  <h2 id="tieu-chi-be-tre-em-hn">1. 4 tiêu chí chọn địa chỉ học bơi cho trẻ em ở Hà Nội</h2>
+
+  <p>
+    Thời tiết Hà Nội có biên độ nhiệt chênh lớn giữa trưa hè oi bức và những đợt gió mùa đông bắc kéo dài. Vì vậy,
+    một <strong>địa chỉ học bơi cho trẻ em ở Hà Nội</strong> đạt chuẩn cho lứa tuổi nhỏ cần đáp ứng 4 điểm sau:
+  </p>
+  <ul>
+    <li><strong>Bể trong nhà có gia nhiệt nước ấm (29–32°C):</strong> Trẻ em ít lớp mỡ dưới da, dễ mất nhiệt sau 25 phút ngâm nước. Bể bốn mùa chắn gió kín giúp bé học xuyên mùa xuân – thu – đông mà không bị run tím môi hay dễ cảm lạnh.</li>
+    <li><strong>Hệ thống lọc ozone / UV giảm mùi clo gắt:</strong> Hạn chế tình trạng đỏ mắt, khô da hay kích ứng đường hô hấp khi trẻ vô tình sặc ít nước lúc mới tập thở.</li>
+    <li><strong>Có khu vầy nông 0,6m–0,9m hoặc bục kê đứng chân:</strong> Trẻ đứng chạm đáy thoải mái sẽ giảm tới một nửa nỗi lo sợ hụt chân ở buổi đầu tiên.</li>
+    <li><strong>Phòng thay đồ, tắm tráng kín gió &amp; khu ngồi chờ:</strong> Bố mẹ dễ quan sát con từ bên ngoài trong khi khu vực thay đồ ngay cạnh hồ có vòi nước nóng ấm cho bé tắm tráng sau buổi tập.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Các học sinh nhỏ tuổi ngồi ngay ngắn trên thành bể nghe hướng dẫn an toàn nước trước buổi tập"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Trẻ luôn được hướng dẫn quy tắc lên xuống bậc thang an toàn và không chạy nhảy trên thành bể trơn trượt.
+    </figcaption>
+  </figure>
+
+  <h2 id="phan-nhom-theo-do-tuoi">2. Phân nhóm lớp học bơi Hà Nội theo độ tuổi (Sơ sinh, 4–5 tuổi, Tiểu học)</h2>
+
+  <p>
+    Không nên ghép chung một trẻ 4 tuổi nhát nước vào cùng lớp với học sinh lớp 4 cao lớn. Ba mẹ nên chọn đúng nhóm giáo án dưới đây:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Độ tuổi của bé</th>
+          <th>Mục tiêu lớp học trọng tâm</th>
+          <th>Mô hình &amp; Bể phù hợp tại Hà Nội</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sơ sinh – 3 tuổi</strong></td>
+          <td>Làm quen nước cùng ba mẹ, phản xạ nín thở &amp; lật nổi ngửa</td>
+          <td>Trường bơi chuyên biệt trẻ em (~32°C, nước nông, nhóm 4:1 có phụ huynh xuống cùng)</td>
+        </tr>
+        <tr>
+          <td><strong>Mầm non 4 – 5 tuổi</strong></td>
+          <td>Hết sợ úp mặt, thổi bong bóng thở nước, bơi đoạn ngắn 10–15m (<a href="/be-4-5-tuoi/">lộ trình 4–5 tuổi</a>)</td>
+          <td>Lớp kèm 1:1 hoặc nhóm nhỏ 2–3 bé tại bể bốn mùa có khu nông / bục kê</td>
+        </tr>
+        <tr>
+          <td><strong>Tiểu học (6 – 11 tuổi)</strong></td>
+          <td>Thành thạo bơi ếch – bơi sải 25–50m, đứng nước &amp; tự cứu (<a href="/day-boi-hoc-sinh-tieu-hoc/">bài cho tiểu học</a>)</td>
+          <td>Lớp kèm 1:1 hoặc nhóm nhỏ tại bể bốn mùa quận nhà hoặc bể 25m mái che mùa hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ban-do-be-tre-em-theo-quan">3. Địa chỉ bể bơi bốn mùa cho bé theo từng khu vực Hà Nội</h2>
+
+  <p>
+    Dưới đây là danh sách các bể bơi bốn mùa sạch sẽ và trường bơi trẻ em uy tín đang có thông tin xác thực theo từng cụm khu vực để ba mẹ tiện chọn theo bán kính đưa đón dưới 15–20 phút:
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực (Quận/Huyện cũ)</th>
+          <th>Địa điểm bể bơi nổi bật cho trẻ em</th>
+          <th>Lợi thế cho bé &amp; phụ huynh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/ba-dinh/">Ba Đình</a></strong></td>
+          <td>Bể bơi 73 Vạn Bảo; Bể Bốn mùa La Thành (226 Vạn Phúc); Bể Khăn Quàng Đỏ (267 Hoàng Hoa Thám)</td>
+          <td>Trung tâm Ba Đình, Khăn Quàng Đỏ nằm ngay cạnh cụm trường học &amp; cung thiếu nhi</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/dong-da/">Đống Đa</a> &amp; <a href="/hoc-boi-ha-noi/hai-ba-trung/">Hai Bà Trưng</a></strong></td>
+          <td>Aqua-Tots Hoàng Cầu (36 Hoàng Cầu); Bể Bảo Sơn (50 Nguyễn Chí Thanh); Đặng Tiến Đông; Bể Times City (458 Minh Khai)</td>
+          <td>Có đầy đủ bể chuyên biệt mầm non Aqua-Tots lẫn bể bốn mùa phục vụ gia đình</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/thanh-xuan/">Thanh Xuân</a> &amp; <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a></strong></td>
+          <td>Hapu Swimming Pool (83 Vũ Trọng Phụng); Việt Đức Complex (39 Lê Văn Lương); Aqua-Tots Dịch Vọng; Bể số 7 Tôn Thất Thuyết</td>
+          <td>Nước mặn Hapulico rất dịu cho da bé; Việt Đức Complex &amp; Tôn Thất Thuyết rộng thoáng</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/tay-ho/">Tây Hồ</a>, <a href="/hoc-boi-ha-noi/nam-tu-liem/">Nam Từ Liêm</a> &amp; <a href="/hoc-boi-ha-noi/bac-tu-liem/">Bắc Từ Liêm</a></strong></td>
+          <td>Green Pool Thụy Khuê (20 Thụy Khuê); Aqua-Tots Starlake Tây Hồ Tây; Green Pool 24 Nguyễn Cơ Thạch; Bể Green Stars (234 Phạm Văn Đồng)</td>
+          <td>Hồ trong nhà hiện đại, nhiều chỗ gửi xe ô tô &amp; xe máy cho gia đình khu Mỹ Đình – Tây Hồ</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/long-bien/">Long Biên</a> &amp; <a href="/hoc-boi-ha-noi/gia-lam/">Gia Lâm</a></strong></td>
+          <td>Olympia Việt Hưng (TH05 KĐT Việt Hưng); Green House CT17 Việt Hưng; Bể 190 Mai Phúc; Aqua-Tots Ocean Park &amp; Đặng Xá</td>
+          <td>Mật độ bể trẻ em cực tốt cho cư dân Vinhomes Riverside, Việt Hưng, Ocean Park</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-ha-noi/hoang-mai/">Hoàng Mai</a>, <a href="/hoc-boi-ha-noi/ha-dong/">Hà Đông</a> &amp; <a href="/hoc-boi-ha-noi/thanh-tri/">Thanh Trì</a></strong></td>
+          <td>Green Pool Hoàng Mai (5 Linh Đường); Bể nước mặn Định Công; Housinco Tân Triều; Hồ Gươm Plaza; Bể Bốn mùa Thanh Hà</td>
+          <td>Học ngay gần nhà khu Linh Đàm, Định Công, Kim Giang, Nguyễn Trãi không lo kẹt xe</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+      alt="Trẻ nhỏ tập kỹ năng đạp chân dưới nước có huấn luyện viên bám sát"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Chia nhóm nhỏ đồng đều độ tuổi giúp các bé vừa rèn động tác chuẩn vừa có tâm lý hào hứng khi tập cùng bạn.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-so-sinh-mam-non">4. Lớp học bơi cho bé sơ sinh &amp; mẫu giáo tại Hà Nội</h2>
+
+  <p>
+    Nhiều phụ huynh quan tâm tìm <strong>lớp học bơi cho bé sơ sinh ở Hà Nội</strong> (trẻ từ 4 tháng đến dưới 3 tuổi).
+    Điểm mấu chốt cần lưu ý: ở độ tuổi này, mục tiêu chưa phải là "biết bơi tự cứu một mình", mà là duy trì phản xạ nín thở tự nhiên,
+    làm quen cảm giác nổi nước cùng vòng tay của ba mẹ và hình thành niềm yêu thích vận động dưới nước.
+  </p>
+  <p>
+    Tại Hà Nội, chỉ những hồ đáp ứng tiêu chuẩn nhiệt độ ấm ổn định quanh 32°C và quy trình lọc khử khuẩn liên tục mới phù hợp cho trẻ dưới 3 tuổi — điển hình là các cơ sở trường bơi chuyên biệt như Aqua-Tots tại Hoàng Cầu, Cầu Giấy, Starlake Tây Hồ Tây và Gia Lâm. Với trẻ từ 3–4 tuổi trở lên, ba mẹ có thể mở rộng lựa chọn sang các bể bốn mùa nước ấm khác và học theo mô hình <a href="/khoa-hoc-boi/tre-em/">khóa học bơi trẻ em</a> 1 kèm 1 của Swim For Life.
+  </p>
+
+  <h2 id="bang-gia-tre-em-hn">5. Chi phí &amp; học phí lớp học bơi cho bé tại Hà Nội</h2>
+
+  <p>
+    Để phụ huynh dễ dự trù ngân sách cho một khóa trẻ em tại Thủ đô (gồm học phí kèm HLV + vé vào bể bơi):
+  </p>
+  <ul>
+    <li><strong>Vé vào cửa bể bốn mùa tại Hà Nội:</strong> Thông thường dao động khoảng <strong>80.000 – 150.000đ/lượt</strong> đối với trẻ em (tùy bể trung tâm hay bể khu đô thị, có chính sách vé tháng/vé tích lượt tiết kiệm hơn).</li>
+    <li><strong>Học phí kèm riêng theo độ tuổi tại Swim For Life:</strong> Khung học phí lớp trẻ em từ <strong>2.500.000 – 3.800.000đ/khóa</strong> tùy độ tuổi và kỹ năng đầu ra; nếu gia đình có 2 bé hoặc rủ bạn học chung nhóm nhỏ 2–3 bé thì mức phí khoảng <strong>2.000.000 – 2.800.000đ/bé</strong>; gói kèm riêng 1 kèm 1 cá nhân hóa hoàn toàn từ <strong>3.500.000 – 4.500.000đ</strong>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Giáo viên dạy bơi trực tiếp uốn nắn động tác bàn chân cho trẻ trên thảm bể"
+      width="1920"
+      height="1280"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Tỷ lệ kèm sát giúp thầy cô phát hiện và sửa ngay thói quen co đầu gối hay đạp lệch trục ở trẻ em.
+    </figcaption>
+  </figure>
+
+  <h2 id="luu-y-mua-lanh-hn">6. Kinh nghiệm đưa trẻ đi học bơi quanh năm tại Hà Nội</h2>
+
+  <ol>
+    <li><strong>Chuẩn bị áo choàng khăn trùm đầu kín gió:</strong> Đặc biệt vào buổi chiều tối hoặc mùa thu – đông tại Hà Nội, ngay khi vừa bước lên khỏi mặt hồ nước ấm, cơ thể bé rất dễ bị mất nhiệt khi gặp gió điều hòa hành lang.</li>
+    <li><strong>Ưu tiên khung giờ cuối tuần hoặc 16h30–18h30 cho trẻ đi học:</strong> Tránh xếp sát giờ ăn tối quá muộn; cho bé ăn nhẹ bánh mì, sữa hoặc chuối trước khi xuống hồ 45 phút.</li>
+    <li><strong>Không ép con ở buổi đầu tiên nếu trẻ khóc do từng sặc nước:</strong> Ba mẹ cần phối hợp với HLV giữ không khí nhẹ nhàng, xem thêm lộ trình giải tỏa tâm lý trong bài <a href="/hoc-boi-tre-em/">cẩm nang học bơi trẻ em</a> và <a href="/phong-chong-duoi-nuoc-tre-em/">kỹ năng phòng chống đuối nước</a>.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg"
+      alt="Huấn luyện viên giữ thăng bằng dưới nước hướng dẫn bé thực hiện động tác bơi ếch chuẩn"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi bé tự tin thở dưới nước và lướt thoải mái, HLV sẽ giảm dần lực đỡ để bé tự bơi qua từng mét nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-tre-em-hn">7. Câu hỏi thường gặp khi cho bé đi học bơi ở Hà Nội</h2>
+
+  <h3>Trẻ nhát nước hoặc bị tự kỷ/tăng động nhẹ có học kèm 1-1 được không?</h3>
+  <p>
+    Có. Với các bé nhạy cảm âm thanh hoặc cần thời gian làm quen lâu hơn, phụ huynh nên trao đổi trực tiếp tình trạng của con với HLV trước để bố trí dạy kèm riêng 1:1 vào khung giờ bể vắng người và chọn giáo viên giàu kinh nghiệm sư phạm trẻ nhỏ.
+  </p>
+
+  <h3>Học bơi cho bé ở Hà Nội nên đăng ký theo nhóm hay 1 kèm 1?</h3>
+  <p>
+    Nếu bé 6–10 tuổi dạn nước, thích có bạn chơi cùng, lớp nhóm nhỏ 2–3 bé vừa vui vừa tối ưu học phí. Nếu bé 4–5 tuổi còn rụt rè, dễ phân tâm hoặc từng sợ úp mặt, lớp 1:1 mang lại hiệu quả tập trung cao hơn rõ rệt.
+  </p>
+
+  <h3>Nếu bé bị ốm, ho hoặc sổ mũi giữa khóa học thì xử lý thế nào?</h3>
+  <p>
+    Ba mẹ nên cho bé nghỉ ở nhà theo dõi sức khỏe cho tới khi dứt triệu chứng tai – mũi – họng rồi mới xuống bể lại. Khi báo trước cho HLV tại Swim For Life, lịch học của bé được bảo lưu và dời sang các buổi tiếp theo.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tư vấn chọn bể bốn mùa &amp; lớp học bơi cho bé tại Hà Nội</h2>
+    <p>
+      Cung cấp quận/phường bạn sinh sống và độ tuổi của bé, Swim For Life sẽ gợi ý bể nước ấm gần nhà nhất kèm lộ trình 1:1 hoặc nhóm nhỏ phù hợp.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/khoa-hoc-boi/tre-em/" class="btn btn-accent btn-lg">Xem chương trình trẻ em</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

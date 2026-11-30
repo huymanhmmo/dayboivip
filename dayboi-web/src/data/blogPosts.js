@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi trẻ em Hà Nội: Top bể nước ấm & Lớp cho bé',
+    slug: 'hoc-boi-tre-em-ha-noi',
+    excerpt: 'Tìm địa chỉ học bơi trẻ em Hà Nội và lớp cho bé từ sơ sinh đến tiểu học: tổng hợp bể bốn mùa nước ấm tại Ba Đình, Cầu Giấy, Đống Đa, Thanh Xuân, Long Biên.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '30/11',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Học bơi hà nội', 'Học bơi trẻ em'],
+    tagSlugs: ['hoc-boi-ha-noi', 'hoc-boi-tre-em'],
+    readTime: '11 phút đọc',
+  },
+  {
     title: 'Bể bơi Đại học Thủy Lợi: Giá vé, Lịch bơi & Đánh giá',
     slug: 'be-boi-dai-hoc-thuy-loi',
     excerpt: 'Review Bể bơi Đại học Thủy Lợi (95 Chùa Bộc, Đống Đa): giá vé 20-50k, lịch bơi sáng 05h30 & chiều 13h30, bể 50m có mái che, khu trẻ em và lớp học bơi.',
