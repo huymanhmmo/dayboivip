@@ -2121,5 +2121,20 @@
     "slug": "ho-boi-ly-thanh-tong-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-ly-thanh-tong-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi nha thieu nhi quan 6 ho boi vinh hao": {
+    "slug": "ho-boi-nha-thieu-nhi-quan-6-ho-boi-vinh-hao-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-nha-thieu-nhi-quan-6-ho-boi-vinh-hao-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi phu lam": {
+    "slug": "ho-boi-phu-lam-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-phu-lam-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi the western capital": {
+    "slug": "ho-boi-the-western-capital-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-the-western-capital-tphcm/",
+    "indexable": false
   }
 }

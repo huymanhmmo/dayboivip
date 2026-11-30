@@ -130,6 +130,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp học sinh, sinh viên và gia đình cần địa điểm dễ tiếp cận quanh Đồng Nai, Thành Thái và Công viên Lê Thị Riêng.',
     localAdvice: 'Nên đối chiếu lịch lớp với ca bơi công cộng vì một số khung giờ dành cho đội tuyển hoặc chương trình học sinh.',
   },
+  'quan-6': {
+    name: 'Quận 6', shortName: 'Quận 6', seoPlace: 'Quận 6, TP.HCM',
+    nearbyAreas: ['Nhà Thiếu nhi Quận 6', 'Phú Lâm', 'Bình Phú', 'Nguyễn Văn Luông'],
+    relatedSlugs: ['quan-10', 'tan-phu', 'quan-7', 'quan-1'],
+    audienceFocus: 'Phù hợp học sinh khu Nhà Thiếu nhi Quận 6 (212 Nguyễn Văn Luông), người tập tự do tại Hồ bơi Phú Lâm và gia đình khu Bình Phú – Lý Chiêu Hoàng.',
+    localAdvice: 'Lưu ý Hồ bơi Phú Lâm (157 Kinh Dương Vương) thường đóng cửa Thứ Hai hằng tuần để vệ sinh nước; Nhà Thiếu nhi Quận 6 ưu tiên khung giờ thiếu nhi vào cuối chiều.',
+  },
   'phu-nhuan': {
     name: 'Phú Nhuận', shortName: 'Phú Nhuận',
     nearbyAreas: ['Rạch Miễu', 'Hoa Phượng', 'Hoàng Văn Thụ', 'Nguyễn Văn Trỗi'],

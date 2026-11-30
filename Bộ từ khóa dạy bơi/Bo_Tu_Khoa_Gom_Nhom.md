@@ -54,7 +54,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở aeon mall | 90 | 16 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi tại nhà | 90 | 13 | 0.00 | Informational | ✅ Đã có | `/` |
 | mẫu đơn xin miễn học bơi | 90 | 5 | 0.00 | Informational | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
-| học bơi ở quận 6 | 90 | 17 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-HCM-Q6` |
+| học bơi ở quận 6 | 90 | 17 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi ở bể bơi võ thị sáu | 90 | 25 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-VTS` |
 | chỗ học bơi | 90 | 21 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
 | học bơi ở hồ bơi phú thọ | 70 | 11 | 0.00 | Commercial | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
@@ -145,7 +145,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học chứng chỉ cứu hộ bể bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
 | học bơi nhà thi đấu phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi quận 3 | 20 | - | 1.27 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-3/` |
-| học bơi quận 6 | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q6` |
+| học bơi quận 6 | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi quận bình tân | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học bơi quận long biên | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | bể bơi học viện quân y 103 | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
@@ -381,7 +381,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viên quân y 103 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
 | học bơi pride | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PRIDE` |
 | học bơi q12 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
-| học bơi q6 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q6` |
+| học bơi q6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi quận cầu giấy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | học bơi quận hoàn kiếm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoan-kiem/` |
 | học bơi rạch miễu 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -656,7 +656,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | may hotel học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | may áo bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | maấy tuổi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| lịch học bơi nhà vh thiếu nhi q6 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q6` |
+| lịch học bơi nhà vh thiếu nhi q6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | lịch học bơi tại hồ bơi thuận thảo phú yên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THUANTHAO` |
 | lịch học bơi ở rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | lịch kiểm tra bơi đại học bách khoa k64 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -987,7 +987,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi gần trường đại học khoa học tự nhiên | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | bể bơi gần đại học công đoàn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | bài học vịt khi bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| học bơi nhà thiếu nhi quận 6 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q6` |
+| học bơi nhà thiếu nhi quận 6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi kiểu nào hiệu quả nhất | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | học bơi kiểu úc | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi kèm riêng tại hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
