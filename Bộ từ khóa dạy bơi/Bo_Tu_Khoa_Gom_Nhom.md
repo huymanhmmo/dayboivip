@@ -1543,11 +1543,11 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | --- | --- | --- | --- | --- | --- | --- |
 | khóa học bơi cho người lớn tphcm | 110 | 44 | 0.57 | Informational | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi ở tân bình | 70 | 23 | 0.66 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
-| lớp học bơi cho bé ở tphcm | 50 | 41 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| lớp học bơi cho bé ở tphcm | 50 | 41 | 0.00 | Commercial | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học chứng chỉ cứu hộ bể bơi tphcm | 50 | 2 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-TOPIC-CUU-HO` |
 | học bơi ở thủ đức | 50 | 14 | 0.52 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | học bơi ở đâu tốt nhất tphcm | 40 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| cho bé học bơi ở đâu tphcm | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| cho bé học bơi ở đâu tphcm | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi miễn phí tphcm | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MIEN-PHI` |
 | học bơi ở tphcm giá rẻ | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi ở đâu tại tphcm | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -1565,13 +1565,13 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở tphcm giá rẻ 2018 | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lớp học bơi cho trẻ sơ sinh ở tphcm | 20 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | chỗ học bơi ở tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| học bơi cho trẻ em ở tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| học bơi cho trẻ em ở tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi giá rẻ tại tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi giá rẻ tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | học bơi cấp tốc tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
 | học bơi cho người lớn ở tphcm | 10 | - | 1.88 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi quận tân bình | 10 | - | 0.66 | - | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
-| học bơi trẻ em tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| học bơi trẻ em tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi sải ở tphcm | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi ở quận tân bình | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | học bơi ở quận thủ đức | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
@@ -1607,7 +1607,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi đại học giao thông vận tải tp hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
 | hồ bơi làng đại học thủ đức | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-DIAN` |
 | khóa học bơi cho thiếu nhi thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
-| lớp học bơi cho bé tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| lớp học bơi cho bé tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | lớp học bơi cho be 4 tuổi ở tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | lớp học bơi người lớn thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | lớp học bơi tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -1625,14 +1625,14 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi giá rẻ ở tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | chỗ học bơi ở tphcm cho người lớn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi cá nhân tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| học bơi cho trẻ em tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| học bơi cho trẻ em tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi cao cấp tp hcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi cho bé ở thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | học bơi buổi tối ở đâu tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
 | học bơi buổi tối ở đâu rẻ tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
 | hphí học bơi tại cung văn hóa thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | gia học bơi ở tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| cho bé dưới 5 tuổi học bơi ở đâu tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-TREEM` |
+| cho bé dưới 5 tuổi học bơi ở đâu tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | chi phí học bơi tại tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-HCM-GIARE` |
 | dđăng ký học bơi nhà thi đấu tân bình | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | chết đuối hồ bơi đại học quốc gia thủ đức | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi trẻ em TP.HCM: Top hồ bơi sạch & Lớp cho bé',
+    slug: 'hoc-boi-tre-em-tphcm',
+    excerpt: 'Tìm lớp học bơi cho bé ở TP.HCM theo quận: tổng hợp hồ bơi có khu vầy nông, nước mặn ít clo tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức & học phí.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '30/11',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Học bơi tphcm', 'Học bơi trẻ em'],
+    tagSlugs: ['hoc-boi-tphcm', 'hoc-boi-tre-em'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Khóa học bơi cho trẻ sơ sinh (0–12 tháng): An toàn & Cách tập',
     slug: 'tre-so-sinh',
     excerpt: 'Tìm hiểu khóa học bơi cho trẻ sơ sinh (float hay có HLV) tại Hà Nội và TP.HCM: độ tuổi an toàn, nhiệt độ nước 32-34°C, rủi ro cần tránh và lưu ý bác sĩ nhi.',

@@ -1,0 +1,296 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-tre-em-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cho bé dưới 5 tuổi học bơi ở đâu TP.HCM có khu vầy nông an toàn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, bé dưới 5 tuổi cần hồ bơi có khu vực thiếu nhi nông 0,5m - 0,8m, có mái che nắng và nước ít clo như Hồ bơi Phú Thọ (hồ nhỏ mái che riêng, 215A Lý Thường Kiệt), Hồ bơi Rạch Miễu (3 hồ tách biệt, Số 1 Hoa Phượng Phú Nhuận), Maia Club nước mặn (Quận 7), Baby Fish Swim Academy (Thảo Điền, TP. Thủ Đức) hoặc Australia Swim School Thảo Điền."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lớp học bơi cho bé ở TP.HCM có mức học phí và vé hồ bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé vào cổng hồ bơi công lập cho trẻ em ở TP.HCM khá tiết kiệm, khoảng 15.000 - 30.000đ/lượt (như Rạch Miễu, Phú Thọ, Kỳ Đồng, Tây Thạnh). Học phí khóa học bơi trẻ em tại Swim For Life từ 2.000.000 - 2.800.000đ/bé cho nhóm nhỏ 2-3 bạn, 2.500.000 - 3.800.000đ theo độ tuổi bé và 3.500.000 - 4.500.000đ cho lớp kèm riêng 1 kèm 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cho trẻ em học bơi ở TP.HCM nên đi vào khung giờ nào để tránh nắng và đỡ đông?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ba mẹ nên chọn khung sáng sớm 07h30 - 09h30 (nắng dịu nhẹ, hồ vắng, nước trong nhất) hoặc sau 16h30 tại hồ có mái che. Tránh khung 11h00 - 15h00 ngoài trời nắng gắt và lưu ý các hồ công lập thường rất đông vào khoảng 16h30 - 18h00 cuối tuần."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ 6 - 11 tuổi ở Sài Gòn học bao nhiêu buổi thì tự bơi 25m được?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với trẻ cấp tiểu học từ 6 - 11 tuổi học đều 2 - 3 buổi/tuần theo lớp kèm riêng 1:1 hoặc nhóm 2-3 bé, đa số con làm chủ hơi thở, lướt nước và tự bơi ếch hoặc bơi sải đoạn 15 - 25m sau khoảng 10 - 14 buổi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-loai-ho-tre-em-tphcm', text: '1. Đặc thù chọn hồ bơi cho trẻ em ở TP.HCM (Khu nông, mái che & nước mặn)' },
+  { id: 'cho-be-duoi-5-tuoi', text: '2. Cho bé dưới 5 tuổi học bơi ở đâu TP.HCM vừa nông vừa sạch nước?' },
+  { id: 'ban-do-quan-tphcm', text: '3. Danh sách hồ bơi & lớp học bơi trẻ em TP.HCM theo cụm quận' },
+  { id: 'phu-tho-va-rach-mieu', text: '4. Đánh giá 2 tổ hợp TDTT tiêu chuẩn cho trẻ em: Phú Thọ & Rạch Miễu' },
+  { id: 'hoc-phi-ve-tre-em-hcm', text: '5. Học phí & chi phí vé vào cổng cho bé tại TP.HCM' },
+  { id: 'kinh-nghiem-mua-mua-nang', text: '6. Kinh nghiệm đưa bé đi học bơi tránh nắng gắt & mưa chiều Sài Gòn' },
+  { id: 'hoi-dap-tre-em-tphcm', text: '7. Câu hỏi thường gặp khi cho trẻ học bơi tại TP.HCM' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tuổi cùng huấn luyện viên Swim For Life tại lớp học bơi trẻ em TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>lớp học bơi cho bé ở TP.HCM</strong> hoặc băn khoăn <strong>cho bé học bơi ở đâu TP.HCM</strong>,
+    lợi thế lớn của các gia đình tại Sài Gòn là khí hậu nắng ấm quanh năm nên bé không cần chờ mùa hè mới xuống bể.
+    Tuy nhiên, ba mẹ lại cần cân nhắc kỹ hai yếu tố đặc trưng: <strong>bảo vệ làn da – tai mũi họng của trẻ</strong> trước nồng độ clo
+    ở một số hồ quá đông và <strong>chọn hồ có khu nông 0,5m–0,8m kèm mái che</strong> tránh nắng gắt hoặc mưa rào chiều.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh cho ba mẹ tìm lớp bơi trẻ em tại TP.HCM:</strong>
+    <ul>
+      <li><strong>Với bé dưới 5 tuổi:</strong> Nên học ở hồ có hồ thiếu nhi tách biệt hoặc nước mặn dịu nhẹ như hồ nhỏ có mái che Phú Thọ, Rạch Miễu, Maia Club (Quận 7), Baby Fish / Australia Swim School (Thảo Điền).</li>
+      <li><strong>Với học sinh tiểu học (6–11 tuổi):</strong> Dễ dàng học tại cụm <a href="/hoc-boi-tphcm/">hồ bơi 25m ở tất cả quận nội ngoại thành TP.HCM</a> với vé trẻ em chỉ từ <strong>15.000 – 30.000đ/lượt</strong> tại hệ thống TDTT công lập.</li>
+      <li><strong>Học phí tại Swim For Life:</strong> Nhóm nhỏ 2–3 bé <strong>2.000.000 – 2.800.000đ/bé</strong>; kèm theo độ tuổi <strong>2.500.000 – 3.800.000đ</strong>; kèm riêng 1:1 <strong>3.500.000 – 4.500.000đ</strong> (<a href="/bang-gia/">xem bảng giá chi tiết</a>).</li>
+    </ul>
+  </div>
+
+  <h2 id="phan-loai-ho-tre-em-tphcm">1. Đặc thù chọn hồ bơi cho trẻ em ở TP.HCM</h2>
+
+  <p>
+    Đưa trẻ ra bể tập ở Sài Gòn đòi hỏi sự chọn lọc khác với người lớn (<a href="/hoc-boi-nguoi-lon-tphcm/">khóa học bơi người lớn TP.HCM</a>). Ba mẹ nên ưu tiên 3 điểm:
+  </p>
+  <ul>
+    <li><strong>Hồ tách khu thiếu nhi khỏi khu 50m người lớn:</strong> Trẻ 4–8 tuổi rất dễ giật mình sặc nước nếu ngay bên cạnh có người lớn sải tay mạnh tạo sóng tạt vào mặt.</li>
+    <li><strong>Có mái che nắng hoặc khung giờ sáng mát:</strong> Từ 10h00–15h00 tia UV tại TP.HCM khá cao; hồ không mái che đòi hỏi phải bôi kem chống nắng trẻ em kháng nước hoặc học từ 07h30–09h00 sáng.</li>
+    <li><strong>Ưu tiên hồ gần nhà/trường học của con:</strong> Quãng đường di chuyển dưới 15–20 phút giúp bé giữ trọn sức khỏe cho buổi tập 45 phút mà không mệt mỏi vì kẹt xe trước giờ học.</li>
+  </ul>
+
+  <h2 id="cho-be-duoi-5-tuoi">2. Cho bé dưới 5 tuổi học bơi ở đâu TP.HCM vừa nông vừa sạch nước?</h2>
+
+  <p>
+    Rất nhiều phụ huynh đặt câu hỏi <strong>"cho bé dưới 5 tuổi học bơi ở đâu TP.HCM?"</strong>. Với độ tuổi mầm non (<a href="/be-2-3-tuoi/">2–3 tuổi</a> và <a href="/be-4-5-tuoi/">4–5 tuổi</a>), ba mẹ có 3 nhóm địa chỉ nổi bật:
+  </p>
+  <ul>
+    <li><strong>Cụm trường bơi chuyên biệt trẻ em (Thảo Điền – TP. Thủ Đức):</strong> <strong>Baby Fish Swim Academy</strong> (76/10 Quốc Hương) và <strong>Australia Swim School Thảo Điền</strong> (172 Nguyễn Văn Hưởng) thiết kế chuyên sâu cho trẻ nhỏ từ phản xạ nước sớm đến bơi sinh tồn trong không gian sạch yên tĩnh (<a href="/hoc-boi-tphcm/thu-duc/">xem hồ bơi Thủ Đức</a>).</li>
+    <li><strong>Cụm hồ nước mặn / căn hộ dịu da (Quận 7 – Tân Phú):</strong> <strong>Hồ bơi nước mặn Maia Club</strong> (19 Tôn Dật Tiên, Phú Mỹ Hưng), <strong>Sky Garden 2</strong> (<a href="/hoc-boi-tphcm/quan-7/">học bơi Quận 7</a>) và <strong>Celadon Sports &amp; Resort Club</strong> (<a href="/hoc-boi-tphcm/tan-phu/">học bơi Tân Phú</a>) ít mùi clo, giúp hạn chế khô da và đỏ mắt ở bé nhỏ.</li>
+    <li><strong>Khu vực hồ thiếu nhi tại Trung tâm TDTT công lập:</strong> Hồ nhỏ có mái che tại Phú Thọ (Lý Thường Kiệt) và Rạch Miễu (Phú Nhuận) được phân khu mực nước nông tách biệt hoàn toàn với hồ lớn.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-tre-em-03.webp"
+      alt="Khu vực hồ trẻ em riêng có độ sâu nông và mái che tại Hồ bơi Phú Thọ TP.HCM"
+      width="1000"
+      height="562"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khu hồ bơi trẻ em nông tách biệt khỏi hồ 50m tại Trung tâm TDTT Phú Thọ giúp các bé nhỏ mới làm quen nước không bị sóng tạt.
+    </figcaption>
+  </figure>
+
+  <h2 id="ban-do-quan-tphcm">3. Danh sách hồ bơi &amp; lớp học bơi trẻ em TP.HCM theo cụm quận</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực TP.HCM</th>
+          <th>Hồ bơi nổi bật cho trẻ em</th>
+          <th>Lợi thế cho học sinh &amp; phụ huynh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/hoc-boi-tphcm/quan-1/">Quận 1</a> – <a href="/hoc-boi-tphcm/quan-3/">Quận 3</a> – <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a></strong></td>
+          <td>Yết Kiêu (1 Nguyễn Thị Minh Khai); Kỳ Đồng (40 Kỳ Đồng); Hồ bơi Phú Thọ; Nguyễn Tri Phương</td>
+          <td>Rất tiện đón con sau giờ học tại trường tiểu học/THCS khu trung tâm</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-tphcm/phu-nhuan/">Phú Nhuận</a> – <a href="/hoc-boi-tphcm/binh-thanh/">Bình Thạnh</a> – <a href="/hoc-boi-tphcm/go-vap/">Gò Vấp</a></strong></td>
+          <td>Rạch Miễu (1 Hoa Phượng); Đại Đồng (25A Nơ Trang Long); Hải Quân; Đạt Đức; Làng Hoa</td>
+          <td>Mạng lưới hồ công lập đều khắp, giá vé thiếu nhi bình dân</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-tphcm/quan-7/">Quận 7</a></strong></td>
+          <td>Maia Club (nước mặn); Sky Garden 2 Phú Mỹ Hưng; Golden Star; Hoàng Anh Gia Lai</td>
+          <td>Cảnh quan thoáng, an ninh cao, ít người qua lại vào giờ hành chính</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-tphcm/tan-phu/">Tân Phú</a> – <a href="/hoc-boi-tphcm/quan-12/">Quận 12</a></strong></td>
+          <td>Tây Thạnh (87 Chế Lan Viên); Lý Thánh Tông; Celadon Sports Club; Bến Xưa &amp; Tô Ký</td>
+          <td>Kết hợp lựa chọn tiết kiệm cho học sinh lẫn CLB gia đình cuối tuần</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-tphcm/thu-duc/">TP. Thủ Đức</a></strong></td>
+          <td>Ánh Viên Swim Club (523A Đỗ Xuân Hợp); Baby Fish &amp; Australia Swim School Thảo Điền</td>
+          <td>Có đầy đủ mô hình quốc tế cho bé 3–5 tuổi lẫn lớp bơi ếch/sải thiếu nhi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="phu-tho-va-rach-mieu">4. Đánh giá 2 tổ hợp TDTT tiêu chuẩn cho trẻ em: Phú Thọ &amp; Rạch Miễu</h2>
+
+  <p>
+    Nếu gia đình sống quanh khu trung tâm và muốn một hồ lớn, phân tầng độ sâu rõ rệt và lịch suất bơi khoa học theo từng ca vệ sinh nước, hai địa điểm dưới đây được phụ huynh đánh giá ổn định qua nhiều năm:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi Phú Thọ (215A Lý Thường Kiệt, phường Phú Thọ):</strong> Quy tụ cả hồ 50m thi đấu, hồ 25m mái che và khu hồ nhỏ nông cho thiếu nhi (<a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">xem lịch suất bơi &amp; giá vé Phú Thọ</a>).</li>
+    <li><strong>Hồ bơi Rạch Miễu (Số 1 Hoa Phượng, phường Cầu Kiệu):</strong> Bố trí riêng hồ lớn, hồ 25m mái che và hồ nhỏ cho bé (<a href="/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/">xem review chi tiết Hồ bơi Rạch Miễu</a>).</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-3-ho-02.jpg"
+      alt="Cụm 3 hồ bơi tách biệt theo độ sâu phục vụ trẻ em và người lớn tại Hồ bơi Rạch Miễu Phú Nhuận"
+      width="850"
+      height="638"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Phân khu rõ ràng giúp bé học nổi ở mực nước an toàn mà không bị ảnh hưởng bởi khu vực bơi thi đấu.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-ve-tre-em-hcm">5. Học phí &amp; chi phí vé vào cổng cho bé tại TP.HCM</h2>
+
+  <p>
+    So với Hà Nội, tổng chi phí cho một khóa <strong>học bơi trẻ em TP.HCM</strong> thường nhẹ hơn nhờ giá vé lượt hồ công lập thấp và không mất phụ phí sưởi bể mùa đông:
+  </p>
+  <ul>
+    <li><strong>Vé vào cổng hồ bơi trẻ em TP.HCM:</strong> Từ <strong>15.000 – 30.000đ/lượt</strong> tại hầu hết các hồ trung tâm TDTT (Phú Thọ, Rạch Miễu, Tây Thạnh, Đạt Đức...); từ <strong>80.000 – 150.000đ/lượt</strong> tại hồ CLB/nước mặn (Maia Club, Celadon).</li>
+    <li><strong>Học phí tại Swim For Life:</strong> Khung lớp trẻ em theo độ tuổi <strong>2.500.000 – 3.800.000đ/khóa</strong>; lớp nhóm nhỏ 2–3 bé <strong>2.000.000 – 2.800.000đ/bé</strong>; lớp kèm riêng 1:1 cá nhân hóa <strong>3.500.000 – 4.500.000đ/khóa</strong>. Tham khảo đầy đủ tại <a href="/khoa-hoc-boi/tre-em/">khóa học bơi trẻ em</a>.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Các bé trang bị phao an toàn thực hành bước làm quen nước cùng huấn luyện viên"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Kết hợp dụng cụ nổi hỗ trợ đúng chuẩn ở 4 buổi đầu rồi bỏ phao dần để bé tự chủ nhịp thở và nổi ngửa.
+    </figcaption>
+  </figure>
+
+  <h2 id="kinh-nghiem-mua-mua-nang">6. Kinh nghiệm đưa bé đi học bơi tránh nắng gắt &amp; mưa chiều Sài Gòn</h2>
+  <ol>
+    <li><strong>Mùa khô (tháng 12 – tháng 4):</strong> Nhiệt độ buổi trưa rất cao. Nên xếp lịch cho bé học vào <strong>07h00 – 09h00 sáng</strong> hoặc <strong>16h45 – 18h00</strong>, nhớ thoa kem chống nắng cho trẻ trước 20 phút khi học hồ ngoài trời.</li>
+    <li><strong>Mùa mưa (tháng 5 – tháng 11):</strong> Mưa giông kèm sấm sét thường xuất hiện vào 15h30–17h00. Khi có dấu hiệu sấm sét, bắt buộc đưa bé rời hồ ngay lập tức kể cả ở hồ bán mái che; chọn lịch sáng cuối tuần hoặc chọn hồ trong nhà có mái che kín hoàn toàn.</li>
+    <li><strong>Tắm tráng sạch và nhỏ nước muối sinh lý/vệ sinh tai:</strong> Ngay sau buổi học, cho bé tắm tráng nước ấm, lau khô vành tai và uống một cốc nước ấm để tránh viêm họng do gió quạt hoặc máy lạnh trên xe ô tô lúc về.</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg"
+      alt="Huấn luyện viên đỡ tay dưới nước chỉnh động tác bơi ếch và nhịp thở cho học sinh"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Với trẻ tiểu học, việc có giáo viên đứng kề chỉnh từng nhịp quạt tay và bẻ cổ chân giúp con bơi nhẹ mà không tốn sức.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-tre-em-tphcm">7. Câu hỏi thường gặp khi cho trẻ học bơi tại TP.HCM</h2>
+
+  <h3>Hai anh em lệch tuổi (ví dụ 4 tuổi và 8 tuổi) có học cùng một nhóm được không?</h3>
+  <p>
+    Có thể ghép lịch học cùng giờ để ba mẹ tiện đưa đón, nhưng trên hồ cần phân giáo án riêng theo chiều cao và khả năng tiếp thu (bé 8 tuổi tập <a href="/day-boi-hoc-sinh-tieu-hoc/">kỹ thuật bơi ếch 25m</a>, còn bé 4 tuổi ưu tiên <a href="/be-4-5-tuoi/">thở nước và nổi sinh tồn</a>).
+  </p>
+
+  <h3>Hồ bơi ở TP.HCM có mở cửa buổi tối cho bé học sau giờ học thêm không?</h3>
+  <p>
+    Một số hồ lớn và hồ khu căn hộ vẫn mở tới 19h30–20h30. Tuy nhiên với trẻ nhỏ dưới 10 tuổi, khung đẹp nhất vẫn là 16h30–18h00 hoặc sáng Thứ 7 – Chủ nhật để con không bị mệt mỏi buồn ngủ khi xuống nước.
+  </p>
+
+  <h3>Làm sao đăng ký học thử hoặc kiểm tra hồ bơi gần nhà nhất?</h3>
+  <p>
+    Ba mẹ chỉ cần nhắn hoặc gọi hotline <a href="tel:0979121097">0979.121.097</a> kèm tên quận/phường đang ở và độ tuổi của con; đội ngũ Swim For Life sẽ tư vấn hồ có khu nông sạch nhất gần nhà kèm giáo án phù hợp.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Tìm lớp học bơi cho bé tại TP.HCM gần nhà &amp; đúng độ tuổi</h2>
+    <p>
+      Hỗ trợ đánh giá mức dạn nước và ghép hồ bơi sạch sẽ tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức — có lớp kèm 1:1 và nhóm nhỏ 2–3 bé.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/khoa-hoc-boi/tre-em/" class="btn btn-accent btn-lg">Xem chương trình trẻ em</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>
