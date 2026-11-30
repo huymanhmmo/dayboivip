@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học phí & Lớp học bơi giá rẻ tại TP.HCM (Cập nhật 2026)',
+    slug: 'hoc-boi-gia-re-tphcm',
+    excerpt: 'Bóc tách học phí học bơi ở TP.HCM từ 2 triệu, vé hồ bơi công lập Yết Kiêu, Kỳ Đồng, Phú Thọ, Lam Sơn, Rạch Miễu và mẹo chọn lớp học bơi giá rẻ đúng chuẩn.',
+    image: '/images/locations/tphcm/ho-boi-phu-tho/phu-tho-ho-nguoi-lon-04.webp',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi tphcm', 'Góc tư vấn', 'Học bơi người lớn'],
+    tagSlugs: ['hoc-boi-tphcm', 'goc-tu-van', 'hoc-boi-nguoi-lon'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Con gái nên học bơi kiểu nào? So sánh Bơi Ếch, Sải & Ngửa',
     slug: 'con-gai-nen-hoc-boi-kieu-nao',
     excerpt: 'Giải đáp con gái nên học bơi kiểu nào cho người mới: so sánh bơi ếch, bơi sải, bơi ngửa về vóc dáng, đốt mỡ, giải đáp nỗi lo vai to và lưu ý cho nữ.',

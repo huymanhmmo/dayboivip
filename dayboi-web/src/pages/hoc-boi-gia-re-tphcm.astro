@@ -1,0 +1,275 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-gia-re-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Chi phí học bơi tại TP.HCM trọn gói từ lúc chưa biết bơi khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tổng ngân sách học bơi cơ bản 12 buổi tại TP.HCM gồm hai phần: học phí giáo viên và vé vào hồ bơi. Với lớp nhóm nhỏ 2–3 người học phí từ 2.000.000đ – 2.800.000đ/người (hoặc lớp trẻ em 2.500.000đ – 3.800.000đ, kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ), cộng thêm vé bể công cộng khoảng 25.000đ – 45.000đ/lượt (tổng 300.000đ – 550.000đ cho 12 buổi)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có nên đăng ký các lớp quảng cáo học bơi giá rẻ nhất Sài Gòn dưới 1 triệu không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các gói dưới 1–1,5 triệu đồng/khóa tại Sài Gòn thường là lớp tập thể 8–15 người vào giờ cao điểm mùa hè tại hồ công cộng và chưa bao gồm vé vào cổng hằng ngày. Nếu bạn nhát nước hoặc cần chỉnh sửa kỹ thuật kỹ, lớp quá đông dễ khiến học viên chậm tiến bộ hoặc phải đóng tiền học lại, làm tổng chi phí tăng lên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi nào ở TP.HCM có giá vé mềm nhưng sạch và dễ học cho người mới?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các cụm hồ bơi trung tâm TDTT công lập tại TP.HCM có giá vé rất dễ chịu (20.000đ – 45.000đ/lượt) gồm Hồ bơi Kỳ Đồng (Quận 3), Hồ bơi Lam Sơn và Tản Đà (Quận 5), Hồ bơi Phú Thọ (Quận 11), Hồ bơi Rạch Miễu (Phú Nhuận), Hồ bơi Yết Kiêu (Quận 1) và Hồ bơi Đạt Đức (Gò Vấp)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở TP.HCM tại Swim For Life đã bao gồm vé vào hồ chưa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí niêm yết của lớp học thường tính riêng tiền vé vào cổng của học viên để bạn chủ động lựa chọn hồ bơi công lập vé mềm (25.000đ – 45.000đ/lượt) hoặc hồ bơi căn hộ, khách sạn tiện ích cao gần nhà mà không bị đội giá gói cố định."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-cau-hoc-phi-hoc-boi-tphcm', text: '1. Cơ cấu học phí học bơi ở TP.HCM hiện nay gồm những khoản nào?' },
+  { id: 'bang-gia-khoa-hoc-va-du-toan-tron-goi', text: '2. Bảng học phí & dự toán chi phí học bơi tại TP.HCM theo từng mô hình lớp' },
+  { id: 'giai-ma-quang-cao-gia-re-nhat-sai-gon', text: '3. Cẩn trọng trước quảng cáo "học bơi giá rẻ nhất Sài Gòn" dưới 1 triệu đồng' },
+  { id: 'top-ho-boi-cong-lap-ve-mem-tphcm', text: '4. Top 7 hồ bơi công cộng vé mềm (20k–45k) tại TP.HCM giúp tối ưu ngân sách' },
+  { id: 'meo-tiet-kiem-phi-hoc-boi-tphcm', text: '5. 5 cách học bơi ở TP.HCM giá rẻ mà vẫn vững kỹ thuật ngay khóa đầu' },
+  { id: 'hoi-dap-chi-phi-hoc-boi-tphcm', text: '6. Câu hỏi thường gặp về phí học bơi tại TP.HCM' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Khu vực hồ bơi tập luyện và làn bơi người lớn tại Hồ bơi Phú Thọ TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm hiểu <strong>học bơi ở TP.HCM giá rẻ</strong>, điều khiến nhiều học viên lúng túng nhất là sự chênh lệch lớn trên mạng:
+    nơi rao 900.000đ một khóa, nơi báo 3,5–4,5 triệu đồng. Sự khác biệt này không chỉ nằm ở uy tín giáo viên mà đến từ sĩ số lớp,
+    có tách vé vào cổng hay chưa và tiêu chuẩn bể bơi bạn chọn. Bài viết này bóc tách chi tiết từng khoản <strong>chi phí học bơi tại TP.HCM</strong>
+    để bạn dự trù đúng ngân sách trước khi xuống hồ.
+  </p>
+
+  <h2 id="co-cau-hoc-phi-hoc-boi-tphcm">1. Cơ cấu học phí học bơi ở TP.HCM hiện nay gồm những khoản nào?</h2>
+  <p>
+    Thực tế ở TP.HCM, tổng số tiền bạn bỏ ra cho một khóa học từ chưa biết gì đến khi bơi vững 1 kiểu cơ bản gồm 3 khoản tách bạch:
+  </p>
+  <ul>
+    <li><strong>Học phí hướng dẫn (HLV):</strong> Phụ thuộc trực tiếp vào mô hình kèm riêng 1:1, nhóm nhỏ 2–3 người hay lớp tập thể đông người.</li>
+    <li><strong>Vé vào cổng hồ bơi hằng buổi:</strong> Với hệ thống trung tâm TDTT quận/thành phố, giá vé tham khảo chỉ từ <strong>20.000đ – 45.000đ/lượt</strong> (mua vé tháng hoặc vé lốc còn rẻ hơn). Nếu học tại hồ căn hộ dịch vụ, CLB hoặc khách sạn, vé lượt thường từ 80.000đ – 180.000đ/lượt.</li>
+    <li><strong>Trang bị cơ bản một lần:</strong> Đồ bơi gọn nhẹ, kính bơi chống đọng sương và mũ bơi silicone (~250.000đ – 450.000đ cho bộ dùng bền cả năm).</li>
+  </ul>
+  <p>
+    Bạn có thể tham khảo khung biểu phí minh bạch toàn hệ thống tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc chọn quận gần nơi sinh sống trong danh bạ <a href="/hoc-boi-tphcm/">học bơi TP.HCM</a>.
+  </p>
+
+  <h2 id="bang-gia-khoa-hoc-va-du-toan-tron-goi">2. Bảng học phí &amp; dự toán chi phí học bơi tại TP.HCM theo từng mô hình lớp</h2>
+  <p>
+    Bảng dưới đây đối chiếu <strong>phí học bơi TP.HCM</strong> tham khảo cho một lộ trình 12 buổi (bao gồm cả tiền học phí + ước tính vé bể công lập khoảng 30.000đ – 40.000đ/lượt):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hình thức học</th>
+          <th>Học phí tham khảo / người</th>
+          <th>Ước tính vé bể công lập (12 buổi)</th>
+          <th>Phù hợp với ai?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 học viên</strong></td>
+          <td>2.000.000đ – 2.800.000đ</td>
+          <td>~300.000đ – 480.000đ</td>
+          <td>Nhóm bạn, đồng nghiệp, vợ chồng muốn <strong>học bơi giá rẻ tại TP.HCM</strong> nhưng vẫn được thầy theo sát</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp trẻ em / Sinh tồn cơ bản</strong></td>
+          <td>2.500.000đ – 3.800.000đ</td>
+          <td>~240.000đ – 360.000đ (vé trẻ em)</td>
+          <td>Phụ huynh muốn cho bé 5–12 tuổi học an toàn nước kết hợp đứng nước</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng 1 kèm 1</strong></td>
+          <td>3.500.000đ – 4.500.000đ (nâng cao tới 5.000.000đ)</td>
+          <td>~300.000đ – 480.000đ (hoặc vé hồ riêng)</td>
+          <td>Người lớn sợ nước, bận rộn cần linh hoạt giờ giấc, muốn tiến bộ nhanh từng buổi</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp phổ cập / miễn phí theo đợt</strong></td>
+          <td>0đ học phí (tùy chỉ tiêu đợt)</td>
+          <td>Tùy quy định ban tổ chức</td>
+          <td>Học sinh địa phương đủ điều kiện tham gia các đợt phổ cập hè (xem thêm tại <a href="/lop-hoc-boi-mien-phi/">lớp học bơi miễn phí</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg" alt="Toàn cảnh cụm hồ bơi tiêu chuẩn và mức vé bình dân tại Trung tâm TDTT Rạch Miễu Phú Nhuận" loading="lazy" width="850" height="638" />
+    <figcaption>Hồ bơi Rạch Miễu (Phú Nhuận) là một trong những hồ công lập có mức vé bình dân nhưng giữ không gian tập thoáng rộng cho người mới.</figcaption>
+  </figure>
+
+  <h2 id="giai-ma-quang-cao-gia-re-nhat-sai-gon">3. Cẩn trọng trước quảng cáo "học bơi giá rẻ nhất Sài Gòn" dưới 1 triệu đồng</h2>
+  <p>
+    Nhiều người tìm kiếm cụm từ cũ như <em>học bơi ở tphcm giá rẻ 2016, 2017</em> hay các mẫu tin rao <em>"học bơi giá rẻ nhất Sài Gòn 800k – 1,2 triệu"</em> thường dễ hiểu nhầm đây là học phí kèm riêng hiện tại. Thực tế mặt bằng chi phí năm 2026 cần kiểm tra kỹ 3 điểm sau trước khi đóng tiền:
+  </p>
+  <ol>
+    <li><strong>Sĩ số thực tế tại bể:</strong> Gói dưới 1,5 triệu đồng phần lớn là lớp đại trà 8–15 người (thậm chí gộp nhiều độ tuổi cùng 1 thầy vào cuối tuần). Trong một buổi 60 phút, mỗi học viên chỉ được thầy sửa động tác vài phút, rất khó hết sợ nước.</li>
+    <li><strong>Phụ phí phát sinh sau buổi học:</strong> Nhiều nơi báo học phí thấp nhưng đến nơi yêu cầu mua thêm gói vé hồ giá cao, phí gia hạn nếu qua 10–12 buổi chưa biết bơi hoặc chỉ dạy đúng 1 buổi/tuần khung giờ cứng.</li>
+    <li><strong>Khoản phí "học lại từ đầu":</strong> Nếu lớp quá đông khiến bạn kết thúc khóa mà vẫn chưa tự tin bơi qua bể 25m hay đứng nước an toàn, việc đăng ký lại một khóa khác ở nơi khác còn tốn kém hơn việc học nhóm 2–3 người bài bản ngay từ đầu.</li>
+  </ol>
+
+  <h2 id="top-ho-boi-cong-lap-ve-mem-tphcm">4. Top 7 hồ bơi công cộng vé mềm (20k–45k) tại TP.HCM giúp tối ưu ngân sách</h2>
+  <p>
+    Bí quyết lớn nhất để tối ưu <strong>chi phí học bơi tại TP.HCM</strong> mà vẫn được thầy kèm chất lượng là: <strong>chọn mô hình nhóm nhỏ hoặc 1:1 tại các hồ công lập có giá vé lượt bình dân</strong>. Dưới đây là 7 địa điểm phổ biến với dữ liệu địa chỉ và mức vé tham khảo đã kiểm chứng:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hồ bơi &amp; Khu vực</th>
+          <th>Địa chỉ tham khảo</th>
+          <th>Giá vé lượt tham khảo</th>
+          <th>Ghi chú cho người mới</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hồ bơi Yết Kiêu</strong> (<a href="/hoc-boi-tphcm/quan-1/">Quận 1</a>)</td>
+          <td>Số 1 Nguyễn Thị Minh Khai, P. Bến Nghé</td>
+          <td>~40.000đ ngày thường; ~45.000đ cuối tuần</td>
+          <td>Toàn bộ cụm bể có mái che chống nắng mưa, trung tâm lâu đời dễ đi từ Q.1, Q.3, Bình Thạnh</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng</a></strong> (<a href="/hoc-boi-tphcm/quan-3/">Quận 3</a>)</td>
+          <td>Số 40 Kỳ Đồng, Phường 9</td>
+          <td>~20.000đ (trẻ em) – 25.000đ/suất (người lớn)</td>
+          <td>Giá vé rất mềm giữa trung tâm, cuối tuần giới hạn khoảng 50 phút/suất; thường nghỉ vệ sinh Thứ Sáu</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/">Hồ bơi Lam Sơn</a></strong> (Quận 5)</td>
+          <td>Số 242 Trần Bình Trọng, Phường 4</td>
+          <td>~25.000đ – 35.000đ/lượt (có vé lốc)</td>
+          <td>Có cả hồ 50m và hồ tập cho người mới, khuôn viên rộng gần 3.000m²; nghỉ xả nước Thứ Hai</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/">Hồ bơi Tản Đà</a></strong> (Quận 5)</td>
+          <td>Số 69 Tản Đà, Phường 11</td>
+          <td>~30.000đ – 35.000đ/lượt</td>
+          <td>Hồ có mái che kiên cố đỡ nắng gắt buổi trưa, phù hợp tập chiều sau giờ làm</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a></strong> (Quận 11)</td>
+          <td>215A Lý Thường Kiệt, P. Phú Thọ (P.15 cũ)</td>
+          <td>~25.000đ – 35.000đ/lượt (có vé tháng)</td>
+          <td>Hồ rộng, có bể 25m và 50m tách biệt khu trẻ em và người mới</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/">Hồ bơi Rạch Miễu</a></strong> (<a href="/hoc-boi-tphcm/phu-nhuan/">Phú Nhuận</a>)</td>
+          <td>Số 1 Hoa Phượng, P. Cầu Kiệu</td>
+          <td>~20.000đ (trẻ em) – 30.000đ/lượt (người lớn)</td>
+          <td>Rất tiện cho học viên Phú Nhuận, Q.1, Bình Thạnh; cuối tuần nên đi sớm để tránh đông</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Đạt Đức / Hải Quân</strong> (<a href="/hoc-boi-tphcm/go-vap/">Gò Vấp</a> / <a href="/hoc-boi-tphcm/binh-thanh/">Bình Thạnh</a>)</td>
+          <td>410 Thống Nhất (Gò Vấp) / 12 Nguyễn Hữu Cảnh (Bình Thạnh)</td>
+          <td>~30.000đ – 35.000đ/lượt</td>
+          <td>Mức vé hợp lý cho khu Bắc và Đông nội thành, có khu nước nông cho người mới</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Lớp học bơi nhóm nhỏ có huấn luyện viên kèm sát tại TP.HCM" loading="lazy" width="1920" height="1081" />
+    <figcaption>Học theo nhóm nhỏ 2–3 người vừa giúp giảm đáng kể học phí trên từng học viên, vừa đảm bảo huấn luyện viên chỉnh từng nhịp thở và động tác.</figcaption>
+  </figure>
+
+  <h2 id="meo-tiet-kiem-phi-hoc-boi-tphcm">5. 5 cách học bơi ở TP.HCM giá rẻ mà vẫn vững kỹ thuật ngay khóa đầu</h2>
+  <ul>
+    <li><strong>Rủ 1–2 người thân hoặc đồng nghiệp lập nhóm 2–3 người:</strong> Mức học phí chia đều giảm đáng kể xuống còn khoảng 2.000.000đ – 2.800.000đ/người so với lớp 1 kèm 1 mà vẫn không lo bị "bỏ rơi" như lớp đông 10 người.</li>
+    <li><strong>Chọn giờ vắng ngày thường ở bể công lập:</strong> Khung giờ sáng 06h00 – 08h30 hoặc chiều 16h00 – 17h30 từ Thứ Hai đến Thứ Sáu thường vắng làn hơn hẳn Thứ Bảy – Chủ Nhật, giúp bạn tập trung tập luyện và đi trọn giáo án nhanh hơn.</li>
+    <li><strong>Mua vé tháng hoặc vé lốc nhiều lượt tại quầy vé bể:</strong> Nếu có kế hoạch vừa học vừa tự tập thêm 1–2 buổi giữa các buổi cùng thầy, vé lốc tại Lam Sơn, Rạch Miễu hoặc Phú Thọ sẽ tiết kiệm thêm 15–25% tiền vé.</li>
+    <li><strong>Tập thở và động tác cơ bản trên cạn trước ở nhà:</strong> Hiểu trước nhịp thở ếch trên cạn giúp bạn rút ngắn thời gian bỡ ngỡ ngay buổi xuống nước đầu tiên. Xem hướng dẫn chung tại <a href="/hoc-boi-gia-re/">kinh nghiệm chọn khóa học bơi tiết kiệm</a>.</li>
+    <li><strong>Ưu tiên lớp cho <a href="/hoc-boi-nguoi-lon-tphcm/">người lớn ở TP.HCM</a> hoặc <a href="/hoc-boi-tre-em-tphcm/">trẻ em TP.HCM</a> đúng giáo trình:</strong> Hỏi rõ quyền lợi học viên, số buổi thực tế và khả năng linh động lịch nghỉ do mưa bão hay sức khỏe trước khi chuyển khoản.</li>
+  </ul>
+
+  <h2 id="hoi-dap-chi-phi-hoc-boi-tphcm">6. Câu hỏi thường gặp về phí học bơi tại TP.HCM</h2>
+
+  <h3>Sinh viên hoặc người đi làm thu nhập trung bình ở Sài Gòn nên chọn gói nào?</h3>
+  <p>
+    Phương án kinh tế và hiệu quả nhất là đăng ký nhóm 2–3 người tại cụm hồ công lập gần nhà như Kỳ Đồng, Lam Sơn, Phú Thọ hoặc Rạch Miễu. Tổng chi phí cả học phí lẫn vé vào bể suốt 12 buổi chỉ rơi vào khoảng 2,4 – 3,3 triệu đồng nhưng tỷ lệ biết bơi ếch chuẩn và đứng nước rất cao.
+  </p>
+
+  <h3>Tôi ở khu Tân Phú, Quận 7, Thủ Đức hay Dĩ An có hồ bơi vé hợp lý không?</h3>
+  <p>
+    Có. Khu vực vùng ven và khu Đông/Nam đều có các hồ bơi cộng đồng hoặc hồ trung tâm văn hóa với giá vé hợp lý hơn nhóm hồ resort. Bạn có thể tra cứu danh sách từng khu vực tại <a href="/hoc-boi-tphcm/tan-phu/">học bơi Tân Phú</a>, <a href="/hoc-boi-tphcm/quan-7/">học bơi Quận 7</a>, <a href="/hoc-boi-tphcm/thu-duc/">học bơi Thủ Đức</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>) để được gợi ý bể gần nhà nhất theo ngân sách.
+  </p>
+
+  <h3>Không biết bơi có cần mua trước kính và mũ đắt tiền không?</h3>
+  <p>
+    Không cần thiết. Bạn chỉ cần một chiếc kính bơi vừa hốc mắt không lọt nước và bộ đồ bơi co giãn tốt là đủ cho toàn bộ khóa học cơ bản. Nên tránh mua kính bơi quá rẻ kém đàn hồi vì dây dễ tuột khi đạp nước.
+  </p>
+</BlogLayout>
