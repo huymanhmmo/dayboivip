@@ -53,7 +53,8 @@
   "hoc-boi-ha-noi:hapu swimming pool be boi nuoc man hapulico": {
     "slug": "hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua viet duc complex": {
     "slug": "be-boi-bon-mua-viet-duc-complex-ha-noi",
@@ -308,7 +309,7 @@
   "hoc-boi-ha-noi:be boi hapulico": {
     "slug": "be-boi-hapulico-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-hapulico-ha-noi/",
-    "indexable": true
+    "indexable": false
   },
   "hoc-boi-tphcm:ho boi yet kieu trung tam the thao duoi nuoc yet kieu": {
     "slug": "ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm",

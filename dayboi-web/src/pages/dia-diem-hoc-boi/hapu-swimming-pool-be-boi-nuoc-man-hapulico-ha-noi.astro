@@ -1,0 +1,284 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hapu Swimming Pool - Bể bơi nước mặn Hapulico",
+  "description": "Bể bơi nước mặn bốn mùa trong nhà quy mô khoảng 1.000m² tại Tầng B1, tòa 21T2 Hapulico Complex, số 83 Vũ Trọng Phụng, Thanh Xuân, Hà Nội.",
+  "telephone": "+84-24-2244-9777",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/hapulico/hapulico-toan-canh-01.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hapulico/hapulico-day-boi-04.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng B1, tòa 21T2 Hapulico Complex, số 83 Vũ Trọng Phụng, Thanh Xuân",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "21:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi nước mặn Hapulico Vũ Trọng Phụng hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại Bể bơi Hapulico (83 Vũ Trọng Phụng) là 180.000đ/lượt với người lớn (cao trên 1,4m) và 150.000đ/lượt với trẻ em (dưới 1,4m). Ngoài ra bể có gói tích lượt dùng chung giúp tiết kiệm hơn như 10 lượt khoảng 1.500.000đ (hạn 25 ngày) hoặc 30 lượt khoảng 2.400.000đ – 2.600.000đ (hạn 60–70 ngày)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi tại Hapulico Thanh Xuân có đắt hơn bể công lập không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tiền học phí HLV tại Hapulico theo nhóm 2–3 người hoặc kèm riêng 1:1 vẫn giữ ở khung chuẩn 2.000.000đ – 2.800.000đ (nhóm nhỏ) hoặc 3.500.000đ – 4.500.000đ (kèm 1:1), tuy nhiên tổng chi phí sẽ cao hơn bể công lập do tiền vé vào cửa phân khúc cao cấp (hoặc mua thẻ tích lượt dùng chung để giảm còn khoảng 80.000đ – 90.000đ/buổi)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Xuống Bể bơi Hapulico 83 Vũ Trọng Phụng đi bằng cổng nào tiện nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu phức hợp Hapulico Complex nằm giữa hai mặt phố số 83 Vũ Trọng Phụng và Số 1 Nguyễn Huy Tưởng (quận Thanh Xuân). Bể bơi nằm tại Tầng hầm B1 của tòa nhà 21T2. Bạn có thể gửi xe dưới hầm hoặc bãi giữ xe tòa nhà rồi theo biển chỉ dẫn vào sảnh thang máy tòa 21T2 xuống B1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa đông có thể học bơi ở Bể bơi Hapulico được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hoàn toàn được. Hapu Swimming Pool là bể bơi bốn mùa trong nhà ứng dụng máy cấp nhiệt Heat Pump giữ nhiệt độ nước ổn định quanh năm (mùa đông mở cửa khoảng 06h00 – 21h00), nước xử lý bằng công nghệ điện phân muối dịu nhẹ với mắt và da trẻ nhỏ."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-dia-chi-gio-mo-cua', text: '1. Tổng quan địa chỉ, lối xuống hầm B1 tòa 21T2 & giờ mở cửa Hapulico' },
+  { id: 'bang-gia-ve-va-the-tich-luot', text: '2. Giá vé Bể bơi Hapulico 2026: Vé lượt & cách chia thẻ tích lượt tiết kiệm' },
+  { id: 'review-co-so-vat-chat-nuoc-man', text: '3. Đánh giá thực tế bể nước mặn 1.000m²: Khu 50m, khu tập bơi & phòng tắm' },
+  { id: 'lop-hoc-boi-tai-hapulico', text: '4. Lớp học bơi bể Hapulico (Vũ Trọng Phụng): Đối tượng & học phí tham khảo' },
+  { id: 'luu-y-thuc-te-truoc-khi-di-boi', text: '5. Lưu ý thực tế về giờ cao điểm, gửi xe & so sánh bể Thanh Xuân lân cận' },
+  { id: 'hoi-dap-hoc-boi-hapulico', text: '6. Câu hỏi thường gặp khi học bơi tại Hapulico' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh làn bơi trong nhà nước mặn và khu vách ngăn phân khu tại Bể bơi Hapulico 83 Vũ Trọng Phụng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc đến nhóm bể bơi nước mặn bốn mùa chất lượng cao ở Hà Nội, <strong>Bể bơi Hapulico (Hapu Swimming Pool)</strong>
+    tại số <strong>83 Vũ Trọng Phụng, Thanh Xuân</strong> luôn nằm trong nhóm lựa chọn hàng đầu của các gia đình có trẻ nhỏ và người lớn bận rộn.
+    Tuy nhiên, vì bể nằm tại tầng hầm khu đô thị phức hợp và áp dụng mức vé phân khúc cao cấp, bạn nên nắm rõ
+    cách chọn gói vé tích lượt và mô hình <strong>học bơi tại Hapulico</strong> dưới đây để tối ưu chi phí trước khi xuống nước.
+  </p>
+
+  <h2 id="tong-quan-dia-chi-gio-mo-cua">1. Tổng quan địa chỉ, lối xuống hầm B1 tòa 21T2 &amp; giờ mở cửa Hapulico</h2>
+  <p>
+    Thông tin hành chính và đầu mối liên hệ chính thức của ban quản lý bể được tổng hợp đầy đủ tại <a href="/hoc-boi-ha-noi/thanh-xuan/">danh bạ bể bơi Thanh Xuân</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại Hapulico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tên đầy đủ</strong></td>
+          <td>Hapu Swimming Pool – Bể bơi nước mặn Hapulico</td>
+        </tr>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Tầng hầm B1, Tòa 21T2 Hapulico Complex, số 83 Vũ Trọng Phụng (giáp cổng số 1 Nguyễn Huy Tưởng), Thanh Xuân, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Đơn vị vận hành &amp; ĐT</strong></td>
+          <td>Ban Quản lý Bể Hapu (Toàn Cầu Pool) – ĐT tham khảo: <strong>024.2244.9777 / 0962.274.715</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa (Thứ 2 – Chủ Nhật)</strong></td>
+          <td>Mùa hè: <strong>05h30 – 21h00</strong>; Mùa đông: <strong>06h00 – 21h00</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Công nghệ &amp; Quy mô</strong></td>
+          <td>Bể trong nhà diện tích ~1.000m², điện phân muối (không mùi clo nồng), máy cấp nhiệt Heat Pump quanh năm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Kinh nghiệm tìm lối vào cho người đi lần đầu:</strong> Khu Hapulico Complex gồm nhiều tòa nhà cao tầng từ 17T đến 24T và dãy nhà liền kề.
+    Khi đi từ mặt phố 83 Vũ Trọng Phụng vào, bạn gửi xe tại hầm hoặc khu vực bãi gửi xe máy gần sảnh thương mại rồi hỏi bảo vệ lối xuống <strong>Tầng B1 tòa 21T2</strong>. Phía sảnh quầy lễ tân có thang máy và cầu thang bộ dẫn trực tiếp xuống khu vực quầy vé bể bơi.
+  </p>
+
+  <h2 id="bang-gia-ve-va-the-tich-luot">2. Giá vé Bể bơi Hapulico 2026: Vé lượt &amp; cách chia thẻ tích lượt tiết kiệm</h2>
+  <p>
+    So với bể công lập hay trường học, <strong>giá vé bể bơi Hapulico</strong> mua lẻ theo từng lượt thuộc phân khúc cao cấp,
+    nhưng hoàn toàn có thể giảm chi phí xuống còn gần một nửa nếu mua thẻ tích lượt dùng chung cho gia đình hoặc nhóm bạn cùng học:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Loại vé / Thẻ</th>
+          <th>Mức giá tham khảo</th>
+          <th>Thời hạn &amp; Ghi chú sử dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vé lượt người lớn (trên 1,4m)</strong></td>
+          <td>~180.000đ / lượt</td>
+          <td>Áp dụng mọi ngày trong tuần, không giới hạn thời gian bơi trong ngày</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt trẻ em (dưới 1,4m)</strong></td>
+          <td>~150.000đ / lượt</td>
+          <td>Có khu nước nông trẻ em tách biệt an toàn</td>
+        </tr>
+        <tr>
+          <td><strong>Thẻ tích 10 lượt</strong></td>
+          <td>~1.500.000đ (tương đương 150.000đ/lượt)</td>
+          <td>Hạn dùng tham khảo ~25 ngày, có thể quẹt chung cho nhiều người trong 1 lần vào</td>
+        </tr>
+        <tr>
+          <td><strong>Thẻ tích 30 lượt</strong></td>
+          <td>~2.400.000đ – 2.600.000đ (~80k–87k/lượt)</td>
+          <td>Hạn dùng ~60–70 ngày, phương án tiết kiệm nhất cho học viên học hết khóa 10–15 buổi + tự tập thêm</td>
+        </tr>
+        <tr>
+          <td><strong>Thẻ tích 90 lượt</strong></td>
+          <td>~6.000.000đ (~67k/lượt)</td>
+          <td>Hạn dùng ~150 ngày, phù hợp gia đình đi bơi thường xuyên quanh năm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>*Lưu ý: Cư dân nội khu Hapulico có thể có chính sách ưu đãi riêng theo thẻ cư dân hoặc thẻ hội viên năm tại quầy lễ tân B1; nên xác nhận lại bảng giá hiện hành khi đến mua trực tiếp.</em>
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg" alt="Không gian bể bơi bốn mùa Hapulico với tầng lửng quan sát và các phân khu bơi" loading="lazy" width="800" height="700" />
+    <figcaption>Bể bơi bốn mùa Hapulico có trần cao thoáng và tầng lửng quan sát ở phía trên để phụ huynh theo dõi con tập bơi.</figcaption>
+  </figure>
+
+  <h2 id="review-co-so-vat-chat-nuoc-man">3. Đánh giá thực tế bể nước mặn 1.000m²: Khu 50m, khu tập bơi &amp; phòng tắm</h2>
+  <ul>
+    <li><strong>Nước mặn điện phân muối êm dịu mắt và da:</strong> Đây là điểm cộng lớn nhất khiến nhiều phụ huynh chọn <strong>học bơi ở bể bơi Hapulico Thanh Xuân</strong> cho trẻ nhỏ hoặc người có cơ địa da khô, viêm mũi dị ứng với hóa chất clo nồng. Nước giữ độ ấm dễ chịu quanh năm qua máy gia nhiệt Heat Pump (ấm vào mùa đông, mát vào mùa hè).</li>
+    <li><strong>Bố trí 3 khu vực mực nước rõ ràng:</strong> Toàn bộ mặt nước gần 1.000m² được chia vách/phao ngăn tách biệt giữa khu vực bơi chuyên sâu dài 50m (độ sâu khoảng 1,4m – 1,8m), khu vực tập bơi cơ bản cho người mới (khoảng 1,3m – 1,4m) và khu vui chơi/học cho bé nhỏ (khoảng 60cm).</li>
+    <li><strong>Hành lang chống trơn, phòng tủ đồ &amp; khu phụ huynh ngồi chờ:</strong> Thành bể trải thảm nhám giảm trơn trượt, bố trí ghế cứu hộ giám sát trực tiếp trên bờ. Hệ thống tủ locker đánh số nhiều ngăn cùng phòng tắm nóng lạnh tách biệt khu nam – nữ sạch sẽ, và khu tầng lửng phía trên có quầy đồ ăn nhẹ để phụ huynh ngồi đợi.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hapulico/hapulico-tu-do-03.jpg" alt="Khu vực tủ gửi đồ locker sạch sẽ bên trong Bể bơi Hapulico" loading="lazy" width="800" height="700" />
+    <figcaption>Hệ thống tủ locker đánh số và khu vực thay đồ, tắm tráng nóng lạnh sạch sẽ phục vụ học viên sau buổi tập.</figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-tai-hapulico">4. Lớp học bơi bể Hapulico (Vũ Trọng Phụng): Đối tượng &amp; học phí tham khảo</h2>
+  <p>
+    Khu vực tầng hầm B1 Hapulico là một trong những điểm tập trung nhiều trung tâm và giáo viên dạy kèm riêng nhất Thanh Xuân.
+    Khi tìm hiểu <strong>lớp học bơi bể Hapulico Vũ Trọng Phụng</strong>, học viên có thể tham khảo khung học phí minh bạch tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (bạn bè, người đi làm hoặc anh chị em):</strong> Học phí từ <strong>2.000.000đ – 2.800.000đ/học viên</strong> (chưa gồm vé vào bể). Phù hợp nhóm người thân cùng rủ nhau mua chung 1 thẻ tích 30 lượt để tối ưu chi phí vé.</li>
+    <li><strong>Lớp <a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a> (từ 5–12 tuổi):</strong> Học phí từ <strong>2.500.000đ – 3.800.000đ/bé</strong>, chú trọng xử lý tâm lý sợ nước, tập thở bong bóng, thả nổi ngửa – sấp và đứng nước sinh tồn.</li>
+    <li><strong>Lớp kèm riêng 1 kèm 1 (<a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn ở Hà Nội</a>):</strong> Học phí <strong>3.500.000đ – 4.500.000đ/khóa</strong> (tới 5.000.000đ cho gói kỹ thuật nâng cao Bơi Sải / Bơi Bướm), giáo viên xuống nước trực tiếp chỉnh động tác từng buổi đến khi bạn tự tin bơi qua làn bể.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hapulico/hapulico-day-boi-04.jpg" alt="Giáo viên hướng dẫn học viên tập kỹ năng thả nổi tại bể tập Bể bơi Hapulico" loading="lazy" width="800" height="700" />
+    <figcaption>Khu vực mực nước 1,3m – 1,4m giúp người mới học bơi thực hành thả nổi ngửa, thả nổi sấp và đứng nước an toàn.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-thuc-te-truoc-khi-di-boi">5. Lưu ý thực tế về giờ cao điểm, gửi xe &amp; so sánh bể Thanh Xuân lân cận</h2>
+  <ul>
+    <li><strong>Tránh khung giờ đông buổi chiều muộn:</strong> Khung 17h00 – 19h30 ngày thường và cuối tuần thường có nhiều trẻ em và cư dân tập bơi, vì vậy người lớn mới tập hoặc muốn bơi sải đường dài nên ưu tiên khung sáng sớm (06h00 – 08h30), trưa hoặc sau 19h30 để làn thoáng nhất.</li>
+    <li><strong>Mang sẵn kính bơi, mũ bơi &amp; khăn cá nhân:</strong> Quầy dịch vụ có cho thuê đồ nhưng tự chuẩn bị bộ <a href="/dung-cu-hoc-boi/">dụng cụ học bơi</a> vừa cỡ mặt giúp bạn thoải mái và vệ sinh hơn.</li>
+    <li><strong>Phương án thay thế ngay trong quận Thanh Xuân:</strong> Nếu bạn muốn tìm bể bốn mùa có ánh sáng tự nhiên trên mặt đất với ngân sách vé mềm hơn chút, có thể tham khảo thêm <a href="/dia-diem-hoc-boi/be-boi-bon-mua-viet-duc-complex-ha-noi/">Bể bơi bốn mùa Việt Đức Complex (187 Nguyễn Tuân)</a> hoặc cụm bể giá bình dân trong bài <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ ở Hà Nội</a>. Để được xếp giáo viên gần nhà, bạn xem thêm tại <a href="/hoc-boi-ha-noi/">trang tổng hợp học bơi Hà Nội</a> hoặc gọi Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-hoc-boi-hapulico">6. Câu hỏi thường gặp khi học bơi tại Hapulico</h2>
+
+  <h3>Vé vào cửa của giáo viên khi dạy kèm 1:1 ở bể Hapulico do ai trả?</h3>
+  <p>
+    Khi đăng ký qua trung tâm dạy bơi uy tín, hãy hỏi rõ ngay từ đầu xem học phí niêm yết đã bao gồm vé vào cổng cho giáo viên hay chưa (tránh phát sinh thêm khoản mua 2 vé lượt mỗi buổi). Thông thường học viên chỉ tự lo vé/thẻ bơi của cá nhân mình theo bảng giá bể.
+  </p>
+
+  <h3>Người hoàn toàn không biết bơi có nên chọn Hapulico để học buổi đầu?</h3>
+  <p>
+    Rất phù hợp nếu bạn ưu tiên nước ấm bốn mùa, không mùi clo nồng, bể sạch đẹp và an toàn quanh năm kể cả mùa đông. Chỉ cần bạn cân đối ngân sách mua thẻ tích 30 lượt dùng chung nếu đi cùng người thân, chi phí trung bình mỗi buổi sẽ rất hợp lý so với chất lượng dịch vụ tại Thanh Xuân.
+  </p>
+
+  <h3>Thời gian học một khóa cơ bản ở Bể Hapulico mất bao lâu?</h3>
+  <p>
+    Trung bình khoảng 8–12 buổi tập đều đặn (mỗi tuần 2–3 buổi), tùy thể lực và tâm lý nước ban đầu. Bạn có thể tham khảo lộ trình dự kiến tại bài viết <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu thì biết bơi</a>.
+  </p>
+</BlogLayout>

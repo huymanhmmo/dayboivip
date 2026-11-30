@@ -74,7 +74,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở rạch miễu | 50 | 15 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | đăng ký học bơi ở hồ bơi rạch miễu | 50 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | bể bơi học viện hành chính quốc gia | 50 | 18 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-HVHC` |
-| học bơi hapulico | 50 | 5 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| học bơi hapulico | 50 | 5 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở khách sạn la thành | 50 | 18 | 0.00 | Informational | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại hà đông | 50 | 6 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi tây thạnh | 50 | 11 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
@@ -246,10 +246,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở khách sạn kim liên | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở biên hòa đồng nai | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
 | học bơi ở etown | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ETOWN` |
-| học bơi ở hapulico | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| học bơi ở hapulico | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi tại gò vấp | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
-| học bơi tại hapulico | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| học bơi tại hapulico | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi tại hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở bể bơi vĩnh tuy | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/vinh-tuy/` |
 | học bơi ở cần thơ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
@@ -497,7 +497,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi 75 tam trinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-75TT` |
 | học bơi ở bể bơi asean | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở bể bơi bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
-| học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở bể bơi hoa anh đào hải dương | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bể bơi mipec long biên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
 | học bơi đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
@@ -1386,7 +1386,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
 | kế hoạch mở lớp học học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | lịch học bơi clb ánh viên cân tho | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
-| lớp học bơi bể hapulico | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| lớp học bơi bể hapulico | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | lớp học bơi bể bơi times city | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi bể bơi khăn quàng đỏ | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi bể bơi khách sạn la thành | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1395,7 +1395,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch học khóa 2 lớp bơi junior | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | lớp học bơi cho người lowna tại quán thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
 | lớp học bơi cho mọi đối tượng | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
-| lớp học bơi bể hapulico vũ trọng phụng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAPULICO` |
+| lớp học bơi bể hapulico vũ trọng phụng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | lớp học bơi mùa hè | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
 | lớp học bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | lớp học bơi khu vực khâm thiên | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |

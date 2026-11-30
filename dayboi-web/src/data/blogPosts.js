@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi nước mặn Hapulico (83 Vũ Trọng Phụng): Review & Giá vé',
+    slug: 'dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi',
+    excerpt: 'Review chi tiết Bể bơi nước mặn Hapulico (Tầng B1 tòa 21T2, 83 Vũ Trọng Phụng, Thanh Xuân): giá vé lượt 150k-180k, vé tích lượt, giờ mở cửa & học phí học bơi.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-toan-canh-01.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Thanh Xuân'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'thanh-xuan'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Hướng dẫn học bơi trên cạn: Bơi Ếch & Bơi Sải cho người mới',
     slug: 'hoc-boi-tren-can',
     excerpt: 'Hướng dẫn chi tiết cách học bơi trên cạn đúng kỹ thuật: bài tập nhịp thở, tư thế bơi ếch và bơi sải trên cạn cho người mới và học sinh trước khi xuống nước.',
