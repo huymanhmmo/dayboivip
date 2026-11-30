@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi cho người lớn ở Hà Nội: Lớp học & Bể bơi',
+    slug: 'hoc-boi-nguoi-lon-ha-noi',
+    excerpt: 'Tổng hợp lớp học bơi người lớn Hà Nội 2026: bể bơi bốn mùa nước ấm 30-32°C theo quận, ca tối sau 18h cho người đi làm, học phí và lộ trình kèm 1-1.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Học bơi người lớn'],
+    tagSlugs: ['hoc-boi-ha-noi', 'hoc-boi-nguoi-lon'],
+    readTime: '16 phút đọc',
+  },
+  {
     title: 'Học bơi Hồ bơi Phú Thọ Quận 11: Lịch học & Giá vé',
     slug: 'dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm',
     excerpt: 'Học bơi ở Hồ bơi Phú Thọ 215A Lý Thường Kiệt Quận 11: lịch học bơi, giá vé lượt 25-35k, học phí kèm riêng, hồ 50m Olympic và hồ trẻ em an toàn.',
