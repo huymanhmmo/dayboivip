@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi mất bao lâu thì biết bơi? (Theo tuổi & kiểu bơi)',
+    slug: 'hoc-boi-mat-bao-lau',
+    excerpt: 'Giải đáp học bơi mất bao lâu thì biết bơi: bảng số buổi cho người lớn (8-12 buổi), trẻ em, học bơi ếch, bơi sải và sự thật về mẹo học trong 30 phút.',
+    image: '/images/techniques/tap-tho-boi-ech-tren-can.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Kiến thức bơi lội', 'Học bơi người lớn'],
+    tagSlugs: ['kien-thuc-boi-loi', 'hoc-boi-nguoi-lon'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Khóa học bơi cho người lớn TP.HCM: Hồ bơi, Học phí & Lịch',
     slug: 'hoc-boi-nguoi-lon-tphcm',
     excerpt: 'Tìm khóa học bơi cho người lớn ở TP.HCM: tổng hợp hồ bơi 25m-50m tại Quận 1, Quận 3, Quận 7, Phú Nhuận, Tân Phú, Thủ Đức; học phí 2,5-4,5 triệu & lịch ca tối.',

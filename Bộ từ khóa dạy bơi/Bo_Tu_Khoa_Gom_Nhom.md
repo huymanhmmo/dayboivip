@@ -95,7 +95,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
 | mới học bơi nên học kiểu bơi nào | 30 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
 | học bơi ở bách khoa | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
-| học bơi bao lâu thì biết bơi | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi bao lâu thì biết bơi | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | chứng chỉ học bơi | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
 | bể bơi học viện cảnh sát | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
 | học bơi ở quận 10 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-10/` |
@@ -134,7 +134,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | những điều cần lưu ý khi học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
 | học bơi ở quy nhơn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-binh-dinh/quy-nhon/` |
 | học bơi đà lạt | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
-| học bơi trong bao lâu | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi trong bao lâu | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi yết kiêu | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
 | học bơi cần thơ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi ở bà rịa | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BARIA` |
@@ -216,7 +216,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận đống đa | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dong-da/` |
 | học bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi mùa đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
-| học bơi mất bao lâu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi mất bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi mặc đồ gì | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | học bơi mỹ đình | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
 | học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
@@ -336,7 +336,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giải bơi lội học sinh toàn quốc 2018 | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi 1 kèm 1 | 10 | - | 0.65 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
 | học bơi aeon mall | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-AEON` |
-| học bơi bao lâu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi buổi tối | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
 | học bơi bể bơi bách khoa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
 | dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -418,10 +418,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại bình dương | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi tại bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi trong ecopark | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ECOPARK` |
-| học bơi trong một tháng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi trong một tháng | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi trong quan doi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trong tiếng anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi trong vòng 30p | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi trong vòng 30p | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi trên huyện thanh trì boa nhiêu 1 tháng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-tri/` |
 | học bơi trước hay sau hust | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trường lê lợi đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
@@ -583,7 +583,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học dạy bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
 | học em bơi an toàn ở đâu tại đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học mãi mà không biết bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
-| học mấy buổi thì biết bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học mấy buổi thì biết bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học như bơi ngược dòng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở tây ninh canada | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi ở tô ký | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TOKY` |
@@ -762,7 +762,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tác dụng phụ khi chuyển sang học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-LOI-ICH` |
 | tâm lý khi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tâm tít học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| trer học bơi bao lâu thì bơi được | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| trer học bơi bao lâu thì bơi được | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | vì sao học mãi không biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | vì sao nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | wefit học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1042,7 +1042,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hướng dẫn cách học bơi sải | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | hướng dẫn học bơi sải cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi trườn sấp | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
-| học bơi sải mất bao lâu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi sải mất bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi sải cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi sải chuyên nghiệp | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi sải đúng kỹ thuật | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
@@ -1085,7 +1085,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ếch chuẩn | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch đúng cách | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch nhanh nhất | 20 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
-| học bơi ếch mất bao lâu | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi ếch mất bao lâu | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | hướng dẫn tự học bơi ếch | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | hướng dẫn học bơi ếch cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | hướng dẫn học bơi ếch | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
@@ -1101,7 +1101,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ếch nâng cao | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch hiện đại | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch chuyên nghiệp | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
-| học bơi ếch bao lâu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| học bơi ếch bao lâu | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi ếch đơn giản | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học cách thở trong bơi ếch | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học thở trong bơi ếch | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
@@ -1645,7 +1645,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho người lớn | 210 | 30 | 1.56 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | lớp học bơi cho người lớn | 110 | 22 | 0.43 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | người lớn đi học bơi | 90 | 16 | 0.00 | Informational, Transactional | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
-| người lớn học bơi bao lâu | 70 | 14 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-TOPIC-BAO-LAU` |
+| người lớn học bơi bao lâu | 70 | 14 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | khoá học bơi cho người lớn | 50 | 21 | 0.84 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | lớp học bơi người lớn | 50 | 22 | 0.00 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | dạy học bơi cho người lớn | 50 | 21 | 0.00 | Informational | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
