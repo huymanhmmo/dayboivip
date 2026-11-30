@@ -91,7 +91,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở trường 10 10 | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | bể bơi học viện quân y | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | học chứng chỉ dạy bơi | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
-| học bơi ở tôn đức thắng | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| học bơi ở tôn đức thắng | 40 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCT` |
 | mới học bơi nên học kiểu bơi nào | 30 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
 | học bơi ở bách khoa | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BKHN` |
@@ -116,7 +116,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi | 20 | - | 0.34 | - | ✅ Đã có | `/` |
 | kế hoạch dạy bơi cho học sinh thcs | 20 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | lịch học bơi hồ bơi đại đồng | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
-| hồ bơi đại học tôn đức thắng | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| hồ bơi đại học tôn đức thắng | 20 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | học bơi quận tân phú | 20 | - | 0.45 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi sun swimming | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -289,7 +289,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở đâu hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở đâu tốt | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
-| học bơi ở đại học tôn đức thắng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| học bơi ở đại học tôn đức thắng | 10 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | học bơi ở nhà văn hóa quận thanh xuân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi ở phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận 11 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q11` |
@@ -613,7 +613,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi nguyễn bỉnh khiêm học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | hồ bơi phú thọ học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | hồ bơi trường đại học giao thông vận tải | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
-| hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | hồ bơi đại học gtvt | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
 | hồ bơi đại học ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
 | hồ bơi ở trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
@@ -625,7 +625,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | làm đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | lơi ích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | lơp học bơi cuối tuần | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUOI-TUAN` |
-| không biết bơi học ở tôn đức thắng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| không biết bơi học ở tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | khẩu hiệu học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kinh nghiệm học bơi ở starfish | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kiểm tra bơi đại học bách khoa k63 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -749,7 +749,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | sách dạy học bơi hay | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tôi nên đi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tôi rất ghét học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| tôn đức thắng học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TDT` |
+| tôn đức thắng học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | tư học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tại nha trang học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | tại sao bạn học mãi mà vẫn chưa biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |

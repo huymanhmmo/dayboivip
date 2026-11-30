@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Đại học Tôn Đức Thắng (Quận 7): Review & Học bơi TDTU',
+    slug: 'ho-boi-dai-hoc-ton-duc-thang',
+    excerpt: 'Review Hồ bơi Đại học Tôn Đức Thắng (19 Nguyễn Hữu Thọ, Q.7): giải đáp không biết bơi học ở TDTU, lịch CLB Bơi lội ~200k/tháng & gợi ý hồ bơi Quận 7 cho khách ngoài.',
+    image: '/images/locations/tphcm/tdtu/tdtu-ho-boi-01.jpg',
+    date: '30/11',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi tphcm', 'Địa điểm học bơi', 'Quận 7'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-7'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Quân y 103 (Hà Đông): Địa chỉ, Giá vé & Lưu ý',
     slug: 'be-boi-hoc-vien-quan-y',
     excerpt: 'Review Bể bơi Học viện Quân y 103 (160 Phùng Hưng, Hà Đông): thực tế giờ mở cửa, giá vé tham khảo, phân biệt HVKTQS và gợi ý bể bơi gần Bệnh viện 103 mở quanh năm.',

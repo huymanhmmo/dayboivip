@@ -1,0 +1,261 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-dai-hoc-ton-duc-thang');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Trường Đại học Tôn Đức Thắng (TDTU)",
+  "description": "Khu phức hợp hồ bơi phục vụ giảng dạy Giáo dục Thể chất và CLB Bơi lội tại cơ sở chính Trường Đại học Tôn Đức Thắng, số 19 Nguyễn Hữu Thọ, Quận 7, TP.HCM.",
+  "image": [
+    "https://dayboi.vip/images/locations/tphcm/tdtu/tdtu-ho-boi-01.jpg",
+    "https://dayboi.vip/images/locations/tphcm/tdtu/tdtu-clb-boi-02.jpg",
+    "https://dayboi.vip/images/locations/tphcm/tdtu/tdtu-tap-tren-can-03.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 19 Nguyễn Hữu Thọ, phường Tân Hưng, Quận 7",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Không biết bơi học ở Đại học Tôn Đức Thắng có sao không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không sao cả. Tân sinh viên chưa biết bơi hoàn toàn có thể đăng ký học phần bơi lội cơ bản tại Khoa Khoa học Thể thao TDTU hoặc rèn luyện trước tại CLB Bơi lội của trường. Giáo viên sẽ hướng dẫn từ khởi động, tập kỹ thuật chân/tay trên cạn và làm quen thở nước ở làn nông trước khi bơi dài 25m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người bên ngoài không phải sinh viên TDTU có được mua vé vào Hồ bơi Đại học Tôn Đức Thắng không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hệ thống hồ bơi tại cơ sở 19 Nguyễn Hữu Thọ chủ yếu phục vụ sinh viên, giảng viên, học phần Giáo dục Thể chất và hoạt động của CLB Bơi lội TDTU, không mở bán vé bơi tự do đại trà cho khách vãng lai. Cư dân Quận 7 ngoài trường nên chọn các hồ bơi mở dịch vụ lân cận như Sky Garden 2, KCX Tân Thuận hoặc các cụm hồ trong danh bạ Quận 7."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CLB Bơi lội Đại học Tôn Đức Thắng tập vào khung giờ nào và lệ phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo thông tin từ Khoa Khoa học Thể thao (FSS) TDTU, CLB Bơi lội ngoại khóa thường tổ chức tập vào các ca chiều tối khoảng 18h15 – 19h45 (lịch Thứ 2-4-6 hoặc 3-5-7 tùy học kỳ), mức lệ phí sinh hoạt tham khảo cho thành viên khoảng 200.000đ/tháng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Trường Đại học Tôn Đức Thắng có quy mô và công nghệ lọc nước như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu liên hợp thể thao TDTU có hệ thống hồ bơi KTX cũ và KTX mới với quy mô bể kích thước khoảng 13,5m x 25m gồm 6 làn bơi, phục vụ đồng thời khoảng 100 người tập, ứng dụng công nghệ lọc Intelí Ozon Waterco Filtration kết hợp mái bạt che nắng giúp nước trong sạch và mát dịu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-ho-boi-tdtu', text: '1. Tổng quan địa chỉ & cơ sở vật chất Hồ bơi Trường Đại học Tôn Đức Thắng' },
+  { id: 'khong-biet-boi-hoc-o-tdtu', text: '2. Tân sinh viên chưa biết bơi học ở Tôn Đức Thắng cần chuẩn bị gì?' },
+  { id: 'clb-boi-loi-tdtu-va-hoc-phi', text: '3. CLB Bơi lội TDTU (Khoa Khoa học Thể thao): Lịch tập & lệ phí tham khảo' },
+  { id: 'quy-dinh-voi-khach-ben-ngoai', text: '4. Khách ngoài có được vào bơi tự do tại TDTU không?' },
+  { id: 'goi-y-ho-boi-quan-7-cho-nguoi-ngoai', text: '5. Gợi ý các hồ bơi Quận 7 gần trục Nguyễn Hữu Thọ cho khách ngoài & lớp kèm 1:1' },
+  { id: 'hoi-dap-ho-boi-tdtu', text: '6. Câu hỏi thường gặp khi học bơi ở Tôn Đức Thắng' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Khu vực hồ bơi ngoài trời có bạt che nắng và phao an toàn trong khuôn viên Đại học Tôn Đức Thắng Quận 7"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với hệ thống cơ sở vật chất thể thao khang trang ngay mặt tiền Nguyễn Hữu Thọ, cụm <strong>hồ bơi Trường Đại học Tôn Đức Thắng</strong>
+    là chủ đề được rất nhiều tân sinh viên lẫn cư dân Quận 7 quan tâm: <em>chưa biết bơi học ở Tôn Đức Thắng có bị áp lực không</em>,
+    CLB bơi của trường học phí bao nhiêu và người bên ngoài có được mua vé vào bơi hay không? Bài viết dưới đây tổng hợp thông tin thực tế
+    để sinh viên lẫn cư dân Nam Sài Gòn chọn đúng phương án tập luyện.
+  </p>
+
+  <h2 id="tong-quan-ho-boi-tdtu">1. Tổng quan địa chỉ &amp; cơ sở vật chất Hồ bơi Trường Đại học Tôn Đức Thắng</h2>
+  <p>
+    Theo cổng thông tin của Trường Đại học Tôn Đức Thắng (TDTU) và Khoa Khoa học Thể thao (FSS), khu liên hợp hồ bơi nằm ngay trong
+    cơ sở chính tại <strong>số 19 đường Nguyễn Hữu Thọ, phường Tân Hưng, Quận 7, TP.HCM</strong>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số thực tế</th>
+          <th>Chi tiết tại Hồ bơi Đại học Tôn Đức Thắng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ cơ sở</strong></td>
+          <td>Số 19 Nguyễn Hữu Thọ, phường Tân Hưng, Quận 7, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ thống bể</strong></td>
+          <td>Bể bơi khu KTX cũ (Hồ bơi 1) và khu KTX mới (Hồ bơi 2) thuộc Khu liên hợp Thể thao TDTU</td>
+        </tr>
+        <tr>
+          <td><strong>Kích thước &amp; Sức chứa</strong></td>
+          <td>Mặt bể tiêu chuẩn tập luyện ~<strong>13,5m × 25m</strong> chia 6 làn bơi, đáp ứng khoảng 100 người tập cùng lúc</td>
+        </tr>
+        <tr>
+          <td><strong>Công nghệ lọc &amp; Che nắng</strong></td>
+          <td>Ứng dụng hệ thống lọc <em>Intelí Ozon Waterco Filtration</em> kết hợp các tấm bạt căng che nắng trên mặt bể</td>
+        </tr>
+        <tr>
+          <td><strong>Đơn vị chuyên môn</strong></td>
+          <td>Khoa Khoa học Thể thao (FSS) &amp; Câu lạc bộ Bơi lội TDTU (văn phòng tại tầng trệt Nhà thi đấu)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/tdtu/tdtu-tap-tren-can-03.jpg" alt="Sinh viên TDTU thực hành khởi động và bài tập chân trên cạn trước giờ xuống hồ bơi" loading="lazy" width="945" height="703" />
+    <figcaption>Sinh viên thực hành bài tập chân trên cạn tại sân khu thể thao trước khi xuống làn bơi thực tế.</figcaption>
+  </figure>
+
+  <h2 id="khong-biet-boi-hoc-o-tdtu">2. Tân sinh viên chưa biết bơi học ở Tôn Đức Thắng cần chuẩn bị gì?</h2>
+  <p>
+    Rất nhiều tân sinh viên thắc mắc <strong>"không biết bơi học ở Tôn Đức Thắng có qua nổi môn thể chất hay có bắt buộc thi đầu vào không"</strong>.
+    Thực tế, chương trình Giáo dục Thể chất tại đại học xem bơi lội là môn học rèn luyện kỹ năng sống cho người mới — bạn không cần phải biết bơi sẵn trước khi nhập học:
+  </p>
+  <ul>
+    <li><strong>Học từ nền tảng cơ bản nhất:</strong> Trong những tiết đầu, giảng viên chuyên môn sẽ cho lớp tập khởi động khớp cổ chân – vai và thực hành <a href="/hoc-boi-tren-can/">cách học bơi trên cạn</a> trước khi xuống khu nước vừa tầm đứng để tập thở bong bóng, thả nổi ngửa/sấp và đạp chân ếch.</li>
+    <li><strong>Lưu ý tránh dồn sát kỳ cuối:</strong> Vì lịch học chính khóa thường khá đông học viên trong cùng một ca (đến vài chục sinh viên/giờ), nếu bạn bị tâm lý sợ nước nặng hoặc muốn chắc chắn đạt chuẩn kiểm tra qua môn sớm mà không phải thi lại, hãy chủ động tự luyện bổ sung bên ngoài hoặc sinh hoạt CLB trước khi đăng ký tín chỉ bơi.</li>
+    <li><strong>Chuẩn bị đồ bơi chuẩn quy định trường:</strong> Sinh viên cần mặc đồ bơi đúng chuẩn thể thao (tránh quần short jean hoặc áo thun rộng thấm nước gây nặng người), mang đủ kính bơi chống lọt nước, mũ bơi gọn tóc và dép kẹp sạch để di chuyển quanh thành bể. Xem thêm checklist chi tiết tại <a href="/dung-cu-hoc-boi/">dụng cụ học bơi cần thiết</a>.</li>
+  </ul>
+
+  <h2 id="clb-boi-loi-tdtu-va-hoc-phi">3. CLB Bơi lội TDTU (Khoa Khoa học Thể thao): Lịch tập &amp; lệ phí tham khảo</h2>
+  <p>
+    Bên cạnh các tiết học thể chất chính khóa, <strong>CLB Bơi lội Đại học Tôn Đức Thắng</strong> (trực thuộc Khoa Khoa học Thể thao)
+    thường xuyên duy trì các buổi sinh hoạt ngoại khóa và hội thao nội bộ dành cho sinh viên đam mê rèn sức bền hoặc chuẩn bị kỹ năng cho học phần bơi:
+  </p>
+  <ul>
+    <li><strong>Lịch sinh hoạt ngoại khóa tham khảo:</strong> Thường tổ chức vào buổi chiều tối (khoảng <strong>18h15 – 19h45</strong> các ngày Thứ 2-4-6 hoặc 3-5-7 tùy học kỳ và khu hồ được bố trí).</li>
+    <li><strong>Lệ phí CLB tham khảo cho sinh viên/hội viên:</strong> Khoảng <strong>200.000đ/tháng</strong> (mức phí ưu đãi nội bộ, có thể điều chỉnh theo thông báo từng năm học của Nhà văn hóa sinh viên / Khoa FSS).</li>
+    <li><strong>Cách đăng ký cập nhật lịch mới nhất:</strong> Sinh viên liên hệ trực tiếp văn phòng CLB tại tầng trệt Khu Nhà thi đấu TDTU hoặc theo dõi thông báo mới từ fanpage/cổng sinh viên Khoa Khoa học Thể thao.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/tdtu/tdtu-clb-boi-02.jpg" alt="Các thành viên tập lướt nước và giữ thăng bằng trong buổi sinh hoạt tại Hồ bơi Đại học Tôn Đức Thắng" loading="lazy" width="945" height="715" />
+    <figcaption>Không khí tập luyện kỹ năng lướt nước vào ca chiều tối của thành viên CLB Bơi lội TDTU.</figcaption>
+  </figure>
+
+  <h2 id="quy-dinh-voi-khach-ben-ngoai">4. Khách ngoài có được vào bơi tự do tại TDTU không?</h2>
+  <p>
+    Đây là điểm quan trọng giúp người dân xung quanh Quận 7 không mất công đi nhầm cổng bảo vệ:
+    hệ thống <strong>hồ bơi Đại học Tôn Đức Thắng được thiết kế ưu tiên phục vụ sinh viên, cán bộ giảng viên và đội tuyển thể thao của trường</strong>,
+    hiện <strong>không hoạt động kinh doanh bán vé bơi tự do đại trà cho khách vãng lai</strong> như các trung tâm thể dục thể thao công cộng của quận.
+  </p>
+  <p>
+    Vì vậy, nếu bạn là người đi làm, phụ huynh muốn tìm lớp cho bé hoặc sinh viên TDTU cần giáo viên kèm riêng 1:1 linh hoạt giờ ngoài trường
+    để biết bơi nhanh trước đợt thi học phần, hãy ưu tiên các hồ bơi dịch vụ mở cửa cho khách ngoài ngay trên trục Nguyễn Hữu Thọ – Tân Phong – Phú Mỹ Hưng.
+  </p>
+
+  <h2 id="goi-y-ho-boi-quan-7-cho-nguoi-ngoai">5. Gợi ý các hồ bơi Quận 7 gần trục Nguyễn Hữu Thọ cho khách ngoài &amp; lớp kèm 1:1</h2>
+  <p>
+    Bạn có thể xem danh sách đầy đủ địa điểm đã kiểm chứng thông tin và đầu mối lớp học trong <a href="/hoc-boi-tphcm/quan-7/">danh bạ bể bơi Quận 7</a> hoặc tham khảo nhanh 3 hướng thay thế rất gần TDTU dưới đây:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực / Cụm bể lân cận TDTU</th>
+          <th>Vị trí &amp; Khoảng cách</th>
+          <th>Phù hợp với đối tượng nào?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cụm Nguyễn Hữu Thọ – Sunrise / Him Lam</strong> (<a href="/hoc-boi-tphcm/quan-7/">xem Quận 7</a>)</td>
+          <td>Ngay đối diện &amp; dọc trục Nguyễn Hữu Thọ (cách TDTU 2–5 phút di chuyển)</td>
+          <td>Sinh viên hoặc người đi làm ở KDC Tân Hưng cần bể sạch, yên tĩnh học kèm riêng ngoài giờ</td>
+        </tr>
+        <tr>
+          <td><strong>Cụm Phú Mỹ Hưng (Sky Garden 2 / 19 Tôn Dật Tiên)</strong></td>
+          <td>Khu Tân Phong – Tân Phú, Quận 7 (cách TDTU khoảng 5–8 phút)</td>
+          <td>Gia đình có trẻ nhỏ và người lớn học nhóm 2–3 người hoặc 1:1 với không gian thoáng</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ thống bể công lập vé mềm khu trung tâm/lân cận</strong></td>
+          <td>Xem so sánh chi tiết tại <a href="/hoc-boi-gia-re-tphcm/">học bơi TP.HCM giá rẻ</a></td>
+          <td>Sinh viên muốn tự rèn sức bền cuối tuần với vé lượt bình dân ~25.000đ – 35.000đ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Nếu bạn là tân sinh viên sợ nước cần tập cấp tốc 1 kèm 1 hay nhóm nhỏ 2–3 bạn để tự tin qua môn Bơi lội hoặc cần chọn giáo viên tại Quận 7,
+    hãy xem biểu phí công khai tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>)
+    và xem hệ thống lớp toàn thành phố tại <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>.
+  </p>
+
+  <h2 id="hoi-dap-ho-boi-tdtu">6. Câu hỏi thường gặp khi học bơi ở Tôn Đức Thắng</h2>
+
+  <h3>Sinh viên TDTU chưa biết bơi nên học trước khi vào kỳ thể chất hay đợi lên lớp?</h3>
+  <p>
+    Nếu bạn đã quen nước, việc học theo lớp Giáo dục Thể chất của trường kết hợp sinh hoạt thêm tại CLB Bơi lội TDTU là đủ. Ngược lại, nếu bạn sợ nước sâu, dễ hoảng khi ngụp mặt hoặc hay sặc nước, học trước khoảng 6–8 buổi ở nhóm nhỏ hoặc 1:1 sẽ giúp bạn qua môn nhẹ nhàng và tiết kiệm thời gian ôn thi môn khác.
+  </p>
+
+  <h3>Học bơi cơ bản cho sinh viên thường tốn khoảng bao lâu?</h3>
+  <p>
+    Người trẻ độ tuổi đại học tiếp thu khá nhanh, thông thường chỉ cần khoảng 7–10 buổi tập đều (mỗi tuần 2–3 buổi) để bơi ếch qua quãng đường 25m và giữ thăng bằng đứng nước. Bạn có thể xem thêm lộ trình dự kiến tại bài viết <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu thì biết bơi</a>.
+  </p>
+</BlogLayout>
