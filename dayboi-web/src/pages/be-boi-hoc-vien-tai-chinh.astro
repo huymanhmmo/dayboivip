@@ -1,0 +1,358 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-tai-chinh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Học viện Tài chính",
+  "alternateName": "Bể bơi thông minh Học viện Tài chính",
+  "description": "Bể bơi quy mô gần 1.000m² gồm 9 làn bơi có bục xuất phát và mái vòm che nắng mưa tại số 58 Lê Văn Hiến, phường Đông Ngạc (phường Đức Thắng, Bắc Từ Liêm cũ), Hà Nội.",
+  "image": [
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-toan-canh-01.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-mat-tien-02.jpg",
+    "https://dayboi.vip/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-lan-boi-03.jpg"
+  ],
+  "telephone": "+842438389326",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 58 phố Lê Văn Hiến, phường Đông Ngạc (phường Đức Thắng, Bắc Từ Liêm cũ)",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Tài chính ở đâu, gửi xe như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm trong khuôn viên Học viện Tài chính tại số 58 phố Lê Văn Hiến, phường Đông Ngạc, TP. Hà Nội (trước sáp nhập thuộc phường Đức Thắng, quận Bắc Từ Liêm), gần khu ký túc xá và cơ sở 69 Đức Thắng. Người đi bơi có thể gửi xe ngay tại bãi xe trong khuôn viên trường trước khi lên cầu thang vào sảnh bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi thông minh Học viện Tài chính bao nhiêu tiền?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo tổng hợp tại quầy vé ở các mùa mở cửa gần đây, giá vé lượt tham khảo khoảng 20.000 - 30.000 đồng/lượt đối với sinh viên, khoảng 40.000 đồng/lượt cho trẻ em và khoảng 50.000 đồng/lượt đối với người lớn; vé tháng và vé quý có mức chiết khấu tùy đợt phát hành."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Tài chính có mở cửa vào mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể có mái vòm polycarbonate che nắng mưa nhưng thiết kế không phải bể gia nhiệt nước ấm bốn mùa, nên thường tập trung mở cửa vào mùa hè và đầu thu (khoảng tháng 4 đến tháng 9 hằng năm). Vào mùa lạnh, bạn nên gọi trước số 024.3838.9326 hoặc chọn các bể bốn mùa lân cận ở Bắc Từ Liêm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa bể bơi Học viện Tài chính là mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lịch mở cửa tham khảo chia thành 2 ca mỗi ngày: ca sáng 08h00 - 11h30 và ca chiều 15h00 - 19h00, kể cả cuối tuần. Một số thời điểm có thể điều chỉnh theo lịch học phần thể chất của sinh viên trong trường."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-ten-goi', text: '1. Địa chỉ Bể bơi Học viện Tài chính & Lưu ý tên gọi' },
+  { id: 'quy-mo-9-lan', text: '2. Quy mô mặt nước, 9 làn bơi và không gian tập luyện' },
+  { id: 'gio-mo-cua-gia-ve', text: '3. Giờ mở cửa & Bảng giá vé Bể bơi Học viện Tài chính' },
+  { id: 'danh-gia-uu-nhuoc', text: '4. Đánh giá trải nghiệm thực tế: Ưu điểm & Hạn chế' },
+  { id: 'goi-y-hoc-boi', text: '5. Gợi ý lựa chọn học bơi gần Học viện Tài chính' },
+  { id: 'hoi-dap-hvtc', text: '6. Câu hỏi thường gặp về Bể bơi Học viện Tài chính' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh Bể bơi Học viện Tài chính 9 làn bơi có bục xuất phát và mái vòm che tại 58 Lê Văn Hiến"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    <strong>Bể bơi Học viện Tài chính</strong> (nhiều học viên và sinh viên thường tìm với tên gọi
+    <strong>bể bơi thông minh Học viện Tài chính</strong>) là điểm tập bơi quen thuộc tại khu vực
+    Đông Ngạc – Đức Thắng – Cổ Nhuế. Nằm ngay trong khuôn viên trường với mặt bằng rộng gần 1.000m²
+    và mái vòm che nắng mưa, nơi đây thu hút đông đảo sinh viên, học sinh và người dân khu vực
+    <a href="/hoc-boi-ha-noi/bac-tu-liem/">Bắc Từ Liêm</a> vào mỗi mùa hè.
+  </p>
+
+  <div class="callout-box callout-info">
+    <strong>Tóm tắt nhanh thông tin Bể bơi Học viện Tài chính:</strong>
+    <ul>
+      <li><strong>Địa chỉ hành chính:</strong> Số 58 phố Lê Văn Hiến, phường Đông Ngạc, TP. Hà Nội <em>(địa bàn phường Đức Thắng, quận Bắc Từ Liêm trước sáp nhập, gần trục cơ sở 69 Đức Thắng)</em>.</li>
+      <li><strong>Số điện thoại tham khảo:</strong> <code>024.3838.9326</code> (liên hệ xác nhận lịch mở cửa theo mùa trước khi đi).</li>
+      <li><strong>Giờ mở cửa tham khảo (mùa hè):</strong> Ca sáng <strong>08h00 – 11h30</strong> | Ca chiều <strong>15h00 – 19h00</strong> (tất cả các ngày trong tuần).</li>
+      <li><strong>Giá vé lượt tham khảo:</strong> Sinh viên ~20.000 – 30.000đ | Trẻ em ~40.000đ | Người lớn ~50.000đ.</li>
+      <li><strong>Đặc điểm:</strong> Diện tích gần 1.000m², 9 làn bơi thẳng hàng, mái vòm khung kính che nắng mưa (mở theo mùa nóng, không gia nhiệt mùa đông).</li>
+    </ul>
+  </div>
+
+  <h2 id="dia-chi-ten-goi">1. Địa chỉ Bể bơi Học viện Tài chính &amp; Lưu ý tên gọi</h2>
+
+  <p>
+    Trên bản đồ và nhiều trang review cũ, bạn sẽ thấy địa chỉ bể ghi là <em>58 Lê Văn Hiến, phường Đức Thắng,
+    quận Bắc Từ Liêm</em>. Từ năm 2025 sau đợt sắp xếp đơn vị hành chính cấp xã tại Hà Nội, toàn bộ khu vực
+    phường Đức Thắng và Cổ Nhuế 2 đã sáp nhập vào <strong>phường Đông Ngạc mới</strong>. Khi tìm đường hoặc đặt xe công nghệ,
+    bạn chỉ cần nhập "Học viện Tài chính — 58 Lê Văn Hiến" là đến thẳng cổng chính.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-mat-tien-02.jpg"
+      alt="Mặt tiền khu nhà Bể bơi Học viện Tài chính với cầu thang xoắn và mái vòm xanh tại 58 Lê Văn Hiến"
+      width="600"
+      height="450"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khu nhà Bể bơi Học viện Tài chính nổi bật với phần mái vòm polycarbonate xanh và lối cầu thang xoắn lên sảnh vé.
+    </figcaption>
+  </figure>
+
+  <h3>Vì sao nhiều người gọi là "bể bơi thông minh Học viện Tài chính"?</h3>
+  <p>
+    Trong các bài chia sẻ sinh viên và tìm kiếm địa phương, cụm từ <em>"bể bơi thông minh học viện tài chính"</em> thường
+    dùng để chỉ tổ hợp bể bơi lắp đặt hệ thống bơm lọc tuần hoàn, mái che đóng mở ánh sáng tự nhiên và phân làn tập trung
+    ngay trong trường đại học — phân biệt với các bể ngoài trời hoàn toàn. Dù vậy, cần lưu ý bể sử dụng nguồn nước nhiệt độ
+    mùa hè tự nhiên chứ <strong>không phải bể nước nóng bốn mùa</strong> hoạt động xuyên mùa đông.
+  </p>
+
+  <h2 id="quy-mo-9-lan">2. Quy mô mặt nước, 9 làn bơi và không gian tập luyện</h2>
+
+  <p>
+    Toàn bộ khuôn viên bể có diện tích gần <strong>1.000m²</strong> theo dạng hình chữ nhật chuẩn bể tập luyện:
+  </p>
+  <ul>
+    <li><strong>9 làn bơi kẻ đáy rõ ràng:</strong> Trang bị bục xuất phát cố định ở một đầu bể, giúp người biết bơi dễ căn cự ly tập sải hoặc bơi ếch đường dài mà không bị chéo làn.</li>
+    <li><strong>Hệ thống 4 cầu thang inox ở các góc:</strong> Thuận tiện cho người mới học và trẻ em lên xuống thành bể an toàn, hạn chế ùn ứ giờ tan tầm.</li>
+    <li><strong>Mái vòm kính &amp; giàn khung thép cao:</strong> Che nắng gắt và mưa rào mùa hè rất hiệu quả nhưng vẫn giữ được gió tự nhiên nhờ hệ cửa sổ tròn và khung kính thông thoáng hai bên tường.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-toan-canh-01.jpg"
+      alt="Toàn cảnh hồ bơi Học viện Tài chính có bục xuất phát và mái che khung thép thoáng rộng"
+      width="1280"
+      height="958"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Không gian mặt nước bên trong bể HVTC vào buổi chiều có bục xuất phát số 1 và các làn bơi song song.
+    </figcaption>
+  </figure>
+
+  <h2 id="gio-mo-cua-gia-ve">3. Giờ mở cửa &amp; Bảng giá vé Bể bơi Học viện Tài chính (Tham khảo)</h2>
+
+  <p>
+    Vì là bể bơi phục vụ kép cho cả sinh viên học phần thể chất lẫn người dân xung quanh, khung giờ mở cửa được chia thành 2 ca gọn trong ngày vào mùa nóng (thường từ tháng 4 đến hết tháng 9):
+  </p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Mức tham khảo tại bể</th>
+          <th>Ghi chú thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ca bơi buổi sáng</strong></td>
+          <td>08h00 – 11h30</td>
+          <td>Vắng người, nước trong nhất trong ngày, hợp người lớn &amp; lớp kèm</td>
+        </tr>
+        <tr>
+          <td><strong>Ca bơi buổi chiều</strong></td>
+          <td>15h00 – 19h00</td>
+          <td>Đông nhất khung 16h30 – 18h15 vào ngày nắng nóng</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt sinh viên</strong></td>
+          <td>~20.000 – 30.000đ / lượt</td>
+          <td>Thường áp dụng ưu đãi khi xuất trình thẻ sinh viên</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt trẻ em</strong></td>
+          <td>~40.000đ / lượt</td>
+          <td>Mua trực tiếp tại quầy vé khi vào sảnh</td>
+        </tr>
+        <tr>
+          <td><strong>Vé lượt người lớn</strong></td>
+          <td>~50.000đ / lượt</td>
+          <td>Có bán vé tháng / quý giảm 20–30% tùy đợt mở mùa</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <em>Lưu ý:</em> Bảng giá và khung giờ trên là mức tham khảo tổng hợp từ các mùa hoạt động gần đây và có thể điều chỉnh nhẹ theo thông báo của ban quản lý trường từng năm. Nếu bạn dự định mua vé tháng hoặc cho trẻ đi bơi đầu hè, nên gọi trước qua số <code>024.3838.9326</code> để kiểm tra lịch mở cửa.
+  </p>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-lan-boi-03.jpg"
+      alt="Các làn bơi và học viên khởi động trên thành bể bơi Học viện Tài chính"
+      width="600"
+      height="450"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Nhóm học viên đứng khởi động dọc thành bể trước khi xuống làn tập luyện tại HVTC.
+    </figcaption>
+  </figure>
+
+  <h2 id="danh-gia-uu-nhuoc">4. Đánh giá trải nghiệm thực tế: Ưu điểm &amp; Hạn chế cần biết</h2>
+
+  <h3>Ưu điểm khi bơi và học bơi tại HVTC</h3>
+  <ul>
+    <li><strong>Chi phí mềm bậc nhất cụm Đông Ngạc – Đức Thắng:</strong> Mức vé lượt 20.000 – 50.000đ giúp sinh viên và hộ gia đình duy trì tần suất 3–4 buổi/tuần tiết kiệm hơn nhiều so với các bể thương mại cao cấp.</li>
+    <li><strong>Không lo nắng gắt giữa trưa hay mưa giông chiều:</strong> Mái vòm che kín toàn bộ mặt hồ nên buổi sáng từ 8h00 hay chiều sớm 15h00 đều giữ được độ râm mát.</li>
+    <li><strong>Làn bơi dài, có bục xuất phát:</strong> Phù hợp cho cả người học bơi cơ bản lẫn người luyện thể lực thi học phần bơi lội hoặc bơi dài giữ dáng.</li>
+  </ul>
+
+  <h3>Hạn chế cần cân nhắc trước khi tới</h3>
+  <ul>
+    <li><strong>Mùa đông nghỉ hoạt động:</strong> Bể không có hệ thống gia nhiệt nước ấm. Từ tháng 11 đến tháng 3, học viên khu vực Bắc Từ Liêm thường chuyển sang các bể bốn mùa như Bể bơi Từ Liêm (Đức Diễn) hoặc cụm bể bốn mùa lân cận trong danh bạ <a href="/hoc-boi-ha-noi/">học bơi Hà Nội</a>.</li>
+    <li><strong>Giờ 17h00 – 18h30 mùa hè khá đông:</strong> Lượng sinh viên ký túc xá và trẻ em quanh Đông Ngạc đổ về đông vào cuối chiều. Nếu mới tập thở và nổi nước, bạn nên chọn khung 8h00 – 10h30 sáng hoặc đầu ca chiều 15h00 – 16h30 để mặt nước êm hơn.</li>
+    <li><strong>Khu thay đồ phong cách cơ bản:</strong> Có đầy đủ phòng tráng, locker gửi đồ và bãi xe trường nhưng tiện ích ở mức sinh viên – thể thao công lập, bạn nên chủ động mang khăn tắm, kính bơi, mũ bơi và dầu gội riêng.</li>
+  </ul>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/dam-bao-an-toan.jpg"
+      alt="Huấn luyện viên Swim For Life theo sát học viên thực hành kỹ năng an toàn nước"
+      width="1920"
+      height="1081"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Khi tập ở bể đông người buổi chiều, có huấn luyện viên kèm sát 1:1 ở làn riêng giúp người mới học giữ bình tĩnh và kiểm soát nhịp thở.
+    </figcaption>
+  </figure>
+
+  <h2 id="goi-y-hoc-boi">5. Gợi ý lựa chọn học bơi cho sinh viên &amp; cư dân Bắc Từ Liêm</h2>
+
+  <p>
+    Nếu bạn đang ở khu vực Đông Ngạc, Cổ Nhuế, Ecohome hay theo học tại Học viện Tài chính và muốn tìm lớp kèm nhanh biết bơi (trả nợ môn bơi hoặc chuẩn bị đi du lịch, rèn luyện sức khỏe), có 2 hướng lựa chọn phổ biến:
+  </p>
+  <ol>
+    <li><strong>Bơi vào mùa hè (tháng 4–9):</strong> Có thể đăng ký học trực tiếp tại các bể gần nhà ở cụm <a href="/hoc-boi-ha-noi/bac-tu-liem/">quận Bắc Từ Liêm</a> hoặc sang <a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)</a> nếu muốn tập đường bơi 50m ngoài trời.</li>
+    <li><strong>Học quanh năm không phụ thuộc thời tiết:</strong> Nên chọn lớp kèm riêng 1:1 tại bể nước ấm bốn mùa theo lịch linh hoạt sáng/tối. Tham khảo <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a> (bao gồm lộ trình 1 kèm 1 hoặc nhóm nhỏ và các lớp <a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn tại Hà Nội</a>).</li>
+  </ol>
+
+  <figure style="margin: var(--space-6) 0;">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Huấn luyện viên hướng dẫn học viên chỉnh sửa tư thế nổi và đạp chân dưới nước"
+      width="1920"
+      height="1169"
+      style="width:100%;height:auto;border-radius:var(--radius-lg);"
+      loading="lazy"
+    />
+    <figcaption style="font-size:0.9rem;color:var(--text-muted);margin-top:0.5rem;">
+      Tập chỉnh từng động tác thả lỏng, thở bọt khí và lướt nước giúp người mới rút ngắn thời gian làm chủ mặt nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoi-dap-hvtc">6. Câu hỏi thường gặp về Bể bơi Học viện Tài chính</h2>
+
+  <h3>Bể bơi Học viện Tài chính ở đâu, đi cổng nào gần nhất?</h3>
+  <p>
+    Bể nằm tại số <strong>58 phố Lê Văn Hiến, phường Đông Ngạc</strong>, Hà Nội (phường Đức Thắng, quận Bắc Từ Liêm cũ). Bạn đi qua cổng bảo vệ khuôn viên Học viện Tài chính hoặc lối từ trục ký túc xá 69 Đức Thắng rồi gửi xe tại bãi xe của trường.
+  </p>
+
+  <h3>Giá vé bể bơi Học viện Tài chính năm nay khoảng bao nhiêu?</h3>
+  <p>
+    Giá vé lượt tham khảo khoảng <strong>20.000 – 30.000đ/lượt cho sinh viên</strong>, khoảng <strong>40.000đ/lượt cho trẻ em</strong> và <strong>50.000đ/lượt cho người lớn</strong>; nếu bơi thường xuyên có thể hỏi mua vé tháng tại quầy.
+  </p>
+
+  <h3>Người ngoài trường có vào bơi được không?</h3>
+  <p>
+    Có. Ngoài khung giờ học thể chất của sinh viên, bể mở cửa bán vé lượt và vé tháng cho cư dân xung quanh ở cả hai ca sáng (08h00 – 11h30) và chiều (15h00 – 19h00) trong mùa hè.
+  </p>
+
+  <h3>Bể có yêu cầu bắt buộc đội mũ bơi không?</h3>
+  <p>
+    Đa số các bể học đường và thể thao tại Hà Nội khuyến khích hoặc yêu cầu đội mũ bơi gọn tóc, đeo kính bơi và tắm tráng sạch trước khi xuống bể. Bạn nên chuẩn bị sẵn đồ cá nhân ở nhà để tránh phải mua bổ sung tại quầy.
+  </p>
+
+  <div class="cta-banner" style="margin: var(--space-8) 0; border-radius: var(--radius-xl);">
+    <h2>Cần tìm lớp học bơi kèm riêng gần Học viện Tài chính?</h2>
+    <p>
+      Đặt lịch học thử cùng HLV Swim For Life tại các bể bơi nước ấm bốn mùa và bể tiêu chuẩn khu vực Bắc Từ Liêm – Cầu Giấy – Tây Hồ, linh hoạt giờ sáng sớm hoặc tan làm.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <a href="/lop-hoc-boi/" class="btn btn-accent btn-lg">Xem khóa học bơi</a>
+      <a href="tel:0979121097" class="btn btn-white btn-lg">Gọi tư vấn 0979.121.097</a>
+    </div>
+  </div>
+</BlogLayout>

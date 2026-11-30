@@ -41,7 +41,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận 7 | 320 | 20 | 0.85 | Informational | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | bể bơi học viện ktqs | 260 | 14 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | học bơi ở đâu | 260 | 35 | 0.24 | Commercial | ✅ Đã có | `/hoc-boi-o-dau/` |
-| bể bơi học viện tài chính | 210 | 18 | 0.00 | Commercial | 🟡 Cần viết mới | `NEW-POOL-HVTC` |
+| bể bơi học viện tài chính | 210 | 18 | 0.00 | Commercial | ✅ Đã có bài | `/be-boi-hoc-vien-tai-chinh/` |
 | bể bơi quốc học huế | 210 | 16 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | học bơi đà nẵng | 170 | 19 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở gò vấp | 170 | 21 | 1.60 | Commercial | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -156,7 +156,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bài học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | bể bơi học viện quân y hà đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQY` |
 | bể bơi học viện quốc phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQP` |
-| bể bơi thông minh học viện tài chính | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVTC` |
+| bể bơi thông minh học viện tài chính | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-tai-chinh/` |
 | bể bơi đại học hàng hải | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | bí quyết học bơi nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |

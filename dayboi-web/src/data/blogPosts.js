@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Tài chính: Giá vé, Lịch bơi & Đánh giá',
+    slug: 'be-boi-hoc-vien-tai-chinh',
+    excerpt: 'Review Bể bơi Học viện Tài chính (58 Lê Văn Hiến, Đông Ngạc): giá vé 20-50k, giờ mở cửa 08h00-11h30 & 15h00-19h00, 9 làn có mái che và lớp học bơi 1 kèm 1.',
+    image: '/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-toan-canh-01.jpg',
+    date: '30/11',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi'],
+    readTime: '9 phút đọc',
+  },
+  {
     title: 'Bể bơi Quốc Học Huế: Lịch mở cửa, Giá vé & Lớp bơi',
     slug: 'be-boi-quoc-hoc-hue',
     excerpt: 'Review Bể bơi Quốc Học Huế (1 Nguyễn Trường Tộ, Thuận Hóa): lịch bơi 05h00-17h00, giá vé 20-40k, 3 mực nước 1m3-1m8 có mái che và khóa bơi trường.',
