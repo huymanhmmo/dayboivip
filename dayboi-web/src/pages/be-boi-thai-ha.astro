@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-thai-ha');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Thái Hà nằm ở địa chỉ nào tại quận Đống Đa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Thái Hà nằm tại số 5 phố Thái Hà, phường Trung Liệt, quận Đống Đa, Hà Nội (gần ngã tư Tây Sơn – Thái Hà – Chùa Bộc). Cần phân biệt địa điểm này với Bể bơi bốn mùa Đặng Tiến Đông tại số 14 Đặng Tiến Đông cách đó vài trăm mét."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé Bể bơi Thái Hà hiện nay khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo lịch tham khảo, bể hoạt động hằng ngày khoảng 05h30 – 21h00 tùy theo khung mùa hè hoặc mùa dịch vụ. Giá vé lượt thuộc mức bình dân khu nội thành, dao động khoảng 50.000đ – 80.000đ/lượt tùy trẻ em hay người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanh khu vực Thái Hà Đống Đa vào mùa đông có bể bốn mùa nào không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Cách phố Thái Hà chỉ 3 phút đi xe có Bể bơi bốn mùa Đặng Tiến Đông (số 14 Đặng Tiến Đông, ngõ 172 Thái Thịnh cũ) sử dụng nước gia nhiệt ấm áp quanh năm và có mái che kín gió."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi tại khu vực Thái Hà – Đống Đa với Swim For Life chi phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp nhóm 2–3 học viên từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi tại các bể quanh khu vực Đống Đa (chưa gồm vé cổng bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gia-ve-thai-ha', text: '1. Địa chỉ chính xác, giờ mở cửa & giá vé Bể bơi Thái Hà' },
+  { id: 'phan-biet-thai-ha-va-dang-tien-dong', text: '2. Phân biệt Bể bơi Thái Hà với cụm bể Đặng Tiến Đông – Tây Sơn' },
+  { id: 'hoc-boi-khu-vuc-thai-ha-dong-da', text: '3. Khóa học bơi khu vực Thái Hà Đống Đa & Bảng giá kèm riêng' },
+  { id: 'hoi-dap-be-boi-thai-ha', text: '4. Câu hỏi thường gặp khi đi học bơi tại Bể bơi Thái Hà' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật bơi đúng tư thế cho học viên khu vực Đống Đa Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhờ nằm ngay khu vực nút giao sầm uất giữa <a href="/hoc-boi-ha-noi/dong-da/">quận Đống Đa</a>, gần các trường đại học Thủy Lợi và Công Đoàn,
+    <strong>học bơi bể bơi Thái Hà</strong> là lựa chọn quen thuộc của nhiều sinh viên và gia đình nội thành.
+    Bài viết cập nhật đúng vị trí Số 5 phố Thái Hà, mức vé tham khảo và gợi ý thêm các bể lân cận khi thời tiết chuyển mùa.
+  </p>
+
+  <h2 id="dia-chi-gia-ve-thai-ha">1. Địa chỉ chính xác, giờ mở cửa &amp; giá vé Bể bơi Thái Hà</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin cơ sở</th>
+          <th>Chi tiết tham khảo tại Bể bơi Thái Hà</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chuẩn</strong></td>
+          <td>Số <strong>5 phố Thái Hà</strong>, P. Trung Liệt, Q. Đống Đa, Hà Nội (gần ngã tư Thái Hà – Tây Sơn – Chùa Bộc)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td><strong>05h30 – 21h00</strong> hằng ngày theo lịch vận hành từng mùa (nên kiểm tra tại quầy dịp giao mùa)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>50.000đ – 80.000đ/lượt</strong> tùy đối tượng trẻ em hoặc người lớn và khung thời điểm trong năm</td>
+        </tr>
+        <tr>
+          <td><strong>Đối tượng phù hợp</strong></td>
+          <td>Sinh viên quanh Tây Sơn – Chùa Bộc, nhân viên văn phòng và các gia đình quanh Trung Liệt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="phan-biet-thai-ha-va-dang-tien-dong">2. Phân biệt Bể bơi Thái Hà với cụm bể Đặng Tiến Đông – Tây Sơn</h2>
+  <p>
+    Rất nhiều người mới tìm đường lần đầu hay nhầm giữa Số 5 Thái Hà với hai bể rất gần xung quanh trong khu vực Đống Đa:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi/">Bể bơi bốn mùa Đặng Tiến Đông (14 Đặng Tiến Đông / ngõ 172 Thái Thịnh cũ)</a>:</strong> Nằm sau Gò Đống Đa, dùng nước gia nhiệt ấm áp quanh năm và có mái che kín gió (liên hệ quầy 0968.619.595), rất lý tưởng nếu bạn muốn <em>học bơi vào mùa thu – đông</em>.</li>
+    <li><strong><a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi (175 Tây Sơn)</a>:</strong> Nằm ngay góc ngã tư Tây Sơn – Chùa Bộc giáp ranh đầu phố Thái Hà, không gian bể 50m ngoài trời rộng thoáng phục vụ tốt cho mùa hè.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-nang-cap-01.webp" alt="Bể bơi rộng thoáng sạch đẹp phục vụ học sinh sinh viên khu vực Tây Sơn Thái Hà Đống Đa" loading="lazy" width="960" height="640" />
+    <figcaption>Cụm Thái Hà – Tây Sơn – Đặng Tiến Đông giúp học viên Đống Đa dễ chọn cả bể ngoài trời mùa hè lẫn bể nước ấm bốn mùa.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-khu-vuc-thai-ha-dong-da">3. Khóa học bơi khu vực Thái Hà Đống Đa &amp; Bảng giá kèm riêng</h2>
+  <p>
+    Nếu bạn ở quanh trục Thái Hà – Thái Thịnh – Hoàng Cầu muốn có giáo viên kèm bài bản thay vì tự tập sai động tác thở và nổi, hãy chọn lịch học linh hoạt cùng Swim For Life tại <a href="/hoc-boi-ha-noi/">hệ thống bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm nhỏ 2–3 người (bạn bè hoặc gia đình):</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li><strong>Khóa kèm riêng 1:1 cho trẻ em &amp; người lớn sợ nước:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết bơi chuẩn kỹ thuật và biết đứng nước ở đầu sâu (chưa gồm vé cổng).</li>
+    <li>Xem thêm chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được kiểm tra ca mở cửa thực tế của bể gần phố Thái Hà nhất vào ngày bạn học.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-thai-ha">4. Câu hỏi thường gặp khi đi học bơi tại Bể bơi Thái Hà</h2>
+
+  <h3>Sinh viên Đại học Thủy Lợi, Công Đoàn đi học bơi ở quanh Thái Hà chọn bể nào gần nhất?</h3>
+  <p>
+    Bạn chỉ cần đi bộ vài phút ngay trục Tây Sơn – Thái Hà để tới Số 5 Thái Hà hoặc Bể Đại học Thủy Lợi (175 Tây Sơn) vào mùa hè, và chuyển sang Bể bốn mùa 14 Đặng Tiến Đông vào mùa đông.
+  </p>
+
+  <h3>Học phí kèm riêng tại Đống Đa có phát sinh thêm chi phí sau khi đóng khóa không?</h3>
+  <p>
+    Không. Học phí thỏa thuận một lần trọn gói cho toàn bộ khóa dạy của HLV đến khi học viên bơi thành thạo; học viên chỉ tự mua vé vào cổng của bể bơi mỗi buổi đi tập.
+  </p>
+</BlogLayout>

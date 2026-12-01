@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Bể bơi Thái Hà (Đống Đa): Địa chỉ, Giá vé & Bể ấm',
+    slug: 'be-boi-thai-ha',
+    excerpt: 'Thông tin học bơi Bể bơi Thái Hà (Số 5 phố Thái Hà, Đống Đa): giờ mở cửa 05h30–21h00, giá vé 50k–80k và gợi ý bể bốn mùa 14 Đặng Tiến Đông ngay cạnh.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Đống Đa'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'dong-da'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Lan Anh Q.10: Tình trạng 2026 & Điểm thay thế',
     slug: 'ho-boi-lan-anh',
     excerpt: 'Cập nhật mới nhất về Hồ bơi CLB Lan Anh (291 CMT8, Quận 10): toàn khu đã ngưng hoạt động từ 05/2025 và gợi ý 3 hồ mở cửa thay thế ngay tại Quận 10 kèm học phí.',

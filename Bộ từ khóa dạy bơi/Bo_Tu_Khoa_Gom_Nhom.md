@@ -181,7 +181,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hcm | 10 | - | 0.90 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi hiệu quả | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | học bơi hoàng mai | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
-| học bơi bể bơi thái hà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THAIHA` |
+| học bơi bể bơi thái hà | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-thai-ha/) | `NEW-POOL-THAIHA` |
 | học bơi bể bốn mùa | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-be-bon-mua/` |
 | dạy học bơi quận 7 100 biết bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | dạy học bơi đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
@@ -456,7 +456,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại thanh trì tại trường chu văn an | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-tri/` |
 | học bơi tại thanh xuân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi tại thành phố thanh hóa | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-thanh-hoa/` |
-| học bơi tại bể bơi thái hà | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THAIHA` |
+| học bơi tại bể bơi thái hà | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-thai-ha/) | `NEW-POOL-THAIHA` |
 | học bơi tại celedon city | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại cung văn hóa lao động | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CVHLD` |
 | học bơi với kính cận | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KINH-CAN` |
