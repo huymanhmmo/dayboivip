@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'den-da');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi ngoài trời nắng bị đen da có phải chỉ do ánh nắng trực tiếp không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài tia UVA/UVB trực tiếp và phản xạ trên mặt nước, nước bể có clo làm mất lớp màng ẩm tự nhiên khiến da khô nhạy cảm hơn và dễ sạm nhanh khi gặp nắng hoặc đèn cao áp mạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Làm sao để học bơi mà không bị đen da và sạm da ngăm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hiệu quả nhất là chọn ca bơi trước 08h00 sáng hoặc sau 16h30 chiều (hoặc học ở bể có mái che/bể trong nhà bốn mùa), mặc đồ bơi dài tay chống tia UV, thoa kem chống nắng kháng nước SPF 50+ đúng thời gian và dưỡng ẩm ngay sau khi tắm tráng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bôi kem chống nắng khi đi bơi cần lưu ý gì để không làm đục nước bể?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nên dùng kem chống nắng ghi rõ Water-resistant (kháng nước 40–80 phút) và thoa trước khi xuống nước 15–20 phút để kem tiệp vào da thay vì vừa bôi xong đã nhảy xuống bể làm loang màng dầu trên mặt nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nên chọn lớp học bơi khung giờ nào hoặc bể nào nếu rất ngại nắng?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bạn nên chọn các lớp học bơi buổi tối từ 17h30–20h30 hoặc đăng ký khóa kèm riêng tại các bể bơi bốn mùa trong nhà để vừa tránh tia UV hoàn toàn vừa giữ nhiệt độ cơ thể ổn định."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'vi-sao-hoc-boi-de-bi-sam-da', text: '1. Vì sao đi bơi dễ bắt nắng và khô da nhanh hơn trên bờ?' },
+  { id: 'nam-cach-hoc-boi-khong-bi-den-da', text: '2. 5 cách làm sao để học bơi mà không bị đen da hiệu quả nhất' },
+  { id: 'cham-soc-phuc-hoi-da-va-toc-sau-clo', text: '3. Quy trình 3 bước phục hồi da và tóc sau khi tiếp xúc clo hồ bơi' },
+  { id: 'hoi-dap-hoc-boi-den-da', text: '4. Câu hỏi thường gặp về chống nắng & chăm sóc da khi đi bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên chuẩn bị kỹ trước khi xuống nước ở khung giờ nắng dịu ít tia UV"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều chị em và phụ huynh ngại đăng ký học bơi vào mùa hè vì sợ <strong>học bơi ngoài trời nắng bị đen da</strong>, khô rát vai gáy hay sạm hẳn sau một khóa 10 buổi.
+    Chỉ cần điều chỉnh giờ tập, trang phục chống UV và quy trình tắm phục hồi clo dưới đây, bạn hoàn toàn có thể biết bơi vững mà vẫn giữ màu da khỏe mạnh.
+  </p>
+
+  <h2 id="vi-sao-hoc-boi-de-bi-sam-da">1. Vì sao đi bơi dễ bắt nắng và khô da nhanh hơn trên bờ?</h2>
+  <ul>
+    <li><strong>Tia UV vẫn xuyên qua nước nông:</strong> Mặt nước hồ phản xạ thêm tia cực tím chiếu ngược lên vùng mặt, cổ và vai trong khi bạn đang tập thở hoặc bám thành bể.</li>
+    <li><strong>Clo làm mỏng hàng rào ẩm tự nhiên:</strong> Nước khử trùng hồ bơi làm rửa trôi lớp dầu bảo vệ bề mặt biểu bì, khiến da mất nước nhanh và dễ kích ứng sạm màu nếu phơi nắng từ 09h00 đến 15h30.</li>
+  </ul>
+
+  <h2 id="nam-cach-hoc-boi-khong-bi-den-da">2. 5 cách làm sao để học bơi mà không bị đen da hiệu quả nhất</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Giải pháp chống đen da</th>
+          <th>Cách áp dụng thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Chọn đúng khung giờ vàng hoặc bể có mái che</strong></td>
+          <td>Đi bơi trước <strong>08h00 sáng</strong> hoặc chọn <a href="/hoc-boi-buoi-toi/">lớp học bơi buổi tối</a> (sau 17h00), hoặc học tại <a href="/hoc-boi-be-bon-mua/">bể bơi bốn mùa trong nhà</a> kín nắng hoàn toàn</td>
+        </tr>
+        <tr>
+          <td><strong>2. Mặc đồ bơi dài tay chống nắng UPF 50+</strong></td>
+          <td>Ưu tiên đồ bơi dài tay ôm gọn cổ cao (xem <a href="/do-boi-hoc-sinh/">cách chọn đồ bơi thể thao</a>) giúp che kín vai lưng thay vì đồ hở vai phơi trực tiếp</td>
+        </tr>
+        <tr>
+          <td><strong>3. Kem chống nắng kháng nước SPF 50+</strong></td>
+          <td>Thoa kỹ vùng mặt, cổ, gáy và mu bàn tay <strong>trước khi xuống nước 15–20 phút</strong> bằng loại <em>Water-resistant</em> (40–80 phút)</td>
+        </tr>
+        <tr>
+          <td><strong>4. Dùng mũ bơi &amp; kính bơi bảo vệ mắt – tóc</strong></td>
+          <td>Đội mũ silicone che chân tóc giảm khô xơ do clo; xem danh sách đầy đủ ở bài <a href="/dung-cu-hoc-boi/">dụng cụ học bơi cần chuẩn bị</a></td>
+        </tr>
+        <tr>
+          <td><strong>5. Ngâm nhẹ trước &amp; lên bờ tắm tráng ngay</strong></td>
+          <td>Tắm nước sạch làm ướt da và tóc trước khi xuống bể để giảm lượng nước hồ có clo thấm hút ngược vào biểu bì</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra trang bị đồ bơi và phụ kiện bảo vệ trước khi học viên xuống hồ" loading="lazy" width="1920" height="1081" />
+    <figcaption>Kết hợp đồ bơi dài tay chống nắng với khung giờ sáng sớm hoặc chiều muộn giúp bảo vệ da rất tốt ngay cả ở bể ngoài trời.</figcaption>
+  </figure>
+
+  <h2 id="cham-soc-phuc-hoi-da-va-toc-sau-clo">3. Quy trình 3 bước phục hồi da và tóc sau khi tiếp xúc clo hồ bơi</h2>
+  <ol>
+    <li><strong>Bước 1 – Tắm xả clo ngay trong 5–10 phút sau khi lên bờ:</strong> Không để nước hồ khô trên da khi mặc đồ đi về vì muối clo bám lâu gây ngứa và sạm.</li>
+    <li><strong>Bước 2 – Dùng sữa tắm pH dịu nhẹ &amp; dầu xả cấp ẩm:</strong> Làm sạch mùi clo nhẹ nhàng, không dùng xà phòng tẩy rửa mạnh hay kỳ cọ bông tắm thô ráp.</li>
+    <li><strong>Bước 3 – Dưỡng ẩm phục hồi ngay khi da còn hơi ẩm:</strong> Thoa kem/gel dưỡng chứa Panthenol (B5), Hyaluronic Acid hoặc Niacinamide cho mặt và body để giữ màng ẩm mịn màng.</li>
+  </ol>
+  <p>
+    Nếu bạn đang chuẩn bị bắt đầu khóa học đầu tiên, hãy đọc thêm <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi từ đầu</a> và chọn khung ca mát mẻ trong <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>).
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-den-da">4. Câu hỏi thường gặp về chống nắng &amp; chăm sóc da khi đi bơi</h2>
+
+  <h3>Người có sẵn nền da ngăm đi bơi có bị xỉn màu nhiều hơn không?</h3>
+  <p>
+    Da ngăm giàu melanin có khả năng tự chống bỏng nắng tốt hơn nhưng vẫn dễ bị sạm xỉn hoặc khô bề mặt nếu bơi giữa trưa nắng gắt mà không cấp ẩm sau clo. Chỉ cần bơi sau 16h30 hoặc học ở hồ có mái che kèm dưỡng ẩm đầy đủ, tông da ngăm vẫn giữ được vẻ khỏe khoắn và đều màu.
+  </p>
+
+  <h3>Làm sao đặt lớp học bơi vào buổi tối hoặc ở bể trong nhà có mái che?</h3>
+  <p>
+    Bạn gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> và yêu cầu "học bể trong nhà hoặc ca sau 17h30", tư vấn viên sẽ chọn đúng hồ gần nhà đáp ứng điều kiện tránh nắng.
+  </p>
+</BlogLayout>

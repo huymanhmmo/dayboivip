@@ -386,7 +386,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận hoàn kiếm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoan-kiem/` |
 | học bơi rạch miễu 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi nghệ thuật | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ngoài trời nắng bị đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
+| học bơi ngoài trời nắng bị đen da | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | học bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | học bơi nguyễn thu trang | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ngữa | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ngua/` |
@@ -488,7 +488,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi uy tín | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi victory | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi victory hotel | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi và da ngăm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
+| học bơi và da ngăm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | học bơi vĩnh trụ hà nam | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ninh-binh/ha-nam/` |
 | học bơi vạn bảo | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANBAO` |
 | học bơi ở aeon | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
@@ -500,7 +500,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở bể bơi hoa anh đào hải dương | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bể bơi mipec long biên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-mipec-long-bien/) | `NEW-POOL-MIPEC` |
-| học bơi đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
+| học bơi đen da | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | học bơi đà nẵng facebook | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi đà nẵng gold swim | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi đà nẵng hồ đức trí | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -621,7 +621,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học sinh bơi lội an giang | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | làm các nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | làm cách nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| làm sao để học bơi mà không bị đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
+| làm sao để học bơi mà không bị đen da | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | làm đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | lơi ích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | lơp học bơi cuối tuần | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUOI-TUAN` |

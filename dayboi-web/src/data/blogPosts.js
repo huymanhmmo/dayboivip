@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Cách học bơi không bị đen da & Chăm sóc da sau khi bơi',
+    slug: 'den-da',
+    excerpt: 'Bí quyết làm sao để học bơi mà không bị đen da ngoài trời nắng: chọn giờ bơi ít tia UV, đồ bơi chống nắng UPF 50+, chống nắng kháng nước và phục hồi da sau clo.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Kinh nghiệm đi bơi'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'goc-tu-van'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Văn Thánh Bình Thạnh: Giá vé & Học phí',
     slug: 'ho-boi-van-thanh',
     excerpt: 'Review học bơi ở Hồ bơi Văn Thánh (48/10 Điện Biên Phủ, Bình Thạnh): mở 06h00–20h00 hằng ngày, giá vé trẻ em 30k–50k, người lớn 60k–70k và học phí kèm 1:1.',
