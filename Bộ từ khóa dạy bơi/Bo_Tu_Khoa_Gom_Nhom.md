@@ -157,8 +157,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện quân y hà đông | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | bể bơi học viện quốc phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQP` |
 | bể bơi thông minh học viện tài chính | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-tai-chinh/` |
-| bể bơi đại học hàng hải | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
-| bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
+| bể bơi đại học hàng hải | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
+| bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | bí quyết học bơi nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | bể bơi học viện an ninh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVAN` |
 | bể bơi học viện chính trị | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
@@ -637,7 +637,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khuyến mãi học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lịch bơi tại bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | lịch bể bơi đại học dân lập hải phòng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
-| lịch bể bơi đại học hàng hải hải phòng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
+| lịch bể bơi đại học hàng hải hải phòng | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | lịch bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | lịch học bơi bể bơi khách sạn la thành | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lịch học bơi cho người mới bắt đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -666,7 +666,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớn tuổi có học bơi được không | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-cao-tuoi/` |
 | lưu ý khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | lệ phí học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
-| lịch bơi bể bơi đại học hàng hải | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
+| lịch bơi bể bơi đại học hàng hải | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | mục đích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | nhaà trường chủ động dạy bơi cho học sinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nhà thi đấu cầu giấy day học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
@@ -957,7 +957,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | câu chuyện học bơi với ếch lơp 1 | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bể bơi trường trung học cơ sở nghĩa tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/nghia-do/` |
 | bể bơi trường đại học bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
-| bể bơi đại học hàng hải gio mo cua | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
+| bể bơi đại học hàng hải gio mo cua | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | bể bơi đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
 | bệnh viện miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | bể bơi thông minh nguyễn thái học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |

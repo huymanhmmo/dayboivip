@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Đại học Hàng hải Hải Phòng: Lịch bơi, Giờ mở & Vé',
+    slug: 'be-boi-dai-hoc-hang-hai-hai-phong',
+    excerpt: 'Review Bể bơi Đại học Hàng hải Hải Phòng (484 Lạch Tray): giờ mở cửa 06h–18h, lịch bơi theo mùa, giá vé 20k–60k/lượt và gợi ý bể bốn mùa lân cận Hải Phòng.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hải Phòng', 'Địa điểm học bơi', 'Lạch Tray'],
+    tagSlugs: ['hoc-boi-hai-phong', 'dia-diem-hoc-boi', 'lach-tray'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Hồ bơi Công viên nước Đại Thế Giới Quận 5: Đã đóng cửa',
     slug: 'ho-boi-dai-the-gioi',
     excerpt: 'Thông tin thực tế về học bơi Công viên nước Đại Thế Giới (1106 Võ Văn Kiệt, Quận 5): đã ngừng hoạt động từ tháng 1/2020 và gợi ý hồ bơi Quận 5 thay thế ngay.',

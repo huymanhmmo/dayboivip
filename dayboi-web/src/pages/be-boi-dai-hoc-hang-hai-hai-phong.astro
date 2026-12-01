@@ -1,0 +1,193 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-dai-hoc-hang-hai-hai-phong');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Địa chỉ Bể bơi Đại học Hàng hải Hải Phòng nằm ở cổng nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm bên trong khuôn viên Trường Đại học Hàng hải Việt Nam tại số 484 Lạch Tray, TP. Hải Phòng (gần khu vực Nhà thi đấu của trường trên trục đường Lạch Tray)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch bơi và giờ mở cửa Bể bơi Đại học Hàng hải như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vào mùa hè và thời gian hoạt động cao điểm, Bể bơi Đại học Hàng hải thường mở cửa từ khoảng 06h00 sáng đến 18h00 chiều hằng ngày (chia ca sáng và chiều cho sinh viên học phần thể chất lẫn khách ngoài). Tuy nhiên giờ cụ thể có thể thay đổi theo lịch thi đấu của sinh viên và thời tiết mùa lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé Bể bơi Đại học Hàng hải Hải Phòng hiện nay bao nhiêu tiền một lượt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mức giá vé tham khảo tại bể dao động khoảng 20.000đ – 60.000đ/lượt tùy đối tượng là sinh viên trong trường, trẻ em hay khách bên ngoài; ngoài ra có các gói vé tháng hoặc lớp học bơi ưu đãi theo đợt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần Bể bơi Đại học Hàng hải (Lạch Tray) có bể bơi bốn mùa nào mở quanh năm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu đi bơi vào mùa đông hoặc khung tối muộn khi bể trường học tạm nghỉ, ngay khu Lạch Tray – Lê Chân lân cận có Bể bơi Cung Văn hóa Lao động Hữu nghị Việt Tiệp, Bể bơi Bốn mùa Hồ Sen (nước ấm quanh năm) hoặc CT Pool Hoàng Huy Commerce."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-so-be-boi-dh-hang-hai', text: '1. Vị trí & Đặc điểm cơ sở vật chất Bể bơi Đại học Hàng hải Hải Phòng' },
+  { id: 'lich-boi-va-gio-mo-cua-dhhh', text: '2. Lịch bể bơi Đại học Hàng hải Hải Phòng & Giờ mở cửa theo mùa' },
+  { id: 'gia-ve-va-khoa-hoc-boi-dhhh', text: '3. Giá vé tham khảo & Định hướng khóa học bơi tại khu Lạch Tray' },
+  { id: 'be-boi-lan-can-lach-tray-hai-phong', text: '4. Gợi ý các bể bơi gần Đại học Hàng hải & Bể bốn mùa tại Hải Phòng' },
+  { id: 'hoi-dap-be-boi-hang-hai', text: '5. Câu hỏi thường gặp khi đi bơi tại Bể bơi Đại học Hàng hải' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Đảm bảo điều kiện an toàn trước buổi tập luyện tại khu vực bể bơi thể thao Hải Phòng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Trên trục đường Lạch Tray sầm uất của thành phố Cảng, <strong>Bể bơi Đại học Hàng hải</strong> (nằm trong khuôn viên Trường ĐH Hàng hải Việt Nam)
+    là địa điểm quen thuộc cho sinh viên rèn luyện thể lực và người dân khu vực xung quanh tìm chỗ tắm mát dịp hè.
+    Trước khi ghé cổng trường số 484 Lạch Tray, bài viết dưới đây giúp bạn nắm rõ
+    <strong>lịch bơi Bể bơi Đại học Hàng hải Hải Phòng</strong>, <em>giờ mở cửa</em>, mức giá vé và các lựa chọn thay thế khi bể vào kỳ bảo trì mùa lạnh.
+  </p>
+
+  <h2 id="thong-so-be-boi-dh-hang-hai">1. Vị trí &amp; Đặc điểm cơ sở vật chất Bể bơi Đại học Hàng hải Hải Phòng</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số vận hành</th>
+          <th>Thông tin ghi nhận tại Bể bơi ĐH Hàng hải Hải Phòng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 484 Lạch Tray, khu vực Kênh Dương – Đằng Giang, TP. Hải Phòng (bên trong khuôn viên trường, gần khu Nhà thi đấu)</td>
+        </tr>
+        <tr>
+          <td><strong>Đối tượng phục vụ</strong></td>
+          <td>Sinh viên, cán bộ Trường ĐH Hàng hải Việt Nam và khách khu vực lân cận vào giờ mở cửa dịch vụ</td>
+        </tr>
+        <tr>
+          <td><strong>Không gian bể</strong></td>
+          <td>Bể thể thao trường học rộng rãi, nguồn nước được kiểm soát lọc định kỳ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lich-boi-va-gio-mo-cua-dhhh">2. Lịch bể bơi Đại học Hàng hải Hải Phòng &amp; Giờ mở cửa theo mùa</h2>
+  <p>
+    Khi tra cứu <strong>bể bơi Đại học Hàng hải giờ mở cửa</strong>, điểm quan trọng nhất cần nắm là bể trường đại học chịu ảnh hưởng trực tiếp bởi mùa thời tiết miền Bắc và lịch giảng dạy thể chất:
+  </p>
+  <ul>
+    <li><strong>Khung giờ mở cửa tham khảo:</strong> Từ <strong>06h00 đến 18h00</strong> hằng ngày (thường chia nhịp sáng và chiều để tách ca học sinh – sinh viên với khách tự do).</li>
+    <li><strong>Biến động theo mùa &amp; học kỳ:</strong> Mùa nắng nóng (từ khoảng tháng 4 đến tháng 9) bể hoạt động đều tất cả các ngày; bước sang mùa thu – đông se lạnh hoặc những tuần trùng lịch thi thể chất, giải thể thao sinh viên, ban quản lý có thể thu hẹp ca khách ngoài hoặc tạm ngưng bảo trì. Bạn nên hỏi trực tiếp tại cổng bảo vệ 484 Lạch Tray trước khi mua vé dài ngày.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên khởi động xoay khớp đúng cách trước khi xuống bể bơi tại Hải Phòng" loading="lazy" width="1920" height="1280" />
+    <figcaption>Khởi động kỹ trước buổi tập là nguyên tắc bắt buộc khi học bơi tại các bể thể thao trường đại học.</figcaption>
+  </figure>
+
+  <h2 id="gia-ve-va-khoa-hoc-boi-dhhh">3. Giá vé tham khảo &amp; Định hướng khóa học bơi tại khu Lạch Tray</h2>
+  <p>
+    Mức <strong>giá vé Bể bơi Đại học Hàng hải Hải Phòng</strong> rất dễ tiếp cận so với mặt bằng chung tại trung tâm Hải Phòng:
+    dao động khoảng <strong>20.000đ – 60.000đ/lượt</strong> tùy đối tượng (sinh viên trường được hưởng mức ưu đãi mềm hơn khách ngoài).
+  </p>
+  <p>
+    Đối với người mới muốn học bơi bài bản tại Hải Phòng theo chương trình <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a>
+    (nhóm nhỏ 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ</strong> hoặc kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ</strong>),
+    nếu thời điểm bạn đi học rơi vào mùa gió lạnh hoặc cần lịch tối sau 18h00 thì nên chọn bể bốn mùa trong nhà gần khu Lạch Tray để giữ lịch tập liên tục.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên thị phạm động tác quạt tay và lấy hơi cho người mới học bơi" loading="lazy" width="1920" height="1280" />
+    <figcaption>Duy trì nhịp 2–3 buổi/tuần cùng giáo viên hướng dẫn riêng giúp học viên tự tin biết bơi sau 8–12 buổi.</figcaption>
+  </figure>
+
+  <h2 id="be-boi-lan-can-lach-tray-hai-phong">4. Gợi ý các bể bơi gần Đại học Hàng hải &amp; Bể bốn mùa tại Hải Phòng</h2>
+  <p>
+    Ngay quanh trục Lạch Tray – Lê Chân trong <a href="/hoc-boi-hai-phong/">danh bạ Học bơi Hải Phòng</a> có nhiều địa điểm thay thế mở ổn định cả 4 mùa:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-cung-van-hoa-lao-dong-huu-nghi-viet-tiep-hai-phong/">Bể bơi Cung Văn hóa Lao động Hữu nghị Việt Tiệp</a>:</strong> Nằm ngay trên cùng trục đường Lạch Tray (số 53 Lạch Tray), rất tiện di chuyển cho sinh viên Hàng hải.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-ho-sen-trung-tam-the-thao-ho-sen-hai-phong/">Bể bơi Bốn mùa Hồ Sen</a> &amp; <a href="/dia-diem-hoc-boi/ct-pool-hoang-huy-commerce-hai-phong/">CT Pool Hoàng Huy Commerce</a>:</strong> Có nước ấm hoặc không gian khang trang phục vụ tốt cả vào mùa thu – đông.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/aqua-tots-swim-schools-hai-phong-hai-phong/">Aqua-Tots Hải Phòng</a> &amp; <a href="/dia-diem-hoc-boi/be-boi-truong-dai-hoc-hai-phong-hai-phong/">Bể bơi Trường ĐH Hải Phòng</a>:</strong> Phù hợp thêm cho phụ huynh tìm lớp trẻ em và khu vực Kiến An.</li>
+  </ul>
+  <p>
+    Bạn có thể xem thêm các bài nền tảng tại <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a>, đối chiếu <a href="/bang-gia/">bảng giá khóa học bơi</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được tư vấn điểm học gần nhất tại Hải Phòng.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-hang-hai">5. Câu hỏi thường gặp khi đi bơi tại Bể bơi Đại học Hàng hải</h2>
+
+  <h3>Người ngoài không phải sinh viên ĐH Hàng hải có mua vé lượt vào bơi được không?</h3>
+  <p>
+    Có thể mua vé vào các khung giờ mở dịch vụ mùa hè, tuy nhiên do thuộc quản lý nhà trường nên vào một số khung giờ học phần thể chất sinh viên hoặc mùa đông bể có thể ưu tiên nội bộ. Bạn nên hỏi trực tiếp tại quầy vé ở 484 Lạch Tray trước khi di chuyển xa.
+  </p>
+
+  <h3>Đi học bơi ở khu Lạch Tray Hải Phòng cần chuẩn bị những đồ gì?</h3>
+  <p>
+    Hãy mang đủ quần/áo bơi chuyên dụng, kính bơi chống mờ sương, mũ bơi gọn tóc, dép chống trượt và khăn tắm khô (xem đầy đủ trong <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">checklist chuẩn bị đi học bơi</a>).
+  </p>
+</BlogLayout>
