@@ -242,7 +242,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi vân đồn quận 4 | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | học bơi ở hồ đại đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi ở hội an | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/hoi-an/` |
-| học bơi ở keangnam | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KEANGNAM` |
+| học bơi ở keangnam | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-keangnam/) | `NEW-POOL-KEANGNAM` |
 | học bơi ở khách sạn kim liên | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở biên hòa đồng nai | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
 | học bơi ở etown | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ETOWN` |

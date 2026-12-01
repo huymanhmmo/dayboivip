@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-keangnam');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Keangnam nằm ở tầng mấy tòa nhà Keangnam Landmark 72?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại tổ hợp Keangnam Landmark 72 (đường Phạm Hùng, Nam Từ Liêm, Hà Nội) có hai khu bể: khu ngoài trời Keangnam Garden Pool ở tầng 1 phục vụ khách mùa hè và khu bể dịch vụ Fitness ở tầng 7 (ưu tiên hội viên fitness và cư dân tòa nhà)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và giờ mở cửa ở Keangnam Garden Pool bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu Garden Pool tầng 1 thường mở vào mùa hè từ khoảng 07h00 đến 21h00 hằng ngày; giá vé lượt tham khảo khoảng 100.000đ/lượt (ngày thường) và 120.000đ/lượt (cuối tuần), có thể thay đổi theo chính sách tòa nhà từng năm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khách ngoài không phải cư dân có vào bể bơi Keangnam học bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu bể tầng 1 mùa hè có mở đón khách vãng lai mua vé lượt, trong khi khu tầng 7 áp dụng điều kiện thẻ hội viên chặt chẽ hơn. Trước khi mang thầy vào dạy kèm riêng tại bể tòa nhà, học viên cần kiểm tra quy định ra vào với ban quản lý bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi khu vực Phạm Hùng – Keangnam chi phí bao nhiêu một khóa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu Nam Từ Liêm – Cầu Giấy, học phí nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào cổng bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-hai-be-tai-keangnam', text: '1. Phân biệt Garden Pool (tầng 1) & bể Fitness (tầng 7) tại Keangnam' },
+  { id: 'gia-ve-va-gio-mo-cua-keangnam', text: '2. Giờ mở cửa, giá vé tham khảo & quy định đón khách ngoài' },
+  { id: 'diem-hoc-boi-lan-can-keangnam', text: '3. Gợi ý học bơi quanh Keangnam – Phạm Hùng & Bảng giá Swim For Life' },
+  { id: 'hoi-dap-be-boi-keangnam', text: '4. Câu hỏi thường gặp khi đi học bơi ở Keangnam Landmark 72' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra tiêu chuẩn an toàn thành bể trước khi học bơi tại khu vực Phạm Hùng Nam Từ Liêm"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay nút giao Phạm Hùng – Dương Đình Nghệ – Mễ Trì giáp ranh <a href="/hoc-boi-ha-noi/nam-tu-liem/">Nam Từ Liêm</a> và <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a>,
+    tòa nhà Keangnam Landmark 72 là điểm hẹn quen thuộc của dân văn phòng và nhiều gia đình sống khu vực phía Tây.
+    Nếu bạn đang tìm thông tin <strong>học bơi ở Keangnam</strong>, hãy phân biệt rõ hai khu bể tầng 1 và tầng 7 để khỏi bỡ ngỡ khi tới cổng.
+  </p>
+
+  <h2 id="phan-biet-hai-be-tai-keangnam">1. Phân biệt Garden Pool (tầng 1) &amp; bể Fitness (tầng 7) tại Keangnam</h2>
+  <ul>
+    <li><strong>Keangnam Garden Pool (khu tầng 1 ngoài trời):</strong> Thiết kế thoáng rộng giữa khuôn viên xanh tòa nhà, phục vụ cư dân lẫn khách vãng lai mua vé lượt vào mùa nắng nóng.</li>
+    <li><strong>Khu bể tầng 7 (dịch vụ Fitness / căn hộ dịch vụ):</strong> Gắn liền với phòng tập cao cấp và khu lưu trú nên áp dụng tiêu chuẩn thẻ hội viên riêng biệt, không phải khu vực bán vé lẻ đại trà như bể công cộng.</li>
+  </ul>
+
+  <h2 id="gia-ve-va-gio-mo-cua-keangnam">2. Giờ mở cửa, giá vé tham khảo &amp; quy định đón khách ngoài</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại Keangnam Garden Pool</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ</strong></td>
+          <td>Lô E6 đường Phạm Hùng, P. Mễ Trì, Q. Nam Từ Liêm, Hà Nội (tổ hợp Keangnam Landmark 72)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>07h00 – 21h00</strong> hằng ngày theo mùa hoạt động</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo (tầng 1)</strong></td>
+          <td>Ngày thường: khoảng <strong>100.000đ/lượt</strong> · Cuối tuần: khoảng <strong>120.000đ/lượt</strong> (vé phụ thu giám hộ hoặc gói tầng 7 tính riêng)</td>
+        </tr>
+        <tr>
+          <td><strong>Lưu ý vận hành</strong></td>
+          <td>Khu ngoài trời hoạt động chủ yếu mùa hè và điều chỉnh quy định đón khách ngoài tùy ban quản lý từng năm</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên hướng dẫn chi tiết kỹ thuật thở và động tác tay cho học viên tại Hà Nội" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học viên khu vực Phạm Hùng – Mễ Trì thường kết hợp tập luyện vào đầu sáng hoặc sau 17h30 để tránh nắng và kẹt xe giờ tan tầm.</figcaption>
+  </figure>
+
+  <h2 id="diem-hoc-boi-lan-can-keangnam">3. Gợi ý học bơi quanh Keangnam – Phạm Hùng &amp; Bảng giá Swim For Life</h2>
+  <p>
+    Nếu bạn cần bể trong nhà nước ấm mở suốt 4 mùa hoặc quy định thoải mái hơn khi đưa HLV vào kèm 1:1 ngay quanh Keangnam Landmark 72, hãy tham khảo thêm 2 điểm gần nhất trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa số 7 Tôn Thất Thuyết</a>:</strong> Chỉ cách ngã tư Dương Đình Nghệ – Phạm Hùng khoảng 5 phút, có mái che ấm quanh năm.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/">Cung Thể thao Dưới nước Mỹ Đình</a>:</strong> Phù hợp cho người muốn tập làn dài chuẩn thi đấu hoặc đăng ký học bơi bài bản khu Mỹ Đình – Lê Đức Thọ.</li>
+    <li><strong>Học phí kèm Swim For Life khu Nam Từ Liêm – Cầu Giấy:</strong> Nhóm 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong>; kèm riêng 1:1 từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (chưa gồm vé vào bể — chi tiết tại <a href="/bang-gia/">bảng giá</a>).</li>
+    <li>Gọi ngay Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được xếp lớp khớp lịch làm việc quanh trục Phạm Hùng.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-keangnam">4. Câu hỏi thường gặp khi đi học bơi ở Keangnam Landmark 72</h2>
+
+  <h3>Dân văn phòng làm ngay trong tòa Keangnam học bơi ca trưa hoặc sau 18h được không?</h3>
+  <p>
+    Rất thuận tiện vào khung giờ sau 18h vì khu Garden Pool tầng 1 thường mở tới 21h00 trong mùa hè; nếu muốn bơi quanh năm bất kể thời tiết lạnh, bạn có thể ghé Bể bốn mùa số 7 Tôn Thất Thuyết ngay cạnh đó.
+  </p>
+
+  <h3>Nếu chỉ ngồi trên bờ trông con học bơi ở khu Garden Pool có mất vé không?</h3>
+  <p>
+    Một số thời điểm cao điểm mùa hè tòa nhà áp dụng vé phụ thu cho người giám hộ vào khu vực bể bơi dù không xuống nước. Bạn nên hỏi rõ quầy lễ tân cổng bể trước khi thanh toán.
+  </p>
+</BlogLayout>

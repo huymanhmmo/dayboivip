@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Keangnam (Nam Từ Liêm): Giá vé, Giờ mở & Học phí',
+    slug: 'be-boi-keangnam',
+    excerpt: 'Review học bơi ở Keangnam Landmark 72 (Phạm Hùng, Nam Từ Liêm): phân biệt Garden Pool tầng 1 mở 07h00–21h00 vé 100k–120k và bể tầng 7 kèm học phí.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Nam Từ Liêm'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'nam-tu-liem'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Review Bể bơi Học viện An ninh C500 Hà Đông: Giá vé & Lịch',
     slug: 'dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi',
     excerpt: 'Review Bể bơi Học viện An ninh Nhân dân C500 (đường 19/5, Văn Quán, Hà Đông): bể 50m lọc tuần hoàn, mở 06h00–21h00, vé 40k–60k và khóa học kèm riêng 1:1.',
