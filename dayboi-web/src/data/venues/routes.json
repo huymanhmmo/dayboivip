@@ -401,7 +401,8 @@
   "hoc-boi-tphcm:ho boi dai dong trung tam tdtt quan binh thanh": {
     "slug": "ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi dat duc": {
     "slug": "ho-boi-dat-duc-tphcm",

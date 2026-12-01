@@ -115,7 +115,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tiêu chuẩn thiết kế bể bơi trường học | 20 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | đăng ký học bơi | 20 | - | 0.34 | - | ✅ Đã có | `/` |
 | kế hoạch dạy bơi cho học sinh thcs | 20 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| lịch học bơi hồ bơi đại đồng | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
+| lịch học bơi hồ bơi đại đồng | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | hồ bơi đại học tôn đức thắng | 20 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | học bơi quận tân phú | 20 | - | 0.45 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -240,7 +240,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở hồ bơi tản đà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TANDA` |
 | học bơi ở hồ bơi vân đồn quận 4 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
-| học bơi ở hồ đại đồng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
+| học bơi ở hồ đại đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi ở hội an | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/hoi-an/` |
 | học bơi ở keangnam | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KEANGNAM` |
 | học bơi ở khách sạn kim liên | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -876,7 +876,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho be 4 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học boi hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
-| học boi hồ bơi đại đồng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
+| học boi hồ bơi đại đồng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi 07 duy tân | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi 1 kèm 1 ha nô i | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
 | học bơi an toàn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1676,8 +1676,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi bình hưng hòa b cho người lớn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | hướng dẫn học bơi cho người lớn | 0 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học bơi giá bao nhiêu cho người lớn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
-| học bơi cho người lớn ở đại đồng bình thạnh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
-| học bơi cho người lớn ở đại đồng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
+| học bơi cho người lớn ở đại đồng bình thạnh | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
+| học bơi cho người lớn ở đại đồng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi cho người lớn ở thủ dầu một | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-dau-mot/` |
 | học bơi cho người lớn tại hải phòng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
 | học bơi cho người lớn tại buôn ma thuột | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |

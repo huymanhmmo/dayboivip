@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lịch học bơi Hồ bơi Đại Đồng Bình Thạnh & Giá vé mới nhất',
+    slug: 'dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm',
+    excerpt: 'Lịch học bơi Hồ bơi Đại Đồng (25A Nơ Trang Long, Bình Thạnh): suất bơi tự do, giá vé 25k–35k, ngày nghỉ Thứ Hai và học phí lớp kèm 1:1 cho người lớn.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Bình Thạnh'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'binh-thanh'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi bể bốn mùa & Lớp học bơi trong nhà mùa đông',
     slug: 'hoc-boi-be-bon-mua',
     excerpt: 'Review học bơi bể bốn mùa và lớp học bơi mùa đông trong nhà nước ấm 28–30°C: lợi ích vắng người dễ tập, bảng giá vé và các bể bốn mùa chuẩn tại Hà Nội, Đà Nẵng.',

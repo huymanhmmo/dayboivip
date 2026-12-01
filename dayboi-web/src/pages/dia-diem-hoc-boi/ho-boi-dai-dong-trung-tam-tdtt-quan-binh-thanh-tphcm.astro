@@ -1,0 +1,254 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Đại Đồng – Trung tâm TDTT Quận Bình Thạnh",
+  "description": "Hồ bơi công lập ngoài trời gồm bể 50m, bể 25m và hồ vầy trẻ em tại số 25A Nơ Trang Long, Phường 7, Quận Bình Thạnh, TP.HCM.",
+  "telephone": "+84-28-3841-2630",
+  "image": [
+    "https://dayboi.vip/images/classes/giao-vien-chinh-sua-ky-thuat.jpg",
+    "https://dayboi.vip/images/classes/lop-hoc-boi-tre-em-tphcm.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 25A Nơ Trang Long, Phường 7, Quận Bình Thạnh",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "19:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Lịch mở cửa và ngày nghỉ bảo trì của Hồ bơi Đại Đồng Bình Thạnh như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Đại Đồng (25A Nơ Trang Long, Phường 7, Bình Thạnh) mở cửa từ Thứ Ba đến Chủ Nhật trong khung giờ 05h30 – 19h00, bán vé theo từng suất 60 phút. Riêng ngày Thứ Hai hằng tuần hồ đóng cửa toàn ngày để xả nước, cọ rửa thành bể và tổng vệ sinh định kỳ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và học phí học bơi cho người lớn ở Hồ bơi Đại Đồng là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé bơi lẻ ở Hồ bơi Đại Đồng rất bình dân: 25.000đ – 30.000đ/suất trẻ em và 30.000đ – 35.000đ/suất người lớn. Về học phí khóa học, lớp nhóm CLB tại hồ khoảng 1.500.000đ – 2.500.000đ/khóa; còn lớp kèm riêng Swim For Life nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người hoặc kèm 1:1 từ 3.500.000đ – 4.500.000đ/khóa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người lớn mới bắt đầu hoặc sợ nước học bơi ở Hồ Đại Đồng có phù hợp không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rất phù hợp. Hồ Đại Đồng tách riêng hồ 25m có độ sâu vừa phải cho người mới làm quen nước, đồng thời có hồ 50m cho người nâng cao sức bền. Người lớn sợ nước nên đi tập cùng HLV 1:1 vào ca sáng sớm hoặc đầu chiều từ Thứ Ba đến Thứ Sáu để không bị đông."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Số điện thoại liên hệ đăng ký học bơi tại Hồ bơi Đại Đồng là số nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bạn có thể gọi trực tiếp số quầy vé/Ban Quản lý Hồ bơi Đại Đồng theo số 028.3841.2630 để kiểm tra lịch suất bơi, hoặc liên hệ Hotline Swim For Life 0979.121.097 để xếp lịch HLV dạy kèm riêng tại Bình Thạnh."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-dai-dong', text: '1. Địa chỉ, SĐT & Quy mô Hồ bơi Đại Đồng (25A Nơ Trang Long)' },
+  { id: 'lich-hoat-dong-va-gia-ve-dai-dong', text: '2. Lịch mở cửa, lịch nghỉ Thứ Hai & Giá vé Hồ bơi Đại Đồng' },
+  { id: 'lich-hoc-boi-nguoi-lon-dai-dong', text: '3. Lịch học bơi ở Hồ Đại Đồng cho người lớn & thiếu nhi' },
+  { id: 'kinh-nghiem-va-so-sanh-binh-thanh', text: '4. Kinh nghiệm chọn suất bơi vắng & Các hồ thay thế Thứ Hai ở Bình Thạnh' },
+  { id: 'hoi-dap-ho-boi-dai-dong', text: '5. Câu hỏi thường gặp khi đi học bơi ở Hồ bơi Đại Đồng' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life hướng dẫn kỹ thuật cho học viên người lớn tại hồ bơi Bình Thạnh"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm trên trục đường Nơ Trang Long sầm uất gần Bệnh viện Ung Bướu, <strong>Hồ bơi Đại Đồng</strong>
+    (Trung tâm TDTT Quận Bình Thạnh) là một trong những hồ thể thao công lập được người dân Bình Thạnh, Gò Vấp và Phú Nhuận
+    tin chọn nhiều nhất để luyện tập tự do và <em>học bơi cho người lớn lẫn trẻ nhỏ</em>.
+    Dưới đây là toàn bộ thông tin thực tế về <strong>lịch học bơi Hồ bơi Đại Đồng</strong>, khung suất bơi 60 phút,
+    ngày đóng cửa vệ sinh Thứ Hai và bảng học phí mới nhất.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-dai-dong">1. Địa chỉ, SĐT &amp; Quy mô Hồ bơi Đại Đồng (25A Nơ Trang Long)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số hồ bơi</th>
+          <th>Thông tin ghi nhận tại Hồ bơi Đại Đồng Bình Thạnh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 25A Nơ Trang Long, Phường 7, Quận Bình Thạnh, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại quầy vé</strong></td>
+          <td>028.3841.2630</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ thống bể ngoài trời</strong></td>
+          <td>3 khu riêng biệt: Bể 50m chuẩn thi đấu, Bể tập luyện 25m và Hồ vầy an toàn cho trẻ em</td>
+        </tr>
+        <tr>
+          <td><strong>Quản lý &amp; Cứu hộ</strong></td>
+          <td>Trung tâm TDTT Quận Bình Thạnh trực tiếp quản lý, có nhân viên cứu hộ túc trực thường xuyên</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lich-hoat-dong-va-gia-ve-dai-dong">2. Lịch mở cửa, lịch nghỉ Thứ Hai &amp; Giá vé Hồ bơi Đại Đồng</h2>
+  <p>
+    Điểm cần kiểm tra trước khi xách túi đồ đến <strong>hồ bơi Đại Đồng</strong> là quy định chia suất bơi 60 phút và lịch bảo trì định kỳ hằng tuần:
+  </p>
+  <ul>
+    <li><strong>Ngày mở cửa trong tuần:</strong> Hoạt động từ <strong>Thứ Ba đến Chủ Nhật</strong> (từ <strong>05h30 sáng đến 19h00 tối</strong>).</li>
+    <li><strong>Lịch nghỉ Thứ Hai hàng tuần:</strong> Hồ <strong>ĐÓNG CỬA ngày Thứ Hai</strong> để xả nước, chà rêu thành bể và xử lý hóa chất cân bằng pH.</li>
+    <li><strong>Các suất bơi tham khảo:</strong> Buổi sáng chia các ca liên tiếp từ 05h30–07h30 đến trưa; buổi chiều mở lại từ khoảng 13h00–14h00 đến 18h30–19h00 (mỗi suất kéo dài ~60 phút; Thứ Bảy &amp; Chủ Nhật đông khách nên kiểm tra suất trước tại quầy vé).</li>
+    <li><strong>Giá vé bơi lẻ bình dân:</strong> Trẻ em <strong>25.000đ – 30.000đ/suất</strong>, người lớn <strong>30.000đ – 35.000đ/suất</strong> — nằm trong top <a href="/hoc-boi-gia-re-tphcm/">hồ bơi công lập giá rẻ ở TP.HCM</a>.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Các em nhỏ khởi động làm quen nước trong lớp học bơi tại TP.HCM dưới sự hướng dẫn của giáo viên" loading="lazy" width="1920" height="1081" />
+    <figcaption>Hồ trẻ em tách biệt hoàn toàn với bể 50m thi đấu tại Đại Đồng giúp bé tập thở và đạp chân an toàn.</figcaption>
+  </figure>
+
+  <h2 id="lich-hoc-boi-nguoi-lon-dai-dong">3. Lịch học bơi ở Hồ Đại Đồng cho người lớn &amp; thiếu nhi</h2>
+  <p>
+    Nếu bạn đang tìm khóa <strong>học bơi cho người lớn ở Đại Đồng Bình Thạnh</strong> hoặc đăng ký lớp hè cho con em,
+    lịch dạy tại hồ diễn ra xuyên suốt các khung giờ từ Thứ Ba đến Chủ Nhật (từ 06h00 sáng đến 19h00 chiều tối) theo 2 lựa chọn:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hình thức học bơi tại Đại Đồng</th>
+          <th>Học phí tham khảo</th>
+          <th>Phù hợp nhất với</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm CLB Đại Đồng</strong></td>
+          <td>1.500.000đ – 2.500.000đ/khóa</td>
+          <td>Học sinh, sinh viên đi được cố định theo lịch mở lớp chung của CLB</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng CLB tại hồ</strong></td>
+          <td>2.500.000đ – 3.000.000đ/khóa</td>
+          <td>Người học muốn thầy chỉ trực tiếp ngay trên làn 25m</td>
+        </tr>
+        <tr>
+          <td><strong>Nhóm nhỏ Swim For Life (2–3 người)</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Nhóm bạn hoặc gia đình cần kiểm soát kỹ lỗi sai từng người</td>
+        </tr>
+        <tr>
+          <td><strong>Kèm riêng 1:1 người lớn / trẻ em Swim For Life</strong></td>
+          <td>2.500.000đ – 4.500.000đ/khóa</td>
+          <td>Người lớn sợ nước, người bận rộn hoặc bé nhát nước cần bảo hành biết bơi (xem <a href="/bang-gia/">bảng giá chi tiết</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên kèm riêng chỉnh sửa tư thế lướt nước cho học viên trưởng thành tại Bình Thạnh" loading="lazy" width="1920" height="1169" />
+    <figcaption>Khóa học bơi cho người lớn ở Đại Đồng giúp học viên xóa bỏ nỗi sợ nước và thành thạo kỹ thuật bơi ếch trong 8–12 buổi.</figcaption>
+  </figure>
+
+  <h2 id="kinh-nghiem-va-so-sanh-binh-thanh">4. Kinh nghiệm chọn suất bơi vắng &amp; Các hồ thay thế Thứ Hai ở Bình Thạnh</h2>
+  <p>
+    Vì Hồ Đại Đồng đóng cửa lúc 19h00 và nghỉ trọn ngày Thứ Hai, bạn có thể áp dụng hai mẹo nhỏ để không bị lỡ buổi tập:
+  </p>
+  <ul>
+    <li><strong>Chọn giờ vắng nhất để học kèm 1:1:</strong> Suất sáng sớm 06h00–07h30 hoặc khung 14h00–16h00 các ngày Thứ Ba – Thứ Sáu mặt nước rất thoáng; ngược lại khung 17h00–18h30 và cuối tuần thường đông gia đình đưa bé đi tắm.</li>
+    <li><strong>Phương án thay thế nếu trùng Thứ Hai hoặc tan làm sau 18h30:</strong> Ngay trục Nơ Trang Long có <strong>Hồ bơi Lido</strong> (290 Nơ Trang Long) và khu vực P.22 có <a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân</a> (12 Nguyễn Hữu Cảnh) đều mở đến 20h00 (xem thêm gợi ý <a href="/hoc-boi-buoi-toi/">học bơi buổi tối</a>).</li>
+  </ul>
+  <p>
+    Để xem toàn bộ địa điểm trong khu vực, bạn truy cập <a href="/hoc-boi-tphcm/binh-thanh/">danh bạ Học bơi Bình Thạnh</a>,
+    <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>
+    để hẹn lịch giáo viên nam/nữ dạy kèm ngay tại Đại Đồng.
+  </p>
+
+  <h2 id="hoi-dap-ho-boi-dai-dong">5. Câu hỏi thường gặp khi đi học bơi ở Hồ bơi Đại Đồng</h2>
+
+  <h3>Hồ bơi Đại Đồng có mái che nắng vào buổi trưa không?</h3>
+  <p>
+    Hồ Đại Đồng là tổ hợp hồ ngoài trời thoáng mát, không có mái che kín toàn bộ mặt bể lớn. Nếu học vào mùa nắng gắt bạn nên ưu tiên ca sáng trước 08h30 hoặc ca chiều sau 15h30 để đỡ bị rát da và chói mắt.
+  </p>
+
+  <h3>Người lớn học bơi ếch tại Hồ Đại Đồng mất bao lâu thì xuống được hồ 50m?</h3>
+  <p>
+    Thông thường sau 4–6 buổi luyện nhịp thở và chân ếch ổn định ở bể 25m, thầy sẽ cho bạn bơi thử ở đoạn nước trung bình và sang tuần thứ 3–4 (khoảng 8–12 buổi theo <a href="/hoc-boi-mat-bao-lau/">lộ trình chuẩn</a>) là đủ sức vượt cự ly 50m tự tin.
+  </p>
+</BlogLayout>
