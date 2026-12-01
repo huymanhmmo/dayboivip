@@ -1,0 +1,184 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-olympia');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hệ thống Bể bơi Olympia tại Hà Nội gồm những cơ sở chính nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các điểm bơi quen thuộc mang tên Olympia tại Hà Nội gồm Bể bơi bốn mùa Olympia Tăng Bạt Hổ (Số 3 Tăng Bạt Hổ, Hai Bà Trưng), Olympia Việt Hưng (Lô TH05 KĐT Việt Hưng, Long Biên) và Olympia Trương Định (609 Trương Định, Hoàng Mai), ngoài ra tại Thái Nguyên còn có Bể bơi Olympia Gia Sàng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi lượt tại hệ thống Bể bơi bốn mùa Olympia bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mức vé lượt tham khảo theo từng cơ sở dao động khoảng 50.000đ – 90.000đ cho trẻ em và 80.000đ – 120.000đ cho người lớn (cụ thể Việt Hưng khoảng 60k–80k, Trương Định khoảng 50k–90k, Tăng Bạt Hổ khoảng 90k–120k)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Olympia mở cửa khung giờ nào và có nghỉ ngày thay nước không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hầu hết các cơ sở bốn mùa mở từ 05h00/06h00 sáng tới 20h30/21h00 tối hằng ngày suốt cả mùa đông nhờ hệ thống gia nhiệt. Riêng một số cơ sở như Olympia Việt Hưng có lịch bảo trì, thay lọc nước định kỳ vào đầu tuần (Thứ Hai) — nên gọi hotline kiểm tra trước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi kèm riêng ở Bể bơi Olympia học phí khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp nhóm nhỏ 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi chuẩn kỹ thuật và đứng nước an toàn (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-hop-co-so-be-boi-olympia', text: '1. Tổng hợp địa chỉ, giờ mở cửa & giá vé các cơ sở Olympia' },
+  { id: 'diem-chung-cong-nghe-va-chat-luong-nuoc', text: '2. Đặc điểm công nghệ lọc nước & tiện ích bốn mùa Olympia' },
+  { id: 'tranh-nham-dia-chi-olympia-va-goi-y-chon-be', text: '3. Phân biệt cơ sở trùng tên & Kinh nghiệm chọn bể gần nhà' },
+  { id: 'hoc-phi-hoc-boi-olympia-1-kem-1', text: '4. Chi phí khóa học bơi tại Olympia & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Làn bơi tiêu chuẩn bốn mùa trong nhà phục vụ học bơi tại hệ thống Olympia"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi người học tìm kiếm <strong>học bơi Olympia</strong> hay <strong>bể bơi Olympia</strong>, điều quan trọng đầu tiên là xác định đúng chi nhánh gần nhà nhất vì thương hiệu này xuất hiện tại nhiều quận ở Hà Nội cũng như Thái Nguyên.
+    Bài viết dưới đây tổng hợp địa chỉ, mức giá vé lượt và hướng dẫn đăng ký lớp bơi tại các cơ sở Olympia đang hoạt động ổn định.
+  </p>
+
+  <h2 id="tong-hop-co-so-be-boi-olympia">1. Tổng hợp địa chỉ, giờ mở cửa &amp; giá vé các cơ sở Olympia</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở Bể bơi Olympia</th>
+          <th>Địa chỉ cụ thể</th>
+          <th>Giờ mở cửa</th>
+          <th>Giá vé lượt tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/hoc-boi-tang-bat-ho/">Olympia Tăng Bạt Hổ</a></strong></td>
+          <td>Số 3 Tăng Bạt Hổ, P. Phạm Đình Hổ, Q. Hai Bà Trưng, Hà Nội</td>
+          <td>05h00 – 20h30/21h00</td>
+          <td>Trẻ em ~<strong>90.000đ</strong> | Người lớn ~<strong>120.000đ</strong></td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-olympia-viet-hung-ha-noi/">Olympia Việt Hưng</a></strong></td>
+          <td>Lô TH05 KĐT Việt Hưng, P. Giang Biên, Q. Long Biên, Hà Nội</td>
+          <td>06h00 – 21h00 <em>(kiểm tra lịch T2)</em></td>
+          <td>Trẻ em ~<strong>60.000đ</strong> | Người lớn ~<strong>80.000đ</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Olympia Trương Định</strong></td>
+          <td>609 Trương Định / khu vực Đền Lừ, Q. Hoàng Mai, Hà Nội</td>
+          <td>Mở theo ca sáng – tối</td>
+          <td>Trẻ em <strong>50k–60k</strong> | Người lớn <strong>80k–90k</strong></td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-olympia-gia-sang-thai-nguyen/">Olympia Gia Sàng</a></strong></td>
+          <td>Khu vực Gia Sàng, TP. Thái Nguyên</td>
+          <td>Theo khung giờ theo mùa</td>
+          <td>Theo niêm yết tại quầy vé địa phương</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Đầu mối liên hệ tham khảo của Ban quản lý chuỗi Olympia Hà Nội (cơ sở Tăng Bạt Hổ / Việt Hưng): <code>0945.77.9999</code> hoặc <code>024.6675.8686</code>.
+  </p>
+
+  <h2 id="diem-chung-cong-nghe-va-chat-luong-nuoc">2. Đặc điểm công nghệ lọc nước &amp; tiện ích bốn mùa Olympia</h2>
+  <ul>
+    <li><strong>Bể trong nhà bốn mùa gia nhiệt:</strong> Các cơ sở tại <a href="/hoc-boi-ha-noi/">hệ thống bể bơi Hà Nội</a> của Olympia đều trang bị máy gia nhiệt giúp mặt nước duy trì độ ấm dễ chịu suốt mùa thu đông lạnh.</li>
+    <li><strong>Hệ thống lọc tuần hoàn giảm mùi clo:</strong> Nguồn nước lọc liên tục kết hợp xử lý ozone / công nghệ Nhật Bản, thân thiện với trẻ em và người có làn da nhạy cảm.</li>
+    <li><strong>Phân khu người lớn – trẻ em rõ ràng:</strong> Có khu nông riêng cho trẻ nhỏ 4–7 tuổi và phòng tắm tráng nóng lạnh, tủ gửi đồ tiện lợi.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên hướng dẫn chỉnh sửa động tác tay chân trong lớp học bơi bốn mùa" loading="lazy" width="1920" height="1280" />
+    <figcaption>Môi trường nước ấm trong nhà giúp trẻ nhỏ và người lớn học liên tục đủ buổi không lo ngắt quãng do thời tiết lạnh.</figcaption>
+  </figure>
+
+  <h2 id="tranh-nham-dia-chi-olympia-va-goi-y-chon-be">3. Phân biệt cơ sở trùng tên &amp; Kinh nghiệm chọn bể gần nhà</h2>
+  <ul>
+    <li><strong>Lưu ý tránh nhầm với "Olympia Đại học Thăng Long":</strong> Không có bể bơi thương mại Olympia mở cửa đại trà tại đường Nghiêm Xuân Yêm (xem <a href="/be-boi-dai-hoc-thang-long/">bài đính chính chi tiết về Bể bơi Đại học Thăng Long</a>).</li>
+    <li><strong>Chọn theo quận sinh sống:</strong> Khu Hai Bà Trưng – Hoàn Kiếm ưu tiên Số 3 Tăng Bạt Hổ; khu Long Biên – Gia Lâm chọn Lô TH05 KĐT Việt Hưng; khu Hoàng Mai sang 609 Trương Định hoặc các bể lân cận trên trục Kim Ngưu – Minh Khai.</li>
+  </ul>
+
+  <h2 id="hoc-phi-hoc-boi-olympia-1-kem-1">4. Chi phí khóa học bơi tại Olympia &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Khi đăng ký lịch tập trực tiếp cùng giáo viên Swim For Life tại các chi nhánh bốn mùa:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; Người lớn sợ nước):</strong> Học phí từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, thở nhịp đều và đứng nước sâu an toàn (chưa gồm vé cổng vào bể).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> cho khóa 8–12 buổi linh hoạt ca sáng hoặc tối sau giờ làm.</li>
+    <li>Xem thêm <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h3>Nên mua vé lượt hay vé tháng nếu học bơi 10–12 buổi ở Olympia?</h3>
+  <p>
+    Nếu bạn chỉ đi 10–12 buổi theo lịch học cùng thầy rồi nghỉ ngắn hạn, mua vé lượt hoặc gói 10–15 buổi tại quầy sẽ tiết kiệm và không lo hết hạn thẻ; còn nếu duy trì bơi rèn sức khỏe lâu dài 3–4 buổi/tuần, vé tháng (khoảng 1.400.000đ – 1.800.000đ tùy cơ sở) sẽ có lợi hơn.
+  </p>
+</BlogLayout>

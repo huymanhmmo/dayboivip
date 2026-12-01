@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Olympia: Hệ thống cơ sở bốn mùa, Vé & Học phí',
+    slug: 'be-boi-olympia',
+    excerpt: 'Tổng hợp các cơ sở Bể bơi bốn mùa Olympia tại Hà Nội & Thái Nguyên (Tăng Bạt Hổ, Việt Hưng Long Biên, Trương Định 609): giá vé 60k–120k, giờ mở và lớp kèm 1:1.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi The Pride (Tố Hữu, Hà Đông): Vé 100k–150k & Giờ mở',
     slug: 'be-boi-the-pride-ha-dong',
     excerpt: 'Review Bể bơi bốn mùa The Pride (Tố Hữu, La Khê, Hà Đông): bể 500–600m² gia nhiệt Heatpump, mở 06h00–22h00, vé trẻ em 100k–120k, người lớn 120k–150k & lớp 1:1.',

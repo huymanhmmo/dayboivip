@@ -405,7 +405,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tiếng anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi total immersion | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tpchm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| học bơi olympia | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-OLYMPIA` |
+| học bơi olympia | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-olympia/) | `NEW-POOL-OLYMPIA` |
 | học bơi otofun | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi otofun site www.otofun.net | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi pdf | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

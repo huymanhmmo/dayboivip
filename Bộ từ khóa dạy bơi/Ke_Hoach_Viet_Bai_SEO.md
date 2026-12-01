@@ -150,7 +150,7 @@
 | ✅ `NEW-POOL-PTPN` | Bể bơi Học viện Phát triển Phụ nữ | bể bơi học viện phát triển phụ nữ | `/be-boi-hoc-vien-phat-trien-phu-nu/` |
 | ✅ `NEW-POOL-QUANHOA` | Học bơi ở Bể bơi Quan Hoa (Cầu Giấy) | bể bơi quan hoa học bơi | `/be-boi-quan-hoa-cau-giay/` |
 | ✅ `NEW-POOL-PRIDE` | Bể bơi The Pride (Hà Đông) | học bơi pride | `/be-boi-the-pride-ha-dong/` |
-| `NEW-POOL-OLYMPIA` | Bể bơi Olympia | học bơi olympia | `/dia-diem-hoc-boi/olympia/` |
+| ✅ `NEW-POOL-OLYMPIA` | Bể bơi Olympia | học bơi olympia | `/be-boi-olympia/` |
 | `NEW-TOPIC-HOC-LAN` | Học bơi có phải học lặn trước không? Kỹ thuật lặn cơ bản cho người mới | học bơi phải học lặn | `/hoc-lan/` |
 | `NEW-POOL-NGHIATAN` | Học bơi Trường Nghĩa Tân (Cầu Giấy) | học bơi trường nghĩa tân | `/dia-diem-hoc-boi/nghiatan/` |
 | `NEW-BD-TANUYEN` | Học bơi Tân Uyên Bình Dương | học bơi tân uyên bình dương | `/hoc-boi-tphcm/tan-uyen/` |
