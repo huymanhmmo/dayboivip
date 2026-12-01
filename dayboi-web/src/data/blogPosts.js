@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Trường Trần Văn Ơn (161B Nguyễn Văn Thủ, Quận 1)',
+    slug: 'ho-boi-truong-tran-van-on',
+    excerpt: 'Review hồ bơi Trường THCS Trần Văn Ơn (161B Nguyễn Văn Thủ, Đa Kao, Quận 1): giá vé bình dân 20k–30k, giờ mở cửa theo lịch trường và lớp học bơi kèm Quận 1.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Quận 1'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'quan-1'],
+    readTime: '5 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Ngân hàng & Hồ bơi ĐH Ngân hàng Thủ Đức',
     slug: 'be-boi-hoc-vien-ngan-hang',
     excerpt: 'Review Bể bơi Học viện Ngân hàng (12 Chùa Bộc, Hà Nội) kèm bể Thủy Lợi – Asean lân cận và Hồ bơi ĐH Ngân hàng TP.HCM (1060 Kha Vạn Cân, Thủ Đức, vé 15k–25k).',

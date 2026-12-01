@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-truong-tran-van-on');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Trường Trần Văn Ơn nằm ở địa chỉ nào tại Quận 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi nằm trong khuôn viên Trường THCS Trần Văn Ơn tại số 161B Nguyễn Văn Thủ, phường Đa Kao, Quận 1, TP. Hồ Chí Minh, rất gần giao lộ Nguyễn Văn Thủ – Mạc Đĩnh Chi – Hai Bà Trưng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Trường Trần Văn Ơn (Nguyễn Văn Thủ) bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé tham khảo rất bình dân so với khu vực trung tâm Quận 1, dao động khoảng 20.000đ – 30.000đ/lượt. Giờ mở cửa phổ biến khoảng 06h00 – 19h30/20h00, tuy nhiên do nằm trong trường học nên suất bơi tự do thường điều chỉnh tránh giờ học thể chất chính khóa của học sinh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người lớn hoặc người ngoài có đăng ký học bơi ở Trường Trần Văn Ơn được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học viên bên ngoài có thể tới vào các suất mở cửa dịch vụ buổi chiều tối hoặc dịp hè (nên hỏi trực tiếp tại cổng bảo vệ/bộ phận quản lý hồ theo từng học kỳ). Nếu bạn cần giờ tập linh động suốt 4 mùa hoặc kèm 1:1 buổi tối, có thể chọn Hồ bơi Nguyễn Bỉnh Khiêm (25B Nguyễn Bỉnh Khiêm) hoặc Yết Kiêu (1 Nguyễn Thị Minh Khai) ngay gần đó."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí khóa học bơi kèm riêng tại khu vực Đa Kao – Quận 1 khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Quận 1, học phí ghép nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng vào hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-boi-tran-van-on', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi Trường Trần Văn Ơn' },
+  { id: 'review-khong-gian-va-luu-y-hoc-duong', text: '2. Đánh giá không gian học đường tại 161B Nguyễn Văn Thủ' },
+  { id: 'ho-boi-lan-can-tai-da-kao-quan-1', text: '3. Các hồ bơi công cộng lân cận tại Đa Kao – Quận 1 nếu hồ hết suất' },
+  { id: 'hoc-phi-va-kinh-nghiem-dang-ky-quan-1', text: '4. Học phí học bơi kèm tại Quận 1 & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tập kỹ thuật bơi lội trong lớp học bơi bài bản tại Quận 1 TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay trục đường xanh mát Nguyễn Văn Thủ – Đa Kao giữa trung tâm <a href="/hoc-boi-tphcm/quan-1/">Quận 1, TP.HCM</a>,
+    <strong>Hồ bơi Trường THCS Trần Văn Ơn</strong> là một trong số ít hồ bơi học đường giữ được mức vé rất dễ tiếp cận cho học sinh và cư dân khu vực.
+    Trước khi ghé hỏi lịch tập hay đăng ký <strong>học bơi Trường Trần Văn Ơn Nguyễn Văn Thủ</strong>, bạn hãy xem nhanh thông tin hoạt động và gợi ý dự phòng ngay dưới đây.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-boi-tran-van-on">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi Trường Trần Văn Ơn</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tại Hồ bơi Trường THCS Trần Văn Ơn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>161B Nguyễn Văn Thủ</strong>, phường Đa Kao, Quận 1, TP. Hồ Chí Minh</td>
+        </tr>
+        <tr>
+          <td><strong>Tính chất cơ sở</strong></td>
+          <td>Hồ bơi trường học công lập (phục vụ thể chất học sinh &amp; mở suất ngoài giờ/dịp hè)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>06h00 – 19h30/20h00</strong> tùy lịch học kỳ và sự kiện nhà trường</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>20.000đ – 30.000đ/lượt</strong> (mức vé bình dân ngay trung tâm Quận 1)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-va-luu-y-hoc-duong">2. Đánh giá không gian học đường tại 161B Nguyễn Văn Thủ</h2>
+  <ul>
+    <li><strong>Ưu điểm về vệ sinh &amp; an ninh trường học:</strong> Vì nằm trong khuôn viên trường THCS chuẩn trung tâm Quận 1, nước hồ được lọc tuần hoàn thường xuyên và có khu vực thay đồ, tắm tráng gọn gàng, môi trường lành mạnh cho trẻ em.</li>
+    <li><strong>Vị trí thuận tiện đưa đón:</strong> Ngay gần trục Hai Bà Trưng, Mạc Đĩnh Chi và công viên Lê Văn Tám, rất tiện cho phụ huynh đi làm tại Quận 1 hoặc Quận 3 đón con tan học.</li>
+    <li><strong>Điểm cần lưu ý trước khi đi:</strong> Lịch mở cho khách tự do bên ngoài có thể điều chỉnh vào tuần đầu năm học, đợt kiểm tra thể chất học đường hoặc giải bơi học sinh cấp quận — bạn nên ghé kiểm tra trực tiếp lịch dán ở cổng vào khung giờ chiều.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Giáo viên phổ biến quy tắc an toàn hồ bơi cho học sinh trước giờ xuống nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Trẻ em học bơi tại khu vực Quận 1 cần được rèn kỹ năng làm quen nước và quy tắc an toàn ngay từ buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-lan-can-tai-da-kao-quan-1">3. Các hồ bơi công cộng lân cận tại Đa Kao – Quận 1 nếu hồ hết suất</h2>
+  <p>
+    Nếu khung giờ bạn rảnh trùng với tiết học thể chất của học sinh Trường Trần Văn Ơn, chỉ cần di chuyển khoảng 3–7 phút quanh trung tâm <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a> sẽ có hai lựa chọn mở cửa ổn định suốt tuần:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/">Hồ bơi CLB Thể thao Nguyễn Bỉnh Khiêm</a> (Số 25B Nguyễn Bỉnh Khiêm, Bến Nghé, Q.1):</strong> Cách 161B Nguyễn Văn Thủ chưa tới 1km, chuyên phục vụ học bơi và bơi rèn luyện sức khỏe cho cả trẻ em lẫn nhân viên văn phòng.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/">Trung tâm Thể thao dưới nước Yết Kiêu</a> (Số 1 Nguyễn Thị Minh Khai, Bến Nghé, Q.1):</strong> Cụm hồ lớn đạt chuẩn thi đấu 50m và hồ 25m rộng rãi, mở cửa đều đặn cho người bơi tự do lẫn học viên đăng ký lớp.</li>
+  </ul>
+
+  <h2 id="hoc-phi-va-kinh-nghiem-dang-ky-quan-1">4. Học phí học bơi kèm tại Quận 1 &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Với phụ huynh và dân văn phòng cần lịch học linh động tại Quận 1 cùng đội ngũ huấn luyện viên Swim For Life:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ 5–12 tuổi &amp; người lớn nhát nước):</strong> Học phí từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi chuẩn <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a> và đứng nước an toàn vùng sâu (chưa gồm vé vào cổng).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> cho anh chị em hoặc đồng nghiệp học cùng khung giờ sau 17h30.</li>
+    <li>Xem chi tiết chương trình tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn trực tiếp tại <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để chọn hồ trống giờ gần Nguyễn Văn Thủ nhất.</li>
+  </ul>
+
+  <h3>Hồ bơi Trường Trần Văn Ơn có cho phụ huynh ngồi chờ bên trong không?</h3>
+  <p>
+    Tùy thời điểm mở cửa suất dịch vụ chiều tối hay mùa hè, bảo vệ nhà trường sẽ hướng dẫn khu vực gửi xe và vị trí ngồi quan sát cho phụ huynh. Bạn nên mang sẵn nón bơi, kính bơi và khăn tắm cho bé vì quầy phụ kiện trong trường thường không đầy đủ như các CLB thể thao lớn.
+  </p>
+</BlogLayout>

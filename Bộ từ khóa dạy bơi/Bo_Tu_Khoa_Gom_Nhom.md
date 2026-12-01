@@ -396,7 +396,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nhà thi đấu phú thọ hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi nhà thi đấu rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi trường nguyễn thượng hiền | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-nguyen-thuong-hien/) | `NEW-POOL-NTH` |
-| học bơi trường trần văn ơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TVO` |
+| học bơi trường trần văn ơn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-tran-van-on/) | `NEW-POOL-TVO` |
 | học bơi suối lồ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi sớm có tốt k | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | học bơi theo buổi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-THEO-BUOI` |
@@ -439,7 +439,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại khách sạn asean | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại khương trung | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/khuong-dinh/` |
 | học bơi tại leo fitness | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi trường trần văn ơn nguyễn văn thủ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TVO` |
+| học bơi trường trần văn ơn nguyễn văn thủ | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-tran-van-on/) | `NEW-POOL-TVO` |
 | học bơi trường đại học cần thơ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi trần kế xương | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tân uyên bình dương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-BD-TANUYEN` |

@@ -134,7 +134,7 @@
 | ✅ `NEW-POOL-ANHVIEN` | Học bơi ở Hồ bơi Ánh Viên | học bơi ở hồ bơi ánh viên, học bơi hồ bơi ánh viên, lịch học bơi clb ánh viên cân tho | `/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/` |
 | ✅ `NEW-POOL-DHTL-HN` | Review Bể bơi Olympia Đại học Thăng Long | bể bơi olympia đại học thăng long, bể bơi đại học thăng long | `/be-boi-dai-hoc-thang-long/` |
 | ✅ `NEW-POOL-HVNH` | Review Bể bơi Học viện Ngân hàng | bể bơi học viên ngân hàng, hồ bơi đại học ngân hàng | `/be-boi-hoc-vien-ngan-hang/` |
-| `NEW-POOL-TVO` | Hồ bơi Trường Trần Văn Ơn (Quận 1) | học bơi trường trần văn ơn, học bơi trường trần văn ơn nguyễn văn thủ | `/dia-diem-hoc-boi/tvo/` |
+| ✅ `NEW-POOL-TVO` | Hồ bơi Trường Trần Văn Ơn (Quận 1) | học bơi trường trần văn ơn, học bơi trường trần văn ơn nguyễn văn thủ | `/ho-boi-truong-tran-van-on/` |
 | `NEW-TOPIC-THEO-BUOI` | Học bơi theo buổi (Đóng tiền từng buổi) — Nên chọn hay đóng trọn gói? | học bơi theo buổi, học bơi theo buổi gò vấp | `/theo-buoi/` |
 | `NEW-POOL-ECOPARK` | Học bơi tại Ecopark (Hưng Yên) | học bơi trong ecopark, học bơi tại ecopark | `/dia-diem-hoc-boi/ecopark/` |
 | `NEW-POOL-THUANTHAO` | Học bơi tại Resort Thuận Thảo (Phú Yên) | học bơi tại resort thuận thảo, lịch học bơi tại hồ bơi thuận thảo phú yên | `/dia-diem-hoc-boi/thuanthao/` |
