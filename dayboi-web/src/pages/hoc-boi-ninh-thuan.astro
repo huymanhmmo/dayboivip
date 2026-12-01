@@ -1,0 +1,212 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-ninh-thuan');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Tại Phan Rang – Ninh Thuận có những hồ bơi nào mở đón khách ngoài?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Người dân và trẻ em tại Phan Rang – Tháp Chàm có thể chọn Hồ bơi Long Thuận Hotel & Resort (01 Yên Ninh, mở 08h00–20h00), Khu vui chơi hồ bơi Nắng Mới (172 Đường 21/8, mở 07h00–22h00), cụm công viên nước TTC Resort Ninh Thuận (đường Yên Ninh, Ninh Chử) hoặc hồ bơi tại khách sạn khu vực Đường 16/4."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi tham khảo ở Ninh Thuận hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mức giá vé tại Ninh Thuận dao động khá rộng theo phân khúc: khu vui chơi hồ bơi bình dân như Nắng Mới chỉ từ 25.000đ trở lên, trong khi hồ bơi resort 4–5 sao như Long Thuận khoảng 70.000đ cho trẻ em và 100.000đ cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sắp xếp hành chính mới của Ninh Thuận ảnh hưởng thế nào khi tra cứu danh bạ bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong hệ thống danh bạ toàn quốc, dữ liệu Ninh Thuận hiện được tích hợp trong cụm duyên hải Khánh Hòa – Ninh Thuận – Bình Thuận (/hoc-boi-khanh-hoa/). Tên phường xã mới quanh Phan Rang gồm phường Phan Rang, Bảo An, Ninh Chử, Đông Hải và Đô Vinh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em vùng biển Ninh Thuận nên học kỹ năng nào đầu tiên?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài bơi ếch hoặc bơi sải cơ bản, trẻ em sống gần biển Ninh Chử – Bình Sơn nên được tập kỹ cách nín thở nhịp nhàng, nổi ngửa giữ sức, đứng nước tại chỗ và nhận biết dòng chảy rút xa bờ trước khi tắm biển tự nhiên."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-hoc-boi-ninh-thuan', text: '1. Đặc thù nhu cầu học bơi tại Ninh Thuận (Phan Rang)' },
+  { id: 'danh-sach-ho-boi-tai-ninh-thuan', text: '2. 4 hồ bơi & điểm tập bơi phổ biến tại Phan Rang – Ninh Chử' },
+  { id: 'lo-trinh-lop-hoc-va-hoc-phi', text: '3. Gợi ý chọn lớp học bơi trẻ em, người lớn & học phí tham khảo' },
+  { id: 'luu-y-gio-boi-va-faq-ninh-thuan', text: '4. Lưu ý nắng gió miền Trung & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tập kỹ năng bơi lội cùng giáo viên hướng dẫn tại hồ bơi địa phương"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với đường bờ biển dài qua vịnh Vĩnh Hy, Ninh Chử – Bình Sơn cùng khí hậu nắng ấm gần như quanh năm, nhu cầu <strong>học bơi tại Ninh Thuận</strong> (trọng tâm quanh khu vực Phan Rang – Tháp Chàm) không chỉ phục vụ giải nhiệt mùa hè mà còn là kỹ năng an toàn thiết yếu cho trẻ em và người dân vùng biển. Nếu bạn đang tra cứu địa điểm tập bơi thực tế tại đây bên cạnh <a href="/hoc-boi-khanh-hoa/">danh bạ Học bơi Khánh Hòa – Ninh Thuận – Bình Thuận</a>, bài viết tổng hợp các hồ bơi phổ biến kèm giờ mở cửa, mức giá vé và lưu ý xếp lớp.
+  </p>
+
+  <h2 id="tong-quan-hoc-boi-ninh-thuan">1. Đặc thù nhu cầu học bơi tại Ninh Thuận (Phan Rang)</h2>
+  <p>
+    Khác với các thành phố lớn có nhiều bể bơi bốn mùa trong nhà, phần lớn hồ bơi tại Ninh Thuận nằm trong khuôn viên resort ven biển đường Yên Ninh (khu vực phường <a href="/hoc-boi-khanh-hoa/ninh-chu/">Ninh Chử</a>) hoặc các khu vui chơi, khách sạn trung tâm đường 21/8 và 16/4 (thuộc phường Phan Rang, Bảo An).
+  </p>
+  <ul>
+    <li><strong>Bơi bể trước khi ra biển:</strong> Gió biển Ninh Thuận thổi khá mạnh vào buổi chiều, sóng ở Bãi Kinh hay Cà Ná có dòng rút, vì vậy trẻ nhỏ và người mới luôn cần vững nhịp thở và đứng nước trong hồ lặng sóng trước.</li>
+    <li><strong>Khung giờ mát mẻ:</strong> Do nắng gắt từ 10h00 đến 15h30, đa số <a href="/lop-hoc-boi/">lớp học bơi</a> địa phương tập trung vào ca sáng sớm (06h00–08h30) và chiều muộn (16h00–19h00).</li>
+  </ul>
+
+  <h2 id="danh-sach-ho-boi-tai-ninh-thuan">2. 4 hồ bơi &amp; điểm tập bơi phổ biến tại Phan Rang – Ninh Chử</h2>
+  <p>
+    Tùy khu vực sinh sống và mức ngân sách vé vào cổng, gia đình tại Ninh Thuận có thể cân nhắc 4 cụm hồ bơi dưới đây:
+  </p>
+
+  <h3>2.1. Hồ bơi Long Thuận Hotel &amp; Resort (Sun &amp; Sea Pool)</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Số 01 Đường Yên Ninh, Bãi biển Bình Sơn – Ninh Chữ, Phan Rang – Tháp Chàm.</li>
+    <li><strong>Giờ mở cửa tham khảo:</strong> <code>08h00 – 20h00</code> hằng ngày.</li>
+    <li><strong>Giá vé tham khảo:</strong> Người lớn khoảng <code>100.000đ/vé</code> (thường kèm nước suối); trẻ em cao từ 1m đến 1m2 khoảng <code>70.000đ/vé</code>; có gói combo Mẹ &amp; Bé theo quy định tại quầy.</li>
+    <li><strong>Phù hợp:</strong> Gia đình ưu tiên không gian thoáng sạch ven biển, mặt hồ rộng và có cứu hộ trực.</li>
+  </ul>
+
+  <h3>2.2. Khu vui chơi &amp; Hồ bơi Nắng Mới</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Số 172 Đường 21/8, khu vực Phước Mỹ / phường Bảo An, Phan Rang – Tháp Chàm.</li>
+    <li><strong>Giờ mở cửa tham khảo:</strong> <code>07h00 – 22h00</code> hằng ngày.</li>
+    <li><strong>Giá vé tham khảo:</strong> Mức phổ thông từ khoảng <code>25.000đ/lượt</code> trở lên tùy gói khu vui chơi liên hoàn và thời điểm.</li>
+    <li><strong>Phù hợp:</strong> Trẻ em mầm non – tiểu học làm quen nước vào cuối tuần gần trục trung tâm thành phố.</li>
+  </ul>
+
+  <h3>2.3. Công viên nước &amp; Hồ bơi TTC Resort Ninh Thuận</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Đường Yên Ninh, Bãi biển Ninh Chử, phường Ninh Chử (Văn Hải cũ), Phan Rang – Tháp Chàm.</li>
+    <li><strong>Đặc điểm:</strong> Kết hợp hồ bơi nghỉ dưỡng và khu công viên nước trượt giải trí. Giá vé áp dụng theo gói khách lưu trú hoặc vé tham quan trong ngày; bạn nên liên hệ lễ tân trước để hỏi suất bơi sáng/chiều cho khách ngoài.</li>
+  </ul>
+
+  <h3>2.4. Hồ bơi khách sạn khu vực Đường 16/4 (Mường Thanh &amp; lân cận)</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Khu vực số 49 Đường 16/4, trung tâm Phan Rang – Tháp Chàm.</li>
+    <li><strong>Đặc điểm:</strong> Thường mở theo các khung giờ sáng và chiều tối phục vụ khách lưu trú lẫn lớp học bơi liên kết tại địa bàn. Cần gọi trước xác nhận lịch nhận học viên theo mùa.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Trẻ em nghe giáo viên phổ biến kỹ năng giữ an toàn trước khi xuống hồ tập bơi"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học sinh được hướng dẫn kỹ năng thở nước và giữ bình tĩnh trước khi xuống làn bơi sâu.
+    </figcaption>
+  </figure>
+
+  <h2 id="lo-trinh-lop-hoc-va-hoc-phi">3. Gợi ý chọn lớp học bơi trẻ em, người lớn &amp; học phí tham khảo</h2>
+  <p>
+    Tại các hồ bơi ngoài trời ở Ninh Thuận, phụ huynh có thể tham khảo chương trình <a href="/hoc-boi-tre-em/">học bơi trẻ em</a> theo nhóm hoặc thuê huấn luyện viên kèm riêng 1:1 theo giờ để bảo đảm giáo viên theo sát từng bé:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Loại hình lớp học</th>
+        <th>Thời lượng phổ biến</th>
+        <th>Mức học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm phổ cập hè (6–10 học viên)</td>
+        <td>12 – 15 buổi / khóa</td>
+        <td>800.000đ – 1.500.000đ/học viên</td>
+      </tr>
+      <tr>
+        <td>Lớp kèm nhóm nhỏ (2–3 người)</td>
+        <td>10 – 12 buổi linh hoạt</td>
+        <td>1.800.000đ – 2.500.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Kèm riêng 1:1 cho trẻ em / người lớn</td>
+        <td>Cam kết biết bơi cơ bản</td>
+        <td>2.500.000đ – 3.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Để quá trình học hiệu quả ngay từ 3 buổi đầu, bạn nên đọc trước <a href="/huong-dan-hoc-boi/">lộ trình hướng dẫn học bơi cơ bản</a>. Nếu học viên di chuyển ra khu vực Nha Trang công tác hoặc học tập, có thể tham khảo thêm <a href="/ho-boi-truong-si-quan-thong-tin-nha-trang/">Hồ bơi Trường Sĩ quan Thông tin Nha Trang</a> hoặc tra cứu thêm tại <a href="/dia-diem-hoc-boi/">danh bạ địa điểm học bơi toàn quốc</a>.
+  </p>
+
+  <h2 id="luu-y-gio-boi-va-faq-ninh-thuan">4. Lưu ý nắng gió miền Trung &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Chống nắng và bảo vệ mắt:</strong> Vì hầu hết bể bơi tại Ninh Thuận là ngoài trời, nên chọn áo bơi dài tay chống tia UV (UPF 50+), kính bơi có lớp chống chói và uống đủ nước điện giải giữa các hiệp tập.</li>
+    <li><strong>Gọi xác nhận vé khách lẻ:</strong> Vào mùa thấp điểm du lịch hoặc ngày bảo trì định kỳ, một số hồ khách sạn/resort có thể điều chỉnh khung giờ đón khách ngoài.</li>
+  </ul>
+
+  <h3>Người lớn chưa biết bơi học tại Phan Rang khoảng mấy buổi thì bơi được?</h3>
+  <p>Với lịch tập đều 3 buổi/tuần và được chỉnh đúng nhịp thở – lướt nước ngay từ đầu, đa số người lớn hoàn thiện được kỹ thuật bơi ếch cơ bản sau khoảng 8–12 buổi.</p>
+
+  <h3>Giá học phí lớp bơi ở Ninh Thuận thường đã gồm vé hồ chưa?</h3>
+  <p>Phần lớn lớp kèm riêng tính học phí độc lập và học viên tự mua vé vào cổng (hoặc mua vé tháng theo quy định của từng khách sạn/khu vui chơi). Bạn nên hỏi rõ mục này trước khi đóng tiền.</p>
+
+  <h3>Khu vực Ninh Hải – Vĩnh Hải hay Ninh Phước thì ra đâu tập thuận tiện?</h3>
+  <p>Học viên ở khu vực Ninh Hải – Ninh Chử có thể di chuyển nhanh về trục đường Yên Ninh (Long Thuận hoặc TTC Resort), còn từ Ninh Phước vào trung tâm Bảo An – 21/8 chỉ mất khoảng 10–15 phút chạy xe.</p>
+</BlogLayout>

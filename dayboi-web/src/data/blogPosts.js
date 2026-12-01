@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi tại Ninh Thuận (Phan Rang): 4 hồ bơi & lớp 1:1',
+    slug: 'hoc-boi-ninh-thuan',
+    excerpt: 'Tổng hợp 4 địa điểm học bơi tại Ninh Thuận (Phan Rang - Tháp Chàm): Long Thuận Yên Ninh, TTC Ninh Chử, Nắng Mới 21/8 kèm giờ mở, giá vé 25k–100k và lớp 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Học bơi trẻ em'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tre-em'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Trường Nghĩa Tân (14 Tô Hiệu): Vé, Giờ mở & Học phí',
     slug: 'dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi',
     excerpt: 'Review Bể bơi bốn mùa Trường Nghĩa Tân (14 Tô Hiệu, Cầu Giấy): giờ mở cửa chi tiết T2–CN, giá vé 50k–100k, nước ấm lọc ozone và lớp kèm riêng.',

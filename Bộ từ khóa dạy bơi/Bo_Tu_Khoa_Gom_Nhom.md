@@ -444,7 +444,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi trần kế xương | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tân uyên bình dương | 0 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-boi-tphcm/tan-uyen/) | `NEW-BD-TANUYEN` |
 | học bơi tại nguyên công hoan | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi tại ninh thuận | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-NINHTHUAN` |
+| học bơi tại ninh thuận | 0 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-boi-ninh-thuan/) | `NEW-LOC-NINHTHUAN` |
 | học bơi tại phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi tại quận 5 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
 | học bơi tại quận phú nhuận | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
