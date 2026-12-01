@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi có giảm cân không? Lượng calo & lịch tập 4 tuần',
+    slug: 'giam-can',
+    excerpt: 'Giải đáp học bơi có giảm cân không với lượng calo tiêu thụ theo từng kiểu bơi, 3 lý do bơi hoài không xuống cân và lịch tập 3–4 buổi/tuần an toàn cho khớp.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Bơi lội người lớn'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'hoc-boi-nguoi-lon'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi ở Rainbow Văn Quán Hà Đông: Giá vé & Bể bốn mùa',
     slug: 'be-boi-rainbow-van-quan',
     excerpt: 'Review học bơi ở Bể bơi bốn mùa Rainbow Văn Quán (tầng 6 đường 19/5, Hà Đông): mở 06h00–20h00, vé lượt 70k–150k, tránh nhầm Rainbow Linh Đàm và học phí 1:1.',

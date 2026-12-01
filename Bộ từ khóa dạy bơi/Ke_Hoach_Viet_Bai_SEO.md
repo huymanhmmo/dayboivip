@@ -117,7 +117,7 @@
 | 45 | ✅ `NEW-TOPIC-DON-HOC-BOI` | Mẫu đơn xin học bơi & Thủ tục đăng ký học bơi | **mẫu đơn xin học bơi** (10) | *(Bài đơn từ khóa)* | 10 | `/don-hoc-boi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 46 | ✅ `NEW-POOL-NDC` | Hồ bơi Trường THPT Nguyễn Đình Chiểu | **hồ bơi trường trung học phổ thông nguyễn đình chiểu** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 47 | ✅ `NEW-POOL-RAINBOW` | Học bơi ở Rainbow Văn Quán (Hà Đông) | **học bơi ở rainbow văn quán** (10) | *(Bài đơn từ khóa)* | 10 | `/be-boi-rainbow-van-quan/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
-| 48 | `NEW-TOPIC-GIAM-CAN` | Học bơi có giảm cân không? Lịch tập & Lượng calo tiêu thụ | **học bơi có giảm cân không** (10) | *(Bài đơn từ khóa)* | 10 | `/giam-can/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
+| 48 | ✅ `NEW-TOPIC-GIAM-CAN` | Học bơi có giảm cân không? Lịch tập & Lượng calo tiêu thụ | **học bơi có giảm cân không** (10) | *(Bài đơn từ khóa)* | 10 | `/giam-can/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 
 ## 5. Tier 4 — Danh Sách Long-tail (Volume = 0, Chỉ Viết Khi Tuyển Sinh Tại Điểm)
 

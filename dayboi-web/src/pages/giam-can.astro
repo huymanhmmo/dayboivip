@@ -1,0 +1,187 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'giam-can');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi có giảm cân không và phù hợp với người thừa cân không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Bơi lội tiêu hao năng lượng toàn thân cao nhờ phải thắng lực cản của nước, đồng thời lực đẩy Ác-si-mét nâng đỡ trọng lượng cơ thể nên rất an toàn cho khớp gối và cột sống của người thừa cân."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bơi 1 tiếng đốt cháy khoảng bao nhiêu calo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với người nặng khoảng 65–70kg bơi đều nhịp liên tục: bơi ếch vừa sức tiêu hao khoảng 300–450 kcal/giờ, bơi ngửa khoảng 350–450 kcal/giờ, bơi sải khoảng 450–650 kcal/giờ và bơi bướm khoảng 600–800 kcal/giờ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tại sao nhiều người đi bơi đều mà cân nặng không giảm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thường do hai nguyên nhân chính: đứng nghỉ trò chuyện quá lâu ở thành bể khiến thời gian bơi thực tế ngắn và cảm giác thèm ăn sau khi ngâm nước mát làm người tập ăn bù nhiều năng lượng hơn lượng calo đã tiêu hao."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nên duy trì lịch bơi mấy buổi mỗi tuần để hỗ trợ giảm mỡ tốt hơn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tần suất phù hợp là 3–4 buổi/tuần, mỗi buổi duy trì bơi liên tục 40–50 phút kết hợp kiểm soát khẩu phần ăn giàu đạm nạc, rau xanh và tinh bột chậm."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-boi-co-giam-can-khong', text: '1. Học bơi có giảm cân không? Lợi thế bảo vệ khớp cho người thừa cân' },
+  { id: 'luong-calo-tieu-thu-theo-kieu-boi', text: '2. Lượng calo tiêu thụ theo từng kiểu bơi & 3 lý do bơi mãi không giảm' },
+  { id: 'lich-tap-giam-can-4-tuan', text: '3. Lịch tập 3–4 buổi/tuần & Chế độ ăn tránh tăng cân bù sau bơi' },
+  { id: 'hoi-dap-boi-giam-can', text: '4. Câu hỏi thường gặp khi đi bơi để giữ dáng và giảm mỡ' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động làm nóng cơ thể trước buổi bơi rèn thể lực và kiểm soát cân nặng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều người muốn kiểm soát cân nặng nhưng e ngại chạy bộ làm đau đầu gối hay cổ chân nên tìm tới hồ bơi với câu hỏi
+    <strong>học bơi có giảm cân không</strong>. Câu trả lời là có — với điều kiện bạn bơi đủ liên tục theo kỹ thuật gọn nước và kiểm soát tốt bữa ăn bù sau khi lên bờ.
+  </p>
+
+  <h2 id="hoc-boi-co-giam-can-khong">1. Học bơi có giảm cân không? Lợi thế bảo vệ khớp cho người thừa cân</h2>
+  <ul>
+    <li><strong>Đốt năng lượng toàn thân đều:</strong> Để tiến về phía trước trong nước (môi trường đặc hơn không khí rất nhiều), cả vai, lưng, ngực, cơ bụng và cơ đùi phải phối hợp liên tục, giúp tiêu hao lượng calo đáng kể hơn đi bộ thông thường.</li>
+    <li><strong>Giảm áp lực nén lên khớp gối và cổ chân:</strong> Nhờ lực đẩy nổi của nước, người đang thừa cân hoặc người lớn tuổi ít bị chấn thương khớp gối so với các bài chạy nhảy trên mặt cứng (xem thêm bài <a href="/loi-ich-cua-viec-hoc-boi/">lợi ích của việc học bơi</a>).</li>
+    <li><strong>Thúc đẩy tuần hoàn và săn chắc vóc dáng:</strong> Khi đã bơi đúng kỹ thuật kết hợp giữ dáng thẳng ở bài <a href="/chieu-cao/">vận động giãn cơ dưới nước</a>, vùng lưng vai và vòng eo gọn gàng hơn rõ rệt.</li>
+  </ul>
+
+  <h2 id="luong-calo-tieu-thu-theo-kieu-boi">2. Lượng calo tiêu thụ theo từng kiểu bơi &amp; 3 lý do bơi mãi không giảm</h2>
+  <p>
+    Ước lượng mức tiêu hao cho người nặng khoảng 65–70kg bơi đều ở tốc độ vừa phải trong 1 giờ:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu bơi</th>
+          <th>Calo ước tính / giờ</th>
+          <th>Phù hợp với giai đoạn tập nào?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-ech/">Bơi ếch</a></strong></td>
+          <td>Khoảng 300 – 450 kcal</td>
+          <td>Dễ giữ nhịp dài với người mới, thích hợp làm nóng và rèn sức bền cơ bản</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-ngua/">Bơi ngửa</a></strong></td>
+          <td>Khoảng 350 – 450 kcal</td>
+          <td>Giảm mỏi cổ lưng, dễ hít thở đều khi tăng quãng đường</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-sai/">Bơi sải (trườn sấp)</a></strong></td>
+          <td>Khoảng 450 – 650 kcal</td>
+          <td>Hiệu quả cao cho giảm mỡ toàn thân và rèn nhịp tim ổn định</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-buom/">Bơi bướm</a></strong></td>
+          <td>Khoảng 600 – 800 kcal</td>
+          <td>Đốt calo mạnh nhưng đòi hỏi kỹ thuật và thể lực nền tốt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Nếu đã đi bơi vài tuần mà cân nặng vẫn đứng yên, hãy rà soát 3 nguyên nhân thực tế sau:
+  </p>
+  <ol>
+    <li><strong>Bơi ngắt quãng, đứng nghỉ quá nhiều:</strong> Nhiều người bơi 15–20m lại đứng trò chuyện 5 phút nên tổng thời gian tim thực sự vận động chỉ vài phút.</li>
+    <li><strong>Ăn bù quá mức sau bơi:</strong> Ngâm nước mát khiến cơ thể nhanh đói; chỉ một ly trà sữa hoặc tô phở nhiều béo sau buổi bơi có thể nạp lại toàn bộ 400–500 kcal vừa tiêu hao.</li>
+    <li><strong>Sai kỹ thuật nên chỉ đi được quãng ngắn:</strong> Khi sai động tác thở và đạp chân, bạn nhanh mệt rã rời chỉ sau 100m dù chưa đủ thời gian đốt mỡ.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg" alt="Giáo viên chỉnh kỹ thuật bơi ếch giúp học viên bơi nhẹ nhàng và giữ nhịp sức bền lâu hơn" loading="lazy" width="1920" height="1081" />
+    <figcaption>Học đúng kỹ thuật thở và lướt nước giúp bạn duy trì quãng bơi 600–1.000m mỗi buổi để tiêu hao năng lượng thực sự.</figcaption>
+  </figure>
+
+  <h2 id="lich-tap-giam-can-4-tuan">3. Lịch tập 3–4 buổi/tuần &amp; Chế độ ăn tránh tăng cân bù sau bơi</h2>
+  <ul>
+    <li><strong>Tần suất mục tiêu:</strong> <strong>3–4 buổi/tuần</strong>, mỗi buổi <strong>40–50 phút</strong> với nhịp nghỉ ngắn 15–30 giây giữa mỗi lượt 25m–50m để giữ nhịp tim vùng đốt mỡ ổn định.</li>
+    <li><strong>Chiến lược tăng tiến theo tuần:</strong> Tuần 1–2 làm quen giữ đều 300–500m mỗi buổi bằng bơi ếch chuẩn; tuần 3–4 tăng lên 700–1.000m hoặc xen kẽ bơi sải để nâng cường độ.</li>
+    <li><strong>Chế độ ăn nhẹ sau bơi:</strong> Bổ sung nước lọc trước tiên, ưu tiên đạm nạc (ức gà, cá, trứng, đậu phụ) cùng rau xanh và trái cây ít ngọt thay vì đồ chiên nhiều dầu mỡ.</li>
+    <li>Nếu bạn chưa biết bơi hoặc đang hụt hơi sớm, hãy đọc <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi đúng chuẩn</a> hoặc tham gia <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>) để hoàn thiện kỹ thuật bơi ếch và nâng lên bơi sải đốt mỡ.</li>
+  </ul>
+
+  <h2 id="hoi-dap-boi-giam-can">4. Câu hỏi thường gặp khi đi bơi để giữ dáng và giảm mỡ</h2>
+
+  <h3>Người chưa biết bơi muốn giảm cân nên học kiểu nào trước?</h3>
+  <p>
+    Hãy học vững bơi ếch trong 6–10 buổi đầu để nắm nhịp thở và sức bền nước sâu, sau đó học thêm bơi sải (trườn sấp) vì đây là kiểu bơi đốt calo ổn định và hiệu quả nhất cho người tập luyện lâu dài.
+  </p>
+
+  <h3>Nên đi bơi vào sáng sớm hay chiều tối để giảm cân tốt hơn?</h3>
+  <p>
+    Khung giờ nào bạn duy trì được đều 3–4 buổi/tuần là tốt nhất. Bơi sáng giúp tỉnh táo cả ngày (nhớ ăn nhẹ trước 30–45 phút để không tụt đường huyết), còn bơi chiều tối sau 17h giúp giải tỏa căng thẳng và kiểm soát bữa ăn tối gọn hơn; bạn có thể gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để đặt lịch học phù hợp giờ làm việc.
+  </p>
+</BlogLayout>

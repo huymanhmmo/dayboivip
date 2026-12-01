@@ -330,7 +330,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | quy định về bể bơi trong trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | sợ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | học bơi có cao không | 10 | - | 0.00 | - | ✅ Đã xuất bản (/chieu-cao/) | `NEW-TOPIC-CHIEU-CAO` |
-| học bơi có giảm cân không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GIAM-CAN` |
+| học bơi có giảm cân không | 10 | - | 0.00 | - | ✅ Đã xuất bản (/giam-can/) | `NEW-TOPIC-GIAM-CAN` |
 | học bơi có tác dụng gì | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | học bơi cô như ý | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc 2018 | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
