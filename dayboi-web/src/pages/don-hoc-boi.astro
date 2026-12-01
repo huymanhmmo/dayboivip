@@ -1,0 +1,166 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'don-hoc-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mẫu đơn xin học bơi cho học sinh cần ghi những nội dung bắt buộc nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Một mẫu đơn đăng ký học bơi tiêu chuẩn tại trường học hoặc CLB cần có: Quốc hiệu – Tiêu ngữ, tên đơn vị nhận đơn (Ban Giám hiệu / Ban quản lý CLB), thông tin phụ huynh và học sinh (họ tên, lớp, số điện thoại liên hệ), xác nhận tình trạng sức khỏe đủ điều kiện xuống nước và cam kết tuân thủ nội quy an toàn hồ bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đi nộp đơn xin học bơi ở trung tâm TDTT hoặc trường học thường cần mang theo giấy tờ gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thường chỉ cần đơn đăng ký có chữ ký phụ huynh (nếu học viên dưới 18 tuổi), bản sao giấy khai sinh hoặc thẻ học sinh – sinh viên để đối chiếu và 1–2 ảnh thẻ 3x4 nếu đơn vị cấp thẻ học viên ra vào cổng hồ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ bị hen suyễn, tim mạch hoặc viêm tai giữa có nên viết đơn đăng ký học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không tự ý đăng ký nếu chưa có tư vấn bác sĩ. Trường hợp sức khỏe chống chỉ định xuống nước theo học phần ở trường, gia đình cần làm thủ tục xin hoãn hoặc miễn học phần thay vì cố gắng đi bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi kèm riêng tại Swim For Life có cần viết đơn giấy rườm rà không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không cần viết đơn giấy phức tạp. Phụ huynh và người lớn chỉ cần đăng ký lịch học trực tiếp qua Hotline 0979.121.097 để được xếp giáo viên tại hồ gần nhà với mức phí nhóm 2.000.000đ – 2.800.000đ/người hoặc kèm 1:1 3.500.000đ – 4.500.000đ/khóa."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'mau-don-phu-huynh-cho-hoc-sinh', text: '1. Mẫu đơn xin học bơi chuẩn (Phụ huynh đăng ký cho học sinh)' },
+  { id: 'mau-don-cho-sinh-vien-nguoi-lon', text: '2. Mẫu đơn xin học bơi / đăng ký lớp cho sinh viên & người lớn' },
+  { id: 'checklist-thu-tuc-va-giay-to', text: '3. Checklist giấy tờ đi kèm & Trường hợp cần xin miễn/tạm hoãn' },
+  { id: 'hoi-dap-thu-tuc-hoc-boi', text: '4. Câu hỏi thường gặp khi làm thủ tục xin học bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh lắng nghe phổ biến nội quy và hoàn tất thủ tục an toàn trước khi học bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Vào dịp tổng kết năm học hoặc mở lớp phổ cập bơi hè, nhiều trường tiểu học, THCS và nhà thiếu nhi yêu cầu phụ huynh điền
+    <strong>mẫu đơn xin học bơi</strong> có xác nhận sức khỏe trước khi cho học sinh xuống bể.
+    Dưới đây là 2 mẫu đơn trình bày chuẩn văn bản hành chính để bạn chép tay hoặc in ra dùng ngay, kèm hướng dẫn thủ tục cần mang theo.
+  </p>
+
+  <h2 id="mau-don-phu-huynh-cho-hoc-sinh">1. Mẫu đơn xin học bơi chuẩn (Phụ huynh đăng ký cho học sinh)</h2>
+  <p>
+    Dùng cho phụ huynh nộp tại trường tiểu học (<a href="/day-boi-hoc-sinh-tieu-hoc/">chương trình dạy bơi tiểu học</a>), THCS hoặc trung tâm văn hóa – thể thao quận/huyện:
+  </p>
+  <blockquote>
+    <p><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br /><strong>Độc lập - Tự do - Hạnh phúc</strong></p>
+    <p><strong>ĐƠN XIN ĐĂNG KÝ HỌC BƠI</strong></p>
+    <p>Kính gửi: Ban Giám hiệu Trường / Ban Quản lý CLB Bơi ………………………………</p>
+    <p>Tôi tên là: …………………………………… Số CCCD: ………………………</p>
+    <p>Số điện thoại liên hệ: ……………………… Địa chỉ hiện tại: ………………………………</p>
+    <p>Là phụ huynh của em: …………………………… Sinh ngày: …/…/…… Lớp: ………</p>
+    <p>Nay tôi viết đơn này xin đăng ký cho cháu tham gia lớp học bơi phổ cập / học bơi hè năm ……… vào khung giờ: ………………</p>
+    <p>Tôi cam đoan sức khỏe của cháu hiện tại bình thường, không mắc các bệnh tim mạch nặng, động kinh hay bệnh ngoài da lây nhiễm. Gia đình cam kết phối hợp nhắc nhở cháu chấp hành đúng <a href="/noi-quy-be-boi-truong-hoc/">nội quy bể bơi</a>, hướng dẫn của thầy cô và chịu trách nhiệm đưa đón đúng giờ quy định.</p>
+    <p>Kính mong Quý Nhà trường / Ban Quản lý xem xét chấp thuận. Xin trân trọng cảm ơn.</p>
+    <p><em>………, ngày … tháng … năm ……</em><br /><strong>Phụ huynh ký ghi rõ họ tên</strong></p>
+  </blockquote>
+
+  <h2 id="mau-don-cho-sinh-vien-nguoi-lon">2. Mẫu đơn xin học bơi / đăng ký lớp cho sinh viên &amp; người lớn</h2>
+  <p>
+    Dùng khi sinh viên đăng ký bổ sung lớp Giáo dục thể chất (môn bơi lội) hoặc người lớn làm hồ sơ hội viên câu lạc bộ công lập:
+  </p>
+  <blockquote>
+    <p><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br /><strong>Độc lập - Tự do - Hạnh phúc</strong></p>
+    <p><strong>ĐƠN ĐĂNG KÝ HỌC BƠI</strong></p>
+    <p>Kính gửi: Trung tâm Giáo dục Thể chất Trường / CLB Bơi ………………………………</p>
+    <p>Họ và tên: ………………………………… Ngày sinh: …/…/…… Lớp / Mã SV (nếu có): …………</p>
+    <p>Số điện thoại: ………………………… Email: ………………………………</p>
+    <p>Trình độ hiện tại: [ ] Chưa biết bơi · [ ] Đã biết bơi cơ bản (cần chỉnh kỹ thuật / học thêm kiểu mới)</p>
+    <p>Nguyện vọng đăng ký ca học: ………………………… từ ngày …/…/……</p>
+    <p>Tôi xin cam kết tự chịu trách nhiệm về tình trạng sức khỏe cá nhân đủ điều kiện vận động dưới nước, mặc đúng trang phục bơi theo quy định và tuân thủ đầy đủ hướng dẫn an toàn của huấn luyện viên tại hồ.</p>
+    <p><em>………, ngày … tháng … năm ……</em><br /><strong>Người làm đơn ký tên</strong></p>
+  </blockquote>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Lớp học bơi trẻ em tập trung nghe hướng dẫn và điểm danh đầu giờ học" loading="lazy" width="1920" height="1081" />
+    <figcaption>Hoàn tất đầy đủ xác nhận sức khỏe và thông tin liên hệ trong đơn giúp giáo viên quản lý an toàn từng học viên tốt hơn.</figcaption>
+  </figure>
+
+  <h2 id="checklist-thu-tuc-va-giay-to">3. Checklist giấy tờ đi kèm &amp; Trường hợp cần xin miễn/tạm hoãn</h2>
+  <ul>
+    <li><strong>Giấy tờ hay được yêu cầu khi nộp đơn trực tiếp:</strong> Bản photo giấy khai sinh hoặc thẻ học sinh/sinh viên, 1–2 ảnh 3×4cm (nếu cấp thẻ ra vào bể) và phiếu khám sức khỏe tổng quát (ở một số CLB bơi thi đấu hoặc lớp năng khiếu).</li>
+    <li><strong>Trường hợp học sinh có bệnh lý không được xuống nước:</strong> Nếu trẻ mắc bệnh tim mạch, hen nặng, thủng màng nhĩ hoặc dị ứng clo nghiêm trọng cần tạm dừng học phần ở trường, phụ huynh làm theo hướng dẫn trong bài <a href="/don-xin-mien-hoc-boi/">mẫu đơn xin miễn học bơi</a> thay vì cố ép con đi học.</li>
+    <li><strong>Đăng ký lớp kèm linh hoạt không thủ tục rườm rà:</strong> Với học viên muốn học nhanh cùng thầy kèm riêng, bạn chỉ cần đọc qua <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> và đặt lịch trực tiếp qua Hotline <strong>0979.121.097</strong> tại <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-thu-tuc-hoc-boi">4. Câu hỏi thường gặp khi làm thủ tục xin học bơi</h2>
+
+  <h3>Đơn xin học bơi nên viết tay hay đánh máy in ra?</h3>
+  <p>
+    Cả hai hình thức đều được chấp nhận tại trường học và CLB thể thao. Điều quan trọng nhất là điền đúng thông tin liên hệ của phụ huynh, xác nhận tình trạng sức khỏe trung thực và có chữ ký trực tiếp bằng bút mực ở cuối đơn.
+  </p>
+
+  <h3>Cần tư vấn chọn lớp gần nhà hoặc kiểm tra điều kiện sức khỏe trước khi học hỏi ở đâu?</h3>
+  <p>
+    Bạn có thể gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được giáo viên tư vấn độ tuổi, chọn bể phù hợp và chuẩn bị đồ bơi cần thiết cho buổi học đầu tiên.
+  </p>
+</BlogLayout>

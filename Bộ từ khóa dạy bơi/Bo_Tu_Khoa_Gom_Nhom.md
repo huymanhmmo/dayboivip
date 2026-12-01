@@ -300,7 +300,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi ở hồ bơi lan anh | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lan-anh/) | `NEW-POOL-LANANH` |
 | lưu ý cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
-| mẫu đơn xin học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DON-HOC-BOI` |
+| mẫu đơn xin học bơi | 10 | - | 0.00 | - | ✅ Đã xuất bản (/don-hoc-boi/) | `NEW-TOPIC-DON-HOC-BOI` |
 | những bước học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi học viện hải quân nha trang | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |

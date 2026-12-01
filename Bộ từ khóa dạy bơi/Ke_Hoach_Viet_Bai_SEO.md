@@ -114,7 +114,7 @@
 | 42 | ✅ `NEW-POOL-ETOWN` | Học bơi ở Etown (Tân Bình) | **học bơi ở etown** (10) | *(Bài đơn từ khóa)* | 10 | `/ho-boi-etown-cong-hoa/` | `/hoc-boi-tphcm/` & `/bang-gia/` |
 | 43 | ✅ `NEW-POOL-LIDO` | Học bơi Hồ bơi Lido | **học bơi ở hồ bơi lido** (10) | *(Bài đơn từ khóa)* | 10 | `/ho-boi-lido-binh-thanh/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 44 | ✅ `NEW-POOL-THD` | Học bơi ở Bể bơi Trịnh Hoài Đức | **học bơi ở trịnh hoài đức** (10) | *(Bài đơn từ khóa)* | 10 | `/be-boi-trinh-hoai-duc/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
-| 45 | `NEW-TOPIC-DON-HOC-BOI` | Mẫu đơn xin học bơi & Thủ tục đăng ký học bơi | **mẫu đơn xin học bơi** (10) | *(Bài đơn từ khóa)* | 10 | `/don-hoc-boi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
+| 45 | ✅ `NEW-TOPIC-DON-HOC-BOI` | Mẫu đơn xin học bơi & Thủ tục đăng ký học bơi | **mẫu đơn xin học bơi** (10) | *(Bài đơn từ khóa)* | 10 | `/don-hoc-boi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 46 | `NEW-POOL-NDC` | Hồ bơi Trường THPT Nguyễn Đình Chiểu | **hồ bơi trường trung học phổ thông nguyễn đình chiểu** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/ndc/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 47 | `NEW-POOL-RAINBOW` | Học bơi ở Rainbow Văn Quán (Hà Đông) | **học bơi ở rainbow văn quán** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/rainbow/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 48 | `NEW-TOPIC-GIAM-CAN` | Học bơi có giảm cân không? Lịch tập & Lượng calo tiêu thụ | **học bơi có giảm cân không** (10) | *(Bài đơn từ khóa)* | 10 | `/giam-can/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Mẫu đơn xin học bơi chuẩn cho học sinh & Thủ tục đăng ký',
+    slug: 'don-hoc-boi',
+    excerpt: 'Tổng hợp 2 mẫu đơn xin học bơi (bản phụ huynh đăng ký cho học sinh và bản sinh viên/CLB) dễ chép tay, kèm checklist giấy tờ sức khỏe và thủ tục vào bể.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Bơi lội trẻ em'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'boi-loi-tre-em'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Trịnh Hoài Đức (Đống Đa): Thực tế & Bể lân cận',
     slug: 'be-boi-trinh-hoai-duc',
     excerpt: 'Cập nhật thực tế học bơi ở Bể bơi Trịnh Hoài Đức (12 Trịnh Hoài Đức, Đống Đa – Ba Đình): đặc thù cơ sở tập huấn công lập và gợi ý các bể bốn mùa sát cạnh.',
