@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi Tô Ký (559 Tô Ký Quận 12): Vé 30k & Giờ mở',
+    slug: 'dia-diem-hoc-boi/ho-boi-to-ky-tphcm',
+    excerpt: 'Review Hồ bơi Tô Ký Quận 12 (559 Tô Ký, Trung Mỹ Tây): giờ mở 06h00–19h00/21h00, giá vé 30.000đ/lượt, SĐT 0912.502.893, phân khu nông – sâu & lớp kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'TP.HCM'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tphcm'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Xa La Hà Đông: Review bể Mường Thanh & CT1A bốn mùa',
     slug: 'be-boi-xa-la-ha-dong',
     excerpt: 'Tổng hợp 2 bể bơi học bơi ở Xa La Hà Đông: bể nước muối bốn mùa CT1A (mở 05h30–20h) và bể ngoài trời Khách sạn Mường Thanh 66 Phúc La (vé 40k–80k) kèm lớp 1:1.',

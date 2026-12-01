@@ -1,0 +1,207 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-to-ky-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Tô Ký (Quận 12)",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 559 Tô Ký, phường Trung Mỹ Tây",
+    "addressLocality": "Quận 12",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "telephone": "0912.502.893",
+  "openingHours": "Mo-Su 06:00-19:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Tô Ký nằm ở địa chỉ nào tại Quận 12 và SĐT liên hệ là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Tô Ký nằm tại số 559 Tô Ký, phường Trung Mỹ Tây, Quận 12 cũ, TP.HCM (khu vực gần Công viên Phần mềm Quang Trung). Số điện thoại liên hệ tham khảo: 0912.502.893."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Tô Ký mở cửa mấy giờ và giá vé lượt hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa hằng ngày từ khoảng 05h30–06h00 sáng đến 18h30–21h00 tối (tùy mùa và ngày trong tuần). Giá vé lượt tham khảo thuộc phân khúc bình dân, khoảng 30.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi 559 Tô Ký có khu vực nước nông cho trẻ em mới học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ được chia các khu vực độ sâu khác nhau để trẻ nhỏ làm quen nước an toàn ở vùng nông và người lớn tập bơi ếch, bơi sải ở làn sâu hơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí khóa học bơi tại Hồ bơi Tô Ký Quận 12 khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lớp nhóm cơ bản hoặc kèm nhóm nhỏ tại Quận 12 thường khoảng 1.500.000đ – 2.500.000đ/người; còn lớp kèm riêng 1:1 cho trẻ em nhát nước hoặc người lớn bận rộn dao động khoảng 3.000.000đ – 4.000.000đ/khóa (chưa gồm vé cổng 30k/lượt)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-boi-to-ky', text: '1. Địa chỉ, SĐT, giờ mở cửa & giá vé Hồ bơi Tô Ký Quận 12' },
+  { id: 'khong-gian-va-phan-khu-do-sau', text: '2. Đánh giá phân khu độ sâu, nước hồ & gửi xe tại 559 Tô Ký' },
+  { id: 'lop-hoc-boi-tai-ho-boi-to-ky', text: '3. Khóa học bơi sinh viên, trẻ em & người lớn tại Tô Ký' },
+  { id: 'kinh-nghiem-chon-suat-va-ho-lan-can', text: '4. Kinh nghiệm chọn giờ vắng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Trẻ em học kỹ năng bơi an toàn cùng giáo viên tại hồ bơi địa phương TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay trục đường huyết mạch khu Tây Bắc <a href="/hoc-boi-tphcm/">TP.HCM</a> thuộc phường <a href="/hoc-boi-tphcm/trung-my-tay/">Trung Mỹ Tây</a> (gần ngã tư Quang Trung – Tô Ký và cụm trường đại học, cao đẳng Quận 12 cũ), <strong>Hồ bơi Tô Ký</strong> là điểm tập bơi có mức vé phổ thông dễ tiếp cận nhất khu vực. Bài viết tổng hợp chi tiết địa chỉ cổng vào, giờ mở cửa, giá vé lượt 30k và chi phí lớp học bơi tại bể.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-boi-to-ky">1. Địa chỉ, SĐT, giờ mở cửa &amp; giá vé Hồ bơi Tô Ký Quận 12</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Số <code>559 Tô Ký</code>, phường Trung Mỹ Tây, Quận 12 cũ, TP.HCM (nằm trong cụm khuôn viên thể thao Trung đoàn Gia Định / Trung tâm TDTT Quận 12).</li>
+    <li><strong>Số điện thoại liên hệ tham khảo:</strong> <code>0912.502.893</code>.</li>
+    <li><strong>Giờ mở cửa hằng ngày:</strong> Từ khoảng <code>05h30 / 06h00 sáng</code> đến <code>18h30 / 21h00 tối</code> (khung giờ đóng cửa buổi tối có thể thay đổi theo lịch mùa nắng hoặc mưa; nên gọi xác nhận trước nếu đi sau 18h30).</li>
+    <li><strong>Giá vé lượt tham khảo:</strong> Khoảng <code>30.000đ/lượt</code> — phù hợp túi tiền học sinh, sinh viên quanh khu Công viên Phần mềm Quang Trung và các gia đình tập luyện thường xuyên.</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Lưu ý cho người mới ghé lần đầu:</strong> Đường Tô Ký đoạn gần cầu vượt Quang Trung thường đông vào khung tan tầm <code>16h45 – 18h15</code>. Bạn nên xuất phát sớm hơn 10–15 phút hoặc đi ca sáng sớm <code>06h00 – 08h00</code> để thoải mái chọn chỗ thay đồ.
+  </div>
+
+  <h2 id="khong-gian-va-phan-khu-do-sau">2. Đánh giá phân khu độ sâu, nước hồ &amp; gửi xe tại 559 Tô Ký</h2>
+  <p>
+    Với khuôn viên thoáng rộng xa khói bụi xe container đường lớn, hồ bơi số 559 Tô Ký đáp ứng ổn nhu cầu tập luyện cơ bản lẫn vui chơi cuối tuần:
+  </p>
+  <ul>
+    <li><strong>Phân khu nông – sâu rõ ràng:</strong> Có khu vực mực nước nông giúp trẻ em hoặc người mới tập đứng vững khi làm quen thở nước, tách biệt với làn nước sâu hơn để người đã biết bơi luyện sải và rèn sức bền.</li>
+    <li><strong>Không gian ngoài trời thoáng gió:</strong> Quanh hồ có khu chờ cho phụ huynh ngồi quan sát con học bơi và bãi gửi xe máy riêng ngay trong khuôn viên.</li>
+    <li><strong>Vệ sinh &amp; cứu hộ:</strong> Có phòng tắm tráng, khu thay đồ và cứu hộ quan sát trực tiếp trong suốt khung giờ mở cửa đón khách.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Học sinh đeo phao hỗ trợ lắng nghe giáo viên hướng dẫn trước khi xuống làn bơi"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới trang bị kính bơi và phao hỗ trợ an toàn trước buổi thực hành dưới nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-tai-ho-boi-to-ky">3. Khóa học bơi sinh viên, trẻ em &amp; người lớn tại Tô Ký</h2>
+  <p>
+    Nhờ mức vé vào cổng nhẹ nhàng và gần các trường cao đẳng – đại học khu Trung Mỹ Tây, nhiều sinh viên, phụ huynh và người đi làm đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> tại 559 Tô Ký theo hai hình thức:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức học</th>
+        <th>Đối tượng phù hợp</th>
+        <th>Học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm (3 – 5 người)</td>
+        <td>Sinh viên, học sinh cùng xóm/lớp rủ nhau học</td>
+        <td>1.500.000đ – 2.500.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Lớp kèm riêng 1:1 (cam kết biết bơi)</td>
+        <td>Trẻ em nhát nước, người lớn bận rộn</td>
+        <td>3.000.000đ – 4.000.000đ/khóa</td>
+      </tr>
+      <tr>
+        <td>Chỉnh sửa kỹ thuật (Sải / Ngửa)</td>
+        <td>Người đã biết bơi ếch muốn tăng cự ly</td>
+        <td>2.200.000đ – 3.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Mức học phí trên thường chưa bao gồm vé vào cổng (<code>30.000đ/lượt</code>). Trước khi bắt đầu buổi học đầu tiên, bạn nên đọc qua <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> và xem <a href="/bang-gia/">bảng giá học bơi</a> tổng hợp. Nếu muốn tham khảo thêm hồ lân cận khu Quận 12 – Gò Vấp, bạn có thể xem <a href="/dia-diem-hoc-boi/ho-boi-khu-du-lich-ben-xua-tphcm/">Hồ bơi Khu du lịch Bến Xưa (39A Hà Huy Giáp)</a> hoặc <a href="/ho-boi-k690-go-vap/">Hồ bơi K690 Gò Vấp</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-chon-suat-va-ho-lan-can">4. Kinh nghiệm chọn giờ vắng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Chọn giờ ít đông:</strong> Sáng <code>06h00–08h00</code> và khung đầu chiều <code>14h00–15h45</code> mặt nước thoáng hơn nhiều so với chiều muộn <code>16h30–18h30</code> và sáng Chủ nhật.</li>
+    <li><strong>Đồ cá nhân cần mang:</strong> Kính bơi chống tia UV (vì hồ ngoài trời), mũ bơi, dép đi khu ẩm ướt và khăn tắm thay ngay sau khi tập.</li>
+  </ul>
+
+  <h3>Hồ bơi 559 Tô Ký có mở cửa buổi tối tới mấy giờ?</h3>
+  <p>Thông thường hồ phục vụ khách tới <code>18h30 – 19h00</code> (một số ngày hè kéo dài hơn đến khoảng 20h00–21h00); bạn nên gọi số <code>0912.502.893</code> nếu dự định đi bơi ca tối muộn.</p>
+
+  <h3>Từ Công viên Phần mềm Quang Trung đi tới Hồ bơi Tô Ký mất bao lâu?</h3>
+  <p>Từ cổng Công viên Phần mềm Quang Trung chạy dọc đường Tô Ký qua cầu vượt hoặc hướng Trung Mỹ Tây chỉ mất khoảng 3–5 phút chạy xe máy.</p>
+
+  <h3>Người lớn chưa biết bơi chọn học kèm tại Tô Ký cần tối thiểu mấy buổi?</h3>
+  <p>Với người mới tập, trung bình cần 8–12 buổi học đều đặn 2–3 buổi/tuần để nắm vững nhịp thở dưới nước, nổi ngửa, đứng nước và tự bơi ếch hết chiều dài bể.</p>
+</BlogLayout>

@@ -586,7 +586,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học mấy buổi thì biết bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học như bơi ngược dòng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở tây ninh canada | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
-| học bơi ở tô ký | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TOKY` |
+| học bơi ở tô ký | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-to-ky-tphcm/) | `NEW-POOL-TOKY` |
 | học sinh bơi qua suối | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh bể bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học sinh học bơi trên cạn | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |

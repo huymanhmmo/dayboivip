@@ -484,7 +484,8 @@
   "hoc-boi-tphcm:ho boi to ky": {
     "slug": "ho-boi-to-ky-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-to-ky-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi nha thieu nhi huyen hoc mon": {
     "slug": "ho-boi-nha-thieu-nhi-huyen-hoc-mon-tphcm",
