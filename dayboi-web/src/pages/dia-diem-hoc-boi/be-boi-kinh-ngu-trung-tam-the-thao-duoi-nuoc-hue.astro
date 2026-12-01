@@ -1,0 +1,190 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Kình Ngư 02 Lê Quý Đôn Huế",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 02 Lê Quý Đôn, phường Phú Nhuận",
+    "addressLocality": "TP. Huế",
+    "addressRegion": "Thừa Thiên Huế",
+    "addressCountry": "VN"
+  },
+  "telephone": "0234.381.0022",
+  "openingHours": "Mo-Su 06:00-08:00, 16:30-18:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi đường Lê Quý Đôn Huế nằm tại địa chỉ chính xác nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi tọa lạc tại số 02 Lê Quý Đôn, phường Phú Nhuận, TP. Huế (thuộc Trung tâm Thể thao Dưới nước – thường được người dân gọi là Bể bơi Kình Ngư 02 Lê Quý Đôn hay Bể Tự Do Lê Quý Đôn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch các ca học bơi tại bể 02 Lê Quý Đôn Huế trong ngày như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi hoạt động chia theo 4 ca cố định hằng ngày gồm buổi sáng (06h00–07h00 và 07h00–08h00) và buổi chiều (16h30–17h30 và 17h30–18h30). Bạn nên gọi trước số 0234.381.0022 hoặc 0234.383.1234 khi Huế bước vào mùa mưa lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và quy mô bể bơi 02 Lê Quý Đôn Huế ra sao?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khuôn viên rộng khoảng 2.000m² với bể người lớn chuẩn thi đấu 50m x 25m (sâu 1,4m–2,1m) và bể trẻ em riêng có mái che. Giá vé lượt tham khảo bình dân từ 15.000đ – 30.000đ/lượt, có bán vé tháng cho người bơi đều."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa mưa lạnh ở Huế muốn học bơi trong nhà nước ấm có điểm nào thay thế?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vì cụm bể 02 Lê Quý Đôn là bể thể thao ngoài trời có mái che khu trẻ em, nếu tập luyện vào mùa mưa lạnh tại Huế, học viên có thể tham khảo Bể bơi nước ấm Star Fitness The Manor Crown (đường Tố Hữu) trong danh bạ Huế."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-02-le-quy-don-hue', text: '1. Địa chỉ, SĐT, quy mô & giá vé Bể bơi 02 Lê Quý Đôn Huế' },
+  { id: 'lich-hoc-boi-le-quy-don-hue-theo-ca', text: '2. Lịch mở cửa theo ca sáng chiều & Lớp học bơi CLB Kình Ngư' },
+  { id: 'phan-biet-voi-be-boi-hoc-duong-quoc-hoc', text: '3. Phân biệt khu 02 Lê Quý Đôn với các bể lân cận tại Phú Nhuận' },
+  { id: 'kinh-nghiem-chon-ca-boi-va-hoi-dap', text: '4. Lưu ý mùa mưa Huế & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tập kỹ thuật bơi lội chuẩn tại bể bơi trung tâm TP Huế"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc tới cụm điểm bơi công cộng lâu đời và rộng rãi ngay trung tâm phường Phú Nhuận (<a href="/hoc-boi-hue/">TP. Huế</a>), người dân quen gọi là
+    <strong>Bể bơi Lê Quý Đôn Huế</strong> (tên chính thức là <strong>Bể bơi Kình Ngư – Trung tâm Thể thao Dưới nước số 02 Lê Quý Đôn</strong>).
+    Nếu bạn đang cần xem <strong>lịch học bơi Lê Quý Đôn Huế</strong>, giá vé theo ca hay cách liên hệ đăng ký cho trẻ em và học sinh, bài viết này tổng hợp đầy đủ thông tin cập nhật.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-02-le-quy-don-hue">1. Địa chỉ, SĐT, quy mô &amp; giá vé Bể bơi 02 Lê Quý Đôn Huế</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại 02 Lê Quý Đôn, TP. Huế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>02 đường Lê Quý Đôn</strong>, phường Phú Nhuận, TP. Huế</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại liên hệ</strong></td>
+          <td>Văn phòng bể: <strong>0234.381.0022</strong> / <strong>0234.383.1234</strong> | CLB Kình Ngư: <strong>0911.345.369</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Quy mô &amp; độ sâu</strong></td>
+          <td>Khuôn viên ~2.000m²: Bể thi đấu <strong>50m x 25m</strong> (sâu 1,4m–2,1m) có khán đài + khu trẻ em riêng có mái che</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>15.000đ – 30.000đ/lượt</strong> tùy đối tượng trẻ em / người lớn; có vé tháng ưu đãi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lich-hoc-boi-le-quy-don-hue-theo-ca">2. Lịch mở cửa theo ca sáng chiều &amp; Lớp học bơi CLB Kình Ngư</h2>
+  <p>
+    Khác với nhiều hồ mở xuyên trưa, bể 02 Lê Quý Đôn quản lý người xuống nước theo từng khung giờ rõ ràng (khoảng 60 phút mỗi ca) nhằm bảo đảm lọc tuần hoàn và cứu hộ an toàn:
+  </p>
+  <ul>
+    <li><strong>Ca buổi sáng:</strong> Ca 1 từ <strong>06h00 – 07h00</strong> | Ca 2 từ <strong>07h00 – 08h00</strong>.</li>
+    <li><strong>Ca buổi chiều:</strong> Ca 1 từ <strong>16h30 – 17h30</strong> | Ca 2 từ <strong>17h30 – 18h30</strong>.</li>
+    <li><strong>Các khóa học bơi tại chỗ:</strong> Trung tâm Dạy bơi Kình Ngư (Thầy Nguyễn Văn Nam – <code>0911.345.369</code>) giảng dạy từ <a href="/huong-dan-hoc-boi/">bơi ếch cơ bản</a>, bơi sải, bơi ngửa tới bơi bướm và bồi dưỡng năng khiếu thiếu niên.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên chỉnh sửa kỹ thuật quạt tay và nhịp thở cho học viên học bơi tại Huế" loading="lazy" width="1920" height="1280" />
+    <figcaption>Phụ huynh ở Huế nên kiểm tra đúng khung ca 60 phút và chọn khu vực nông có mái che cho bé mới làm quen nước.</figcaption>
+  </figure>
+
+  <h2 id="phan-biet-voi-be-boi-hoc-duong-quoc-hoc">3. Phân biệt khu 02 Lê Quý Đôn với các bể lân cận tại Phú Nhuận</h2>
+  <p>
+    Quanh trục trung tâm Lê Quý Đôn – Nguyễn Thái Học – Lê Lợi có hai cơ sở thường bị gọi chung khi phụ huynh tìm kiếm lớp bơi khu trung tâm <a href="/hoc-boi-hue/">học bơi ở Huế</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-san-van-dong-tu-do-hue-hue/">Bể bơi Sân Vận Động Tự Do Huế</a>:</strong> Nằm ngay đường Nguyễn Thái Học (cùng phường Phú Nhuận), bể dài 50m phân 8 làn rất thuận lợi cho người rèn sức bền.</li>
+    <li><strong><a href="/be-boi-quoc-hoc-hue/">Khu vực Trường THPT Chuyên Quốc Học Huế</a>:</strong> Cách đường Lê Quý Đôn vài trăm mét (trục Lê Lợi), bạn có thể xem bài hướng dẫn phân biệt riêng quy chế ra vào hồ học đường và bể mở vé tự do.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-nuoc-am-star-fitness-the-manor-crown-hue/">Bể bơi nước ấm Star Fitness The Manor Crown</a>:</strong> Lựa chọn trong nhà nước ấm cho ngày trời trở gió lạnh hoặc mưa dầm cố đô.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-chon-ca-boi-va-hoi-dap">4. Lưu ý mùa mưa Huế &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Mùa mưa lạnh (tháng 10 – tháng 1):</strong> Lịch mở ca tại bể ngoài trời 02 Lê Quý Đôn có thể thu gọn hoặc tạm nghỉ vào ngày mưa rét lớn — nhớ gọi trước số <code>0234.381.0022</code> trước khi di chuyển.</li>
+    <li><strong>Chuẩn bị đồ dùng:</strong> Luôn mang theo kính bơi vừa mặt, nón bơi gọn tóc và khăn khô giữ ấm ngay sau khi kết thúc ca 60 phút. Tham khảo thêm giáo án tự luyện tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá tham khảo</a> hoặc <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h3>Người mới chưa biết bơi tập ở hồ 50m Lê Quý Đôn có bị sâu quá không?</h3>
+  <p>
+    Bể thi đấu 50m có mực nước 1,4m–2,1m khá sâu với trẻ em và người thấp người, vì vậy học viên mới nên tập ở khu vực trẻ em nông hơn và có giáo viên kèm sát trong 5–7 buổi đầu trước khi bơi sang làn lớn.
+  </p>
+</BlogLayout>

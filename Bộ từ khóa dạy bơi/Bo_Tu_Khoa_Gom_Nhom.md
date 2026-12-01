@@ -541,7 +541,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi tôn thất thuyết | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TTT` |
 | học bơi ở tây ninh cana | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi ở lái thiêu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/lai-thieu/` |
-| học bơi ở lê quý đôn huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LQDH` |
+| học bơi ở lê quý đôn huế | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/) | `NEW-POOL-LQDH` |
 | học bơi ở mê linh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/me-linh/` |
 | học bơi ở nguyễn tri phương | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/) | `NEW-POOL-NTP` |
 | học bơi ở nhà bè | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/nha-be/` |
@@ -645,7 +645,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch học bơi hồ bơi tây thạnh | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | lịch học bơi hồ bơi vân đồn quận 4 | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | lịch học bơi hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| lịch học bơi lê quý đôn huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LQDH` |
+| lịch học bơi lê quý đôn huế | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/) | `NEW-POOL-LQDH` |
 | kỹ năng học bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | loeps học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lop học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |

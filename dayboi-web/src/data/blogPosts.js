@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi 02 Lê Quý Đôn Huế: Lịch ca bơi & Giá vé Kình Ngư',
+    slug: 'dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue',
+    excerpt: 'Cập nhật lịch học bơi bể 02 Lê Quý Đôn Huế (Trung tâm Thể thao Dưới nước – CLB Kình Ngư): bể 50m chuẩn thi đấu, ca sáng 06h–08h, chiều 16h30–18h30, vé 15k–30k.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Huế'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-hue'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Thiên Thai (Tân Phú): Vé & Lịch mở cửa',
     slug: 'ho-boi-thien-thai',
     excerpt: 'Review học bơi ở Hồ bơi Vườn Thiên Thai (701 Trường Chinh / 1 Hồ Đắc Di, Tân Phú): giá vé 35k–70k, có hồ nước mặn trẻ em, nghỉ Thứ Hai và lớp kèm riêng 1:1.',

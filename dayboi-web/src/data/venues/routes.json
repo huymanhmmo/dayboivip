@@ -819,7 +819,8 @@
   "hoc-boi-hue:be boi kinh ngu trung tam the thao duoi nuoc": {
     "slug": "be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue",
     "detailHref": "/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-hue:be boi san van dong tu do hue": {
     "slug": "be-boi-san-van-dong-tu-do-hue-hue",
