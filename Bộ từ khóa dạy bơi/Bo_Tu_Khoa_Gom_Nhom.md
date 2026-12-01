@@ -205,7 +205,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi kèm riêng | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
 | học bơi quận 1 | 10 | - | 0.91 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-1/` |
 | học bơi quận 10 | 10 | - | 0.65 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-10/` |
-| học bơi quận 11 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q11` |
+| học bơi quận 11 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-11/` |
 | học bơi hồ rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi khu vực cầu giấy | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | học bơi khu vực hà đông | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
@@ -292,7 +292,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đại học tôn đức thắng | 10 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | học bơi ở nhà văn hóa quận thanh xuân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi ở phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
-| học bơi ở quận 11 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q11` |
+| học bơi ở quận 11 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-11/` |
 | học làm huấn luyện viên bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học nổi khi bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-NOI` |
 | học bơi ở quận hai bà trưng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
@@ -1376,7 +1376,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi ở phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | khóa học bơi đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | khóa học bơi times city | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
-| khóa học bơi quận 11 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q11` |
+| khóa học bơi quận 11 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-11/` |
 | khóa học bơi phuc yên | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
 | khóa học bơi hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khóa học bơi gần 159 lê đại hành | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |

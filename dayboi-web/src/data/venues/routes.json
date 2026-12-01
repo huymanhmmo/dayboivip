@@ -2177,5 +2177,10 @@
     "slug": "ho-boi-chanh-hung-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-chanh-hung-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi cong vien nuoc dam sen": {
+    "slug": "ho-boi-cong-vien-nuoc-dam-sen-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-cong-vien-nuoc-dam-sen-tphcm/",
+    "indexable": false
   }
 }

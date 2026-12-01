@@ -137,6 +137,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp học sinh, sinh viên và gia đình cần địa điểm dễ tiếp cận quanh Đồng Nai, Thành Thái và Công viên Lê Thị Riêng.',
     localAdvice: 'Nên đối chiếu lịch lớp với ca bơi công cộng vì một số khung giờ dành cho đội tuyển hoặc chương trình học sinh.',
   },
+  'quan-11': {
+    name: 'Quận 11', shortName: 'Quận 11', seoPlace: 'Quận 11, TP.HCM',
+    nearbyAreas: ['Hồ bơi Phú Thọ', 'Lý Thường Kiệt', 'Đầm Sen', 'Lạc Long Quân'],
+    relatedSlugs: ['quan-10', 'quan-5', 'tan-binh', 'quan-6'],
+    audienceFocus: 'Phù hợp học sinh, trẻ em và người lớn đăng ký khóa học bơi Quận 11 tại Hồ bơi Phú Thọ (215A Lý Thường Kiệt), Hồ bơi Chung cư Res 11 (205 Lạc Long Quân) hoặc cụm khu vực Đầm Sen.',
+    localAdvice: 'Hồ bơi Phú Thọ mở bơi tự do 05h30–18h30 (18h30–22h00 dành cho VĐV & lớp huấn luyện), nên gọi hỏi lịch bảo trì đầu tuần và chọn hồ 25m nếu mới bắt đầu.',
+  },
   'quan-6': {
     name: 'Quận 6', shortName: 'Quận 6', seoPlace: 'Quận 6, TP.HCM',
     nearbyAreas: ['Nhà Thiếu nhi Quận 6', 'Phú Lâm', 'Bình Phú', 'Nguyễn Văn Luông'],

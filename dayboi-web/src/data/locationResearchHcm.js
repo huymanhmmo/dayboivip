@@ -500,7 +500,7 @@ export const hcmResearch = {
     {
       id: 'quan-11',
       label: 'Khu vực Quận 11',
-      description: 'Hồ bơi tiện ích nội khu Chung cư Res 11 đường Lạc Long Quân phục vụ cư dân và học viên khu vực Đầm Sen.',
+      description: 'Danh bạ học bơi Quận 11 gồm cụm 3 hồ chuẩn Olympic tại Hồ bơi Phú Thọ (215A Lý Thường Kiệt), hồ bơi chung cư Res 11 (205 Lạc Long Quân) và khu vực Công viên nước Đầm Sen.',
       venues: [
         {
           name: 'Hồ bơi nội khu Chung cư Res 11',
@@ -514,7 +514,7 @@ export const hcmResearch = {
             name: 'Bộ phận Lễ tân Tòa nhà Res 11',
             phone: '028.3963.8585 / 0332.736.089',
             note: 'Chính sách sử dụng hồ bơi cho cư dân và hỗ trợ khách ngoài học cùng HLV liên kết',
-            exactSourceUrl: 'https://dayboithesun.com/',
+            exactSourceUrl: 'https://dayboithesun.com/khoa-hoc-boi-cho-tre-em/',
             sourceTitle: 'Chi nhánh dạy bơi chung cư Res 11 - The Sun',
           },
           instructors: [
@@ -570,6 +570,35 @@ export const hcmResearch = {
           realFeedback: 'Hồ 50m nước trong, đường bơi thẳng tắp nhưng sâu 1.8m–2.5m nên người mới cần học ở hồ 25m trước; buổi sáng sớm từ 5h30–7h30 vắng và mát nhất.',
           commonIssues: 'Hồ bơi mở theo suất 1.5–2 tiếng và có lịch bảo trì đầu tuần (thường Thứ 2 tùy thời điểm); cần mang mũ bơi và kính bơi riêng.',
           missing: 'Khung giờ chiều tan tầm đường Lý Thường Kiệt và Ba Tháng Hai đông xe; nên gọi trước 028.3864.6095 xác nhận lịch vệ sinh đầu tuần.',
+        },
+        {
+          name: 'Hồ bơi Công viên nước Đầm Sen',
+          address: 'Số 3 Hòa Bình, Phường 3, Quận 11, TP.HCM',
+          area: 'Hòa Bình - Đầm Sen',
+          access: 'Khu vui chơi dưới nước & tổ hợp hồ bơi gia đình',
+          entityType: 'Hồ bơi giải trí nước & rèn luyện kỹ năng nước cho trẻ',
+          environment: 'Ngoài trời / Hồ tạo sóng & khu vui chơi trẻ em / Không gian rộng thoáng',
+          venueContact: {
+            role: 'Bộ phận Vé & Dịch vụ Công viên nước Đầm Sen',
+            name: 'Quầy vé Đầm Sen Water Park',
+            phone: '028.3858.8418',
+            note: 'Mở cửa Thứ 2–Thứ 7 (08h30–18h00) và Chủ Nhật/Lễ (08h00–18h00); ngưng bán vé lúc 16h30',
+            exactSourceUrl: 'https://damsenwaterpark.com.vn/gioi-thieu/',
+            sourceTitle: 'Giới thiệu khu vui chơi và tiện ích nước - Công viên nước Đầm Sen',
+          },
+          instructors: [
+            {
+              unitName: 'CLB Kỹ năng nước Quận 11 (Liên kết khu Đầm Sen)',
+              contactPerson: 'Bộ phận HLV Quận 11',
+              phone: '0903.612.897',
+              courseTypes: 'Rèn kỹ năng an toàn nước cho trẻ em cuối tuần và khóa bơi cơ bản khu Hòa Bình – Đầm Sen',
+              exactSourceUrl: 'https://saigonswimming.com/hoc-boi.html',
+              sourceTitle: 'Dạy bơi khu vực Quận 11 - Sài Gòn Swimming',
+            },
+          ],
+          services: 'Tổ hợp nước giải trí nổi tiếng nhất phía Tây TP.HCM, kết hợp hồ tạo sóng và khu trò chơi cho trẻ em làm quen môi trường nước.',
+          detail: 'Phù hợp cho gia đình cho bé trải nghiệm nước cuối tuần; nếu học bơi chuyên sâu 1:1 theo tuần, nên chọn Hồ bơi Phú Thọ hoặc Res 11 kế bên để tối ưu chi phí vé cổng.',
+          missing: 'Vé vào cổng công viên nước (160k–200k) cao hơn vé hồ thể thao đơn thuần.',
         },
       ],
     },
