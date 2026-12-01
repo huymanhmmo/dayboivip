@@ -351,7 +351,8 @@
   "hoc-boi-tphcm:ho boi tan da": {
     "slug": "ho-boi-tan-da-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi nguyen tri phuong": {
     "slug": "ho-boi-nguyen-tri-phuong-tphcm",

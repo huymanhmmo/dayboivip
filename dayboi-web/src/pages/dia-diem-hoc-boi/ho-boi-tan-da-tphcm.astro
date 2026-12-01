@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-tan-da-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Tản Đà Quận 5 nằm ở đâu và hiện nay còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Tản Đà (quen gọi là Hồ bơi 69) nằm tại số 69 Tản Đà, Phường 11, Quận 5, TP.HCM và hiện vẫn mở cửa hoạt động bình thường. Riêng ngày Thứ Hai hằng tuần hồ thường nghỉ hoặc đóng sớm để thay nước và vệ sinh lòng hồ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Tản Đà là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa tham khảo từ 06h00 đến khoảng 18h30 – 18h45 hằng ngày (nghỉ vệ sinh Thứ Hai). Giá vé lượt rất bình dân khoảng 30.000đ/lượt cho trẻ em và 35.000đ/lượt cho người lớn, thường không giới hạn thời gian trong lượt bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Tản Đà có mái che và phù hợp cho người mới học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ bơi Tản Đà có mái che kiên cố tránh nắng gắt và mưa rào, chiều dài bể 25m với độ sâu từ khoảng 1,0m–1,2m ở đầu nông tới 1,6m–1,8m ở đầu sâu, rất thuận lợi cho trẻ em lẫn người lớn học bơi ban ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí học bơi ở Hồ bơi Tản Đà kèm riêng khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Quận 5, học phí lớp nhóm 2–3 học viên dao động từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa bao gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-ho-boi-tan-da', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi Tản Đà (Số 69 Tản Đà)' },
+  { id: 'uu-diem-mai-che-tai-tan-da', text: '2. Đánh giá hồ có mái che 25m: Thuận tiện cho trẻ em & người sợ nắng' },
+  { id: 'hoc-boi-tan-da-quan-5', text: '3. Học bơi ở Hồ bơi Tản Đà & Mức học phí Swim For Life Quận 5' },
+  { id: 'hoi-dap-ho-tan-da', text: '4. Câu hỏi thường gặp khi đi bơi tại Hồ Tản Đà' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh lắng nghe hướng dẫn an toàn nước trước khi xuống hồ bơi có mái che"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Giữa khu Chợ Lớn đông đúc của <a href="/hoc-boi-tphcm/quan-5/">Quận 5</a>, <strong>Hồ bơi Tản Đà</strong> (số 69 Tản Đà) được rất nhiều phụ huynh và người đi làm lựa chọn
+    nhờ nằm trong nhà <strong>có mái che mát mẻ</strong> và giá vé bình dân. Dưới đây là lịch mở cửa mới nhất (lưu ý ngày Thứ Hai vệ sinh hồ) cùng kinh nghiệm
+    <strong>học bơi ở Hồ bơi Tản Đà</strong>.
+  </p>
+
+  <h2 id="thong-tin-ho-boi-tan-da">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi Tản Đà (Số 69 Tản Đà)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Hồ bơi Tản Đà</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ</strong></td>
+          <td>Số <strong>69 Tản Đà</strong>, Phường 11, Quận 5, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại quầy vé</strong></td>
+          <td>028.3855.7417 / 028.3859.1089 (hoặc 028.3859.2580)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td><strong>06h00 – 18h30 / 18h45</strong> từ Thứ Ba đến Chủ Nhật <em>(Thứ Hai nghỉ hoặc đóng sớm để thay nước &amp; tổng vệ sinh)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: khoảng <strong>30.000đ/lượt</strong> · Người lớn: khoảng <strong>35.000đ/lượt</strong> (không giới hạn thời gian bơi trong ngày)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="uu-diem-mai-che-tai-tan-da">2. Đánh giá hồ có mái che 25m: Thuận tiện cho trẻ em &amp; người sợ nắng</h2>
+  <ul>
+    <li><strong>Có mái che kiên cố:</strong> Dù bạn đi tập vào khung giờ 09h–15h hoặc mùa mưa Sài Gòn, mái che giúp buổi tập không bị nắng cháy da hay mưa tạt lạnh nước.</li>
+    <li><strong>Bể dài 25m, phân độ sâu hợp lý:</strong> Kích thước khoảng 25m × 12–13,5m với đầu nông từ 1,0m–1,2m và đầu sâu tới 1,6m–1,8m, đủ an toàn để luyện tập bơi ếch, đứng nước lẫn bơi sải.</li>
+    <li><strong>Lưu ý diện tích vừa phải:</strong> Do nằm gọn trong khu phố Tản Đà nên khung cuối chiều từ 16h30–18h00 có thể đông; nếu bạn thích không gian bể 50m ngoài trời rộng thoáng ngay tại Quận 5, có thể kết hợp xem thêm <a href="/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/">Hồ bơi Lam Sơn (242 Trần Bình Trọng)</a> — và lưu ý khu <a href="/ho-boi-dai-the-gioi/">Đại Thế Giới Võ Văn Kiệt</a> đã ngừng hoạt động từ lâu.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hướng dẫn trực tiếp dưới nước cho học viên mới tập thở và đạp chân bơi ếch" loading="lazy" width="1920" height="1169" />
+    <figcaption>Tập ở đầu nông 1,0m–1,2m có mái che tại Hồ bơi Tản Đà giúp người lớn sợ nước và trẻ em giữ tâm lý bình tĩnh hơn.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-tan-da-quan-5">3. Học bơi ở Hồ bơi Tản Đà &amp; Mức học phí Swim For Life Quận 5</h2>
+  <p>
+    Khi đăng ký khóa học cùng HLV Swim For Life tại khu vực Quận 5, học viên có thể chọn hình thức phù hợp mục tiêu và ngân sách:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi cơ bản 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (cam kết biết bơi độc lập, đứng nước an toàn).</li>
+    <li>Xem chi tiết mọi gói kèm tại <a href="/bang-gia/">bảng giá Swim For Life</a>, đối chiếu thêm trong <a href="/hoc-boi-tphcm/">danh bạ học bơi TP.HCM</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để đặt giờ học tránh ngày Thứ Hai bảo trì.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-tan-da">4. Câu hỏi thường gặp khi đi bơi tại Hồ Tản Đà</h2>
+
+  <h3>Hồ bơi Tản Đà có nghỉ Thứ Hai hàng tuần không?</h3>
+  <p>
+    Có. Theo lịch vận hành quen thuộc của cơ sở, Hồ Tản Đà thường đóng cửa hoặc giới hạn giờ ngày Thứ Hai để thay nước và vệ sinh lòng hồ. Bạn nên đi vào Thứ Ba đến Chủ Nhật và gọi xác nhận trước nếu đi đầu tuần.
+  </p>
+
+  <h3>Đi bơi ở Hồ Tản Đà có bị giới hạn suất theo giờ không?</h3>
+  <p>
+    Giá vé khoảng 30.000đ–35.000đ/lượt hiện nay thường không giới hạn thời gian trong lượt bơi ngày thường, rất thoải mái cho người mới cần thời gian làm quen nước.
+  </p>
+</BlogLayout>

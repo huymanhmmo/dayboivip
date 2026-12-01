@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Tản Đà Quận 5: Giá vé, Lịch mở & Học phí',
+    slug: 'dia-diem-hoc-boi/ho-boi-tan-da-tphcm',
+    excerpt: 'Review học bơi ở Hồ bơi Tản Đà (69 Tản Đà, Quận 5): hồ có mái che kiên cố mở 06h00–18h30 (nghỉ Thứ 2), vé 30k–35k/lượt và khóa học kèm riêng 1:1.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 5'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-5'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Quân sự: Điểm mở vé Hà Nội & TP.HCM',
     slug: 'be-boi-hoc-vien-quan-su',
     excerpt: 'Tìm bể bơi Học viện Quân sự? Tổng hợp Học viện KTQS 236 Hoàng Quốc Việt, Học viện Quân y Hà Đông, hồ Quân khu 7 – Tô Ký TP.HCM kèm giá vé và học phí.',

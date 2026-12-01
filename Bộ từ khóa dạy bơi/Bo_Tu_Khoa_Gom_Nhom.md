@@ -238,7 +238,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại quận 7 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi ở hồ bơi tản đà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TANDA` |
+| học bơi ở hồ bơi tản đà | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/) | `NEW-POOL-TANDA` |
 | học bơi ở hồ bơi vân đồn quận 4 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
 | học bơi ở hồ đại đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi ở hội an | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/hoi-an/` |
@@ -481,7 +481,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi để lên cấp 3 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ơ quâ n 5 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
 | học bơi tại đại thế giới | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-the-gioi/` |
-| học bơi tản đà | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TANDA` |
+| học bơi tản đà | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/) | `NEW-POOL-TANDA` |
 | học bơi tập làm văn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi từ đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ufm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
@@ -839,7 +839,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hô bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | học bơi hùng anh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi hùng anh đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| học bơi hồ bơ tản đà | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TANDA` |
+| học bơi hồ bơ tản đà | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/) | `NEW-POOL-TANDA` |
 | học bơi hồ bơi 1 6 | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đồ chơi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đồng phục bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
