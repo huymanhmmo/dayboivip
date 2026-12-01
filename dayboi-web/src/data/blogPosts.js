@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Trường Đại học Tài chính - Marketing (UFM) & Đồ bơi',
+    slug: 'ho-boi-dai-hoc-tai-chinh-marketing',
+    excerpt: 'Thông tin hồ bơi Trường Đại học Tài chính - Marketing (UFM) tại cơ sở Thủ Đức và Quận 7: gợi ý bể bơi gần trường, quy định đồ bơi GDTC và khóa học bơi cấp tốc.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Thủ Đức'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'thu-duc'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bể bơi Mipec Long Biên: Giá vé, Lịch & Học phí',
     slug: 'be-boi-mipec-long-bien',
     excerpt: 'Review học bơi ở Bể bơi Mipec Long Biên (tầng 6 Số 2 Long Biên II, Ngọc Lâm): phân khu trẻ em & người lớn, giá vé lượt 40k–60k, vé tháng và học phí kèm 1:1.',

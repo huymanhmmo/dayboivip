@@ -284,7 +284,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bình thạnh | 10 | - | 0.55 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi ở bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi ở thái bình | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hung-yen/thai-binh/` |
-| hồ bơi trường đại học tài chính marketing | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
+| hồ bơi trường đại học tài chính marketing | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-dai-hoc-tai-chinh-marketing/) | `NEW-POOL-UFM` |
 | hồ bơi đại học giao thông vận tải | 10 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | học bơi ở đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở đâu hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -484,7 +484,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tản đà | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/) | `NEW-POOL-TANDA` |
 | học bơi tập làm văn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi từ đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi ufm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
+| học bơi ufm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-dai-hoc-tai-chinh-marketing/) | `NEW-POOL-UFM` |
 | học bơi uy tín | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi victory | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi victory hotel | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1319,7 +1319,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | shop bán đồ bơi cho học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | phao dành cho người học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | quy định đồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| đồ bơi trường đại học tài chính marketing | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
+| đồ bơi trường đại học tài chính marketing | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-dai-hoc-tai-chinh-marketing/) | `NEW-POOL-UFM` |
 | đồ bơi nam dành cho học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | đồ bơi học sinh trường thptcủ chi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/cu-chi/` |
 | đồ bơi học sinh trường củ chi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/cu-chi/` |

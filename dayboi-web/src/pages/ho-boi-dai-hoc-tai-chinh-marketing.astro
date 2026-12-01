@@ -1,0 +1,178 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-dai-hoc-tai-chinh-marketing');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trường Đại học Tài chính - Marketing (UFM) có hồ bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy từng cơ sở đào tạo của UFM: cơ sở tại TP. Thủ Đức (khu vực Tăng Nhơn Phú A) có hồ bơi phục vụ môn Giáo dục thể chất cho sinh viên, trong khi cơ sở Quận 7 chủ yếu có phòng thực hành, thư viện và sân thể thao mà không có hồ bơi riêng trong khuôn viên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên UFM Quận 7 và Thủ Đức nên tập bơi thêm ở đâu bên ngoài?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Quận 7 gần cơ sở UFM có Hồ bơi Nam Long (106 Trần Trọng Cung, vé 25k–30k), Hồ bơi KCX Tân Thuận (Đường số 7) và Hồ Sky Garden 2 (Phú Mỹ Hưng). Tại TP. Thủ Đức có Hồ bơi NVH Thiếu nhi Thủ Đức (281 Võ Văn Ngân), Hồ TDTT Thủ Đức (26 Chương Dương) và Hồ bơi Lâm Viên (155 Linh Trung)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quy định đồ bơi học phần Giáo dục thể chất ở UFM cần chuẩn bị gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sinh viên cần mặc đồ bơi thể thao chuyên dụng gọn gàng (tránh quần jean, đồ cotton ngấm nước nặng), đội mũ bơi để giữ vệ sinh lọc hồ, đeo kính bơi chống cay mắt và chuẩn bị dép chống trượt khi di chuyển trên thành bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên UFM chưa biết bơi muốn đăng ký học cấp tốc để qua môn tốn bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Swim For Life hỗ trợ sinh viên UFM ghép nhóm 2–3 bạn với học phí chỉ 2.000.000đ – 2.800.000đ/người hoặc học kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa để bơi đủ chuẩn cự ly vượt học phần."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-so-ufm-co-ho-boi-khong', text: '1. Trường Đại học Tài chính - Marketing (UFM) có hồ bơi ở cơ sở nào?' },
+  { id: 'ho-boi-gan-ufm-quan-7-thu-duc', text: '2. Các hồ bơi gần UFM Quận 7 & Thủ Đức dễ đi tập ngoài giờ' },
+  { id: 'chuan-bi-do-boi-va-qua-mon', text: '3. Chuẩn bị đồ bơi Trường ĐH Tài chính Marketing & Mẹo vượt học phần' },
+  { id: 'hoi-dap-hoc-boi-ufm', text: '4. Giải đáp thắc mắc thường gặp của sinh viên UFM' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Sinh viên khởi động kỹ trước khi bước vào buổi học bơi tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Mỗi kỳ đăng ký học phần Giáo dục thể chất, rất nhiều tân sinh viên tìm kiếm thông tin về
+    <strong>hồ bơi Trường Đại học Tài chính - Marketing</strong> (UFM) cũng như quy định về <em>đồ bơi UFM</em> và các bể lân cận để luyện thêm trước ngày kiểm tra.
+    Do UFM có nhiều cơ sở tại TP.HCM, bài viết tách bạch rõ cơ sở nào có hồ trong trường và gợi ý các điểm bơi thuận tiện nhất cho sinh viên.
+  </p>
+
+  <h2 id="co-so-ufm-co-ho-boi-khong">1. Trường Đại học Tài chính - Marketing (UFM) có hồ bơi ở cơ sở nào?</h2>
+  <ul>
+    <li><strong>Cơ sở TP. Thủ Đức (khu vực Tăng Nhơn Phú A):</strong> Trong khuôn viên cơ sở Thủ Đức có khu hồ bơi phục vụ đào tạo học phần bơi lội và hoạt động thể thao cho sinh viên nhà trường.</li>
+    <li><strong>Cơ sở Quận 7:</strong> Tập trung hệ thống giảng đường, thư viện đa năng, phòng thực hành du lịch – khách sạn và sân thể thao; <strong>không có hồ bơi riêng bên trong khuôn viên cơ sở Quận 7</strong>.</li>
+  </ul>
+
+  <h2 id="ho-boi-gan-ufm-quan-7-thu-duc">2. Các hồ bơi gần UFM Quận 7 &amp; Thủ Đức dễ đi tập ngoài giờ</h2>
+  <p>
+    Nếu bạn học ở Quận 7 hoặc muốn tập tăng cường trước kỳ thi thực hành cuối kỳ, hãy tham khảo các hồ bơi mở bán vé lượt nằm rất gần hai khu vực trên trong danh bạ <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực UFM</th>
+          <th>Hồ bơi mở vé công cộng gần trường</th>
+          <th>Ghi chú di chuyển &amp; vé tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gần UFM Quận 7</strong></td>
+          <td>Hồ bơi Nam Long (106 Trần Trọng Cung, Tân Thuận Đông)</td>
+          <td>Giá vé bình dân sinh viên khoảng 25.000đ – 30.000đ/lượt</td>
+        </tr>
+        <tr>
+          <td><strong>Gần UFM Quận 7</strong></td>
+          <td>Hồ bơi KCX Tân Thuận (Đường số 7) &amp; Sky Garden 2 (Phạm Văn Nghị)</td>
+          <td>Dễ tập theo cự ly 25m và điều chỉnh độ sâu an toàn</td>
+        </tr>
+        <tr>
+          <td><strong>Gần UFM <a href="/hoc-boi-tphcm/thu-duc/">Thủ Đức</a></strong></td>
+          <td>Hồ bơi NVH Thiếu nhi Thủ Đức (281 Võ Văn Ngân) &amp; TDTT Thủ Đức (26 Chương Dương)</td>
+          <td>Hồ lớn thoáng, lịch mở cửa ổn định hằng ngày cho sinh viên</td>
+        </tr>
+        <tr>
+          <td><strong>Khu Làng ĐH Thủ Đức</strong></td>
+          <td><a href="/dia-diem-hoc-boi/ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm/">Hồ bơi Lâm Viên (155 Linh Trung)</a></td>
+          <td>Vé mềm khoảng 20.000đ – 25.000đ/lượt, tiện chạy xe khu vực Thủ Đức</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Sinh viên và học viên chuẩn bị đầy đủ kính bơi, mũ bơi và phao trước khi xuống bể" loading="lazy" width="1920" height="1081" />
+    <figcaption>Chuẩn bị đúng đồ bơi thể thao, kính bơi và mũ bơi giúp buổi tập kỹ thuật nhẹ nhàng và đáp ứng đúng quy định bể.</figcaption>
+  </figure>
+
+  <h2 id="chuan-bi-do-boi-va-qua-mon">3. Chuẩn bị đồ bơi Trường ĐH Tài chính Marketing &amp; Mẹo vượt học phần</h2>
+  <ul>
+    <li><strong>Quy định đồ bơi cơ bản:</strong> Chọn đồ bơi chuyên dụng chất liệu spandex/polyester co giãn tốt (đồ bơi liền mảnh hoặc bộ rời kín đáo cho nữ; quần bơi thể thao ôm gọn cho nam). Không mặc quần short vải thô hoặc áo thun cotton thấm nước nặng xuống hồ.</li>
+    <li><strong>Phụ kiện bắt buộc nên mang:</strong> Kính bơi ôm khít không rò nước (giúp tự tin mở mắt nhìn vạch đáy bể), mũ bơi giữ gọn tóc và giảm clo bám tóc, kèm khăn lau nhanh sau khi lên bờ.</li>
+    <li><strong>Luyện tập trước khi thi học phần:</strong> Sinh viên chưa từng xuống nước nên đọc kỹ <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> để tập nhịp thở "hít miệng trên bờ – thổi mũi dưới nước" trước, hoặc đăng ký nhanh một <a href="/lop-hoc-boi/">lớp học bơi</a> kèm 5–8 buổi với Swim For Life để bơi đạt chuẩn cự ly.</li>
+    <li><strong>Học phí tiết kiệm cho sinh viên UFM:</strong> Nhóm ghép 2–3 bạn cùng lớp chỉ từ <strong>2.000.000đ – 2.800.000đ/người</strong>, hoặc kèm riêng 1:1 từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> (chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-hoc-boi-ufm">4. Giải đáp thắc mắc thường gặp của sinh viên UFM</h2>
+
+  <h3>Chưa biết bơi có học kịp để vượt học phần bơi lội ở trường không?</h3>
+  <p>
+    Hoàn toàn kịp nếu bạn đi tập đúng phương pháp. Với giáo án bơi ếch kèm sát kỹ thuật tại Swim For Life, phần lớn sinh viên mất từ 6 đến 10 buổi là có thể bơi liên tục 25m–50m không bị đuối sức.
+  </p>
+
+  <h3>Liên hệ xếp lịch học bơi gần cơ sở UFM Quận 7 hoặc Thủ Đức bằng cách nào?</h3>
+  <p>
+    Bạn gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> và báo khung giờ trống ngoài giờ lên lớp để được bố trí HLV gần cơ sở bạn đang theo học nhất.
+  </p>
+</BlogLayout>
