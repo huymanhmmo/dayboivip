@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-phat-trien-phu-nu');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Phát triển Phụ nữ nằm ở 68 Nguyễn Chí Thanh hay 20 Thụy Khuê?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Đây là sự nhầm lẫn tên giữa hai địa chỉ: Học viện Phụ nữ Việt Nam tại số 68 Nguyễn Chí Thanh (Đống Đa) không có bể bơi thương mại; còn bể bơi có thật là Bể bơi bốn mùa Green Pool tại Tầng 3 Trung tâm Phụ nữ và Phát triển (số 20 Thụy Khuê, Tây Hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi 20 Thụy Khuê (Trung tâm Phụ nữ & Phát triển) mở cửa mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Green Pool 20 Thụy Khuê hoạt động quanh năm từ khoảng 05h30 sáng đến 21h30 tối hằng ngày với nước ấm bốn mùa, bồn sục Jacuzzi và khu trẻ em riêng biệt (hotline 0798.234.555 / 0902.208.339)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên khu 68 Nguyễn Chí Thanh muốn tìm bể bơi ngay gần cổng trường nên sang đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay cạnh số 68 Nguyễn Chí Thanh có Bể bơi Khách sạn Bảo Sơn (số 50 Nguyễn Chí Thanh, mở 06h00–21h00, vé 100k–120k/lượt) hoặc Bể bơi bốn mùa nước mặn Hateco Laroma (4A Huỳnh Thúc Kháng) thuận tiện đi bộ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi cho nữ hoặc người mới sợ nước tại khu Tây Hồ – Đống Đa bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life, lớp nhóm nhỏ 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 (có thể chọn giáo viên nữ hướng dẫn) từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dinh-chinh-hai-dia-diem-hay-nham', text: '1. Phân biệt 68 Nguyễn Chí Thanh & 20 Thụy Khuê (Hà Nội)' },
+  { id: 'review-green-pool-trung-tam-phu-nu-20-thuy-khue', text: '2. Thông tin Bể bơi Trung tâm Phụ nữ & Phát triển (20 Thụy Khuê)' },
+  { id: 'be-boi-gan-hoc-vien-phu-nu-68-nguyen-chi-thanh', text: '3. Các bể bơi ngay cạnh Học viện Phụ nữ (50 Nguyễn Chí Thanh & Huỳnh Thúc Kháng)' },
+  { id: 'lop-hoc-boi-1-kem-1-cho-nu-va-gia-dinh', text: '4. Lớp học bơi kèm 1:1 cho nữ & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Làn bơi rộng sáng trong nhà tại Bể bơi Trung tâm Phụ nữ và Phát triển 20 Thụy Khuê"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều học viên tại Hà Nội tìm cụm từ <strong>bể bơi Học viện Phát triển Phụ nữ</strong> vì gộp tên của hai địa chỉ quen thuộc:
+    <strong>Học viện Phụ nữ Việt Nam (68 Nguyễn Chí Thanh)</strong> và <strong>Trung tâm Phụ nữ &amp; Phát triển (20 Thụy Khuê)</strong>.
+    Để tránh đến nhầm cổng trường đại học không bán vé bơi, bài viết này phân tách rõ địa điểm có bể thực tế và gợi ý điểm bơi gần đường Nguyễn Chí Thanh nhất.
+  </p>
+
+  <h2 id="dinh-chinh-hai-dia-diem-hay-nham">1. Phân biệt 68 Nguyễn Chí Thanh &amp; 20 Thụy Khuê (Hà Nội)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở người dùng hay tìm</th>
+          <th>Địa chỉ thực tế</th>
+          <th>Có bể bơi bán vé không?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trung tâm Phụ nữ &amp; Phát triển (Green Pool)</strong></td>
+          <td>Tầng 3, số <strong>20 Thụy Khuê</strong>, Q. Tây Hồ, Hà Nội</td>
+          <td><strong>Có</strong> — Bể bơi bốn mùa trong nhà mở 05h30–21h30 hằng ngày</td>
+        </tr>
+        <tr>
+          <td><strong>Học viện Phụ nữ Việt Nam</strong></td>
+          <td>Số <strong>68 Nguyễn Chí Thanh</strong>, Q. Đống Đa, Hà Nội</td>
+          <td><strong>Không mở bể thương mại</strong> — Cách bể Khách sạn Bảo Sơn (50 Nguyễn Chí Thanh) chỉ ~200m</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-green-pool-trung-tam-phu-nu-20-thuy-khue">2. Thông tin Bể bơi Trung tâm Phụ nữ &amp; Phát triển (20 Thụy Khuê)</h2>
+  <p>
+    Nếu điểm bạn muốn đến là cụm bể bốn mùa thuộc Hội Liên hiệp Phụ nữ tại <a href="/hoc-boi-ha-noi/tay-ho/">quận Tây Hồ</a>,
+    đây chính là <strong><a href="/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/">Bể bơi Green Pool 20 Thụy Khuê</a></strong> (tổng diện tích khu vực hơn 2.000m² nhìn thẳng ra mặt Hồ Tây):
+  </p>
+  <ul>
+    <li><strong>Bể bốn mùa kín gió quanh năm:</strong> Có hệ thống gia nhiệt giữ nước ấm ổn định vào mùa đông, khu bể vầy riêng cho trẻ nhỏ, bồn sục Jacuzzi và phòng xông hơi tiện nghi.</li>
+    <li><strong>Giờ mở cửa &amp; liên hệ trực tiếp:</strong> Mở cửa hằng ngày khoảng <strong>05h30 – 21h30</strong>; gọi trước quầy lễ tân qua số <code>0798.234.555</code> hoặc hotline hệ thống <code>0902.208.339</code> để hỏi bảng giá vé lượt/vé tháng theo đợt.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên hướng dẫn học viên nữ chỉnh kỹ thuật thở và nổi nước an toàn" loading="lazy" width="1920" height="1081" />
+    <figcaption>Bể bốn mùa 20 Thụy Khuê và 50 Nguyễn Chí Thanh đều có mực nước dễ kiểm soát, phù hợp học viên mới bắt đầu.</figcaption>
+  </figure>
+
+  <h2 id="be-boi-gan-hoc-vien-phu-nu-68-nguyen-chi-thanh">3. Các bể bơi ngay cạnh Học viện Phụ nữ (50 Nguyễn Chí Thanh &amp; Huỳnh Thúc Kháng)</h2>
+  <p>
+    Với sinh viên đang học tại <strong>68 Nguyễn Chí Thanh</strong> hoặc cư dân khu Láng Hạ – Chùa Láng thuộc <a href="/hoc-boi-ha-noi/dong-da/">quận Đống Đa</a>, chỉ mất vài phút đi bộ là tới 2 bể nước ấm uy tín:
+  </p>
+  <ul>
+    <li><strong>Bể bơi Khách sạn Bảo Sơn (Tầng 3, 50 Nguyễn Chí Thanh):</strong> Bể trong nhà bốn mùa gia nhiệt, mở cửa <strong>06h00 – 21h00</strong> hằng ngày; giá vé lượt tham khảo khoảng <strong>100.000đ – 110.000đ</strong> ngày thường và <strong>110.000đ – 120.000đ</strong> cuối tuần (vé tháng khoảng 1.600.000đ – 2.000.000đ), kèm khăn tắm và gửi đồ.</li>
+    <li><strong>Bể bơi nước mặn SUN Fitness (Tầng 6 tòa Hateco Laroma, 4A Huỳnh Thúc Kháng):</strong> Nằm ngay góc giao Huỳnh Thúc Kháng – Nguyễn Chí Thanh, sử dụng nước mặn ấm bốn mùa êm dịu cho da và tóc.</li>
+  </ul>
+
+  <h2 id="lop-hoc-boi-1-kem-1-cho-nu-va-gia-dinh">4. Lớp học bơi kèm 1:1 cho nữ &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Khi đăng ký lịch học cùng Swim For Life tại các cụm <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu Tây Hồ – Ba Đình – Đống Đa:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (có thể yêu cầu giáo viên nữ dạy trực tiếp):</strong> Học phí từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, đứng nước an toàn không cần phao (chưa gồm vé cổng vào bể).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người cho bạn bè/đồng nghiệp:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li>Xem chi tiết <a href="/lop-hoc-boi/">các lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc nhắn qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h3>Học viên nữ mới đi bơi lần đầu có chọn được khung giờ ít đông ở 20 Thụy Khuê không?</h3>
+  <p>
+    Buổi trưa (11h30 – 13h30), đầu giờ sáng (06h00 – 08h00) hoặc tối muộn sau 19h30 là những lúc mặt nước tại 20 Thụy Khuê và 50 Nguyễn Chí Thanh thoáng nhất để bạn tập trung làm quen nước mà không ngại đám đông.
+  </p>
+</BlogLayout>

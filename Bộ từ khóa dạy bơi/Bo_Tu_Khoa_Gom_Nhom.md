@@ -370,7 +370,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện bóng dá juventus | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viện hành chính qg-hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
 | bể bơi học viện hành chính quốc gia sđt | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
-| bể bơi học viện phát triển phụ nữ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PTPN` |
+| bể bơi học viện phát triển phụ nữ | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-phat-trien-phu-nu/) | `NEW-POOL-PTPN` |
 | bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | bể bơi lắp ghép trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-thang-long/) | `NEW-POOL-DHTL-HN` |

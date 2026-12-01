@@ -147,7 +147,7 @@
 | ✅ `NEW-POOL-LQDH` | Học bơi Trường Lê Quý Đôn (Huế) | học bơi ở lê quý đôn huế, lịch học bơi lê quý đôn huế | `/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/` |
 | ✅ `NEW-TOPIC-BA-BAU` | Bà bầu có nên học bơi không? Lưu ý an toàn & Kiểu bơi phù hợp | bà bầu học bơi | `/ba-bau/` |
 | ✅ `NEW-POOL-NEU` | Bể bơi Đại học Kinh tế Quốc dân | beể bơi đại học kinh tế quốc dân | `/be-boi-dai-hoc-kinh-te-quoc-dan/` |
-| `NEW-POOL-PTPN` | Bể bơi Học viện Phát triển Phụ nữ | bể bơi học viện phát triển phụ nữ | `/dia-diem-hoc-boi/ptpn/` |
+| ✅ `NEW-POOL-PTPN` | Bể bơi Học viện Phát triển Phụ nữ | bể bơi học viện phát triển phụ nữ | `/be-boi-hoc-vien-phat-trien-phu-nu/` |
 | `NEW-POOL-QUANHOA` | Học bơi ở Bể bơi Quan Hoa (Cầu Giấy) | bể bơi quan hoa học bơi | `/dia-diem-hoc-boi/quanhoa/` |
 | `NEW-POOL-PRIDE` | Bể bơi The Pride (Hà Đông) | học bơi pride | `/dia-diem-hoc-boi/pride/` |
 | `NEW-POOL-OLYMPIA` | Bể bơi Olympia | học bơi olympia | `/dia-diem-hoc-boi/olympia/` |

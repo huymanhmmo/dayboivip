@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Phát triển Phụ nữ & Trung tâm 20 Thụy Khuê',
+    slug: 'be-boi-hoc-vien-phat-trien-phu-nu',
+    excerpt: 'Phân biệt Bể bơi Học viện Phụ nữ (68 Nguyễn Chí Thanh không có bể thương mại, gợi ý Bảo Sơn 50 NCT) với Bể bơi bốn mùa Trung tâm Phụ nữ & Phát triển 20 Thụy Khuê.',
+    image: '/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-lan-boi-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Tây Hồ'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'tay-ho'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bể bơi Đại học Kinh tế Quốc dân (NEU): Địa điểm & Giá vé',
     slug: 'be-boi-dai-hoc-kinh-te-quoc-dan',
     excerpt: 'Giải đáp về bể bơi Đại học Kinh tế Quốc dân (NEU, 207 Giải Phóng): địa điểm học môn bơi lội liên kết và review Bể bơi Bách Khoa 40 Tạ Quang Bửu, Tăng Bạt Hổ gần trường.',
