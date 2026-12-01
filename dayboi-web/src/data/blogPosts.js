@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bể bơi Đặng Tiến Đông (Thái Thịnh): Vé & Học phí',
+    slug: 'dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi',
+    excerpt: 'Review Bể bơi bốn mùa 14 Đặng Tiến Đông – Thái Thịnh (Đống Đa): mở 05h00–21h30, vé trẻ em 70k–100k, người lớn 90k–120k, bể nước muối ấm và lớp kèm 1:1.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Đống Đa'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'dong-da'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bến Cát (Bình Dương) & Hồ bơi Bến Cát Gò Vấp',
     slug: 'dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm',
     excerpt: 'Tổng hợp địa điểm học bơi ở Bến Cát Bình Dương (Hồ bơi Mỹ Phước vé ~25k, Ecolakes, TDTT Bến Cát) và Hồ bơi Bến Cát Gò Vấp (173 Dương Quảng Hàm, vé 17k–30k).',

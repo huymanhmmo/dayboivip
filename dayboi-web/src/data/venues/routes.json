@@ -51,7 +51,8 @@
   "hoc-boi-ha-noi:be boi bon mua dang tien dong thai thinh": {
     "slug": "be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:hapu swimming pool be boi nuoc man hapulico": {
     "slug": "hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi",

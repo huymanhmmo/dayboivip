@@ -1,0 +1,187 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi bốn mùa Đặng Tiến Đông (Thái Thịnh)",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 14 Đặng Tiến Đông (ngõ 172 Thái Thịnh cũ), P. Trung Liệt",
+    "addressLocality": "Quận Đống Đa",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "telephone": "0968.619.595",
+  "openingHours": "Mo-Su 05:00-21:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Đặng Tiến Đông (Thái Thịnh) nằm chính xác ở số bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi bốn mùa Đặng Tiến Đông (Aqua Pool) nằm tại số 14 Đặng Tiến Đông (cổng ngõ 172 Thái Thịnh cũ), phường Trung Liệt, quận Đống Đa, Hà Nội, ngay gần vườn hoa Trần Quang Diệu và phố Tây Sơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và giờ mở cửa Bể bơi 14 Đặng Tiến Đông hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể mở cửa quanh năm từ khoảng 05h00–06h00 sáng tới 21h00–21h30 tối tất cả các ngày. Giá vé lượt tham khảo khoảng 70.000đ – 100.000đ cho trẻ em và 90.000đ – 120.000đ cho người lớn, ngoài ra có vé tích lượt 30 buổi hoặc vé tháng tiết kiệm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chất lượng nước và khu vực trẻ em ở Bể Đặng Tiến Đông thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể sử dụng mái che trong nhà bốn mùa gia nhiệt nước ấm kết hợp lọc tuần hoàn giảm mùi clo. Không gian tách riêng khu người lớn sâu khoảng 1,2m–1,8m và khu nông dành cho trẻ em sâu khoảng 0,4m–1,0m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm riêng ở Bể bơi Đặng Tiến Đông khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu vực Đống Đa quanh Đặng Tiến Đông – Thái Hà, khóa học bơi nhóm nhỏ 2–3 người có học phí từ 2.000.000đ – 2.800.000đ/người, còn lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi chuẩn kỹ thuật (chưa gồm vé cổng)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-14-dang-tien-dong', text: '1. Địa chỉ, SĐT, giờ mở cửa & giá vé Bể bơi 14 Đặng Tiến Đông' },
+  { id: 'danh-gia-be-bon-mua-aqua-pool-dang-tien-dong', text: '2. Đánh giá bể bốn mùa 25m, khu trẻ em & công nghệ xử lý nước' },
+  { id: 'lop-hoc-boi-dang-tien-dong-thai-thinh', text: '3. Khóa học bơi Đặng Tiến Đông cho người lớn, trẻ em & Học phí' },
+  { id: 'kinh-nghiem-di-boi-va-be-lan-can-dong-da', text: '4. Kinh nghiệm chọn giờ thoáng & Các bể lân cận tại Đống Đa' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi bốn mùa trong nhà phục vụ học bơi quanh năm tại Đống Đa Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ở vị trí thuận tiện ngay giữa trục Thái Thịnh – Tây Sơn – Hoàng Cầu thuộc <a href="/hoc-boi-ha-noi/dong-da/">quận Đống Đa</a>,
+    <strong>Bể bơi bốn mùa Đặng Tiến Đông</strong> (thường gọi là bể Aqua Pool 14 Đặng Tiến Đông hoặc bể ngõ 172 Thái Thịnh cũ) được rất nhiều phụ huynh và người đi làm lựa chọn học bơi quanh năm nhờ mức giá hợp lý trong phân khúc bể nước ấm.
+    Dưới đây là toàn bộ thông tin thực tế về giá vé, giờ mở cửa và chi phí lớp học tại cơ sở này.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-14-dang-tien-dong">1. Địa chỉ, SĐT, giờ mở cửa &amp; giá vé Bể bơi 14 Đặng Tiến Đông</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Bể bơi Đặng Tiến Đông</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>14 Đặng Tiến Đông</strong> (khu vực ngõ 172 Thái Thịnh cũ, gần vườn hoa Trần Quang Diệu), P. Trung Liệt, Q. Đống Đa, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại ban quản lý</strong></td>
+          <td>Quầy vé &amp; điều hành: <strong>0968.619.595</strong> / <strong>024.3857.2144</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa quanh năm</strong></td>
+          <td>Khoảng <strong>05h00 – 21h00 / 21h30</strong> hằng ngày cả mùa hè và mùa đông</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: <strong>70.000đ – 100.000đ/lượt</strong> | Người lớn: <strong>90.000đ – 120.000đ/lượt</strong> (có gói tích điểm 30 lượt / vé tháng)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="danh-gia-be-bon-mua-aqua-pool-dang-tien-dong">2. Đánh giá bể bốn mùa 25m, khu trẻ em &amp; công nghệ xử lý nước</h2>
+  <ul>
+    <li><strong>Bể bốn mùa trong nhà có hệ thống gia nhiệt:</strong> Mùa đông ở Hà Nội nước vẫn được làm ấm ổn định để học viên tập đều đặn không lo cảm lạnh khi lên bờ.</li>
+    <li><strong>Kích thước dài 25m tách rõ nông sâu:</strong> Khu người lớn sâu khoảng <strong>1,2m – 1,8m</strong> chia làn cho người bơi tự do và người học bơi; khu trẻ em tách riêng có độ sâu nông khoảng <strong>0,4m – 1,0m</strong> phù hợp bé nhỏ làm quen nước.</li>
+    <li><strong>Lọc nước tuần hoàn giảm mùi clo:</strong> Nguồn nước xử lý liên tục, kết hợp tắm tráng nước nóng, tủ gửi đồ locker, máy sấy tóc và khu căn tin nhỏ chờ cho phụ huynh.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên thực hành khởi động trước khi xuống làn bơi tại khu vực Đống Đa" loading="lazy" width="1920" height="1280" />
+    <figcaption>Khởi động kỹ khớp vai, cổ chân 5–10 phút trước khi xuống bể giúp học viên bơi êm và hạn chế chuột rút.</figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-dang-tien-dong-thai-thinh">3. Khóa học bơi Đặng Tiến Đông cho người lớn, trẻ em &amp; Học phí</h2>
+  <p>
+    Với những ai tìm <strong>học bơi ở Bể bơi Đặng Tiến Đông</strong> hoặc <strong>học bơi bể Đặng Tiến Đông</strong> cùng giáo viên Swim For Life thuộc hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ 5 tuổi trở lên &amp; Người lớn sợ nước):</strong> Học phí trọn khóa từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch cơ bản</a>, đứng nước vùng sâu và thở nhịp chuẩn (chưa gồm vé vào bể).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 học viên:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> cho các nhóm bạn hoặc gia đình muốn học cùng khung giờ sau giờ làm.</li>
+    <li>Xem chi tiết toàn bộ <a href="/lop-hoc-boi/">lịch lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-di-boi-va-be-lan-can-dong-da">4. Kinh nghiệm chọn giờ thoáng &amp; Các bể lân cận tại Đống Đa</h2>
+  <ul>
+    <li><strong>Chọn giờ vắng khách:</strong> Từ 17h00 – 19h00 chiều mùa hè, lượng phụ huynh đưa con đi tập ở khu Thái Thịnh – Trung Liệt khá đông. Nếu thích yên tĩnh, bạn nên chọn khung <strong>06h00 – 08h30 sáng</strong> hoặc <strong>sau 19h30 tối</strong>.</li>
+    <li><strong>Bể bơi dự phòng ngay cạnh đó:</strong> Trong vòng 5 phút di chuyển quanh Đống Đa, bạn còn có thể tham khảo <a href="/be-boi-thai-ha/">Bể bơi Thái Hà (số 5 Thái Hà)</a>, <a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi (ngõ 95 Chùa Bộc)</a> hoặc khu vực lân cận <a href="/be-boi-hoc-vien-ngan-hang/">12 Chùa Bộc</a>.</li>
+  </ul>
+
+  <h3>Gửi xe tại Bể bơi 14 Đặng Tiến Đông có thuận tiện không?</h3>
+  <p>
+    Cổng bể có khu vực trông giữ xe riêng ngay sát khu thể thao. Vào giờ cao điểm cuối tuần, bạn nên tới sớm hơn giờ học 10–15 phút để mua vé lượt hoặc đổi vòng khóa tủ đồ thoải mái.
+  </p>
+</BlogLayout>
