@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Hành chính Quốc gia: Địa chỉ & Nơi thay thế',
+    slug: 'be-boi-hoc-vien-hanh-chinh-quoc-gia',
+    excerpt: 'Cập nhật thực tế bể bơi Học viện Hành chính Quốc gia (77 Nguyễn Chí Thanh, ngã ba Phạm Tuấn Tài & Phân hiệu TP.HCM): SĐT, giá vé cũ & các điểm bơi gần nhất.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Đống Đa'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'dong-da'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Cảnh sát (Cổ Nhuế): Cổng vào, Giá vé & Lưu ý',
     slug: 'be-boi-hoc-vien-canh-sat',
     excerpt: 'Cập nhật thực tế Bể bơi Học viện Cảnh sát Nhân dân (Cổ Nhuế 2, Bắc Từ Liêm): quy định không đón khách ngoài, vị trí cổng vào & bể bơi mở tự do ngay gần trường.',

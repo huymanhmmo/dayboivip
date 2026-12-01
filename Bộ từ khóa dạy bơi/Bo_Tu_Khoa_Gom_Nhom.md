@@ -73,7 +73,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở ciputra | 50 | 13 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | học bơi ở rạch miễu | 50 | 15 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | đăng ký học bơi ở hồ bơi rạch miễu | 50 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| bể bơi học viện hành chính quốc gia | 50 | 18 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-HVHC` |
+| bể bơi học viện hành chính quốc gia | 50 | 18 | 0.00 | Informational | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
 | học bơi hapulico | 50 | 5 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở khách sạn la thành | 50 | 18 | 0.00 | Informational | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại hà đông | 50 | 6 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
@@ -368,8 +368,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bơi lội khoa học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bơi lội ở đại học tôn đức thắng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viện bóng dá juventus | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bể bơi học viện hành chính qg-hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVHC` |
-| bể bơi học viện hành chính quốc gia sđt | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVHC` |
+| bể bơi học viện hành chính qg-hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
+| bể bơi học viện hành chính quốc gia sđt | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
 | bể bơi học viện phát triển phụ nữ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PTPN` |
 | bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
 | bể bơi lắp ghép trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

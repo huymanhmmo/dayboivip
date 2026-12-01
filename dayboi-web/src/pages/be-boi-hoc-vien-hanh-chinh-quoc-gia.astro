@@ -1,0 +1,234 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-hanh-chinh-quoc-gia');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học viện Hành chính Quốc gia (77 Nguyễn Chí Thanh) có bể bơi mở bán vé cho người dân không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Trụ sở tại 77 Nguyễn Chí Thanh (Đống Đa, Hà Nội) là cơ sở đào tạo và làm việc hành chính; không vận hành dịch vụ bể bơi thương mại bán vé cho người dân. Khách đi bơi trên tuyến đường Nguyễn Chí Thanh thường nhầm với Bể bơi Bốn mùa Khách sạn Bảo Sơn tại số 50 Nguyễn Chí Thanh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Hành chính Quốc gia gần ngã ba Phạm Tuấn Tài – Nguyễn Phong Sắc giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trước đây một số danh sách thể thao cũ nhắc đến cụm bể bơi gần ngã ba Phạm Tuấn Tài – Nguyễn Phong Sắc (liền kề khuôn viên 135 Nguyễn Phong Sắc của Học viện Chính trị – Hành chính) với giá tham khảo 40.000đ – 80.000đ/lượt. Tuy nhiên hiện khu vực này không mở cửa kinh doanh dịch vụ bơi tự do cho khách ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Phân hiệu Học viện Hành chính Quốc gia TP.HCM (QG-HCM) có bể bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phân hiệu TP.HCM tại số 10 Ba Tháng Hai (Phường 12, Quận 10) và cơ sở 181 Lê Đức Thọ (Phường 17, Gò Vấp) là khu giảng đường đào tạo, không kinh doanh bể bơi dịch vụ công khai. Người tìm bơi ở khu Quận 10 có thể ghé Hồ bơi Nguyễn Tri Phương (27 Đồng Nai) hoặc Hồ bơi Kỳ Đồng ở Quận 3 lân cận."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Số điện thoại (SĐT) đặt vé Bể bơi Học viện Hành chính Quốc gia là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do các cơ sở của Học viện Hành chính Quốc gia tại Hà Nội và TP.HCM không kinh doanh bể bơi thương mại đại trà nên không có số điện thoại phòng vé hay tổng đài đăng ký bơi công khai cho khách lẻ."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-be-boi-hoc-vien-hanh-chinh', text: '1. Thực tế tra cứu Bể bơi Học viện Hành chính Quốc gia (Hà Nội & TP.HCM)' },
+  { id: 'phan-biet-dia-chi-va-sdt', text: '2. Đối chiếu địa chỉ 77 Nguyễn Chí Thanh, Phạm Tuấn Tài, QG-HCM & SĐT' },
+  { id: 'be-boi-ha-noi-thay-the', text: '3. Gợi ý bể bơi thay thế gần 77 Nguyễn Chí Thanh & khu Cầu Giấy – Đống Đa' },
+  { id: 'be-boi-tphcm-gan-phan-hieu', text: '4. Gợi ý hồ bơi gần Phân hiệu Học viện Hành chính TP.HCM (Quận 10 & Gò Vấp)' },
+  { id: 'hoi-dap-be-boi-hvhc', text: '5. Câu hỏi thường gặp khi tìm Bể bơi Học viện Hành chính Quốc gia' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life chỉnh kỹ thuật bơi sải trực tiếp cho học viên tại bể bơi Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Từ khóa <strong>bể bơi Học viện Hành chính Quốc gia</strong>, <em>bể bơi Học viện Hành chính QG-HCM</em> và nhu cầu tìm
+    <em>SĐT đặt vé bơi</em> thường xuất phát từ sự nhầm lẫn giữa trụ sở đào tạo chính của Học viện với các cụm bể bơi lân cận
+    tại Đống Đa, Cầu Giấy (Hà Nội) và Quận 10 (TP.HCM). Trước khi mang đồ bơi đến cổng trường, bạn nên kiểm tra kỹ thực trạng từng cơ sở dưới đây.
+  </p>
+
+  <h2 id="thuc-te-be-boi-hoc-vien-hanh-chinh">1. Thực tế tra cứu Bể bơi Học viện Hành chính Quốc gia (Hà Nội &amp; TP.HCM)</h2>
+  <p>
+    Khi tìm hiểu về <strong>Học viện Hành chính Quốc gia</strong> (nay trực thuộc Học viện Chính trị Quốc gia Hồ Chí Minh / Học viện Hành chính và Quản trị công),
+    học viên cần phân biệt rõ ba vị trí hay bị gộp chung trên các trang rao vặt cũ:
+  </p>
+  <ul>
+    <li>
+      <strong>Trụ sở 77 Nguyễn Chí Thanh (Đống Đa, Hà Nội):</strong> Đây là khu giảng đường và cơ quan hành chính trung tâm. Khuôn viên này
+      <strong>không vận hành bể bơi thương mại</strong> mở cửa bán vé cho khách ngoài. Trên cùng trục đường Nguyễn Chí Thanh thực tế có
+      <a href="/dia-diem-hoc-boi/be-boi-bon-mua-khach-san-bao-son-ha-noi/">Bể bơi Bốn mùa Khách sạn Bảo Sơn</a> (số 50 Nguyễn Chí Thanh) là bể nước ấm đón khách quanh năm nên nhiều người hay nhớ nhầm tên phố.
+    </li>
+    <li>
+      <strong>Cụm ngã ba Phạm Tuấn Tài – Nguyễn Phong Sắc (Cầu Giấy, Hà Nội):</strong> Một số cẩm nang thể thao nhiều năm trước từng liệt kê bể bơi gắn với tên gọi Học viện Hành chính / Chính trị tại khu vực ngã ba Phạm Tuấn Tài – Nguyễn Phong Sắc với mức vé cũ 40.000đ – 80.000đ/lượt. Thực tế, cụm công trình tại khu <a href="/be-boi-hoc-vien-chinh-tri-quoc-gia/">135 Nguyễn Phong Sắc</a> đã dừng tiếp nhận khách thương mại đại trà từ nhiều năm nay.
+    </li>
+    <li>
+      <strong>Phân hiệu TP.HCM (tìm kiếm “bể bơi học viện hành chính qg-hcm”):</strong> Học viện có cơ sở tại số 10 Đường Ba Tháng Hai (Phường 12, Quận 10) và cơ sở 181 Lê Đức Thọ (Phường 17, Gò Vấp). Cả hai cơ sở đều chuyên phục vụ đào tạo đại học – bồi dưỡng công chức, <strong>không có khu bể bơi dịch vụ công cộng</strong> bán vé lượt cho người dân.
+    </li>
+  </ul>
+
+  <h2 id="phan-biet-dia-chi-va-sdt">2. Đối chiếu địa chỉ 77 Nguyễn Chí Thanh, Phạm Tuấn Tài, QG-HCM &amp; SĐT</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Vị trí được tìm kiếm</th>
+          <th>Địa chỉ hành chính</th>
+          <th>Trạng thái bể bơi &amp; SĐT phòng vé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trụ sở chính Hà Nội</strong></td>
+          <td>77 Nguyễn Chí Thanh, Láng Thượng, Đống Đa, Hà Nội</td>
+          <td>Không kinh doanh bể bơi thương mại; không có SĐT phòng vé bơi công cộng</td>
+        </tr>
+        <tr>
+          <td><strong>Cơ sở cũ khu Cầu Giấy (lịch sử)</strong></td>
+          <td>Khu vực ngã ba Phạm Tuấn Tài – 135 Nguyễn Phong Sắc, Cầu Giấy</td>
+          <td>Giá vé cũ từng ghi nhận 40.000đ – 80.000đ/lượt; hiện đã dừng mở dịch vụ cho khách ngoài</td>
+        </tr>
+        <tr>
+          <td><strong>Phân hiệu TP.HCM (QG-HCM)</strong></td>
+          <td>Số 10 Đường Ba Tháng Hai, Quận 10 &amp; 181 Lê Đức Thọ, Gò Vấp</td>
+          <td>Cơ sở giảng dạy, không tích hợp bể bơi bán vé ngoài cho cư dân</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-nang-cap-01.webp" alt="Bể bơi Đại học Thủy Lợi tại 175 Tây Sơn Đống Đa thay thế cho nhu cầu bơi quanh 77 Nguyễn Chí Thanh" loading="lazy" width="960" height="640" />
+    <figcaption>Người ở khu Láng Thượng – Đống Đa tìm quanh 77 Nguyễn Chí Thanh có thể chọn Bể bơi Bảo Sơn (50 Nguyễn Chí Thanh) hoặc Bể bơi Đại học Thủy Lợi (175 Tây Sơn).</figcaption>
+  </figure>
+
+  <h2 id="be-boi-ha-noi-thay-the">3. Gợi ý bể bơi thay thế gần 77 Nguyễn Chí Thanh &amp; khu Cầu Giấy – Đống Đa</h2>
+  <p>
+    Nếu bạn đang ở quanh khu vực 77 Nguyễn Chí Thanh (Đống Đa) hoặc gần ngã ba Phạm Tuấn Tài – Nguyễn Phong Sắc (Cầu Giấy) và muốn tìm bể đang mở thật để bơi rèn luyện hoặc đăng ký học bơi, hãy ưu tiên các điểm đã xác minh trong <a href="/hoc-boi-ha-noi/dong-da/">danh bạ Đống Đa</a> và <a href="/hoc-boi-ha-noi/cau-giay/">danh bạ Cầu Giấy</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi thật lân cận</th>
+          <th>Địa chỉ</th>
+          <th>Phù hợp nhất cho</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-khach-san-bao-son-ha-noi/">Bể bơi Bốn mùa Khách sạn Bảo Sơn</a></strong></td>
+          <td>50 Nguyễn Chí Thanh, Đống Đa (cùng tuyến phố với 77 Nguyễn Chí Thanh)</td>
+          <td>Khách cần bơi nước ấm quanh năm, có khu vực học bơi 1:1 sạch sẽ, kín gió</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi</a></strong></td>
+          <td>175 Tây Sơn, Đống Đa</td>
+          <td>Sinh viên và người dân muốn tìm bể ngoài trời rộng thoáng, giá vé mềm mùa hè</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự</a></strong></td>
+          <td>236 Hoàng Quốc Việt, Cầu Giấy (rất gần ngã ba Phạm Tuấn Tài)</td>
+          <td>Người ở khu Phạm Tuấn Tài – Hoàng Quốc Việt cần bể dài 50m có mái che mùa hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="be-boi-tphcm-gan-phan-hieu">4. Gợi ý hồ bơi gần Phân hiệu Học viện Hành chính TP.HCM (Quận 10 &amp; Gò Vấp)</h2>
+  <p>
+    Đối với sinh viên hoặc cán bộ đang học tại Phân hiệu Học viện Hành chính Quốc gia TP.HCM tìm từ khóa <em>bể bơi học viện hành chính qg-hcm</em>, những hồ bơi công cộng mở bán vé ổn định ngay gần hai cơ sở gồm:
+  </p>
+  <ul>
+    <li>
+      <strong>Gần cơ sở Số 10 Ba Tháng Hai (Quận 10):</strong> <a href="/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/">Hồ bơi Nguyễn Tri Phương</a> (27 Đồng Nai, Quận 10) hoặc di chuyển sang <a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng</a> (40 Kỳ Đồng, Quận 3) với giá vé sinh viên dễ tiếp cận. Xem trọn bộ hồ quanh khu vực tại <a href="/hoc-boi-tphcm/quan-10/">Học bơi Quận 10</a>.
+    </li>
+    <li>
+      <strong>Gần cơ sở 181 Lê Đức Thọ (Gò Vấp):</strong> Tra cứu các hồ bơi sạch theo phường trong mục <a href="/hoc-boi-tphcm/go-vap/">Học bơi Gò Vấp</a> hoặc tổng hợp <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>.
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg" alt="Toàn cảnh Bể bơi Học viện Kỹ thuật Quân sự gần trục Hoàng Quốc Việt Phạm Tuấn Tài" loading="lazy" width="750" height="563" />
+    <figcaption>Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt) cách trục Phạm Tuấn Tài – Nguyễn Phong Sắc chưa đầy 1km, thuận tiện bơi chiều mùa hè.</figcaption>
+  </figure>
+
+  <p>
+    Nếu bạn cần huấn luyện viên đến dạy bơi kèm riêng tại bể bốn mùa Bảo Sơn (50 Nguyễn Chí Thanh) hay các hồ gần Quận 10 – Gò Vấp,
+    Swim For Life áp dụng mức học phí nhóm 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ</strong>
+    và khóa kèm 1:1 từ <strong>3.500.000đ – 4.500.000đ</strong>. Xem chi tiết tại <a href="/bang-gia/">bảng giá học bơi Swim For Life</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được xếp lịch test nước tại bể gần nhà nhất trong <a href="/hoc-boi-ha-noi/">danh bạ Hà Nội</a>.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-hvhc">5. Câu hỏi thường gặp khi tìm Bể bơi Học viện Hành chính Quốc gia</h2>
+
+  <h3>Số 77 Nguyễn Chí Thanh có bể bơi trong khuôn viên trường không?</h3>
+  <p>
+    Không có dịch vụ bể bơi thương mại mở bán vé cho người ngoài tại 77 Nguyễn Chí Thanh. Nếu muốn bơi ngay trên phố Nguyễn Chí Thanh vào cả mùa đông lẫn mùa hè, điểm gần nhất là <a href="/dia-diem-hoc-boi/be-boi-bon-mua-khach-san-bao-son-ha-noi/">Bể bơi Bốn mùa Khách sạn Bảo Sơn</a> tại số 50 Nguyễn Chí Thanh.
+  </p>
+
+  <h3>Tôi muốn hỏi SĐT bể bơi Học viện Hành chính Quốc gia để hỏi giờ mở cửa thì gọi số nào?</h3>
+  <p>
+    Do cơ sở tại Hà Nội (77 Nguyễn Chí Thanh và cụm cũ Nguyễn Phong Sắc) lẫn Phân hiệu TP.HCM hiện không kinh doanh vé bơi công khai nên không có số điện thoại phòng vé bơi riêng. Bạn có thể gọi Hotline tư vấn khóa học tại bể lân cận của Swim For Life qua số <strong>0979.121.097</strong>.
+  </p>
+</BlogLayout>
