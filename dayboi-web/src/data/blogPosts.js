@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Đại học Thể dục Thể thao: TP.HCM, Bắc Ninh & Đà Nẵng',
+    slug: 'ho-boi-dai-hoc-the-duc-the-thao',
+    excerpt: 'Review hồ bơi Đại học Thể dục Thể thao tại TP.HCM (Linh Trung Thủ Đức), Bắc Ninh (Từ Sơn) và Đà Nẵng (44 Dũng Sĩ Thanh Khê) kèm điểm bơi lân cận và học phí.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Thủ Đức'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'thu-duc'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bà Rịa: Hồ bơi Biên phòng, TDTT Bà Rịa & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm',
     excerpt: 'Review học bơi ở Bà Rịa (TP.HCM mới): Hồ bơi Biên phòng 491A Điện Biên Phủ, khu TDTT Bà Rịa, hồ khu Thái Văn Lung – Long Tâm kèm giá vé & học phí kèm 1:1.',

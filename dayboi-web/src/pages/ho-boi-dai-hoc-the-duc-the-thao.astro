@@ -1,0 +1,190 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-dai-hoc-the-duc-the-thao');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Đại học Thể dục Thể thao ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Việt Nam có 3 trường ĐH TDTT trọng điểm đều có khu bể bơi đào tạo chuyên ngành: Trường ĐH TDTT TP.HCM (Khu phố 6, Linh Trung, TP. Thủ Đức), Trường ĐH TDTT Bắc Ninh (đường Nguyễn Văn Cừ, Đồng Nguyên/Trang Hạ, TP. Từ Sơn) và Trường ĐH TDTT Đà Nẵng (44 Dũng Sĩ Thanh Khê, Thanh Khê, Đà Nẵng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Đại học Thể dục Thể thao TP.HCM (Linh Trung, Thủ Đức) có bán vé cho người ngoài không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi trong khuôn viên ĐH TDTT TP.HCM tại Khu phố 6, Linh Trung chủ yếu phục vụ giảng dạy học phần bơi lội của sinh viên và tập huấn chuyên môn, không mở bán vé dịch vụ đại trà như bể công cộng. Người dân quanh Linh Trung thường chọn Hồ bơi Lâm Viên (155 Linh Trung) hoặc Hồ bơi Trung tâm TDTT Thủ Đức (26 Chương Dương)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Đại học TDTT Bắc Ninh và Đà Nẵng có mở cho người ngoài đăng ký học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi ĐH TDTT Bắc Ninh (bể 50m bốn mùa & nhảy cầu) và ĐH TDTT Đà Nẵng (44 Dũng Sĩ Thanh Khê) ưu tiên lịch tập luyện của sinh viên và vận động viên, đồng thời có các khung giờ hoặc khóa học liên kết với giảng viên chuyên môn tùy thời điểm trong năm. Bạn nên liên hệ văn phòng trung tâm thể thao của trường trước khi tới."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm với HLV tốt nghiệp ĐH TDTT khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life, đội ngũ HLV tốt nghiệp ĐH TDTT nhận dạy kèm tại bể gần nhà học viên ở TP.HCM, Hà Nội và các tỉnh với mức phí nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người hoặc kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-3-co-so-dh-tdtt', text: '1. Phân biệt 3 cụm Hồ bơi Đại học Thể dục Thể thao trên toàn quốc' },
+  { id: 'dh-tdtt-tphcm-va-diem-boi-linh-trung', text: '2. Hồ bơi ĐH TDTT TP.HCM (Linh Trung, Thủ Đức) & các hồ mở cửa kế bên' },
+  { id: 'dh-tdtt-bac-ninh-va-da-nang', text: '3. Thực tế Bể bơi ĐH TDTT Bắc Ninh (Từ Sơn) và ĐH TDTT Đà Nẵng' },
+  { id: 'hoc-phi-va-cau-hoi-thuong-gap', text: '4. Học phí học bơi với HLV ĐH TDTT & Giải đáp nhanh' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Giảng viên chuyên môn hướng dẫn kỹ thuật bơi lội bài bản cho học viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>hồ bơi Đại học Thể dục Thể thao</strong>, nhiều người hay bị nhầm giữa 3 trường đại học chuyên ngành TDTT tại
+    <strong>TP.HCM (Thủ Đức), Bắc Ninh (Từ Sơn) và Đà Nẵng (Thanh Khê)</strong>, thậm chí nhầm sang các <em>hồ bơi Trung tâm TDTT quận/huyện</em>.
+    Do đặc thù đều là cơ sở đào tạo giáo viên và vận động viên, quy định mở cửa đón khách ngoài ở từng trường rất khác nhau.
+  </p>
+
+  <h2 id="phan-biet-3-co-so-dh-tdtt">1. Phân biệt 3 cụm Hồ bơi Đại học Thể dục Thể thao trên toàn quốc</h2>
+  <p>
+    Bảng tổng hợp dưới đây giúp bạn xác định đúng cơ sở theo khu vực mình đang sinh sống trước khi di chuyển:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở đào tạo</th>
+          <th>Địa chỉ chính xác</th>
+          <th>Quy mô &amp; Trạng thái mở cửa ngoài trường</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trường ĐH TDTT TP.HCM (USH)</strong></td>
+          <td>Khu phố 6, Phường Linh Trung, TP. Thủ Đức, TP.HCM</td>
+          <td>Hồ bơi phục vụ giảng dạy &amp; huấn luyện chuyên ngành; không bán vé thương mại đại trà</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-dh-the-duc-the-thao-bac-ninh-bac-ninh/">Trường ĐH TDTT Bắc Ninh (UPES1)</a></strong></td>
+          <td>Đường Nguyễn Văn Cừ, Phường Đồng Nguyên (Trang Hạ), TP. Từ Sơn, Bắc Ninh</td>
+          <td>Cụm bể bốn mùa &amp; bể thi đấu 50m, bể nhảy cầu; ưu tiên đào tạo nội bộ, cần kiểm tra lịch từng mùa tại cổng trường</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-truong-dai-hoc-the-duc-the-thao-da-nang-da-nang/">Trường ĐH TDTT Đà Nẵng (DSU)</a></strong></td>
+          <td>Số 44 Dũng Sĩ Thanh Khê, Phường Thanh Khê Tây, Quận Thanh Khê, Đà Nẵng</td>
+          <td>Bể bơi 50m có mái che đạt chuẩn đào tạo; có ca học bơi cùng giảng viên và khung giờ dịch vụ theo lịch nhà trường</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="dh-tdtt-tphcm-va-diem-boi-linh-trung">2. Hồ bơi ĐH TDTT TP.HCM (Linh Trung, Thủ Đức) &amp; các hồ mở cửa kế bên</h2>
+  <p>
+    Tại TP.HCM, khuôn viên <strong>Trường Đại học Thể dục Thể thao TP.HCM</strong> nằm trong cụm Làng Đại học (Khu phố 6, Linh Trung, <a href="/hoc-boi-tphcm/thu-duc/">TP. Thủ Đức</a>).
+    Bể bơi trong trường được bố trí phục vụ giờ học thực hành và thi học phần của sinh viên, không vận hành theo mô hình quầy vé giải trí đại trà cho người dân bên ngoài.
+  </p>
+  <p>
+    Nếu bạn ở quanh Linh Trung – Thủ Đức cần bể bơi mở cửa bán vé hằng ngày hoặc tìm chỗ học bơi gần trường, có 3 lựa chọn công khai rất thuận tiện trong hệ thống <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm/">Hồ bơi Lâm Viên (155 Linh Trung)</a>:</strong> Nằm ngay trên trục Linh Trung kế khu Làng Đại học, giá vé sinh viên bình dân khoảng 20.000đ – 25.000đ/lượt, mở cửa 06h00 – 19h00.</li>
+    <li><strong>Hồ bơi Trường ĐH Ngân hàng TP.HCM (1060/30 Kha Vạn Cân, Linh Chiểu):</strong> Khu vực sạch thoáng sát cầu vượt Linh Xuân, giá vé tham khảo khoảng 15.000đ – 25.000đ/lượt.</li>
+    <li><strong>Hồ bơi Trung tâm TDTT Thủ Đức (26 Chương Dương, Linh Chiểu):</strong> Nhiều người hay nhầm tên "TDTT Thủ Đức" với "ĐH TDTT"; đây mới là cụm hồ công cộng quy mô lớn của thành phố (vé khoảng 30.000đ – 50.000đ/lượt, sáng 05h30–11h00 &amp; chiều 14h00–19h30, nghỉ Thứ Hai lọc nước).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học viên tập kỹ thuật chân bơi trên thành bể cùng huấn luyện viên chuyên ngành" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người học ở khu vực Làng Đại học Thủ Đức có thể chọn hồ Lâm Viên 155 Linh Trung hoặc cụm TDTT Chương Dương để tập ngoài giờ.</figcaption>
+  </figure>
+
+  <h2 id="dh-tdtt-bac-ninh-va-da-nang">3. Thực tế Bể bơi ĐH TDTT Bắc Ninh (Từ Sơn) và ĐH TDTT Đà Nẵng</h2>
+  <p>
+    Với người tìm ở miền Bắc hoặc miền Trung, thông tin chi tiết của hai trường còn lại như sau:
+  </p>
+  <ul>
+    <li><strong>Tại <a href="/hoc-boi-bac-ninh/">Bắc Ninh</a> (TP. Từ Sơn):</strong> <a href="/dia-diem-hoc-boi/be-boi-bon-mua-dh-the-duc-the-thao-bac-ninh-bac-ninh/">Bể bơi Trường ĐH TDTT Bắc Ninh</a> trên đường Nguyễn Văn Cừ là tổ hợp bể thi đấu 50m có mái che bốn mùa và bể nhảy cầu. Vì ưu tiên công tác huấn luyện vận động viên quốc gia và sinh viên, trường không niêm yết cố định lịch bán vé công cộng online; bạn nên gọi tổng đài trường (0222.383.1609) hoặc hỏi trực tiếp văn phòng bể để biết ca mở cửa theo từng mùa.</li>
+    <li><strong>Tại <a href="/hoc-boi-da-nang/">Đà Nẵng</a> (Thanh Khê):</strong> <a href="/dia-diem-hoc-boi/ho-boi-truong-dai-hoc-the-duc-the-thao-da-nang-da-nang/">Hồ bơi ĐH TDTT Đà Nẵng</a> tại 44 Dũng Sĩ Thanh Khê có bể dài đạt chuẩn thi đấu, làn bơi rộng và mái che nắng. Bên cạnh giờ học của sinh viên, nhiều giảng viên và CLB liên kết tổ chức các lớp dạy bơi cho trẻ em, người lớn tại đây vào các khung giờ quy định.</li>
+  </ul>
+
+  <h2 id="hoc-phi-va-cau-hoi-thuong-gap">4. Học phí học bơi với HLV ĐH TDTT &amp; Giải đáp nhanh</h2>
+  <p>
+    Rất nhiều phụ huynh chọn tìm tới các trường ĐH TDTT vì tin tưởng nền tảng sư phạm bài bản. Thay vì phải chờ lịch mở cửa nội bộ trong trường, bạn hoàn toàn có thể đặt lịch học trực tiếp với <strong>HLV tốt nghiệp Đại học TDTT</strong> qua Swim For Life ngay tại bể bơi gần nhà:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> (phù hợp nhóm sinh viên Làng Đại học Thủ Đức hoặc bạn bè ghép lớp).</li>
+    <li><strong>Khóa kèm riêng 1:1 cho trẻ em hoặc người lớn sợ nước:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong>, tập 100% thực hành dưới nước đến khi bơi thành thạo.</li>
+    <li>Xem chi tiết lộ trình 4 kiểu bơi và mức phí minh bạch tại <a href="/bang-gia/">bảng giá học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a>.</li>
+  </ul>
+
+  <h3>Hồ bơi Đại học TDTT và Hồ bơi Trung tâm TDTT có phải là một không?</h3>
+  <p>
+    Không. <em>Đại học TDTT</em> là trường đại học trực thuộc Bộ (ở TP.HCM tại Linh Trung Thủ Đức, Bắc Ninh tại Từ Sơn, Đà Nẵng tại 44 Dũng Sĩ Thanh Khê). Trong khi đó <em>Trung tâm TDTT</em> là hệ thống bể bơi công lập cấp quận/thành phố (ví dụ Trung tâm TDTT Thủ Đức 26 Chương Dương, Phú Thọ, Rạch Miễu) chuyên bán vé đại trà cho người dân.
+  </p>
+
+  <h3>Sinh viên Làng Đại học Thủ Đức nên học bơi ở bể nào vừa gần vừa tiết kiệm?</h3>
+  <p>
+    Hồ bơi Lâm Viên (155 Linh Trung) và Hồ bơi ĐH Ngân hàng (1060/30 Kha Vạn Cân) có giá vé chỉ khoảng 15.000đ – 25.000đ/lượt, nằm cách cụm ĐH TDTT TP.HCM chỉ vài phút chạy xe máy.
+  </p>
+</BlogLayout>

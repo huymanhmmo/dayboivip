@@ -139,7 +139,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cần thơ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi ở bà rịa | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm/` |
 | hồ bơi làng đại học | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
-| hồ bơi đại học thể dục thể thao | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTDTT` |
+| hồ bơi đại học thể dục thể thao | 20 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-dai-hoc-the-duc-the-thao/) | `NEW-POOL-DHTDTT` |
 | học bơi ở sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở times city | 20 | - | 0.00 | - | ✅ Đã có | `/` |
 | học chứng chỉ cứu hộ bể bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
