@@ -1,0 +1,181 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-quan-su');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Quân sự ở Hà Nội thường chỉ bể nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội không có trường mang tên chính thức là 'Học viện Quân sự', người tìm kiếm thường muốn đến Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt, bể thi đấu 50x25m) hoặc Bể bơi Học viện Quân y (khu Phùng Hưng – Hà Đông). Hai bể này khác với các bể doanh trại nội bộ không bán vé công khai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Lục quân ở Đà Lạt hay Trường Sĩ quan Lục quân có bán vé cho người ngoài không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Bể huấn luyện bơi tại Học viện Lục quân (Đà Lạt) và các trường sĩ quan quân đội chủ yếu phục vụ rèn luyện thể lực, chống đuối nước nội bộ cho học viên và cán bộ chiến sĩ, không mở bán vé dịch vụ thương mại đại trà."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ở TP.HCM có hồ bơi nào thuộc hệ thống quân đội mở cửa cho người dân học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cư dân TP.HCM có thể bơi tại Hồ bơi Trung tâm TDTT Quân khu 7 (202 Hoàng Văn Thụ, Phú Nhuận – bể 50m có mái che) hoặc Hồ bơi Tô Ký (559 Tô Ký, Quận 12 – gần khu Trung đoàn Gia Định). Cả hai cơ sở đều có bán vé cho khách ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới tập chưa biết bơi có nên chọn bể tiêu chuẩn 50m ở học viện quân đội không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể 50m như Hoàng Quốc Việt hoặc Quân khu 7 rất tốt để tập thể lực nhưng thường khá sâu. Người mới sợ nước hoặc trẻ em dưới 10 tuổi nên học kèm riêng 1:1 cùng HLV để được giữ an toàn ở làn nông trước khi bơi ra đầu sâu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-cac-be-hoc-vien-quan-su', text: '1. Xác nhận tên gọi: Bể bơi Học viện Quân sự thực tế là bể nào?' },
+  { id: 'danh-sach-be-quan-doi-ha-noi-tphcm', text: '2. Các bể bơi trường quân đội & quân khu mở cửa đón khách' },
+  { id: 'luu-y-an-toan-va-hoc-boi-kem', text: '3. Lưu ý độ sâu khi tập bơi tại bể quân đội & Khóa học bơi kèm' },
+  { id: 'hoi-dap-be-boi-quan-su', text: '4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Quân sự' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh làn bơi 50m ngoài trời tại Bể bơi Học viện Kỹ thuật Quân sự 236 Hoàng Quốc Việt"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Trên thực tế, hệ thống trường đại học quốc phòng tại Việt Nam không có tên gọi chung là <em>"Học viện Quân sự"</em>.
+    Khi người dùng tìm <strong>bể bơi Học viện Quân sự</strong> hoặc <em>bể bơi Học viện Quân sự học bơi</em>, phần lớn đang muốn hỏi đường tới các bể trong khu vực
+    <strong>Học viện Kỹ thuật Quân sự</strong>, <strong>Học viện Quân y</strong> ở Hà Nội hoặc cụm bể quân khu tại TP.HCM.
+  </p>
+
+  <h2 id="phan-biet-cac-be-hoc-vien-quan-su">1. Xác nhận tên gọi: Bể bơi Học viện Quân sự thực tế là bể nào?</h2>
+  <ul>
+    <li><strong>Nếu bạn ở Hà Nội:</strong> Tên chuẩn thường là <a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt)</a> giáp ranh <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a> – Bắc Từ Liêm, hoặc <a href="/be-boi-hoc-vien-quan-y/">Bể bơi Học viện Quân y</a> khu Phùng Hưng, Hà Đông. Ngoài ra, một số cơ sở đào tạo sĩ quan hoặc Học viện Lục quân (Đà Lạt) chỉ dùng bể huấn luyện nội bộ, không bán vé công khai.</li>
+    <li><strong>Nếu bạn ở TP.HCM:</strong> Người dân thường gọi quen là hồ bơi quân đội tại <strong>Hồ bơi Trung tâm TDTT Quân khu 7</strong> (202 Hoàng Văn Thụ, Phú Nhuận) hoặc <strong>Hồ bơi Tô Ký</strong> (559 Tô Ký, Quận 12, cạnh khu vực Trung đoàn Gia Định).</li>
+  </ul>
+
+  <h2 id="danh-sach-be-quan-doi-ha-noi-tphcm">2. Các bể bơi trường quân đội &amp; quân khu mở cửa đón khách</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở thực tế</th>
+          <th>Địa chỉ</th>
+          <th>Đặc điểm &amp; Giá vé tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự</a></strong></td>
+          <td>236 Hoàng Quốc Việt, Cầu Giấy / Bắc Từ Liêm, Hà Nội</td>
+          <td>Bể thi đấu 50x25m ngoài trời rộng thoáng; vé tham khảo khoảng 50.000đ – 70.000đ (trẻ em) và 70.000đ – 90.000đ (người lớn)</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-quan-y/">Bể bơi khu Học viện Quân y</a></strong></td>
+          <td>Khu 160 Phùng Hưng, Phúc La, Hà Đông, Hà Nội</td>
+          <td>Tiện lợi cho sinh viên quân y và cư dân quanh Xa La – Phùng Hưng (nên chọn khu có giờ mở dân sinh rõ ràng)</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi TDTT Quân khu 7</strong></td>
+          <td>202 Hoàng Văn Thụ, P.9, Phú Nhuận, TP.HCM</td>
+          <td>Bể 50m có mái che vòm thép lớn rất mát, ít nắng gắt</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Tô Ký (Quân khu / Q.12)</strong></td>
+          <td>559 Tô Ký, P. Trung Mỹ Tây, <a href="/hoc-boi-tphcm/quan-12/">Quận 12</a>, TP.HCM</td>
+          <td>Gồm bể lớn 50m, bể trung 25m và khu trẻ em 0.6m; giá vé bình dân khoảng 30.000đ/lượt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học viên mới trang bị phao và lắng nghe hướng dẫn an toàn trước khi xuống bể bơi" loading="lazy" width="1920" height="1081" />
+    <figcaption>Với bể thi đấu dài 50m tại các cơ sở quân đội, người mới tập nên bắt đầu ở khu vực nước nông và có người kèm sát.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-an-toan-va-hoc-boi-kem">3. Lưu ý độ sâu khi tập bơi tại bể quân đội &amp; Khóa học bơi kèm</h2>
+  <p>
+    Đặc thù các bể tiêu chuẩn 50m thuộc học viện và trung tâm TDTT quân đội là mực nước khá sâu và làn bơi dài, rất lý tưởng để rèn sức bền nhưng dễ gây tâm lý ngợp với người chưa biết bơi.
+    Trước khi xuống bể, người mới nên xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> để nắm nguyên tắc thở dưới nước và giữ thăng bằng.
+  </p>
+  <p>
+    Nếu bạn là học sinh, sinh viên hoặc người đi làm muốn hoàn thành khóa bơi bài bản tại bể gần nhà quanh Hoàng Quốc Việt, Hà Đông hoặc Tân Bình – Phú Nhuận, hãy đăng ký <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a>:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm 2–3 học viên:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> (phù hợp nhóm sinh viên đi cùng nhau).</li>
+    <li><strong>Khóa kèm riêng 1:1 cho người lớn sợ nước hoặc trẻ em:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>).</li>
+    <li>Liên hệ xếp lịch HLV ngay tại <a href="/lien-he/">trang liên hệ Swim For Life</a> hoặc Hotline <strong>0979.121.097</strong>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-quan-su">4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Quân sự</h2>
+
+  <h3>Sinh viên quốc phòng hoặc học viên các trường quân đội có được giảm giá vé không?</h3>
+  <p>
+    Tại một số cơ sở có liên kết đào tạo thể chất trong trường như Bể bơi 236 Hoàng Quốc Việt, học viên nội bộ thường có chế độ vé riêng hoặc theo khung giờ thực hành của nhà trường; người ngoài mua vé lượt hoặc vé 10 buổi tại quầy cổng.
+  </p>
+
+  <h3>Bể bơi quân đội có mở cửa vào mùa đông miền Bắc không?</h3>
+  <p>
+    Các bể ngoài trời như Hoàng Quốc Việt ở Hà Nội chỉ mở vào mùa hè nóng (thường từ tháng 4–5 đến tháng 9–10). Nếu muốn học bơi xuyên mùa đông, bạn nên chuyển sang bể bốn mùa nước ấm như C500 Học viện An ninh hoặc cụm bể bốn mùa lân cận trong <a href="/hoc-boi-ha-noi/">danh bạ Hà Nội</a>.
+  </p>
+</BlogLayout>

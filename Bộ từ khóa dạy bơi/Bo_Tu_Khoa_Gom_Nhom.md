@@ -168,7 +168,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đồ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | đồ học bơi nữ | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | voucher học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bể bơi học viện quân sự | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
+| bể bơi học viện quân sự | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | bể bơi học viện mật mã | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-mat-ma/` |
 | có 30 học sinh đang tập bơi trong đó | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
@@ -356,7 +356,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | beể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |
 | beể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
-| beẻ bơi học viện quân sự | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
+| beẻ bơi học viện quân sự | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | be bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | học bơi khách sạn xanh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi khách sạn hoàng anh gia lai đà nẵng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -371,7 +371,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện hành chính qg-hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
 | bể bơi học viện hành chính quốc gia sđt | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-hanh-chinh-quoc-gia/` |
 | bể bơi học viện phát triển phụ nữ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PTPN` |
-| bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
+| bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | bể bơi lắp ghép trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
 | bể bơi quan hoa học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANHOA` |

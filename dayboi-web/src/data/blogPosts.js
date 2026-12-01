@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Quân sự: Điểm mở vé Hà Nội & TP.HCM',
+    slug: 'be-boi-hoc-vien-quan-su',
+    excerpt: 'Tìm bể bơi Học viện Quân sự? Tổng hợp Học viện KTQS 236 Hoàng Quốc Việt, Học viện Quân y Hà Đông, hồ Quân khu 7 – Tô Ký TP.HCM kèm giá vé và học phí.',
+    image: '/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Kỳ Hòa (796 Sư Vạn Hạnh Q.10): Vé & Học phí',
     slug: 'ho-boi-ky-hoa',
     excerpt: 'Review học bơi ở Hồ bơi Kỳ Hòa 2 (796 Sư Vạn Hạnh, Quận 10): hồ có mái che mở 06h00–20h00, giá vé 40k–50k/lượt, tiện ích gửi đồ và học phí kèm riêng 1:1.',
