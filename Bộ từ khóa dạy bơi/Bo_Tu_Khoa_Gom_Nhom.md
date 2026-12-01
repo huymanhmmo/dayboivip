@@ -528,7 +528,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hạ long | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở hồ bơi bến cát | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/) | `NEW-POOL-BENCAT` |
 | học bơi ở hồ bơi làng hoa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/) | `NEW-POOL-LANGHOA` |
-| học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
+| học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-thien-thai/) | `NEW-POOL-THIENTHAI` |
 | học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi ở hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
@@ -916,7 +916,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dịa chỉ khu bể bơi trường ddại học bachs khoa | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | gay nam sinh trung học chiếc quần bơi màu đỏ | 0 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | dđăng ký học bơi ở bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
-| dđăng ký học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
+| dđăng ký học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-thien-thai/) | `NEW-POOL-THIENTHAI` |
 | dđăng ký học bơi ở tuyên quang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tuyen-quang/` |
 | dđưa môn bơi là môn học chính | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | dạy bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có | `/` |

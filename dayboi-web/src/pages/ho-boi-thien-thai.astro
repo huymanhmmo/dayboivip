@@ -1,0 +1,172 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-thien-thai');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Thiên Thai ở quận Tân Phú nằm chính xác tại địa chỉ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Vườn Thiên Thai nằm trong khuôn viên Nhà hàng – Khách sạn Vườn Thiên Thai tại số 701 Trường Chinh (hoặc lối số 1 Hồ Đắc Di), phường Tây Thạnh, quận Tân Phú, TP.HCM, ngay cạnh khu thương mại Pandora Trường Chinh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Thiên Thai hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa từ khoảng 06h00 đến 20h30 (hoặc theo suất sáng chiều tùy mùa) và thường nghỉ Thứ Hai hằng tuần để vệ sinh thay nước. Giá vé lượt tham khảo khoảng 35.000đ – 50.000đ ở hồ nước thường và 50.000đ – 70.000đ ở hồ nước mặn / khu trẻ em."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Thiên Thai có khu vực nông cho trẻ em mới học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ tách riêng hồ lớn người lớn sâu khoảng 1,2m – 1,6m và khu nước mặn / hồ trẻ em an toàn hơn, không gian nhiều cây xanh xung quanh giúp phụ huynh dễ quan sát con."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi ở Hồ bơi Thiên Thai Tân Phú học phí khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy lựa chọn lớp nhóm nhỏ 2–3 người (2.000.000đ – 2.800.000đ/người) hay lớp kèm riêng 1:1 (3.500.000đ – 4.500.000đ/khóa cam kết biết bơi), học viên tự mua vé cổng vào hồ theo lượt hoặc vé tháng khoảng 1.300.000đ/tháng."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-boi-thien-thai', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi Thiên Thai (Tân Phú)' },
+  { id: 'review-khong-gian-ho-nuoc-man-va-ho-thuong', text: '2. Review hồ nước thường, hồ nước mặn & khu vui chơi trẻ em' },
+  { id: 'dang-ky-hoc-boi-ho-boi-thien-thai', text: '3. Đăng ký học bơi ở Hồ bơi Thiên Thai & Học phí kèm 1:1' },
+  { id: 'luu-y-lich-ve-sinh-va-ho-lan-can', text: '4. Lưu ý lịch nghỉ Thứ Hai & Hồ bơi lân cận Tân Phú – Tân Bình' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi trẻ em an toàn trong khu vực quận Tân Phú giáp Tân Bình TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay nút giao Trường Chinh – Hồ Đắc Di giữa ranh giới <a href="/hoc-boi-tphcm/tan-phu/">quận Tân Phú</a> và <a href="/hoc-boi-tphcm/tan-binh/">quận Tân Bình</a>,
+    <strong>Hồ bơi Vườn Thiên Thai</strong> là địa điểm bơi quen thuộc của nhiều gia đình khu Tây Thạnh, Sơn Kỳ và Cộng Hòa.
+    Nếu bạn đang cần xem giá vé hồ thường hay hồ nước mặn, lịch nghỉ thay nước và chi phí <strong>đăng ký học bơi ở Hồ bơi Thiên Thai</strong>, phần tổng hợp thực tế dưới đây sẽ giúp bạn chuẩn bị đầy đủ trước khi đi.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-boi-thien-thai">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi Thiên Thai (Tân Phú)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Hồ bơi Vườn Thiên Thai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>701 Trường Chinh</strong> (hoặc cổng <strong>số 1 Hồ Đắc Di</strong>), P. Tây Thạnh, Q. Tân Phú, TP.HCM (cạnh Pandora Trường Chinh)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>06h00 – 20h30</strong> (hoặc chia suất sáng 05h30–10h30, chiều 13h30–17h30 tùy thời điểm)</td>
+        </tr>
+        <tr>
+          <td><strong>Lịch nghỉ bảo trì</strong></td>
+          <td>Thường <strong>nghỉ Thứ Hai hằng tuần</strong> để thay lọc nước và tổng vệ sinh hồ</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Hồ thường: <strong>35.000đ – 50.000đ/lượt</strong> | Hồ nước mặn / trẻ em: <strong>50.000đ – 70.000đ/lượt</strong> (vé tháng ~1.300.000đ)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-ho-nuoc-man-va-ho-thuong">2. Review hồ nước thường, hồ nước mặn &amp; khu vui chơi trẻ em</h2>
+  <ul>
+    <li><strong>Mô hình phân khu rõ ràng:</strong> Hồ người lớn có độ sâu trung bình khoảng <strong>1,2m – 1,6m</strong> thuận lợi tập bơi ếch, đứng nước và rèn cự ly; bên cạnh có hồ nước mặn và khu vực nông cho trẻ nhỏ làm quen nước.</li>
+    <li><strong>Không gian khuôn viên yên tĩnh:</strong> Nằm trong tổ hợp nhà hàng – khách sạn Vườn Thiên Thai nhiều cây xanh, tách khỏi tiếng ồn đường lớn Trường Chinh nên phụ huynh ngồi chờ khá thoải mái.</li>
+    <li><strong>Tiện ích phụ trợ:</strong> Có đội ngũ cứu hộ quan sát, khu tắm tráng thay đồ và thuận tiện kết hợp ăn uống hoặc mua sắm ngay gần khu Pandora Trường Chinh.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Giáo viên hướng dẫn các bé tập làm quen nước và thở đúng cách tại TP.HCM" loading="lazy" width="1920" height="1081" />
+    <figcaption>Học viên nhí tại Tân Phú nên bắt đầu từ khu vực nông để làm quen nhịp thở trước khi chuyển sang làn sâu 1,4m–1,6m.</figcaption>
+  </figure>
+
+  <h2 id="dang-ky-hoc-boi-ho-boi-thien-thai">3. Đăng ký học bơi ở Hồ bơi Thiên Thai &amp; Học phí kèm 1:1</h2>
+  <p>
+    Khi đăng ký <strong>học bơi ở Hồ bơi Thiên Thai</strong> cùng huấn luyện viên Swim For Life thuộc mạng lưới <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; Người lớn nhát nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, tự nổi và đứng nước sâu an toàn (chưa gồm vé cổng vào hồ).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> cho anh chị em hoặc bạn bè cùng khu Tây Thạnh ghép lịch học.</li>
+    <li>Xem chi tiết toàn bộ <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn trực tiếp tại <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h2 id="luu-y-lich-ve-sinh-va-ho-lan-can">4. Lưu ý lịch nghỉ Thứ Hai &amp; Hồ bơi lân cận Tân Phú – Tân Bình</h2>
+  <ul>
+    <li><strong>Tránh đi vào Thứ Hai:</strong> Trước khi mang đồ bơi ra cổng Hồ Đắc Di – Trường Chinh, nhớ kiểm tra đúng ngày từ Thứ Ba đến Chủ Nhật để tránh trùng lịch vệ sinh hồ hằng tuần.</li>
+    <li><strong>Hồ bơi dự phòng rất gần Trường Chinh – Cộng Hòa:</strong> Nếu muốn thêm lựa chọn có mái che hoặc đi vào Thứ Hai, chỉ cách vài phút di chuyển trên trục Cộng Hòa – Etown có <a href="/ho-boi-etown-cong-hoa/">Hồ bơi Etown Cộng Hòa (364 Cộng Hòa)</a> cho bạn linh hoạt đổi điểm bơi.</li>
+  </ul>
+
+  <h3>Hồ bơi Vườn Thiên Thai có bán vé tháng hoặc vé cho người đi làm buổi sáng không?</h3>
+  <p>
+    Quầy vé hồ có gói vé tháng tham khảo khoảng 1.300.000đ/tháng và mở cửa từ khoảng 06h00 sáng nên người đi làm khu Cộng Hòa – Trường Chinh hoàn toàn có thể bơi trước giờ làm việc.
+  </p>
+</BlogLayout>

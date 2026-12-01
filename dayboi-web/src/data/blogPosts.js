@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Thiên Thai (Tân Phú): Vé & Lịch mở cửa',
+    slug: 'ho-boi-thien-thai',
+    excerpt: 'Review học bơi ở Hồ bơi Vườn Thiên Thai (701 Trường Chinh / 1 Hồ Đắc Di, Tân Phú): giá vé 35k–70k, có hồ nước mặn trẻ em, nghỉ Thứ Hai và lớp kèm riêng 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Tân Phú'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'tan-phu'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Làng Hoa (Gò Vấp): Vé 25k–30k & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm',
     excerpt: 'Review học bơi tại Hồ bơi Làng Hoa (57/1 Lê Văn Thọ, Gò Vấp): mở 05h30–10h00 & 14h00–17h30 (nghỉ T2), vé 25k–30k, lọc nước ozone và lớp kèm riêng 1:1.',
