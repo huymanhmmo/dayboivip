@@ -197,7 +197,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nên mặc đồ gì | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | học bơi online | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi hóc môn | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/hoc-mon/` |
-| học bơi hồ bơi hải quân | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| học bơi hồ bơi hải quân | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | học bơi hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
 | học bơi hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi khách sạn may | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -303,7 +303,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mẫu đơn xin học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DON-HOC-BOI` |
 | những bước học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| hồ bơi học viện hải quân nha trang | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| hồ bơi học viện hải quân nha trang | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | hồ bơi trường học nguyễn thượng hiền | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTH` |
 | hồ bơi trường trung học phổ thông nguyễn đình chiểu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NDC` |
 | kiểm tra bơi đại học bách khoa | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -608,7 +608,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khám bệnhxin giấy miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | hồ bơi gần đại học đồng nai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/` |
 | hồ bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| hồ bơi học viên hải quân nha trang | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| hồ bơi học viên hải quân nha trang | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | hồ bơi học viện bóng đá juventus | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | hồ bơi nguyễn bỉnh khiêm học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | hồ bơi phú thọ học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
@@ -836,7 +836,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hè 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi hè nha trang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | học bơi hè tại trường mầm non victorya | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi hô bơi hải quân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| học bơi hô bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | học bơi hùng anh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi hùng anh đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi hồ bơ tản đà | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TANDA` |
@@ -887,7 +887,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi bình hưng hòa b | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HIENNHAN` |
-| học bơi bể bơi hải quân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| học bơi bể bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | học bơi bể bơi trường chinh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi định công | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dinh-cong/` |
 | học bơi bể bơi đức giang | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1280,7 +1280,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá học bơi ở hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | giá học bơi đại thế giới | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DTG` |
 | giá học bơi tại hồ bơi lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
-| giá học bơi tại hồ bơi hải quân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HAIQUAN` |
+| giá học bơi tại hồ bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | giá học bơi tại bể bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | giá học bơi tại bể bơi bốn mùa | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá 1 khóa học bơi tại aqua tots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |

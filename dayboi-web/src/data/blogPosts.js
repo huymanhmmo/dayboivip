@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi Hải Quân Bình Thạnh & Phân biệt bể Nha Trang',
+    slug: 'dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm',
+    excerpt: 'Review học bơi Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh Bình Thạnh): giá vé 25k–35k, giờ mở đến 20h, học phí kèm 1:1 và phân biệt bể Học viện Hải quân Nha Trang.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Bình Thạnh'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'binh-thanh'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi Công viên Lê Thị Riêng Quận 10: Giá vé & Lịch mở',
     slug: 'dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm',
     excerpt: 'Review học bơi Công viên Lê Thị Riêng (875 Cách Mạng Tháng 8, Quận 10): giờ mở 06h–19h30, giá vé 22k–30k/lượt, mẹo gửi xe cổng Bắc Hải & học phí kèm 1:1.',

@@ -397,7 +397,8 @@
   "hoc-boi-tphcm:ho boi hai quan truong hai quan": {
     "slug": "ho-boi-hai-quan-truong-hai-quan-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi dai dong trung tam tdtt quan binh thanh": {
     "slug": "ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm",

@@ -1,0 +1,254 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Hải Quân – Trường Hải Quân (Bình Thạnh, TP.HCM)",
+  "description": "Tổ hợp hồ bơi 50m chuẩn Olympic, hồ phụ 25m có mái che và hồ trẻ em ven sông Sài Gòn tại Số 12 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM.",
+  "telephone": "+84-28-3840-4005",
+  "image": [
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg",
+    "https://dayboi.vip/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 12 Nguyễn Hữu Cảnh, Phường 19 (khu P.22 cũ), Quận Bình Thạnh",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:00",
+      "closes": "20:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh, Bình Thạnh) mở cửa đến mấy giờ và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Hải Quân tại Số 12 Nguyễn Hữu Cảnh, Quận Bình Thạnh, TP.HCM mở cửa từ khoảng 05h00 sáng đến 20h00 tối hằng ngày (trừ một số ca bảo trì nước định kỳ). Giá vé bơi lượt tham khảo khoảng 25.000đ – 30.000đ/lượt cho trẻ em và 30.000đ – 35.000đ/lượt cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Học viện Hải quân Nha Trang (30 Trần Phú) người dân bên ngoài có được vào tắm không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Học viện Hải quân tại số 30 Trần Phú (Nha Trang, Khánh Hòa) là cơ sở đào tạo quân sự thuộc Bộ Quốc phòng, hồ bơi bên trong chỉ phục vụ huấn luyện thể lực nội bộ cho cán bộ, học viên nhà trường chứ không bán vé tự do đại trà. Người dân Nha Trang thường đến Hồ bơi Hải Quân tại 77 Dã Tượng (mở sáng 05h–10h, chiều 15h–19h)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá học bơi tại Hồ bơi Hải Quân (Bình Thạnh) là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí tại Swim For Life khu vực Hồ bơi Hải Quân gồm lớp nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ/khóa và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa cam kết biết bơi chuẩn kỹ thuật (chưa bao gồm vé vào cổng hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Hải Quân Bình Thạnh có khu vực nông cho người sợ nước và trẻ em không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài bể 50m chuẩn thi đấu Olympic cho người lớn bơi đường dài, khuôn viên Hải Quân còn có hồ phụ 25m có mái che và khu hồ nhỏ trẻ em với đội ngũ cứu hộ quân đội trực sát sao."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'ho-boi-hai-quan-binh-thanh-tphcm', text: '1. Review Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM)' },
+  { id: 'gia-hoc-boi-tai-ho-boi-hai-quan', text: '2. Giá vé vào cổng & Giá học bơi tại Hồ bơi Hải Quân mới nhất' },
+  { id: 'phan-biet-hai-quan-tphcm-va-nha-trang', text: '3. Phân biệt rõ Hồ bơi Học viện Hải quân Nha Trang (30 Trần Phú vs 77 Dã Tượng)' },
+  { id: 'luu-y-va-ho-lan-can-binh-thanh', text: '4. Mẹo chọn ca bơi & Các điểm bơi lân cận khu Nguyễn Hữu Cảnh' },
+  { id: 'hoi-dap-ho-boi-hai-quan', text: '5. Câu hỏi thường gặp khi tìm học bơi Hồ bơi Hải Quân' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên kèm riêng chỉnh sửa kỹ thuật quạt tay cho học viên học bơi ở Hồ bơi Hải Quân"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi gõ từ khóa <strong>học bơi Hồ bơi Hải Quân</strong> hay <em>bể bơi Hải Quân</em>, người tìm kiếm tại Việt Nam thường gặp
+    hai địa điểm dễ bị nhầm lẫn nhất: <strong>Hồ bơi Hải Quân (Trường Hải quân – 12 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM)</strong> mở bán vé cho dân
+    và <strong>Học viện Hải quân Nha Trang</strong> tại tỉnh Khánh Hòa. Bài viết dưới đây tổng hợp đầy đủ giá vé, giờ mở cửa đến tối,
+    học phí học bơi kèm riêng tại TP.HCM đồng thời làm rõ thông tin cho khu vực Nha Trang.
+  </p>
+
+  <h2 id="ho-boi-hai-quan-binh-thanh-tphcm">1. Review Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM)</h2>
+  <p>
+    Tọa lạc ven sông Sài Gòn ngay dưới chân khu đô thị Vinhomes Central Park (Landmark 81), <strong>Hồ bơi Hải Quân Bình Thạnh</strong>
+    sở hữu bầu không khí thoáng gió sông và khâu cứu hộ nghiêm ngặt chuẩn đơn vị quân đội:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số vận hành</th>
+          <th>Chi tiết tại Hồ bơi Hải Quân (Bình Thạnh)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 12 Nguyễn Hữu Cảnh, Phường 19 (khu P.22), Quận Bình Thạnh, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại</strong></td>
+          <td>028.3840.4005</td>
+        </tr>
+        <tr>
+          <td><strong>Quy mô bể</strong></td>
+          <td>3 khu tách biệt: Hồ 50m Olympic ngoài trời, Hồ 25m có mái che &amp; Hồ trẻ em</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td>05h00 – <strong>20h00</strong> hằng ngày (tiện cho người đi làm tìm lớp <a href="/hoc-boi-buoi-toi/">học bơi buổi tối</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gia-hoc-boi-tai-ho-boi-hai-quan">2. Giá vé vào cổng &amp; Giá học bơi tại Hồ bơi Hải Quân mới nhất</h2>
+  <ul>
+    <li><strong>Giá vé bơi lẻ tham khảo:</strong> Trẻ em khoảng <strong>25.000đ – 30.000đ/lượt</strong>, người lớn khoảng <strong>30.000đ – 35.000đ/lượt</strong>.</li>
+    <li><strong>Lợi thế hồ có mái che:</strong> Khu bể phụ 25m có mái che giúp người học bơi ếch và trẻ nhỏ tập luyện ổn định cả khi nắng gắt buổi trưa lẫn mưa rào Sài Gòn.</li>
+  </ul>
+  <p>
+    Về <strong>giá học bơi tại Hồ bơi Hải Quân</strong>, đội ngũ huấn luyện viên Swim For Life áp dụng 3 mức trọn gói minh bạch (chưa gồm vé cổng):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hình thức lớp tại Hồ Hải Quân</th>
+          <th>Học phí tham khảo</th>
+          <th>Cam kết chất lượng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 người</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Sĩ số tối thiểu giúp tiết kiệm học phí khi đi cùng người quen hoặc đồng nghiệp</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp học bơi trẻ em chuyên biệt</strong></td>
+          <td>2.500.000đ – 3.800.000đ/khóa</td>
+          <td>Rèn thở nước, nổi sấp, đứng nước an toàn và bơi đúng kỹ thuật</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng 1:1</strong></td>
+          <td>3.500.000đ – 4.500.000đ/khóa</td>
+          <td>Chỉnh sát từng nhịp thở cho người sợ nước, linh động giờ sáng sớm hoặc ca tối (xem <a href="/bang-gia/">bảng giá</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên trực tiếp sửa kỹ thuật tay chân chuẩn cho học viên tại Hồ bơi Hải Quân Bình Thạnh" loading="lazy" width="1920" height="1280" />
+    <figcaption>Khóa kèm riêng 1:1 tại Hồ bơi Hải Quân giúp dân văn phòng khu Nguyễn Hữu Cảnh – Quận 1 tiết kiệm tối đa thời gian di chuyển.</figcaption>
+  </figure>
+
+  <h2 id="phan-biet-hai-quan-tphcm-va-nha-trang">3. Phân biệt rõ Hồ bơi Học viện Hải quân Nha Trang (30 Trần Phú vs 77 Dã Tượng)</h2>
+  <p>
+    Rất nhiều người dân Khánh Hòa khi tìm từ khóa <strong>hồ bơi Học viện Hải quân Nha Trang</strong> (hoặc gõ nhầm thành <em>hồ bơi học viên Hải quân Nha Trang</em>)
+    thường bối rối không biết cổng nào cho phép người dân bên ngoài mua vé. Bạn cần phân biệt rõ hai địa chỉ khác nhau tại Nha Trang:
+  </p>
+  <ul>
+    <li>
+      <strong>Học viện Hải quân (Số 30 Trần Phú, TP. Nha Trang):</strong> Đây là trường đào tạo sĩ quan quân đội trực thuộc Bộ Quốc phòng. Bể bơi bên trong khuôn viên phục vụ huấn luyện quân sự và rèn luyện thể lực nội bộ cho học viên hải quân, <strong>không bán vé bơi đại trà cho khách vãng lai</strong>.
+    </li>
+    <li>
+      <strong>Hồ bơi Hải Quân (Số 77 Dã Tượng, TP. Nha Trang) &amp; Hồ bơi Không Quân (75A Nguyễn Thị Minh Khai, Nha Trang):</strong> Đây mới là hai bể bơi quân đội mở cửa đón người dân và học viên bên ngoài mua vé đến tập tự do. Giờ hoạt động chia 2 ca trong ngày: <strong>Sáng 05h00 – 10h00</strong> và <strong>Chiều 15h00 – 19h00</strong>, vé tham khảo khoảng 20.000đ – 30.000đ/lượt (xem thêm các điểm khác trong <a href="/hoc-boi-khanh-hoa/">danh bạ Học bơi Khánh Hòa</a>).
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên theo sát chỉnh nhịp thở dưới nước giúp học viên mới xóa bỏ tâm lý sợ nước" loading="lazy" width="1920" height="1169" />
+    <figcaption>Người mới chưa biết bơi nên học trong khung giờ sáng 06h00–08h00 hoặc sau 18h30 tại hồ 25m có mái che.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-va-ho-lan-can-binh-thanh">4. Mẹo chọn ca bơi &amp; Các điểm bơi lân cận khu Nguyễn Hữu Cảnh</h2>
+  <p>
+    Nếu ở khu vực Bình Thạnh – Quận 1 và chọn tập tại <strong>Hồ bơi Hải Quân</strong>, bạn nên tránh rời hồ đúng cao điểm tan tầm kẹt xe trên trục Nguyễn Hữu Cảnh (17h15–18h15),
+    hoặc nán lại tập ca tối 18h30–19h45 cho thông thoáng đường về.
+    Để đối chiếu thêm hồ 50m khu vực lân cận như <a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng</a> (25A Nơ Trang Long),
+    hãy duyệt <a href="/hoc-boi-tphcm/binh-thanh/">danh bạ Học bơi Bình Thạnh</a>, xem <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>,
+    tham khảo <a href="/lop-hoc-boi/">các lớp học bơi</a> và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a>,
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-ho-boi-hai-quan">5. Câu hỏi thường gặp khi tìm học bơi Hồ bơi Hải Quân</h2>
+
+  <h3>Hồ bơi Hải Quân 12 Nguyễn Hữu Cảnh có cần mang thẻ cư dân hay giấy tờ mới được vào không?</h3>
+  <p>
+    Không cần thẻ cư dân. Khu hồ bơi mở cửa đón người dân bên ngoài vào mua vé trực tiếp tại quầy vé ngay cổng khu thể thao, miễn là mặc đúng trang phục bơi gọn gàng và tuân thủ quy định cứu hộ.
+  </p>
+
+  <h3>Học bơi tại Hồ bơi Hải Quân cho người lớn bận rộn mất khoảng bao lâu?</h3>
+  <p>
+    Nếu sắp xếp được 3 buổi/tuần theo lớp 1:1 buổi sáng sớm hoặc ca tối, phần lớn học viên biết bơi cơ bản và đứng nước an toàn sau 8–12 buổi (xem chi tiết trong bài <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>
