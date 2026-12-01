@@ -325,8 +325,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lợi ích của học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | tại sao học bơi mãi không bơi được | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
 | nên học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
-| nội quy bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
-| nội quy hồ bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
+| nội quy bể bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
+| nội quy hồ bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
 | quy định về bể bơi trong trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | sợ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | học bơi có cao không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHIEU-CAO` |
@@ -710,8 +710,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | nỗ lực học bơi vui vẻ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nội dung thi bơi đại học bách khoa | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nội quy be bơi trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| nội quy học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
-| nội quy về hồ bơi trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
+| nội quy học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
+| nội quy về hồ bơi trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
 | nữ học viên chết đuối khi đang học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phim sex chịch học sinh hc học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phim sex học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1360,7 +1360,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | trung tâm học bơi đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | trung tâm dạy học bơi quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | phim lớp học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| nội quy lớp học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
+| nội quy lớp học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
 | học bơi trung tâm yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi trung tâm văn hóa quận gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi trung tâm phạm đình hổ | 0 | - | 0.00 | - | ✅ Đã có | `/` |

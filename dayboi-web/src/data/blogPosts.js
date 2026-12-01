@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Nội quy bể bơi trường học & Nội quy lớp học bơi an toàn',
+    slug: 'noi-quy-be-boi-truong-hoc',
+    excerpt: 'Mẫu nội quy bể bơi trường học & nội quy lớp học bơi chuẩn Thông tư 03/2018/TT-BVHTTDL: quy định trang phục, tắm tráng, kỷ luật an toàn & nhân sự cứu hộ trực.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'An Toàn Bơi Lội',
+    categorySlug: 'an-toan-boi-loi',
+    tags: ['An toàn bơi lội', 'Lớp học bơi', 'Bơi lội trẻ em'],
+    tagSlugs: ['an-toan-boi-loi', 'lop-hoc-boi', 'boi-loi-tre-em'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Lịch học bơi Hồ bơi Đại Đồng Bình Thạnh & Giá vé mới nhất',
     slug: 'dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm',
     excerpt: 'Lịch học bơi Hồ bơi Đại Đồng (25A Nơ Trang Long, Bình Thạnh): suất bơi tự do, giá vé 25k–35k, ngày nghỉ Thứ Hai và học phí lớp kèm 1:1 cho người lớn.',

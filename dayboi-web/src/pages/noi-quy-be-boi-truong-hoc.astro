@@ -1,0 +1,206 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'noi-quy-be-boi-truong-hoc');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Nội quy bể bơi trường học bắt buộc phải có những biển báo và thiết bị nào theo Thông tư 03/2018?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo Thông tư số 03/2018/TT-BVHTTDL, mỗi bể bơi phải niêm yết rõ bảng nội quy, biển báo phân tách khu vực dành cho người không biết bơi và người biết bơi, mốc độ sâu và biển cấm nhảy cắm đầu; đồng thời trang bị tối thiểu 6 sào cứu hộ dài từ 2,5m, 6 phao cứu sinh, ghế quan sát cao từ 1,5m và bố trí ít nhất 1 nhân viên cứu hộ/200m² mặt bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Một giáo viên được phép dạy tối đa bao nhiêu học sinh trong một ca học bơi trường học?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quy định tại Thông tư 03/2018/TT-BVHTTDL giới hạn sĩ số tối đa 1 giáo viên hướng dẫn không quá 20 học sinh đối với trẻ em dưới 10 tuổi và không quá 30 học sinh đối với nhóm từ 10 tuổi trở lên trong một buổi học."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Những trường hợp nào học sinh không được phép xuống hồ bơi trường học?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học sinh đang mắc bệnh truyền nhiễm ngoài da, đau mắt đỏ, tiêu chảy cấp, có vết thương hở chưa lành hoặc vừa ăn quá no trong vòng 30 phút không được phép xuống nước nhằm bảo đảm an toàn sức khỏe cá nhân và vệ sinh nguồn nước chung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có được lắp bục xuất phát ở hồ bơi trường tiểu học độ sâu dưới 1m không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Thông tư 03/2018/TT-BVHTTDL chỉ cho phép lắp đặt bục xuất phát ở khu vực bể có độ sâu từ 1,35m trở lên và phải có biển cấm nhảy cắm đầu ở toàn bộ khu vực nước nông để phòng tránh chấn thương cột sống cổ cho học sinh."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-so-phap-ly-thong-tu-03-2018', text: '1. Yêu cầu bắt buộc về trang thiết bị & nhân sự theo Thông tư 03/2018/TT-BVHTTDL' },
+  { id: 'mau-noi-quy-be-boi-truong-hoc', text: '2. Mẫu Nội quy Bể bơi / Hồ bơi trường học chuẩn niêm yết (4 Điều cốt lõi)' },
+  { id: 'noi-quy-lop-hoc-boi-cho-hoc-sinh', text: '3. Nội quy lớp học bơi dành cho học viên & phụ huynh đưa đón' },
+  { id: 'xu-ly-vi-pham-va-an-toan', text: '4. Quy tắc còi hiệu cứu hộ & Phối hợp với giáo viên dạy bơi' },
+  { id: 'hoi-dap-noi-quy-be-boi', text: '5. Câu hỏi thường gặp về nội quy hồ bơi trường học' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Giáo viên phổ biến nội quy lớp học bơi và quy tắc an toàn trước giờ thực hành dưới nước cho học sinh"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Để phòng chống đuối nước học đường và giữ nguồn nước luôn sạch an toàn, bên cạnh hạ tầng đạt
+    <a href="/tieu-chuan-thiet-ke-be-boi-truong-hoc/">tiêu chuẩn thiết kế bể bơi trường học</a>, ban quản lý nhà trường và huấn luyện viên
+    bắt buộc phải xây dựng bảng <strong>nội quy bể bơi trường học</strong> công khai ngay tại khu vực cổng vào.
+    Bài viết dưới đây tổng hợp đầy đủ quy định pháp lý từ <strong>Thông tư 03/2018/TT-BVHTTDL</strong> cùng
+    <em>mẫu nội quy hồ bơi trường học</em> và <em>nội quy lớp học bơi</em> dễ áp dụng ngay trong năm học 2025–2026.
+  </p>
+
+  <h2 id="co-so-phap-ly-thong-tu-03-2018">1. Yêu cầu bắt buộc về trang thiết bị &amp; nhân sự theo Thông tư 03/2018/TT-BVHTTDL</h2>
+  <p>
+    Mọi quy định trong <strong>nội quy về hồ bơi trường học</strong> đều gắn chặt với trách nhiệm giám sát và trang bị cứu hộ trên thành bể của đơn vị vận hành:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục an toàn bắt buộc</th>
+          <th>Mức quy định tối thiểu theo Thông tư 03/2018/TT-BVHTTDL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sào cứu hộ trên thành bể</strong></td>
+          <td>Ít nhất <strong>6 sào cứu hộ</strong>, mỗi sào dài tối thiểu 2,5m (sơn màu đỏ – trắng dễ nhận diện)</td>
+        </tr>
+        <tr>
+          <td><strong>Phao cứu sinh &amp; Ghế quan sát</strong></td>
+          <td>Tối thiểu <strong>6 phao cứu sinh</strong> bố trí quanh bể và ghế cứu hộ cao tối thiểu <strong>1,5m</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nhân sự cứu hộ túc trực</strong></td>
+          <td>Mật độ tối thiểu <strong>1 nhân viên cứu hộ / 200m²</strong> mặt bể trong suốt giờ mở cửa</td>
+        </tr>
+        <tr>
+          <td><strong>Sĩ số lớp học bơi</strong></td>
+          <td>1 giáo viên hướng dẫn tối đa <strong>20 trẻ dưới 10 tuổi</strong> hoặc tối đa <strong>30 học sinh</strong> từ 10 tuổi trở lên</td>
+        </tr>
+        <tr>
+          <td><strong>Mật độ bơi &amp; Bục xuất phát</strong></td>
+          <td>1 người/1m² ở khu nước nông (&lt;1m) hoặc 1 người/2m² ở khu nước sâu; cấm lắp bục xuất phát nếu độ sâu dưới <strong>1,35m</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Huấn luyện viên và nhân viên cứu hộ kiểm tra trang thiết bị an toàn trên thành bể trước ca học bơi" loading="lazy" width="1920" height="1081" />
+    <figcaption>Bảng nội quy, sào cứu hộ và nhân viên giám sát luôn túc trực là điều kiện tiên quyết trước mỗi buổi dạy bơi trường học.</figcaption>
+  </figure>
+
+  <h2 id="mau-noi-quy-be-boi-truong-hoc">2. Mẫu Nội quy Bể bơi / Hồ bơi trường học chuẩn niêm yết (4 Điều cốt lõi)</h2>
+  <p>
+    Nhà trường hoặc trung tâm quản lý có thể in trực tiếp 4 điều <strong>nội quy hồ bơi trường học</strong> dưới đây đặt tại khu vực sảnh thay đồ và bồn rửa chân:
+  </p>
+  <ul>
+    <li>
+      <strong>Điều 1 – Quy định ra vào &amp; Phân luồng mặt nước:</strong> Chỉ học sinh đúng danh sách lớp, giáo viên phụ trách và nhân viên cứu hộ mới được vào khu bể; tuyệt đối <strong>không tự ý xuống nước khi chưa có mặt giáo viên hoặc cứu hộ</strong>. Học sinh chưa biết bơi chỉ tập ở khu vực nước nông đã giăng phao ngăn cách.
+    </li>
+    <li>
+      <strong>Điều 2 – Trang phục bơi &amp; Vệ sinh nguồn nước:</strong> Bắt buộc mặc đồ bơi chuyên dụng và <strong>đội mũ bơi gọn tóc</strong> (không mặc quần áo thường, quần có khóa kim loại). Tất cả học sinh phải tắm tráng và đi qua bồn rửa chân sát trùng trước khi xuống nước; học sinh đang đau mắt đỏ, mắc bệnh ngoài da, tiêu chảy hoặc có vết thương hở tạm nghỉ để bảo đảm vệ sinh chung.
+    </li>
+    <li>
+      <strong>Điều 3 – Kỷ luật phòng chống tai nạn &amp; đuối nước:</strong> Nghiêm cấm chạy nhảy, xô đẩy, nô đùa trên thành bể trơn trượt; <strong>cấm tuyệt đối nhảy cắm đầu</strong> xuống khu vực nước nông dưới 1,35m; không đu bám hay giật đứt dây phao phân làn, không mang đồ ăn thức uống hoặc kẹo cao su vào khu thành bể.
+    </li>
+    <li>
+      <strong>Điều 4 – Trách nhiệm &amp; Xử lý vi phạm:</strong> Học sinh chấp hành hiệu lệnh còi của thầy cô và cứu hộ; khi thấy bạn bị chuột rút hoặc có dấu hiệu chới với phải hô lớn gọi cứu hộ ngay (tuyệt đối không tự ý lao xuống kéo trực tiếp nếu chưa qua huấn luyện cứu nạn).
+    </li>
+  </ul>
+
+  <h2 id="noi-quy-lop-hoc-boi-cho-hoc-sinh">3. Nội quy lớp học bơi dành cho học viên &amp; phụ huynh đưa đón</h2>
+  <p>
+    Ngoài quy định chung tại hồ trường học, khi tham gia các <a href="/lop-hoc-boi/">lớp học bơi</a> bên ngoài hoặc chương trình <a href="/day-boi-hoc-sinh-tieu-hoc/">dạy bơi học sinh tiểu học</a>, việc tuân thủ đúng <strong>nội quy học bơi</strong> giúp buổi tập diễn ra trơn tru và hiệu quả:
+  </p>
+  <ol>
+    <li><strong>Có mặt trước giờ học 10–15 phút:</strong> Kịp thay đồ bơi, kiểm tra lại các món theo <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">checklist chuẩn bị đi học bơi</a> và khởi động đủ khớp cổ – vai – cổ chân trên bờ.</li>
+    <li><strong>Điểm danh đầu và cuối buổi:</strong> Giáo viên đếm đủ sĩ số trước khi cả nhóm chạm nước và đếm lại đủ số em bước lên khu tắm tráng khi hết giờ.</li>
+    <li><strong>Quy định với phụ huynh đưa đón:</strong> Ngồi quan sát tại khu vực khán đài hoặc hành lang quy định, hạn chế gọi với hoặc đi lại sát thành bể làm trẻ mất tập trung nghe hiệu lệnh thở nước từ giáo viên.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học sinh xếp hàng ngay ngắn đeo phao lưng và kính bơi nghe hiệu lệnh trước khi xuống hồ học bơi" loading="lazy" width="1920" height="1081" />
+    <figcaption>Điểm danh đầy đủ, trang bị kính mũ gọn gàng và chờ hiệu lệnh còi của giáo viên là bước đầu tiên trong nội quy lớp học bơi.</figcaption>
+  </figure>
+
+  <h2 id="xu-ly-vi-pham-va-an-toan">4. Quy tắc còi hiệu cứu hộ &amp; Phối hợp với giáo viên dạy bơi</h2>
+  <p>
+    Ngay trong buổi đầu tiên của chương trình <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> và chuyên mục <a href="/an-toan-boi-loi/">an toàn bơi lội</a> tại Swim For Life, mọi học viên đều được phổ biến quy ước còi ngắn (1 tiếng còi dừng nhìn về phía thầy/cứu hộ, hồi còi dài liên tiếp là hiệu lệnh cả bể lập tức lên bờ trong tình huống khẩn cấp hoặc có sấm sét).
+    Nếu trường học hoặc phụ huynh cần tư vấn triển khai lớp học kèm chuẩn mực an toàn, hãy xem thêm <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-noi-quy-be-boi">5. Câu hỏi thường gặp về nội quy hồ bơi trường học</h2>
+
+  <h3>Tại sao nhiều hồ bơi trường học bắt buộc học sinh phải đội mũ bơi dù tóc ngắn?</h3>
+  <p>
+    Đội mũ bơi giúp giữ gọn tóc rụng tránh làm tắc hệ thống lọc tuần hoàn của bể, giảm lượng clo tiếp xúc trực tiếp lên da đầu trẻ và giúp giáo viên dễ quan sát nhận diện đầu học sinh trên mặt nước từ xa.
+  </p>
+
+  <h3>Học sinh bị sặc nước nhẹ hoặc chuột rút trong lớp học bơi xử lý theo quy trình nào?</h3>
+  <p>
+    Học viên lập tức bám vào thành bể hoặc phao phân làn, báo giáo viên đỡ lên nghỉ ngơi nơi thoáng ấm, xoa nhẹ cơ bị co rút (chân hoặc bắp tay), uống ngụm nước ấm và chỉ tiếp tục tập nhẹ vào buổi kế tiếp khi thể trạng ổn định hoàn toàn.
+  </p>
+</BlogLayout>
