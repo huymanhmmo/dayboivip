@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-etown-cong-hoa');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Etown nằm ở đâu và người ngoài có vào bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Etown nằm bên trong khuôn viên tổ hợp văn phòng Etown tại số 364 Cộng Hòa, Phường 13, Quận Tân Bình, TP.HCM. Hồ phục vụ nhân viên làm việc trong khu văn phòng lẫn các lớp học bơi và khách ngoài theo quy định kiểm soát ra vào từng thời điểm của ban quản lý tòa nhà."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Etown Cộng Hòa là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo mức tham khảo, hồ mở cửa khoảng 06h30 – 18h30 hằng ngày; vé trẻ em dưới 1,4m khoảng 30.000đ/lượt và vé người lớn trên 1,4m khoảng 35.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần khu Etown 364 Cộng Hòa còn hồ bơi công cộng nào mở cửa linh hoạt hơn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay quanh trục Cộng Hòa – Hoàng Hoa Thám – Tân Bình có Hồ bơi Cộng Hòa (1034 CMT8), Hồ bơi Trường Nguyễn Thượng Hiền (cuối chiều & cuối tuần) hoặc Hồ bơi Lê Thị Riêng rất thuận tiện cho người đi làm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi cho người đi làm quanh Etown Cộng Hòa khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Tân Bình, lớp nhóm nhỏ 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gia-ve-etown', text: '1. Địa chỉ, giá vé & giờ mở cửa Hồ bơi Etown (364 Cộng Hòa)' },
+  { id: 'luu-y-tai-khu-van-phong-etown', text: '2. Ưu điểm và lưu ý khi đi bơi trong khuôn viên tòa nhà văn phòng' },
+  { id: 'hoc-boi-cho-dan-van-phong-tan-binh', text: '3. Gợi ý học bơi khu Cộng Hòa – Tân Bình & Bảng giá Swim For Life' },
+  { id: 'hoi-dap-ho-etown', text: '4. Câu hỏi thường gặp khi tìm Học bơi ở Etown' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật thở và lướt nước cho học viên khu vực Tân Bình TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm trên trục đường Cộng Hòa thuộc <a href="/hoc-boi-tphcm/tan-binh/">Quận Tân Bình</a>, cụm tòa nhà văn phòng Etown quy tụ hàng nghìn nhân sự văn phòng
+    nên nhu cầu tìm thông tin <strong>học bơi ở Etown</strong> trước giờ làm hoặc ngay sau giờ tan ca rất cao.
+    Dưới đây là thông tin thực tế về giờ mở cửa, giá vé và phương án học bơi thuận tiện quanh khu 364 Cộng Hòa.
+  </p>
+
+  <h2 id="dia-chi-gia-ve-etown">1. Địa chỉ, giá vé &amp; giờ mở cửa Hồ bơi Etown (364 Cộng Hòa)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại Hồ bơi Etown</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>364 Cộng Hòa</strong>, Phường 13, Quận Tân Bình, TP.HCM (nằm trong khuôn viên cụm văn phòng Etown)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>06h30 – 18h30</strong> hằng ngày (kiểm tra lịch bảo trì định kỳ hoặc thay đổi mùa tại quầy bảo vệ/cổng hồ)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em (&lt; 1m4): khoảng <strong>30.000đ/lượt</strong> · Người lớn (&gt; 1m4): khoảng <strong>35.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Đối tượng thuận tiện</strong></td>
+          <td>Nhân viên làm việc tại Etown và cư dân quanh Hoàng Hoa Thám – Ấp Bắc – Trường Chinh</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="luu-y-tai-khu-van-phong-etown">2. Ưu điểm và lưu ý khi đi bơi trong khuôn viên tòa nhà văn phòng</h2>
+  <ul>
+    <li><strong>Thuận tiện ngay chỗ làm:</strong> Với nhân sự công ty công nghệ, ngân hàng trong khu Etown, việc đi bơi sáng sớm (06h30–07h30) hoặc vừa tan làm lúc 17h30 giúp tiết kiệm tối đa thời gian di chuyển qua đoạn Cộng Hòa thường ùn ứ giờ cao điểm.</li>
+    <li><strong>Kiểm tra chính sách khách ngoài trước khi đi:</strong> Do nằm bên trong tổ hợp văn phòng quản lý an ninh riêng, quy định bán vé lượt cho khách bên ngoài hoặc khung giờ đón giáo viên kèm riêng có thể thay đổi theo thông báo từng giai đoạn của ban quản lý tòa nhà.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Học viên nghe hướng dẫn kỹ thuật bơi an toàn trước buổi thực hành dưới nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người đi làm quanh trục Cộng Hòa chỉ cần ghép nhóm 2–3 đồng nghiệp hoặc học 1:1 ngoài giờ hành chính là biết bơi nhanh sau 8–12 buổi.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-cho-dan-van-phong-tan-binh">3. Gợi ý học bơi khu Cộng Hòa – Tân Bình &amp; Bảng giá Swim For Life</h2>
+  <p>
+    Nếu cổng Etown đang bảo trì nước hoặc giới hạn lượt khách vãng lai vào ngày bạn cần học, bạn có thể chuyển sang các hồ công cộng rất gần trong danh bạ <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/ho-boi-truong-nguyen-thuong-hien/">Hồ bơi Trường Nguyễn Thượng Hiền</a>:</strong> Nằm đoạn Lê Bình – Hoàng Văn Thụ gần Bảy Hiền, có mái che, vé bình dân 20k–30k, mở chiều tối 17h–20h và cuối tuần.</li>
+    <li><strong>Hồ bơi Cộng Hòa (1034 Cách Mạng Tháng 8) &amp; <a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Lê Thị Riêng (875 CMT8)</a>:</strong> Mở cửa ổn định và luôn sẵn sàng cho HLV kèm riêng từ Swim For Life.</li>
+    <li><strong>Học phí kèm Swim For Life tại Tân Bình:</strong> Nhóm nhỏ 2–3 đồng nghiệp <strong>2.000.000đ – 2.800.000đ/người</strong>; kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (chưa gồm vé vào cổng hồ — xem chi tiết tại <a href="/bang-gia/">bảng giá</a>).</li>
+    <li>Liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để đặt lịch sau 17h30 gần cơ quan hoặc nhà riêng.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-etown">4. Câu hỏi thường gặp khi tìm Học bơi ở Etown</h2>
+
+  <h3>Dân văn phòng làm gần 364 Cộng Hòa chưa biết bơi nên học giờ nào đỡ kẹt xe?</h3>
+  <p>
+    Khung sáng sớm 06h30–08h00 hoặc sau 18h30 tại các hồ khu vực Tân Bình – Bảy Hiền là thoáng nhất, nước sạch và giúp bạn tránh cao điểm ùn xe trên trục Cộng Hòa lúc 17h–18h.
+  </p>
+
+  <h3>Học bơi với nhóm đồng nghiệp 3 người có được tự chọn bể quanh Tân Bình không?</h3>
+  <p>
+    Có. Giáo viên Swim For Life sẽ sắp xếp lịch linh hoạt theo bể bơi gần nơi làm việc của nhóm bạn và áp dụng mức học phí nhóm 2.000.000đ – 2.800.000đ/người trọn khóa.
+  </p>
+</BlogLayout>

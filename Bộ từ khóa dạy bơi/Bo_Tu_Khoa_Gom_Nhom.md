@@ -245,7 +245,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở keangnam | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-keangnam/) | `NEW-POOL-KEANGNAM` |
 | học bơi ở khách sạn kim liên | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở biên hòa đồng nai | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
-| học bơi ở etown | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ETOWN` |
+| học bơi ở etown | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-etown-cong-hoa/) | `NEW-POOL-ETOWN` |
 | học bơi ở hapulico | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi tại gò vấp | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |

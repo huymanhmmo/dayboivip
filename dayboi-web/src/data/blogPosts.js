@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Etown Cộng Hòa (Tân Bình): Vé, Giờ mở & Học phí',
+    slug: 'ho-boi-etown-cong-hoa',
+    excerpt: 'Review học bơi ở Hồ bơi Etown (364 Cộng Hòa, Tân Bình): giá vé bình dân 30k–35k/lượt, giờ mở cửa 06h30–18h30, lưu ý ra vào tòa nhà văn phòng và học phí 1:1.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Tân Bình'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'tan-binh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Keangnam (Nam Từ Liêm): Giá vé, Giờ mở & Học phí',
     slug: 'be-boi-keangnam',
     excerpt: 'Review học bơi ở Keangnam Landmark 72 (Phạm Hùng, Nam Từ Liêm): phân biệt Garden Pool tầng 1 mở 07h00–21h00 vé 100k–120k và bể tầng 7 kèm học phí.',
