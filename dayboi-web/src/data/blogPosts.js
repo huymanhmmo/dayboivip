@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Công viên Lê Thị Riêng Quận 10: Giá vé & Lịch mở',
+    slug: 'dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm',
+    excerpt: 'Review học bơi Công viên Lê Thị Riêng (875 Cách Mạng Tháng 8, Quận 10): giờ mở 06h–19h30, giá vé 22k–30k/lượt, mẹo gửi xe cổng Bắc Hải & học phí kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 10'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-10'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Hòa Bình Quận 8: Giá vé, Lịch mở & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm',
     excerpt: 'Review học bơi ở Hồ bơi Hòa Bình (Số 9 Phạm Hùng, Quận 8): có mái che thoáng mát, giá vé 25k–35k/lượt, lịch nghỉ Thứ Hai & học phí lớp kèm 1:1 Swim For Life.',

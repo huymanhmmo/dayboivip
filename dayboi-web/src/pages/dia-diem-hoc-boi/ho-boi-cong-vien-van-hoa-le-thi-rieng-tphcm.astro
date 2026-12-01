@@ -1,0 +1,251 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Công viên Văn hóa Lê Thị Riêng – Quận 10, TP.HCM",
+  "description": "Hồ bơi công cộng nhiều bóng cây xanh gồm hồ 25m (0,8m–1,8m) và hồ thiếu nhi (0,3m–0,6m) tại 875 Cách Mạng Tháng 8, Phường 15, Quận 10, TP.HCM.",
+  "telephone": "+84-912-502-893",
+  "image": [
+    "https://dayboi.vip/images/classes/lop-hoc-boi-tre-em-tphcm.jpg",
+    "https://dayboi.vip/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 875 Cách Mạng Tháng 8, Phường 15, Quận 10",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "06:00",
+      "closes": "19:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "06:30",
+      "closes": "19:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Công viên Lê Thị Riêng ở cổng nào dễ đi vào và gửi xe nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi nằm bên trong Công viên Văn hóa Lê Thị Riêng (875 Cách Mạng Tháng 8, Phường 15, Quận 10). Mẹo tiện nhất cho người đi học bơi là gửi xe ở cổng sau đường Bắc Hải rồi đi bộ vào khu hồ bơi chỉ mất khoảng 50m thay vì vòng qua cổng chính công viên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Công viên Lê Thị Riêng Quận 10 bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé bơi tham khảo rất bình dân: Thứ Hai – Thứ Sáu khoảng 22.000đ – 25.000đ/lượt, Thứ Bảy & Chủ Nhật khoảng 30.000đ/lượt, ngày lễ khoảng 40.000đ/lượt. Giờ mở cửa từ 06h00 – 19h30 ngày thường và 06h30 – 19h30 cuối tuần (có thể điều chỉnh nhẹ theo lịch thay nước đầu tuần)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi Công viên Lê Thị Riêng cho trẻ em và người lớn bao nhiêu tiền?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại CLB hồ bơi có các lớp phổ cập theo tháng (khoảng 700.000đ/tháng) hoặc nhóm 3–5 học viên khoảng 1.400.000đ – 2.500.000đ/khóa. Với lớp kèm riêng chuẩn Swim For Life, nhóm nhỏ 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và kèm 1:1 từ 3.500.000đ – 4.500.000đ/khóa (chưa tính vé vào cổng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Độ sâu Hồ bơi Lê Thị Riêng có an toàn cho người mới sợ nước và bé nhỏ không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ trẻ em tách riêng chỉ sâu 0,3m – 0,6m có trò chơi nước nhỏ rất thân thiện với bé; còn hồ lớn 10m x 25m có độ sâu tăng dần từ 0,8m đến 1,8m giúp người lớn tập thở và đứng nước cực kỳ an toàn ở đoạn nông 0,8m–1,2m trước khi tiến ra phần sâu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'vi-tri-cong-vao-le-thi-rieng', text: '1. Địa chỉ, SĐT & Mẹo gửi xe đi vào Hồ bơi Công viên Lê Thị Riêng' },
+  { id: 'gia-ve-va-gio-mo-cua-ltr', text: '2. Giờ mở cửa & Giá vé Hồ bơi Công viên Lê Thị Riêng mới nhất' },
+  { id: 'ket-cau-ho-va-hoc-phi-ltr', text: '3. Phân khu độ sâu & Học phí lớp học bơi Công viên Lê Thị Riêng' },
+  { id: 'so-sanh-ho-lan-can-quan-10', text: '4. So sánh nhanh với các hồ công lập lân cận khu Quận 10 – Tân Bình' },
+  { id: 'hoi-dap-le-thi-rieng', text: '5. Câu hỏi thường gặp khi đi học bơi ở Lê Thị Riêng' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tham gia buổi học bơi thiếu nhi tại hồ bơi rợp bóng cây khu Quận 10 TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm gọn dưới tán cây xanh mát của <strong>Công viên Văn hóa Lê Thị Riêng</strong> giáp ranh Quận 10 và Tân Bình,
+    <strong>hồ bơi Công viên Lê Thị Riêng</strong> từ lâu là điểm hẹn quen thuộc của phụ huynh đưa bé đi làm quen nước lẫn dân văn phòng tập thể thao.
+    Với mức vé chỉ từ 22.000đ/lượt và mặt hồ người lớn sâu dần từ 0,8m rất dễ đứng, nơi đây phù hợp để bắt đầu hành trình <strong>học bơi Công viên Lê Thị Riêng</strong>.
+  </p>
+
+  <h2 id="vi-tri-cong-vao-le-thi-rieng">1. Địa chỉ, SĐT &amp; Mẹo gửi xe đi vào Hồ bơi Công viên Lê Thị Riêng</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin vận hành</th>
+          <th>Chi tiết xác minh tại Hồ bơi Công viên Lê Thị Riêng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính thức</strong></td>
+          <td>Số 875 Cách Mạng Tháng 8, Phường 15, Quận 10, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Mẹo gửi xe tiện nhất</strong></td>
+          <td>Gửi xe tại cổng sau đường <strong>Bắc Hải</strong> (khu Cư xá Bắc Hải) đi bộ vào hồ chỉ ~50m, tránh kẹt cổng CMT8</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại liên hệ</strong></td>
+          <td>0912.502.893 (Quản lý hồ) – 0903.086.908 (CLB)</td>
+        </tr>
+        <tr>
+          <td><strong>Phân khu hồ</strong></td>
+          <td>Hồ lớn 10m x 25m (sâu 0,8m – 1,8m) &amp; Hồ trẻ em nông (0,3m – 0,6m có trò chơi nước)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gia-ve-va-gio-mo-cua-ltr">2. Giờ mở cửa &amp; Giá vé Hồ bơi Công viên Lê Thị Riêng mới nhất</h2>
+  <ul>
+    <li><strong>Thứ Hai đến Thứ Sáu:</strong> Mở cửa từ <strong>06h00 – 19h30</strong> (lưu ý kiểm tra quầy vé vào Thứ Hai phòng trường hợp trùng khung giờ thay nước định kỳ).</li>
+    <li><strong>Thứ Bảy &amp; Chủ Nhật:</strong> Mở cửa từ <strong>06h30 – 19h30</strong>.</li>
+    <li><strong>Giá vé bơi tự do tham khảo:</strong> Ngày thường <strong>22.000đ – 25.000đ/lượt</strong>, cuối tuần <strong>30.000đ/lượt</strong> và ngày lễ <strong>40.000đ/lượt</strong> — nằm trong nhóm <a href="/hoc-boi-gia-re-tphcm/">hồ bơi giá rẻ TP.HCM</a>. Trẻ em cao dưới 1m bắt buộc có người lớn xuống cùng.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Bé chuẩn bị phao lưng và kính bơi gọn gàng trước giờ tập cùng huấn luyện viên" loading="lazy" width="1920" height="1081" />
+    <figcaption>Mặt hồ nông từ 0,3m–0,6m cho bé và từ 0,8m cho người lớn giúp người mới sợ nước bước xuống tập rất nhẹ nhàng.</figcaption>
+  </figure>
+
+  <h2 id="ket-cau-ho-va-hoc-phi-ltr">3. Phân khu độ sâu &amp; Học phí lớp học bơi Công viên Lê Thị Riêng</h2>
+  <p>
+    Độ dốc đáy thoải từ <strong>0,8m đến 1,8m</strong> là ưu điểm lớn nhất khi <strong>học bơi tại Công viên Lê Thị Riêng</strong>: người chưa biết bơi luôn chạm chân được thoải mái trong 3–4 buổi đầu học thở nước và đạp chân ếch trước khi tự tin bơi qua phần nước sâu 1,8m.
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Lựa chọn lớp học bơi tại Lê Thị Riêng</th>
+          <th>Chi phí tham khảo (chưa gồm vé vào cổng)</th>
+          <th>Đặc điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp CLB đại trà theo tháng</strong></td>
+          <td>Khoảng 700.000đ/tháng</td>
+          <td>Phù hợp thiếu nhi học sinh tập làm quen đông bạn bè cố định khung giờ</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ Swim For Life (2–3 người)</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Tiết kiệm chi phí cho nhóm bạn cùng đi mà vẫn có HLV chỉnh kỹ thuật sát sao</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp trẻ em chuyên biệt</strong></td>
+          <td>2.500.000đ – 3.800.000đ/khóa</td>
+          <td>Cam kết bé vượt qua nỗi sợ nước, biết bơi và đứng nước độc lập</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng 1:1 người lớn / bơi sải</strong></td>
+          <td>3.500.000đ – 4.500.000đ/khóa</td>
+          <td>Chủ động chọn giờ vắng buổi sáng hoặc chiều muộn (xem <a href="/bang-gia/">bảng giá chi tiết</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên hướng dẫn chỉnh góc tay quạt nước chuẩn cho học viên trưởng thành tại TP.HCM" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người lớn khu vực CMT8 – Bắc Hải đi làm về sớm có thể chọn khung 17h30–19h00 tập kèm 1:1 cùng giáo viên Swim For Life.</figcaption>
+  </figure>
+
+  <h2 id="so-sanh-ho-lan-can-quan-10">4. So sánh nhanh với các hồ công lập lân cận khu Quận 10 – Tân Bình</h2>
+  <p>
+    Nếu bạn sống gần giao lộ Cách Mạng Tháng 8 – Tô Hiến Thành – Bắc Hải nhưng muốn so sánh thêm hồ có mái che hoặc làn dài hơn cho việc luyện sải, có thể duyệt thêm trong <a href="/hoc-boi-tphcm/quan-10/">danh bạ Học bơi Quận 10</a> và <a href="/hoc-boi-tphcm/tan-binh/">danh bạ Tân Bình</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/">Hồ bơi Nguyễn Tri Phương</a> (27 Đồng Nai, Quận 10):</strong> Cách đường Bắc Hải chỉ vài phút, có hồ 25m chuyên tập luyện kỹ thuật.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng</a> (40 Kỳ Đồng, Quận 3):</strong> Gần cầu Công Lý – CMT8, giá vé chỉ 20k–25k/suất 50 phút (nghỉ Thứ Sáu).</li>
+  </ul>
+  <p>
+    Xem thêm toàn bộ mạng lưới bể khu vực lân cận tại <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được xếp lịch giáo viên đến dạy kèm tại Lê Thị Riêng.
+  </p>
+
+  <h2 id="hoi-dap-le-thi-rieng">5. Câu hỏi thường gặp khi đi học bơi ở Lê Thị Riêng</h2>
+
+  <h3>Cuối tuần Hồ bơi Công viên Lê Thị Riêng có quá đông để học bơi không?</h3>
+  <p>
+    Chiều Thứ Bảy và Chủ Nhật công viên đón nhiều gia đình đưa trẻ em đi chơi nước, nên nếu học kèm kỹ thuật bạn nên hẹn lịch với HLV vào khung sáng sớm 06h30–08h30 hoặc các ngày thường trong tuần để mặt nước thoáng nhất.
+  </p>
+
+  <h3>Không biết bơi hoàn toàn học ở Lê Thị Riêng mất mấy buổi để bơi hết bể 25m?</h3>
+  <p>
+    Phần lớn người mới học đều đặn 2–3 buổi/tuần sẽ bơi ếch qua lại hết chiều dài 25m và đứng nước tốt sau khoảng 8–12 buổi (tham khảo chi tiết lộ trình tại bài <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>

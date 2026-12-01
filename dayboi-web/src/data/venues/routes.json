@@ -359,7 +359,8 @@
   "hoc-boi-tphcm:ho boi cong vien van hoa le thi rieng": {
     "slug": "ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi noi khu chung cu res 11": {
     "slug": "ho-boi-noi-khu-chung-cu-res-11-tphcm",

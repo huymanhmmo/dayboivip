@@ -109,7 +109,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hà đông | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi mùa hè | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | học bơi quận 5 | 30 | - | 3.21 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
-| học bơi công viên lê thị riêng | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LTR` |
+| học bơi công viên lê thị riêng | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/` |
 | học chứng chỉ bơi lội | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
 | nên học bơi kiểu nào trước | 20 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
 | tiêu chuẩn thiết kế bể bơi trường học | 20 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
