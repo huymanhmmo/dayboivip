@@ -70,7 +70,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | phương pháp học bơi hiệu quả | 70 | 9 | 0.00 | Informational, Transactional | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | học bơi ở quận 5 | 50 | 9 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
 | học bơi ở mỹ tho | 50 | 15 | 0.00 | Commercial | ✅ Đã có | `/hoc-boi-dong-thap/my-tho/` |
-| học bơi ở ciputra | 50 | 13 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-CIPUTRA` |
+| học bơi ở ciputra | 50 | 13 | 0.00 | Informational | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | học bơi ở rạch miễu | 50 | 15 | 0.00 | Informational | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | đăng ký học bơi ở hồ bơi rạch miễu | 50 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | bể bơi học viện hành chính quốc gia | 50 | 18 | 0.00 | Informational | 🟡 Cần viết mới | `NEW-POOL-HVHC` |
@@ -641,7 +641,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch bể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | lịch học bơi bể bơi khách sạn la thành | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lịch học bơi cho người mới bắt đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| lịch học bơi hè ở bể bơi ciputra | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CIPUTRA` |
+| lịch học bơi hè ở bể bơi ciputra | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | lịch học bơi hồ bơi tây thạnh | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | lịch học bơi hồ bơi vân đồn quận 4 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
 | lịch học bơi hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
@@ -983,7 +983,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bơi đạp chạy dạy học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bước đầu khi học bơi cho người mới tập | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | bẻ bơi học viện ngoại giao | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| bể bơi ciputra học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CIPUTRA` |
+| bể bơi ciputra học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | bể bơi gần trường đại học khoa học tự nhiên | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | bể bơi gần đại học công đoàn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | bài học vịt khi bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -1274,7 +1274,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá học bơi công viên nước đại thế giới 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giá học bơi bể bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | giá học bơi aqua-tots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
-| giá 1 khóa học bơi ở bể bơi ciputra | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CIPUTRA` |
+| giá 1 khóa học bơi ở bể bơi ciputra | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | giá học bơi ở tttdtt bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | giá học bơi ở lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
 | giá học bơi ở hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |

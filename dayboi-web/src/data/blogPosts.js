@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Ciputra (Nam Thăng Long): Quy định, Lịch hè & Giá vé',
+    slug: 'hoc-boi-ciputra',
+    excerpt: 'Review bể bơi Ciputra Hà Nội (KĐT Nam Thăng Long): điều kiện thẻ cư dân, lịch học bơi hè, giá vé tham khảo 40k & bể bơi sát Ciputra nhận dạy kèm cho khách ngoài.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Tây Hồ'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'tay-ho'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Tiêu chuẩn thiết kế bể bơi trường học & Quy định vận hành 2026',
     slug: 'tieu-chuan-thiet-ke-be-boi-truong-hoc',
     excerpt: 'Tổng hợp tiêu chuẩn thiết kế bể bơi trường học theo TCVN 4260:2012 & Thông tư 03/2018: kích thước, độ sâu mầm non đến THPT, chất lượng nước & quy chế an toàn học đường.',

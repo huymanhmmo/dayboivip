@@ -1,0 +1,228 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-ciputra');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người ngoài không sinh sống tại KĐT Ciputra có vào Bể bơi Ciputra học bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hệ thống bể bơi trong KĐT Nam Thăng Long – Ciputra là tiện ích nội khu dành riêng cho cộng đồng cư dân, kiểm soát ra vào bằng thẻ cư dân hoặc xác nhận qua hệ thống quản lý tòa nhà. Khách vãng lai không thể tự mua vé vào cửa trừ khi đi cùng hoặc có cư dân bảo lãnh theo đúng quy định từng phân khu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé bể bơi Ciputra dành cho cư dân tham khảo bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể nội khu Ciputra thường mở cửa buổi sáng từ 05h30 – 10h00 và buổi chiều từ 15h00 – 20h00/21h00. Mức phí tham khảo cho cư dân (hoặc khách đi cùng đúng quy định) khoảng 40.000đ/lượt, vé tháng khoảng 1.000.000đ/tháng hoặc vé quý khoảng 3.700.000đ/quý tùy ban quản lý từng tòa/cụm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá 1 khóa học bơi ở bể bơi Ciputra hoặc gần khu vực Nam Thăng Long là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với lớp kèm riêng hoặc nhóm nhỏ tại Swim For Life, mức học phí tham khảo từ 2.000.000đ – 2.800.000đ/người (nhóm 2–3 học viên), 2.500.000đ – 3.800.000đ/bé (lớp trẻ em) và 3.500.000đ – 4.500.000đ/khóa kèm riêng 1:1 (chưa gồm vé vào cửa bể bơi hoặc thẻ khách đi kèm nếu áp dụng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nếu không có thẻ cư dân Ciputra thì nên học bơi ở bể nào gần nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay sát KĐT Ciputra theo hướng Võ Chí Công – Xuân La – Lạc Long Quân, bạn có thể chọn Trường bơi trẻ em Aqua-Tots Tây Hồ (Starlake Tây Hồ Tây), Bể bơi bốn mùa Green Pool 20 Thụy Khuê hoặc Bể bơi Học viện Tài chính (58 Lê Văn Hiến)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'quy-dinh-ra-vao-be-boi-ciputra', text: '1. Điều cần biết trước khi tới: Bể bơi Ciputra có mở cho khách ngoài không?' },
+  { id: 'gio-mo-cua-va-gia-ve-noi-khu', text: '2. Giờ mở cửa & bảng giá vé bể bơi Ciputra (cư dân & khách đi cùng)' },
+  { id: 'lich-hoc-boi-he-va-gia-khoa-hoc', text: '3. Lịch học bơi hè ở bể bơi Ciputra & giá 1 khóa học bơi tham khảo' },
+  { id: 'cac-be-boi-thay-the-quanh-ciputra', text: '4. Gợi ý bể bơi gần Ciputra mở cửa cho khách tự do & lớp kèm 1:1' },
+  { id: 'hoi-dap-hoc-boi-ciputra', text: '5. Câu hỏi thường gặp khi tìm hiểu bể bơi Ciputra học bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên kiểm tra kỹ năng an toàn trước khi cho học viên thực hành bơi lội tại khu vực Tây Hồ Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khu đô thị Nam Thăng Long – <strong>Ciputra Hà Nội</strong> (giáp ranh giữa Tây Hồ và Bắc Từ Liêm) nổi tiếng với cảnh quan xanh mát và cụm tiện ích thể thao khép kín.
+    Tuy nhiên, rất nhiều người dân lân cận trục Võ Chí Công – Phạm Văn Đồng – Xuân La khi tìm thông tin
+    <strong>học bơi ở Ciputra</strong> hay <em>lịch học bơi hè ở bể bơi Ciputra</em> thường vướng khâu kiểm soát thẻ cư dân tại sảnh tòa nhà.
+    Bài viết dưới đây làm rõ quy định vào cửa và các phương án học bơi thuận tiện nhất cho cả cư dân lẫn khách ngoài khu đô thị.
+  </p>
+
+  <h2 id="quy-dinh-ra-vao-be-boi-ciputra">1. Điều cần biết trước khi tới: Bể bơi Ciputra có mở cho khách ngoài không?</h2>
+  <p>
+    Khác với các bể công cộng hay bể kinh doanh vé thương mại đại trà, hệ thống hồ bơi tại Ciputra (bao gồm cụm bể ngoài trời ở khu biệt thự,
+    cụm bể tòa nhà The LINK và bể bốn mùa nội khu) được đầu tư làm <strong>tiện ích nội khu riêng cho cộng đồng cư dân Nam Thăng Long</strong>:
+  </p>
+  <ul>
+    <li><strong>Cư dân đang sinh sống tại Ciputra:</strong> Xuất trình thẻ cư dân / xác thực ứng dụng tòa nhà tại quầy bảo vệ bể để mua vé lượt hoặc dùng thẻ tháng nội khu, đồng thời có thể đăng ký giáo viên dạy kèm riêng vào hướng dẫn nếu đúng quy định ban quản lý cụm tòa.</li>
+    <li><strong>Khách ngoài (khách vãng lai):</strong> <strong>Không thể tự do đi vào mua vé lẻ một mình</strong>. Bạn chỉ có thể sử dụng bể nếu có người thân, bạn bè là cư dân chính thức đứng ra bảo lãnh và đi cùng (số lượng khách đi kèm mỗi căn hộ cũng bị giới hạn tùy phân khu).</li>
+  </ul>
+
+  <h2 id="gio-mo-cua-va-gia-ve-noi-khu">2. Giờ mở cửa &amp; bảng giá vé bể bơi Ciputra (cư dân &amp; khách đi cùng)</h2>
+  <p>
+    Mức phí sử dụng bể và khung giờ hoạt động tại các phân khu Ciputra (tham khảo từ thông tin tổng hợp các tòa nhà):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại các cụm bể Ciputra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vị trí khu đô thị</strong></td>
+          <td>KĐT Nam Thăng Long (Ciputra), trục Lạc Long Quân – Võ Chí Công – Phạm Văn Đồng (Tây Hồ / Bắc Từ Liêm, Hà Nội)</td>
+        </tr>
+        <tr>
+          <td><strong>Khung giờ mở cửa tham khảo</strong></td>
+          <td>Buổi sáng: <strong>05h30 – 10h00</strong>; Buổi chiều: <strong>15h00 – 20h00</strong> (một số khu mở đến 21h00)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>40.000đ/lượt</strong> (dành cho cư dân hoặc khách có cư dân đi cùng đúng quy định)</td>
+        </tr>
+        <tr>
+          <td><strong>Vé tháng / Vé quý (cư dân)</strong></td>
+          <td>Vé tháng khoảng <strong>1.000.000đ/tháng</strong>; Vé quý khoảng <strong>3.700.000đ/quý</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>*Lưu ý: Từng tòa nhà (L1-L2, The LINK, E-P-G...) có ban quản lý riêng với mức phí khách đi kèm và chính sách vận hành theo mùa (bể ngoài trời vs bể trong nhà) khác nhau; cư dân cần xác nhận trực tiếp tại lễ tân sảnh tòa trước khi mời HLV vào dạy.</em>
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giảng viên hướng dẫn kỹ thuật bơi đúng tư thế cho học viên khu vực Tây Hồ Hà Nội" loading="lazy" width="1920" height="1280" />
+    <figcaption>Cư dân Ciputra có thể sắp xếp lịch kèm 1:1 linh hoạt vào sáng sớm hoặc chiều tối sau giờ học và làm việc.</figcaption>
+  </figure>
+
+  <h2 id="lich-hoc-boi-he-va-gia-khoa-hoc">3. Lịch học bơi hè ở bể bơi Ciputra &amp; giá 1 khóa học bơi tham khảo</h2>
+  <p>
+    Với phụ huynh đang sống trong KĐT muốn tìm hiểu <strong>lịch học bơi hè ở bể bơi Ciputra</strong> hoặc muốn biết <strong>giá 1 khóa học bơi ở bể bơi Ciputra</strong>,
+    chi phí giảng dạy tại Swim For Life áp dụng minh bạch theo đúng khung toàn thành phố tại <a href="/bang-gia/">bảng giá khóa học bơi</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 học viên (anh chị em, nhóm bạn cùng tòa nhà):</strong> <strong>2.000.000đ – 2.800.000đ/học viên</strong>.</li>
+    <li><strong>Lớp <a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a> (từ 5–12 tuổi):</strong> <strong>2.500.000đ – 3.800.000đ/bé</strong>, chú trọng thả nổi ngửa, đứng nước an toàn và bơi ếch chuẩn.</li>
+    <li><strong>Lớp kèm riêng 1 kèm 1 (<a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn tại Hà Nội</a>):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (hoặc nâng cao tới 5.000.000đ).</li>
+    <li><strong>Lịch học linh hoạt hè &amp; trong năm:</strong> Thường chia theo các ca vắng người từ <strong>06h30 – 09h30 sáng</strong> và <strong>15h30 – 19h30 chiều tối</strong> để không bị vướng lúc đông cư dân tắm giải nhiệt buổi chiều cuối tuần. (Vé vào bể và thủ tục thẻ khách đi kèm của giáo viên được trao đổi rõ trước buổi học đầu).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Trẻ nhỏ được trang bị phao hỗ trợ an toàn trước buổi thực hành kỹ năng dưới nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Nếu gia đình ngoài KĐT chưa có thẻ cư dân Ciputra, phụ huynh có thể chọn các bể mở ngay sát bên trên trục Xuân La – Starlake.</figcaption>
+  </figure>
+
+  <h2 id="cac-be-boi-thay-the-quanh-ciputra">4. Gợi ý bể bơi gần Ciputra mở cửa cho khách tự do &amp; lớp kèm 1:1</h2>
+  <p>
+    Nếu bạn ở khu vực Phú Thượng, Xuân Đỉnh, Ngoại Giao Đoàn hoặc đường Lạc Long Quân muốn đi bơi ngay mà không bị giới hạn thẻ cư dân Ciputra, hãy tham khảo ngay 3 địa điểm đã kiểm chứng trong <a href="/hoc-boi-ha-noi/tay-ho/">danh bạ bể bơi Tây Hồ</a> và <a href="/hoc-boi-ha-noi/bac-tu-liem/">Bắc Từ Liêm</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi thay thế ngay gần Ciputra</th>
+          <th>Vị trí &amp; Khoảng cách</th>
+          <th>Phù hợp với đối tượng nào?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/aqua-tots-tay-ho-ha-noi/">Trường bơi Aqua-Tots Tây Hồ (Starlake)</a></strong></td>
+          <td>KĐT Starlake Tây Hồ Tây, Xuân Tảo (cách Ciputra chỉ ~5–7 phút)</td>
+          <td>Trẻ nhỏ và mầm non học bơi sinh tồn nước ấm 30–32°C chuẩn quốc tế</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-tai-chinh/">Bể bơi Học viện Tài chính</a></strong></td>
+          <td>Số 58 Lê Văn Hiến, Đức Thắng, Bắc Từ Liêm (đi qua Phạm Văn Đồng – Cổ Nhuế)</td>
+          <td>Sinh viên, người lớn tìm bể 50m có mái che giá vé bình dân (xem thêm <a href="/hoc-boi-gia-re-ha-noi/">học bơi giá rẻ Hà Nội</a>)</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/">Green Pool 20 Thụy Khuê</a> &amp; <a href="/dia-diem-hoc-boi/be-boi-khach-san-thang-loi-ha-noi/">KS Thắng Lợi</a></strong></td>
+          <td>Trục đường ven Hồ Tây (Thụy Khuê / Yên Phụ)</td>
+          <td>Người đi làm khu Tây Hồ tìm bể bốn mùa nước ấm hoặc bể view hồ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Để được tư vấn xếp lịch học phù hợp cho cư dân nội khu Ciputra hoặc lựa chọn bể gần nhất bên ngoài KĐT,
+    bạn xem thêm hệ thống <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a> hoặc gọi trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-ciputra">5. Câu hỏi thường gặp khi tìm hiểu bể bơi Ciputra học bơi</h2>
+
+  <h3>Cư dân Ciputra muốn thuê HLV bên ngoài vào bể tòa nhà dạy con bơi cần lưu ý gì?</h3>
+  <p>
+    Bạn nên hỏi lễ tân hoặc Ban Quản lý phân khu của mình trước về quy định quẹt thẻ người đi kèm (khách/HLV) theo lượt hoặc đăng ký danh sách vào khu vực hồ bơi để tránh trục trặc tại chốt an ninh buổi học đầu tiên.
+  </p>
+
+  <h3>Các bé tại khu Ciputra học bơi hè bao lâu thì biết bơi ếch và đứng nước?</h3>
+  <p>
+    Với lịch học 3 buổi/tuần, hầu hết trẻ từ 5–6 tuổi trở lên cần khoảng 10–12 buổi để vượt qua nỗi sợ nước, biết thở đều, thả nổi và tự bơi ếch cơ bản 20–25m (<a href="/hoc-boi-mat-bao-lau/">xem lộ trình học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>
