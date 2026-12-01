@@ -1,0 +1,183 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-bo-cong-an');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi ở sân bóng Bộ Công An nằm tại đâu và mở cửa mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi khu thể thao – sân bóng Bộ Công An nằm tại khu vực Tân Triều / Thanh Liệt, Thanh Trì, ngay gần trục Nguyễn Xiển – Khuất Duy Tiến – Linh Đàm. Bể mở cửa hằng ngày khoảng 06h00 – 20h00 (chia theo ca sáng và chiều tối)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé Bể bơi Bộ Công An Thanh Liệt và 282 Nguyễn Huy Tưởng khác nhau thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu thể thao Bộ Công An Thanh Liệt – Nguyễn Xiển có vé lượt bình dân khoảng 40.000đ – 70.000đ/lượt; trong khi bể bơi bốn mùa trong nhà tại Chung cư Bộ Công An (tòa B, 282 Nguyễn Huy Tưởng, Thanh Xuân) sử dụng lọc điện phân muối có giá vé lượt tham khảo khoảng 70.000đ – 100.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trụ sở Bộ Công An 47 Phạm Văn Đồng có bể bơi mở bán vé cho dân không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trụ sở 47 Phạm Văn Đồng (Bắc Từ Liêm) là cơ quan hành chính không mở bể bơi thương mại đại trà cho người ngoài. Cư dân trục Phạm Văn Đồng muốn học bơi có thể sang bể khu chung cư Green Stars (234 Phạm Văn Đồng) hoặc cụm bể gần đó."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi tại Bể bơi Bộ Công An nên chọn lớp nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với người lớn bận rộn hoặc trẻ em 5–10 tuổi nhát nước, nên chọn lớp kèm riêng 1:1 (3.500.000đ – 4.500.000đ/khóa) hoặc nhóm 2–3 người (2.000.000đ – 2.800.000đ/người) tại cụm bể quanh Nguyễn Xiển – Nguyễn Huy Tưởng để thầy kèm sát trực tiếp dưới nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-cac-be-boi-bo-cong-an', text: '1. Phân biệt 3 điểm hay nhầm mang tên "Bể bơi Bộ Công An"' },
+  { id: 'be-boi-san-bong-bo-cong-an-nguyen-xien', text: '2. Bể bơi Khu thể thao / Sân bóng Bộ Công An (Thanh Liệt – Nguyễn Xiển)' },
+  { id: 'be-boi-chung-cu-bo-cong-an-282-nht', text: '3. Bể bơi bốn mùa Chung cư Bộ Công An (282 Nguyễn Huy Tưởng)' },
+  { id: 'dang-ky-hoc-boi-be-boi-bo-cong-an', text: '4. Hướng dẫn đăng ký học bơi & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Không gian bể bơi bốn mùa hiện đại phục vụ lớp học bơi quanh khu vực Bộ Công An Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>học bơi ở bể bơi Bộ Công An</strong> hoặc <strong>học bơi ở sân bóng Bộ Công An</strong> tại Hà Nội, nhiều học viên dễ đi nhầm địa chỉ vì có tới hơn 2 địa điểm cùng gắn tên gọi này ở khu vực Thanh Xuân – Thanh Trì – Bắc Từ Liêm.
+    Bài viết dưới đây phân tách rõ vị trí thực tế, giờ mở cửa, giá vé tham khảo và cách <strong>đăng ký học bơi tại Bể bơi Bộ Công An</strong> phù hợp nhất cho bạn.
+  </p>
+
+  <h2 id="phan-biet-cac-be-boi-bo-cong-an">1. Phân biệt 3 điểm hay nhầm mang tên "Bể bơi Bộ Công An"</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tên gọi / Địa điểm</th>
+          <th>Địa chỉ cụ thể</th>
+          <th>Giá vé lượt tham khảo</th>
+          <th>Đặc điểm chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Khu thể thao / Sân bóng Bộ Công An</strong></td>
+          <td>Khu vực Tân Triều / Thanh Liệt, Thanh Trì (gần trục Nguyễn Xiển – Linh Đàm)</td>
+          <td><strong>40.000đ – 70.000đ/lượt</strong></td>
+          <td>Có bể trong nhà &amp; khu thoáng ngoài trời cạnh cụm sân bóng đá Bộ Công An, gửi xe rộng</td>
+        </tr>
+        <tr>
+          <td><strong>Chung cư Bộ Công An (282 NHT)</strong></td>
+          <td>Tầng 3–4 tòa B, <strong>282 Nguyễn Huy Tưởng</strong>, Thanh Xuân</td>
+          <td><strong>70.000đ – 100.000đ/lượt</strong></td>
+          <td>Bể bốn mùa trong nhà cấp nhiệt Heatpump &amp; lọc điện phân muối, có bể trẻ em</td>
+        </tr>
+        <tr>
+          <td><strong>Trụ sở 47 Phạm Văn Đồng</strong></td>
+          <td>47 Phạm Văn Đồng, Bắc Từ Liêm</td>
+          <td>Không bán vé đại trà</td>
+          <td>Cơ quan hành chính; dân cư nên sang cụm bể quanh 234 Phạm Văn Đồng – Hoàng Quốc Việt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>Lưu ý cho người tìm tại miền Tây:</em> Nếu bạn đang ở Cần Thơ, điểm bơi tương ứng là <a href="/dia-diem-hoc-boi/ho-boi-cong-an-tp-can-tho-can-tho/">Hồ bơi Công An TP. Cần Thơ</a>.
+  </p>
+
+  <h2 id="be-boi-san-bong-bo-cong-an-nguyen-xien">2. Bể bơi Khu thể thao / Sân bóng Bộ Công An (Thanh Liệt – Nguyễn Xiển)</h2>
+  <ul>
+    <li><strong>Lợi thế vị trí:</strong> Nằm sát trục Vành đai 3 – Nguyễn Xiển – Khuất Duy Tiến, chỉ mất vài phút từ <a href="/hoc-boi-ha-noi/hoang-mai/">quận Hoàng Mai</a> (Linh Đàm, Đại Kim) hoặc khu Tân Triều – Kim Giang di chuyển sang.</li>
+    <li><strong>Cơ sở vật chất thực tế:</strong> Cụm sân bóng – thể thao Bộ Công An trang bị cả bể bơi trong nhà nước ấm (phù hợp tập mùa lạnh) lẫn không gian bể thoáng rộng, bãi đỗ xe máy và ô tô có bảo vệ trông giữ, khu tắm tráng nước nóng và tủ gửi đồ gọn gàng.</li>
+    <li><strong>Giờ hoạt động:</strong> Mở cửa hằng ngày khoảng <strong>06h00 – 20h00</strong> (ca sáng và chiều tối). Mùa cao điểm nắng nóng nên ưu tiên đi sớm 06h00–08h30 hoặc chiều muộn sau 18h30 để mặt nước ít đông.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học viên thực hành động tác chân trước khi xuống làn bơi học bơi khu vực Thanh Xuân - Thanh Trì" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người mới học bơi nên kiểm tra kỹ độ sâu khu vực nông và khởi động bài bản trước khi xuống bể.</figcaption>
+  </figure>
+
+  <h2 id="be-boi-chung-cu-bo-cong-an-282-nht">3. Bể bơi bốn mùa Chung cư Bộ Công An (282 Nguyễn Huy Tưởng)</h2>
+  <p>
+    Nếu bạn sống trong nội thành <a href="/hoc-boi-ha-noi/thanh-xuan/">quận Thanh Xuân</a> gần trục Nguyễn Huy Tưởng – Lê Văn Lương – Vũ Trọng Phụng,
+    bể bơi tại tòa nhà <strong>282 Nguyễn Huy Tưởng</strong> là lựa chọn kín gió và sạch sẽ cho trẻ em lẫn dân văn phòng:
+  </p>
+  <ul>
+    <li><strong>Công nghệ lọc điện phân muối &amp; Heatpump:</strong> Giữ nước ấm ổn định vào mùa thu đông, hạn chế mùi clo gắt và dịu nhẹ cho da nhạy cảm.</li>
+    <li><strong>Khung giờ mở cửa:</strong> Phục vụ hai ca chính khoảng <strong>06h00 – 11h30</strong> và <strong>14h30 – 20h30/21h00</strong> (có vé lượt 70k–100k và vé tháng/vé tích lượt tại quầy lễ tân).</li>
+    <li><strong>Bể dự phòng kế cận:</strong> Chỉ cách khu 282 Nguyễn Huy Tưởng vài trăm mét là <a href="/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/">Bể bơi nước mặn Hapulico (83 Vũ Trọng Phụng)</a> nếu bạn muốn so sánh thêm dịch vụ bốn mùa cao cấp.</li>
+  </ul>
+
+  <h2 id="dang-ky-hoc-boi-be-boi-bo-cong-an">4. Hướng dẫn đăng ký học bơi &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Khi có nhu cầu <strong>đăng ký học bơi tại Bể bơi Bộ Công An</strong> hoặc các bể quanh trục <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu Thanh Xuân – Nguyễn Xiển cùng giáo viên Swim For Life:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, thở nhịp và đứng nước sâu an toàn (chưa gồm vé cổng vào bể).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 học viên:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> để anh chị em hoặc bạn bè cùng tập linh hoạt theo lịch rảnh.</li>
+    <li>Xem chi tiết toàn bộ <a href="/lop-hoc-boi/">chương trình lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> trước khi qua quầy vé để chọn đúng cơ sở Thanh Liệt hay 282 Nguyễn Huy Tưởng.</li>
+  </ul>
+
+  <h3>Học bơi vào buổi tối ở khu sân bóng Bộ Công An có đủ ánh sáng và cứu hộ không?</h3>
+  <p>
+    Cả hai cơ sở Thanh Liệt và 282 Nguyễn Huy Tưởng đều trang bị đèn chiếu sáng ban đêm, cứu hộ trực bể trong giờ mở cửa và phòng tắm tráng nước nóng để học viên tập ca 18h00–20h00 thuận tiện sau giờ làm.
+  </p>
+</BlogLayout>

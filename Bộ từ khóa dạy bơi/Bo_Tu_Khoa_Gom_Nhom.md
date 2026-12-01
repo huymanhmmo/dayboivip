@@ -496,7 +496,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bến cát bình dương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BENCAT` |
 | học bơi ở bể bơi 75 tam trinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-75TT` |
 | học bơi ở bể bơi asean | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở bể bơi bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
+| học bơi ở bể bơi bộ công an | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-bo-cong-an/) | `NEW-POOL-BCA` |
 | học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở bể bơi hoa anh đào hải dương | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bể bơi mipec long biên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-mipec-long-bien/) | `NEW-POOL-MIPEC` |
@@ -552,7 +552,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở sg | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở sh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở sun swimming | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở sân bóng bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
+| học bơi ở sân bóng bộ công an | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-bo-cong-an/) | `NEW-POOL-BCA` |
 | học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
 | học bơi ở hoa lư | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOALU` |
 | học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
@@ -789,7 +789,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng kí học bơi ở hồ bơi phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |
 | đăng kí học bơi ở hồ bơi đạt đức | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| đăng ký học bơi tại bể bơi bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
+| đăng ký học bơi tại bể bơi bộ công an | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-bo-cong-an/) | `NEW-POOL-BCA` |
 | viết đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | voucher học bơi 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | voucher học bơi 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

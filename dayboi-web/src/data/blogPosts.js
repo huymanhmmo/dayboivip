@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bể bơi Bộ Công an: Nguyễn Xiển & Nguyễn Huy Tưởng',
+    slug: 'be-boi-bo-cong-an',
+    excerpt: 'Review Bể bơi Bộ Công An tại khu sân bóng Thanh Liệt – Nguyễn Xiển (vé 40k–70k) và chung cư 282 Nguyễn Huy Tưởng (70k–100k): giờ mở cửa, đăng ký học bơi 1:1.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Thanh Xuân'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'thanh-xuan'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Trường Sĩ quan Thông tin (Nha Trang, Khánh Hòa)',
     slug: 'ho-boi-truong-si-quan-thong-tin-nha-trang',
     excerpt: 'Cập nhật thông tin hồ bơi Trường Sĩ quan Thông tin (101 Mai Xuân Thưởng, Nha Trang): quy định sử dụng nội bộ quân đội và các bể công cộng lân cận tại Khánh Hòa.',
