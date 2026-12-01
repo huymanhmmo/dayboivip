@@ -357,7 +357,8 @@
   "hoc-boi-tphcm:ho boi nguyen tri phuong": {
     "slug": "ho-boi-nguyen-tri-phuong-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi cong vien van hoa le thi rieng": {
     "slug": "ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm",

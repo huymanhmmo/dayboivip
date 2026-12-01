@@ -1,0 +1,176 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Nguyễn Tri Phương ở địa chỉ nào tại Quận 10?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Nguyễn Tri Phương nằm tại số 27A Đồng Nai, Phường 15 (khu Cư xá Bắc Hải), Quận 10, TP.HCM. Đây là cụm hồ công lập thuộc Trung tâm TDTT Quận 10 và hiện vẫn mở cửa hoạt động đều đặn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ các suất bơi ở Hồ bơi Nguyễn Tri Phương như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé vào cổng thuộc mức bình dân khoảng 25.000đ – 35.000đ/lượt/suất. Thứ Hai – Thứ Sáu mở suất sáng 05h30–11h00 và suất chiều 17h00–19h00; Thứ Bảy & Chủ Nhật buổi chiều chia thêm các khung ca như 14h00–15h30, 16h00–17h50 và 18h00–19h00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới chưa biết bơi tập ở Hồ Nguyễn Tri Phương có an toàn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rất phù hợp. Bên cạnh bể thi đấu dài 50m sâu 2m–4m cho đội tuyển và người bơi giỏi, hồ có tách riêng một bể tập dài 25m với độ sâu nông chỉ 0,8m – 1,4m dành riêng cho trẻ em và người lớn mới học bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi ở Hồ bơi Nguyễn Tri Phương với Swim For Life chi phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào cổng hồ 25k–35k/suất)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-ve-nguyen-tri-phuong', text: '1. Địa chỉ, giá vé & lịch các suất bơi Hồ bơi Nguyễn Tri Phương' },
+  { id: 'quy-mo-hai-be-cho-nguoi-moi', text: '2. Hai bể tách biệt 25m & 50m: Lợi thế cho người mới tại Bắc Hải' },
+  { id: 'dang-ky-hoc-boi-nguyen-tri-phuong', text: '3. Đăng ký học bơi ở Nguyễn Tri Phương & Lộ trình kèm 1:1' },
+  { id: 'hoi-dap-nguyen-tri-phuong', text: '4. Câu hỏi thường gặp khi đi học bơi tại Hồ Nguyễn Tri Phương' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động trước khi xuống bể tập 25m tại Hồ bơi Nguyễn Tri Phương Quận 10"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay trung tâm Cư xá Bắc Hải của <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a>, <strong>Hồ bơi Nguyễn Tri Phương</strong> là một trong số ít hồ công lập có mức vé bình dân
+    nhưng sở hữu hẳn hai bể tách biệt 25m và 50m. Nếu bạn đang có ý định <strong>học bơi ở Hồ bơi Nguyễn Tri Phương</strong>, hãy nắm rõ lịch chia suất và cách đăng ký dưới đây.
+  </p>
+
+  <h2 id="dia-chi-gio-ve-nguyen-tri-phuong">1. Địa chỉ, giá vé &amp; lịch các suất bơi Hồ bơi Nguyễn Tri Phương</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại cơ sở</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>27A đường Đồng Nai</strong>, Phường 15 (Cư xá Bắc Hải), Quận 10, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại CLB</strong></td>
+          <td>028.3865.0516 (Quầy vé &amp; Tổ Huấn luyện TDTT Quận 10)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa Thứ 2 – Thứ 6</strong></td>
+          <td>Suất sáng: <strong>05h30 – 11h00</strong> · Suất chiều: <strong>17h00 – 19h00</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa Thứ 7 &amp; Chủ Nhật</strong></td>
+          <td>Suất sáng: <strong>05h30 – 11h00</strong> · Chiều chia suất: <strong>14h00–15h30</strong>, <strong>16h00–17h50</strong>, <strong>18h00–19h00</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>25.000đ – 35.000đ/lượt/suất</strong> tùy đối tượng trẻ em hoặc người lớn</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="quy-mo-hai-be-cho-nguoi-moi">2. Hai bể tách biệt 25m &amp; 50m: Lợi thế cho người mới tại Bắc Hải</h2>
+  <ul>
+    <li><strong>Bể tập 25m độ sâu 0,8m – 1,4m:</strong> Thiết kế chuyên cho trẻ em và người lớn mới làm quen nước, giúp bạn đứng vững thoải mái khi tập thở nước, nổi sấp và đạp chân ếch.</li>
+    <li><strong>Bể thi đấu 50m độ sâu 2,0m – 4,0m:</strong> Phân làn rộng rãi cho những ai đã biết bơi muốn rèn sức bền, học thêm đứng nước sâu hoặc luyện cự ly dài.</li>
+    <li><strong>Cụm hồ lân cận cùng Quận 10:</strong> Ngay cạnh khu Bắc Hải còn có <a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Lê Thị Riêng (875 CMT8)</a> hoặc nếu muốn hồ có mái che ngày nắng gắt, bạn có thể tham khảo <a href="/ho-boi-ky-hoa/">Hồ bơi Kỳ Hòa 2 (796 Sư Vạn Hạnh)</a>.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg" alt="Huấn luyện viên chỉnh nhịp tay chân bơi ếch chuẩn kỹ thuật cho học viên" loading="lazy" width="1920" height="1081" />
+    <figcaption>Sau khi thành thạo bơi ếch ở bể 25m, học viên dễ dàng tập kỹ năng đứng nước an toàn tại đầu sâu chuẩn mực.</figcaption>
+  </figure>
+
+  <h2 id="dang-ky-hoc-boi-nguyen-tri-phuong">3. Đăng ký học bơi ở Nguyễn Tri Phương &amp; Lộ trình kèm 1:1</h2>
+  <p>
+    Khi đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> tại Nguyễn Tri Phương cùng Swim For Life, bạn nên kết hợp đọc trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> để rút ngắn thời gian làm quen nước:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi chắc chắn và đứng nước đầu sâu (xem chi tiết các gói tại <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+    <li>Liên hệ trực tiếp Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để chốt khung giờ học trùng với suất mở cửa tại 27A Đồng Nai.</li>
+  </ul>
+
+  <h2 id="hoi-dap-nguyen-tri-phuong">4. Câu hỏi thường gặp khi đi học bơi tại Hồ Nguyễn Tri Phương</h2>
+
+  <h3>Ngày thường từ 14h–16h Hồ bơi Nguyễn Tri Phương có bán vé tự do không?</h3>
+  <p>
+    Thứ Hai đến Thứ Sáu, khung đầu giờ chiều thường ưu tiên cho đội tuyển hoặc sinh viên/học sinh tập luyện theo chương trình nhà trường; khách ngoài đến bơi vào suất sáng (05h30–11h00) hoặc suất chiều muộn (17h00–19h00) và các ca cuối tuần.
+  </p>
+
+  <h3>Vé vào cổng 25.000đ–35.000đ có bao gồm giữ xe hay khăn tắm không?</h3>
+  <p>
+    Chưa bao gồm. Vé cổng chỉ tính theo lượt/suất bơi; gửi xe máy bên ngoài và thuê đồ/khăn tính phí riêng tại quầy dịch vụ của hồ.
+  </p>
+</BlogLayout>

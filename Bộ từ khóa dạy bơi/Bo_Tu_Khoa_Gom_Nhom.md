@@ -269,7 +269,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại linh đàm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học bơi ở hồ bơi lido | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LIDO` |
 | học bơi ở hồ bơi nguyễn bỉnh khiêm | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
-| học bơi ở hồ bơi nguyễn tri phương | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
+| học bơi ở hồ bơi nguyễn tri phương | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/) | `NEW-POOL-NTP` |
 | học bơi ở trịnh hoài đức | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THD` |
 | học bơi ở tân phú | 10 | - | 0.47 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi ở tây ninh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
@@ -543,7 +543,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở lái thiêu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/lai-thieu/` |
 | học bơi ở lê quý đôn huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LQDH` |
 | học bơi ở mê linh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/me-linh/` |
-| học bơi ở nguyễn tri phương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
+| học bơi ở nguyễn tri phương | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/) | `NEW-POOL-NTP` |
 | học bơi ở nhà bè | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/nha-be/` |
 | học bơi ở nhà thi đấu rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở phường hố nai | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -801,7 +801,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi uy tín ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | đăng ký học bơi ở hồ bơi khánh hội | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi ở hồ bơi kỳ đồng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
-| đăng ký học bơi ở hồ bơi nguyễn tri phương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
+| đăng ký học bơi ở hồ bơi nguyễn tri phương | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/) | `NEW-POOL-NTP` |
 | đăng ký học bơi ở hồ bơi đạt đức | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng ký học bơi ở tỉnh quảng bình | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đăng kỹ học bơi hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |

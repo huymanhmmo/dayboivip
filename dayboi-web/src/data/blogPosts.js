@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Nguyễn Tri Phương Q.10: Lịch & Vé',
+    slug: 'dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm',
+    excerpt: 'Hướng dẫn đăng ký học bơi ở Hồ bơi Nguyễn Tri Phương (27A Đồng Nai, Q.10): 2 bể 25m–50m, giá vé 25k–35k/suất, lịch các ca sáng – chiều và học phí kèm 1:1.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Quận 10'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'quan-10'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Vân Đồn Quận 4: Lịch mở cửa & Cơ sở 2',
     slug: 'dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm',
     excerpt: 'Cập nhật mới khi học bơi ở Hồ bơi Vân Đồn Quận 4: cơ sở 120–122 Khánh Hội tạm đóng cải tạo từ 10/2024, chuyển sang Hồ Khánh Hội (Vân Đồn 2) 1A Vĩnh Hội vé 20k–30k.',
