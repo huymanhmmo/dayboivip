@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi với kính cận: Cách chọn độ & 4 lưu ý bảo vệ mắt',
+    slug: 'kinh-can',
+    excerpt: 'Hướng dẫn học bơi với kính cận cho người cận thị: nguyên tắc giảm 0.5 độ dưới nước, xử lý khi bị loạn thị, tránh đeo lens và mẹo giữ lớp chống sương.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Hướng dẫn học bơi', 'An toàn bơi lội'],
+    tagSlugs: ['ky-thuat-boi', 'huong-dan-hoc-boi', 'an-toan-boi-loi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Cung Văn hóa Lao động TP.HCM: Vé 30k–40k & 6 suất',
     slug: 'dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm',
     excerpt: 'Review Hồ bơi Cung Văn hóa Lao động TP.HCM (6 Huyền Trân Công Chúa, Q.1): SĐT 028.3930.7512, lịch 6 suất 06h–19h, giá vé 30k–40k và lớp kèm 1:1.',

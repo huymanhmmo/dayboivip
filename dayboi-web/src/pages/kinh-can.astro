@@ -1,0 +1,191 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'kinh-can');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Tại sao mua kính bơi cận nên chọn giảm 0.5 độ so với kính đeo hàng ngày?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do sự khác biệt chiết suất ánh sáng giữa nước và không khí, hình ảnh dưới nước hơi phóng đại nhẹ. Đeo kính bơi thấp hơn độ thực tế khoảng 0.25–0.5 độ (hoặc 0.5–1.0 độ nếu cận nặng trên 4.0 độ) giúp mắt điều tiết tự nhiên, đỡ bị chóng mặt hay căng tức mắt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bị lệch độ giữa hai mắt hoặc kèm loạn thị có dùng kính bơi cận được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Với người lệch độ trên 0.5–1.0 độ giữa hai mắt, bạn nên chọn dòng kính bơi tháo lắp tròng rời để ghép từng bên mắt đúng số riêng. Với loạn thị nhẹ, công thức ước tính phổ biến là lấy (Độ cận + 1/2 độ loạn) rồi giảm 0.25–0.5 độ; nếu loạn nặng nên tham vấn bác sĩ nhãn khoa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đeo kính áp tròng (lens) khi đi học bơi có an toàn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không nên đeo kính áp tròng trực tiếp xuống nước hồ bơi hoặc biển vì nước clo và vi khuẩn dễ bám vào lens gây kích ứng, viêm giác mạc. Sử dụng kính bơi có độ cận là lựa chọn an toàn hơn nhiều cho người mới học bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cận nhẹ dưới 1.0 độ có bắt buộc phải mua kính bơi cận không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu chỉ cận khoảng 0.5 – 0.75 độ, bạn vẫn có thể dùng kính bơi không độ thông thường vì tầm nhìn trong bể dài 25m thường vẫn đủ quan sát làn bơi và thành bể. Nếu cận từ 1.5 độ trở lên, dùng kính bơi cận sẽ giúp bạn quan sát hiệu lệnh giáo viên rõ ràng hơn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-nen-dung-kinh-can-khi-hoc-boi', text: '1. Người cận thị khi học bơi cần kính chuyên dụng không?' },
+  { id: 'bang-quy-doi-do-kinh-boi-can', text: '2. Cách chọn độ kính bơi cận chuẩn theo khúc xạ dưới nước' },
+  { id: 'xu-ly-lech-do-loan-thi-va-lens', text: '3. Lưu ý cho người lệch độ hai mắt, loạn thị & câu hỏi về lens' },
+  { id: 'meo-deo-kinh-khong-mo-va-faq', text: '4. Cách đeo không vào nước, giữ chống sương & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên chuẩn bị dụng cụ và khởi động trên cạn trước buổi tập bơi tại bể"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều người mới muốn đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> thường e ngại vì thị lực kém: tháo kính gọng thì mờ không thấy giáo viên làm mẫu, mà đeo lens xuống nước lại sợ cộm rát hoặc nhiễm khuẩn. Trang bị đúng một chiếc kính có độ khúc xạ phù hợp giúp việc <strong>học bơi với kính cận</strong> trở nên thoải mái, tự tin và bảo vệ mắt khỏi hóa chất bể bơi suốt buổi tập.
+  </p>
+
+  <h2 id="co-nen-dung-kinh-can-khi-hoc-boi">1. Người cận thị khi học bơi cần kính chuyên dụng không?</h2>
+  <p>
+    Khi mới bước vào những buổi <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> đầu tiên, bạn phải thường xuyên tập úp mặt thở nước, giữ thăng bằng và quan sát đường vạch đáy bể hay hiệu lệnh từ giáo viên trên bờ.
+  </p>
+  <ul>
+    <li><strong>Cận từ 1.5 độ trở lên:</strong> Nên dùng kính bơi cận để nhìn rõ vạch T cuối bể, tránh va chạm vào thành hồ hoặc người bơi ngược làn.</li>
+    <li><strong>Cận rất nhẹ dưới 1.0 độ:</strong> Không bắt buộc; phần lớn người cận 0.5–0.75 độ vẫn nhìn tương đối rõ khi xuống nước nhờ hiệu ứng phóng đại nhẹ của mặt nước và không gian trong kính.</li>
+  </ul>
+
+  <h2 id="bang-quy-doi-do-kinh-boi-can">2. Cách chọn độ kính bơi cận chuẩn theo khúc xạ dưới nước</h2>
+  <p>
+    Đa số kính bơi cận bán sẵn được sản xuất theo các nấc chẵn cách nhau <code>0.5 diop</code> (từ `-1.5` đến `-8.0`). Quy tắc chọn độ khuyến nghị là lấy <strong>thấp hơn hoặc bằng độ cận thực tế</strong> trên cạn để tránh mỏi mắt khi ánh sáng khúc xạ qua nước:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Độ cận thực tế trên cạn</th>
+        <th>Mức độ nên chọn trên kính bơi</th>
+        <th>Ví dụ quy đổi dễ hiểu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cận nhẹ (1.0 – 1.75 độ)</td>
+        <td>Giữ nguyên hoặc giảm 0.25 – 0.5 độ</td>
+        <td>Cận 1.75 độ chọn kính -1.5 độ</td>
+      </tr>
+      <tr>
+        <td>Cận trung bình (2.0 – 4.0 độ)</td>
+        <td>Giảm khoảng 0.5 độ</td>
+        <td>Cận 3.25 hoặc 3.5 độ chọn kính -3.0 độ</td>
+      </tr>
+      <tr>
+        <td>Cận nặng (trên 4.0 – 5.0+ độ)</td>
+        <td>Giảm 0.5 – 1.0 độ (tránh giảm quá sâu gây mờ)</td>
+        <td>Cận 5.5 độ chọn kính -4.5 hoặc -5.0 độ</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-box">
+    <strong>Vì sao không nên đeo đúng 100% độ cận nặng xuống nước?</strong> Lớp nước bao quanh tạo hiệu ứng khuếch đại nhẹ kết hợp với ánh sáng phản chiếu từ mặt bể; đeo đúng số cao sát độ cạn dễ khiến mắt phải điều tiết căng, dẫn đến nhức hốc mắt hoặc hơi choáng khi vừa bước lên bờ.
+  </div>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Học sinh kiểm tra kính bơi và phao lưng chuẩn bị trước khi xuống làn tập"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Kiểm tra độ ôm khít của kính bơi và dây đeo giúp học viên mới yên tâm khi tập úp mặt thở dưới nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="xu-ly-lech-do-loan-thi-va-lens">3. Lưu ý cho người lệch độ hai mắt, loạn thị &amp; câu hỏi về lens</h2>
+  <ul>
+    <li><strong>Trường hợp lệch độ hai mắt (&gt; 0.5–1.0 độ):</strong> Thay vì mua kính liền chiếc cùng một độ hai bên, hãy tìm loại <em>kính bơi lắp tròng rời</em> (thương hiệu như View, Arena, Phoenix thường bán lẻ từng mắt trái/phải và bộ cầu mũi + dây đeo riêng) để ghép đúng thông số mỗi mắt.</li>
+    <li><strong>Trường hợp có loạn thị:</strong> Kính bơi cận phổ thông gần như chỉ sản xuất độ cầu, không có độ loạn. Nếu loạn nhẹ, nhiều người ước lượng theo công thức tương đối <code>Độ cận + (1/2 Độ loạn) - 0.5</code>; nếu độ loạn cao gây nhòe nhìn kém, bạn nên hỏi trực tiếp cửa hàng quang học chuyên tròng bơi hoặc bác sĩ mắt.</li>
+    <li><strong>Có nên đeo kính áp tròng (lens) đi bơi?</strong> Câu trả lời chung từ các chuyên gia nhãn khoa là <strong>không nên</strong> đeo lens trực tiếp khi bơi. Nước bể bơi chứa clo và vi sinh vật rất dễ bị kẹt sau mặt lens làm trầy hoặc viêm giác mạc. Nếu thực sự bắt buộc phải đeo lens trong thi đấu, người bơi cần kết hợp kính bơi ôm kín, tháo bỏ ngay khi rời hồ (ưu tiên loại dùng một lần) và nhỏ nước mắt nhân tạo rửa sạch.</li>
+  </ul>
+  <p>
+    Bạn có thể xem thêm danh sách <a href="/dung-cu-hoc-boi/">dụng cụ học bơi cần thiết</a>, tìm hiểu thêm <a href="/hoc-lan/">kỹ thuật thở &amp; lặn cơ bản</a> hoặc <a href="/cach-hoc-boi/">cách học bơi nhanh gọn</a> cho người mới bắt đầu.
+  </p>
+
+  <h2 id="meo-deo-kinh-khong-mo-va-faq">4. Cách đeo không vào nước, giữ chống sương &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Thử độ hút khi mua:</strong> Úp nhẹ hai tròng kính lên hốc mắt khi chưa vòng dây qua đầu; nếu kính hít nhẹ trong 1–2 giây mới rơi nghĩa là gioăng cao su/silicone vừa khuôn mặt bạn.</li>
+    <li><strong>Không chạm tay vào mặt trong tròng kính:</strong> Lớp phủ chống đọng sương (anti-fog) rất mỏng, lau bằng tay hoặc khăn thô sẽ làm trầy và kính nhanh mờ. Khi mờ hơi nước trong lúc tập, chỉ cần nhúng nhẹ kính qua nước bể rồi đeo lại.</li>
+    <li><strong>Rửa nước sạch và phơi râm sau buổi bơi:</strong> Tráng bằng nước ngọt mát để trôi clo, cất vào hộp cứng có lỗ thoáng khí tránh đè bẹp tròng cận.</li>
+  </ul>
+
+  <h3>Nên chọn tròng kính cận màu sáng hay màu tối?</h3>
+  <p>Nếu thường học ở bể bơi bốn mùa trong nhà hoặc bơi buổi tối, tròng kính trong suốt hoặc xanh nhạt sẽ giúp mắt nhìn sáng và dễ quan sát nhất. Nếu bơi hồ ngoài trời nắng gắt, bạn có thể chọn kính cận phủ màu khói nhạt hoặc chống tia UV.</p>
+
+  <h3>Kính bơi cận khác gì kính bơi thường về giá thành?</h3>
+  <p>Kính bơi cận phổ thông thường có giá nhỉnh hơn kính không độ một chút (khoảng 250.000đ – 550.000đ/chiếc tùy hãng nguyên chiếc hay lắp tròng rời) và có bán tại các hệ thống đồ thể thao như Decathlon hoặc cửa hàng phụ kiện bơi chuyên dụng.</p>
+
+  <h3>Trẻ em bị cận học bơi cần chú ý điều gì khi đeo kính?</h3>
+  <p>Phụ huynh chọn dây đeo bản vừa, điều chỉnh nút gài không quá chặt tránh hằn đau hốc mắt của bé và nhắc con không tự ý kéo kính từ trán giật ngược ra để tránh đập gọng nhựa vào sống mũi.</p>
+</BlogLayout>

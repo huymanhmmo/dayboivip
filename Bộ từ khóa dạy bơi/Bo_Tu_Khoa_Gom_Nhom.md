@@ -459,7 +459,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại bể bơi thái hà | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-thai-ha/) | `NEW-POOL-THAIHA` |
 | học bơi tại celedon city | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại cung văn hóa lao động | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm/) | `NEW-POOL-CVHLD` |
-| học bơi với kính cận | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KINH-CAN` |
+| học bơi với kính cận | 0 | - | 0.00 | - | ✅ Đã xuất bản (/kinh-can/) | `NEW-TOPIC-KINH-CAN` |
 | học bơi xa stress | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại trường sĩ quan thông tin | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-si-quan-thong-tin-nha-trang/) | `NEW-POOL-SQTT` |
 | học bơi tại trường sĩ quan thông tin khánh hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-si-quan-thong-tin-nha-trang/) | `NEW-POOL-SQTT` |
