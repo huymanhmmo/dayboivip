@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-mipec-long-bien');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Mipec Long Biên nằm ở tầng mấy và địa chỉ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Mipec Long Biên nằm tại tầng 6 (tầng 6R) của Trung tâm thương mại Mipec Plaza / Mipec Riverside, số 2 phố Long Biên II, phường Ngọc Lâm, quận Long Biên, Hà Nội — ngay sát đầu cầu Long Biên và cầu Chương Dương."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và vé tháng ở Bể bơi Mipec Long Biên khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo mức tham khảo, vé lượt trẻ em (dưới 1,3m) khoảng 40.000đ – 50.000đ/lượt và người lớn khoảng 60.000đ/lượt; vé tháng khoảng 800.000đ (trẻ em) và 1.200.000đ (người lớn). Giá vé thực tế có thể thay đổi theo chính sách tòa nhà từng mùa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Mipec có khu riêng cho trẻ em mới học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Bể bơi Mipec Long Biên được chia khu nước nông riêng cho trẻ nhỏ và khu sâu cho người lớn rèn luyện, sử dụng hệ thống lọc tuần hoàn êm dịu hơn cho da và mắt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ở Mipec Long Biên theo khóa kèm riêng chi phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu vực Long Biên của Swim For Life, lớp nhóm 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gia-ve-mipec', text: '1. Địa chỉ & giá vé Bể bơi Mipec Long Biên (Số 2 Long Biên II)' },
+  { id: 'review-khong-gian-tang-6-mipec', text: '2. Đánh giá bể bơi tầng 6 Mipec Riverside cho người mới học' },
+  { id: 'hoc-boi-o-mipec-long-bien', text: '3. Học phí học bơi ở Mipec Long Biên & Các bể lân cận' },
+  { id: 'hoi-dap-mipec-long-bien', text: '4. Giải đáp nhanh trước khi đi bơi ở Bể bơi Mipec' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra an toàn thành bể trước giờ học bơi tại khu vực Long Biên Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay cửa ngõ phía Đông nối Hoàn Kiếm qua cầu Chương Dương và cầu Long Biên, <strong>Bể bơi Mipec Long Biên</strong> (Mipec Riverside)
+    được nhiều gia đình tại Ngọc Lâm, Bồ Đề và phố cổ chọn làm điểm tập luyện dịp hè. Dưới đây là thông tin chi tiết về vị trí, giá vé và kinh nghiệm
+    <strong>học bơi ở Mipec</strong> cho cả trẻ em lẫn người lớn.
+  </p>
+
+  <h2 id="dia-chi-gia-ve-mipec">1. Địa chỉ &amp; giá vé Bể bơi Mipec Long Biên (Số 2 Long Biên II)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin cơ sở</th>
+          <th>Chi tiết tham khảo tại Mipec Plaza Long Biên</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Tầng 6 (6R), TTTM Mipec Plaza, <strong>Số 2 Long Biên II</strong>, P. Ngọc Lâm, <a href="/hoc-boi-ha-noi/long-bien/">Quận Long Biên</a>, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ hoạt động</strong></td>
+          <td>Mở hằng ngày theo 2 ca chính (Sáng &amp; Chiều tối) — kiểm tra lịch mở cửa mùa đông/bảo trì tại quầy lễ tân trước khi tới</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em (&lt; 1m3): khoảng <strong>40.000đ – 50.000đ/lượt</strong> · Người lớn: khoảng <strong>60.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Vé tháng tham khảo</strong></td>
+          <td>Trẻ em: khoảng <strong>800.000đ/tháng</strong> · Người lớn: khoảng <strong>1.200.000đ/tháng</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-tang-6-mipec">2. Đánh giá bể bơi tầng 6 Mipec Riverside cho người mới học</h2>
+  <ul>
+    <li><strong>Vị trí cực kỳ thuận tiện cho cả Long Biên lẫn Hoàn Kiếm:</strong> Chỉ mất 5–10 phút qua cầu Chương Dương hoặc cầu Long Biên là tới khu vực Ngọc Lâm – Nguyễn Văn Cừ, gửi xe gọn gàng trong hầm TTTM Mipec.</li>
+    <li><strong>Phân khu trẻ em – người lớn tách biệt:</strong> Bể có tầm nhìn thoáng hướng sông Hồng, thiết kế bán mái che / ngoài trời thoáng khí và tách khu nước nông an toàn cho các bé tập nổi.</li>
+    <li><strong>Lọc nước tuần hoàn:</strong> Hạn chế mùi clo nồng gắt, phù hợp hơn cho học sinh và phụ nữ muốn bảo vệ da, tóc khi đi bơi đều đặn.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Huấn luyện viên hướng dẫn kỹ thuật đạp chân và thở nước cho học viên tại bể bơi Hà Nội" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học viên học kèm riêng ở khu vực Long Biên dễ dàng nắm vững kỹ thuật thở và nổi thăng bằng trong vài buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-o-mipec-long-bien">3. Học phí học bơi ở Mipec Long Biên &amp; Các bể lân cận</h2>
+  <p>
+    Với những học viên sinh sống dọc Ngọc Lâm – Nguyễn Văn Cừ – Cổ Linh hoặc bên Hoàn Kiếm, bạn có thể đăng ký học kèm với HLV Swim For Life trong hệ thống <a href="/hoc-boi-ha-noi/">hồ bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> (phù hợp nhóm gia đình hoặc bạn bè).</li>
+    <li><strong>Khóa kèm riêng 1:1 (trẻ em &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi chuẩn kỹ thuật và tự đứng nước đầu sâu (xem đầy đủ lộ trình tại <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+    <li>Nếu bạn muốn tham khảo thêm danh sách bể tiết kiệm ở các khu vực khác quanh thủ đô, có thể xem thêm <a href="/hoc-boi-gia-re-ha-noi/">bể bơi giá rẻ Hà Nội</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được tư vấn điểm bơi mở cửa đúng ngày bạn rảnh.</li>
+  </ul>
+
+  <h2 id="hoi-dap-mipec-long-bien">4. Giải đáp nhanh trước khi đi bơi ở Bể bơi Mipec</h2>
+
+  <h3>Gửi xe khi đi bơi tại Mipec Long Biên có tiện không?</h3>
+  <p>
+    Rất tiện. Bạn đi xe máy hoặc ô tô gửi trực tiếp dưới tầng hầm trung tâm thương mại Mipec Riverside rồi đi thang máy lên tầng 6, không lo mưa nắng bên ngoài.
+  </p>
+
+  <h3>Đi học bơi ở Mipec vào mùa lạnh miền Bắc cần lưu ý gì?</h3>
+  <p>
+    Do bể tại Mipec có phần không gian thoáng ngoài trời/bán mái che, nhiệt độ nước và lịch mở cửa phụ thuộc nhiều vào thời tiết theo mùa. Vào mùa đông lạnh, học viên thường chuyển sang hệ thống bể bốn mùa nước ấm có gia nhiệt 28–30°C.
+  </p>
+</BlogLayout>

@@ -278,7 +278,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đà lạt | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
 | học bơi ở khách sạn mường thanh | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh đà lạt | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở mipec | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
+| học bơi ở mipec | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-mipec-long-bien/) | `NEW-POOL-MIPEC` |
 | học bơi ở mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi ở nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | học bơi ở bình thạnh | 10 | - | 0.55 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
@@ -499,7 +499,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
 | học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | học bơi ở bể bơi hoa anh đào hải dương | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi ở bể bơi mipec long biên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
+| học bơi ở bể bơi mipec long biên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-mipec-long-bien/) | `NEW-POOL-MIPEC` |
 | học bơi đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
 | học bơi đà nẵng facebook | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi đà nẵng gold swim | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -995,7 +995,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi liên chiểu đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi lội ở bình dương | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi lợi và hại | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi mipec | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
+| học bơi mipec | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-mipec-long-bien/) | `NEW-POOL-MIPEC` |
 | học bơi mùa hè hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | học bơi mẹ bị chết đuối | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi nam hùng vương quan bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |

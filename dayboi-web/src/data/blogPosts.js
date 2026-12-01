@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bể bơi Mipec Long Biên: Giá vé, Lịch & Học phí',
+    slug: 'be-boi-mipec-long-bien',
+    excerpt: 'Review học bơi ở Bể bơi Mipec Long Biên (tầng 6 Số 2 Long Biên II, Ngọc Lâm): phân khu trẻ em & người lớn, giá vé lượt 40k–60k, vé tháng và học phí kèm 1:1.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Long Biên'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'long-bien'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Nguyễn Tri Phương Q.10: Lịch & Vé',
     slug: 'dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm',
     excerpt: 'Hướng dẫn đăng ký học bơi ở Hồ bơi Nguyễn Tri Phương (27A Đồng Nai, Q.10): 2 bể 25m–50m, giá vé 25k–35k/suất, lịch các ca sáng – chiều và học phí kèm 1:1.',
