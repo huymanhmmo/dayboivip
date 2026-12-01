@@ -494,7 +494,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở aeon | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi ở bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bến cát bình dương | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/) | `NEW-POOL-BENCAT` |
-| học bơi ở bể bơi 75 tam trinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-75TT` |
+| học bơi ở bể bơi 75 tam trinh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-75-tam-trinh/) | `NEW-POOL-75TT` |
 | học bơi ở bể bơi asean | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở bể bơi bộ công an | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-bo-cong-an/) | `NEW-POOL-BCA` |
 | học bơi ở bể bơi hapulico thanh xuân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |

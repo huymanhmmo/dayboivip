@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Bể bơi 75 Tam Trinh (Helios): Vé, Giờ mở & Học phí',
+    slug: 'be-boi-75-tam-trinh',
+    excerpt: 'Review Bể bơi bốn mùa 75 Tam Trinh (Helios Tower, Hoàng Mai): mở 05h30–22h00, SĐT 0977.886.010, vé lượt tham khảo 90k–180k, xông hơi & lớp kèm 1:1.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi với kính cận: Cách chọn độ & 4 lưu ý bảo vệ mắt',
     slug: 'kinh-can',
     excerpt: 'Hướng dẫn học bơi với kính cận cho người cận thị: nguyên tắc giảm 0.5 độ dưới nước, xử lý khi bị loạn thị, tránh đeo lens và mẹo giữ lớp chống sương.',

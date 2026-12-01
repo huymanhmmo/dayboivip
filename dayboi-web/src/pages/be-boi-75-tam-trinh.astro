@@ -1,0 +1,212 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-75-tam-trinh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi bốn mùa 75 Tam Trinh (Helios - Amazing Fitness)",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 4, Tòa nhà Helios Tower, số 75 Tam Trinh",
+    "addressLocality": "Quận Hoàng Mai",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "telephone": "0977.886.010",
+  "openingHours": "Mo-Su 06:00-22:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi 75 Tam Trinh nằm ở đâu và số điện thoại liên hệ là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm tại Tầng 4, Tòa nhà Helios Tower, số 75 Tam Trinh (gần cầu Mai Động), quận Hoàng Mai, Hà Nội, thuộc tổ hợp Amazing Fitness & Yoga. Số điện thoại tham khảo: 0977.886.010 hoặc 088.868.0022."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi bốn mùa 75 Tam Trinh mở cửa giờ nào và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tổ hợp hoạt động từ 05h30–06h00 đến 22h00 tất cả các ngày trong tuần. Vé lượt lẻ hoặc voucher theo buổi thường dao động 90.000đ – 180.000đ/lượt (tùy từng đợt mở bán vé lẻ và dịch vụ xông hơi kèm theo); ngoài ra còn có gói hội viên tháng/quý/năm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khách ngoài không phải cư dân Helios 75 Tam Trinh có vào bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tổ hợp Amazing Fitness & Yoga tiếp nhận hội viên và khách bên ngoài tùy theo chính sách vé lẻ hoặc thẻ tập từng giai đoạn. Bạn nên gọi trước 0977.886.010 để xác nhận tình trạng nhận khách vé lượt trong ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi tại 75 Tam Trinh – Hoàng Mai khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài vé vào cổng/thẻ tập tại trung tâm, chi phí thuê giáo viên dạy bơi kèm riêng 1:1 hoặc nhóm nhỏ tại khu vực Hoàng Mai dao động khoảng 2.500.000đ – 4.000.000đ/khóa tùy đối tượng trẻ em hay người lớn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-be-boi-75-tam-trinh', text: '1. Địa chỉ, SĐT, giờ mở cửa & chính sách vé Bể bơi 75 Tam Trinh' },
+  { id: 'tien-ich-bon-mua-tai-helios', text: '2. Đánh giá không gian nước ấm trong nhà & tiện ích xông hơi' },
+  { id: 'chi-phi-hoc-boi-va-lop-kem-tam-trinh', text: '3. Hình thức & học phí học bơi khu vực Tam Trinh – Hoàng Mai' },
+  { id: 'luu-y-gui-xe-va-faq-tam-trinh', text: '4. Hướng dẫn di chuyển gửi xe & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi bốn mùa trong nhà nước ấm có mái che kín tại Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm sát nút giao cầu Mai Động – Minh Khai nối liền phường <a href="/hoc-boi-ha-noi/vinh-hung/">Vĩnh Hưng</a>, <a href="/hoc-boi-ha-noi/tuong-mai/">Tương Mai</a> và trung tâm <a href="/hoc-boi-ha-noi/hoang-mai/">Hoàng Mai</a>, <strong>Bể bơi 75 Tam Trinh</strong> (bể bơi bốn mùa tại tòa nhà Helios Tower do Amazing Fitness &amp; Yoga vận hành) thu hút đông cư dân phía Nam Hà Nội nhờ bơi được cả mùa lạnh. Bài viết cập nhật thông tin liên hệ, giờ mở cửa, cơ chế vé lượt/hội viên và chi phí học bơi quanh khu vực Tam Trinh.
+  </p>
+
+  <h2 id="thong-tin-be-boi-75-tam-trinh">1. Địa chỉ, SĐT, giờ mở cửa &amp; chính sách vé Bể bơi 75 Tam Trinh</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Tầng 4, Tòa nhà Helios Tower, số 75 Tam Trinh, phường Mai Động cũ (khu vực Hoàng Mai – Vĩnh Hưng), Hà Nội.</li>
+    <li><strong>Đơn vị vận hành &amp; SĐT tham khảo:</strong> Amazing Fitness &amp; Yoga Center — <code>0977.886.010</code> / <code>088.868.0022</code>.</li>
+    <li><strong>Giờ mở cửa hằng ngày (Thứ 2 – Chủ nhật):</strong> Từ khoảng <code>05h30 / 06h00 – 22h00</code> liên tục trong ngày.</li>
+    <li><strong>Giá vé &amp; gói tập tham khảo:</strong>
+      <ul>
+        <li><em>Vé lượt lẻ / voucher theo buổi:</em> Khi trung tâm mở bán vé lẻ hoặc qua voucher đối tác, mức giá dao động khoảng <code>90.000đ – 180.000đ/buổi</code> (tùy thời điểm và tiện ích xông khô – xông ướt đi kèm).</li>
+        <li><em>Thẻ hội viên định kỳ:</em> Nhiều giai đoạn trung tâm ưu tiên bán thẻ tháng/quý/năm tích hợp Gym, Yoga và Bể bơi bốn mùa thay cho vé lẻ tại quầy.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Kinh nghiệm kiểm tra vé lẻ trước khi đi:</strong> Do cơ chế bán vé ngày tại các tổ hợp Fitness có thể thay đổi theo mùa cao điểm hè hoặc mùa đông, bạn nên gọi trước số <code>0977.886.010</code> để hỏi chắc chắn trong ngày có nhận vé lượt hay chỉ nhận hội viên.
+  </div>
+
+  <h2 id="tien-ich-bon-mua-tai-helios">2. Đánh giá không gian nước ấm trong nhà &amp; tiện ích xông hơi</h2>
+  <p>
+    Ưu thế nổi bật của bể bơi tại 75 Tam Trinh là mô hình tổ hợp thể thao khép kín nằm ở tầng 4 tòa nhà thương mại, thuận tiện cho dân văn phòng đi làm về hoặc gia đình có trẻ nhỏ:
+  </p>
+  <ul>
+    <li><strong>Bể bốn mùa trong nhà:</strong> Che kín gió hoàn toàn, duy trì nguồn nước ấm quanh năm nên học viên không phải ngắt quãng lịch tập vào những tháng mùa đông.</li>
+    <li><strong>Xử lý nước lọc tuần hoàn:</strong> Giữ mặt nước trong, hạn chế mùi hóa chất nặng gây rát da hoặc đỏ mắt cho trẻ em.</li>
+    <li><strong>Tiện ích phòng tắm &amp; xông hơi:</strong> Trang bị phòng tắm nước nóng, khu xông khô – xông ướt, tủ locker cá nhân và phòng thay đồ riêng biệt nam/nữ (một số gói có sẵn khăn tắm).</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+      alt="Huấn luyện viên hướng dẫn kỹ thuật động tác tay và nhịp thở cho học viên mới tập bơi"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên được hướng dẫn trực tiếp nhịp thở và tư thế lướt nước ngay tại làn tập.
+    </figcaption>
+  </figure>
+
+  <h2 id="chi-phi-hoc-boi-va-lop-kem-tam-trinh">3. Hình thức &amp; học phí học bơi khu vực Tam Trinh – Hoàng Mai</h2>
+  <p>
+    Người học quanh tuyến Minh Khai – Tam Trinh – Lĩnh Nam có thể lựa chọn gói huấn luyện viên tại trung tâm hoặc kết nối <a href="/lop-hoc-boi/">lớp học bơi</a> kèm riêng 1:1 linh hoạt khung giờ. Chi phí tham khảo:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức đào tạo</th>
+        <th>Phù hợp với</th>
+        <th>Học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm 2 – 3 học viên</td>
+        <td>Gia đình, anh chị em hoặc bạn bè</td>
+        <td>2.000.000đ – 2.800.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Kèm riêng 1:1 cho trẻ em / người lớn</td>
+        <td>Người sợ nước, người bận rộn ngoài giờ</td>
+        <td>2.800.000đ – 4.200.000đ/khóa</td>
+      </tr>
+      <tr>
+        <td>Nâng cao (Sải / Ngửa / Bướm)</td>
+        <td>Người muốn chỉnh dáng bơi &amp; tăng sức bền</td>
+        <td>2.500.000đ – 4.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Lưu ý rằng học phí dạy bơi thường tính riêng so với phí vé cổng hoặc thẻ hội viên của trung tâm. Bạn có thể tham khảo <a href="/bang-gia/">bảng giá học bơi</a> chi tiết và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> để chuẩn bị trước khi đăng ký. Nếu muốn đối chiếu thêm lựa chọn gần trục Minh Khai – Giải Phóng, hãy xem <a href="/be-boi-dai-hoc-kinh-te-quoc-dan/">Bể bơi ĐH Kinh tế Quốc dân</a> hoặc tra cứu tại <a href="/dia-diem-hoc-boi/">danh bạ địa điểm học bơi</a>.
+  </p>
+
+  <h2 id="luu-y-gui-xe-va-faq-tam-trinh">4. Hướng dẫn di chuyển gửi xe &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Gửi xe khi tới Helios Tower:</strong> Tòa nhà có tầng hầm gửi xe máy rộng rãi (lối xuống hầm từ mặt đường Tam Trinh); ô tô có thể gửi theo quy định bãi xe tòa nhà.</li>
+    <li><strong>Khung giờ ít người:</strong> Buổi sáng `06h00–08h00`, buổi trưa `11h30–14h00` và tối sau `20h00` mặt bể thoáng hơn khung `17h30–19h30`.</li>
+  </ul>
+
+  <h3>Bể bơi 75 Tam Trinh có dạy bơi cho trẻ em 5–6 tuổi không?</h3>
+  <p>Có. Bể trong nhà giữ nhiệt ấm giúp trẻ 5–6 tuổi không bị lạnh khi tập thở nước; phụ huynh nên chọn ca kèm riêng hoặc lớp tối đa 2–3 bé để giáo viên theo sát an toàn.</p>
+
+  <h3>Đi bơi ở Amazing Fitness 75 Tam Trinh cần chuẩn bị gì?</h3>
+  <p>Bạn cần mang đồ bơi vừa người, kính bơi, mũ bơi (bắt buộc ở hầu hết bể bốn mùa để giữ sạch bộ lọc) và dép đi trong khu ẩm ướt. Hãy hỏi trước quầy lễ tân xem gói vé bạn mua đã bao gồm khăn tắm chưa.</p>
+
+  <h3>Từ khu Times City hoặc Minh Khai di chuyển sang 75 Tam Trinh mất bao lâu?</h3>
+  <p>Chỉ mất khoảng 3–5 phút chạy xe từ ngã tư cầu Mai Động – Minh Khai rẽ vào đầu đường Tam Trinh.</p>
+</BlogLayout>
