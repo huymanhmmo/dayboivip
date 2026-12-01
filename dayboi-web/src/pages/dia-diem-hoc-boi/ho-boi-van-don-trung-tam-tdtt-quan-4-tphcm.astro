@@ -1,0 +1,171 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Vân Đồn (120–122 Khánh Hội, Quận 4) hiện nay còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Cơ sở chính Hồ bơi Vân Đồn tại số 120–122 Khánh Hội đã tạm ngưng đón khách từ ngày 01/10/2024 để phục vụ công tác nâng cấp, cải tạo. Người dân Quận 4 hiện chuyển sang bơi và học bơi tại cơ sở 2 là Hồ bơi Khánh Hội (Vân Đồn 2) tại số 1A Vĩnh Hội, Phường 3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch mở cửa và giá vé Hồ bơi Khánh Hội (Vân Đồn 2) Quận 4 như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Khánh Hội (1A Vĩnh Hội) mở cửa Thứ Ba – Thứ Sáu khoảng 07h00–19h45 và cuối tuần 07h00–18h30; Thứ Hai thường đóng cửa cả ngày để thay nước và vệ sinh hồ. Giá vé bình dân khoảng 20.000đ/lượt (trẻ em dưới 1m3) và 25.000đ – 30.000đ/lượt (người lớn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ở khu vực Vân Đồn Quận 4 chi phí khoảng bao nhiêu một khóa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi học cùng HLV Swim For Life tại Quận 4, khóa nhóm nhỏ 2–3 người có học phí từ 2.000.000đ – 2.800.000đ/người và khóa kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ngoài Hồ Khánh Hội, ở Quận 4 hoặc lân cận còn hồ nào tiện cho người mới học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu muốn tập vào ngày Thứ Hai hoặc cần bể thi đấu 50m có mái che gần Quận 4, bạn có thể qua cầu Calmette hoặc cầu Khánh Hội sang Hồ bơi Yết Kiêu (Số 1 Nguyễn Thị Minh Khai, Quận 1) hoặc Hồ bơi Lam Sơn (Quận 5)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tinh-trang-ho-boi-van-don-quan-4', text: '1. Cập nhật quan trọng: Hồ Vân Đồn 1 (120 Khánh Hội) đang tạm đóng cải tạo' },
+  { id: 'thong-tin-ho-khanh-hoi-van-don-2', text: '2. Địa chỉ, lịch học & giá vé Hồ bơi Khánh Hội (Vân Đồn 2 – 1A Vĩnh Hội)' },
+  { id: 'hoc-phi-hoc-boi-quan-4', text: '3. Khóa học bơi kèm riêng Quận 4 & Bảng giá Swim For Life' },
+  { id: 'hoi-dap-van-don-quan-4', text: '4. Câu hỏi thường gặp khi đi bơi ở Hồ Vân Đồn Quận 4' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi tại khu vực TP.HCM dưới sự giám sát trực tiếp của huấn luyện viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh và người dân <a href="/hoc-boi-tphcm/quan-4/">Quận 4</a> quen tìm <strong>học bơi ở Hồ bơi Vân Đồn</strong> theo địa chỉ cũ 120–122 Khánh Hội.
+    Tuy nhiên, bạn cần cập nhật ngay tình trạng thực tế hiện nay để không mất công tới cổng cũ đang đóng cửa cải tạo mà đi thẳng tới cơ sở 2 đang hoạt động bình thường.
+  </p>
+
+  <h2 id="tinh-trang-ho-boi-van-don-quan-4">1. Cập nhật quan trọng: Hồ Vân Đồn 1 (120 Khánh Hội) đang tạm đóng cải tạo</h2>
+  <ul>
+    <li><strong>Hồ bơi Vân Đồn cơ sở 1 (120–122 Khánh Hội, Phường 3, Quận 4):</strong> Đã <strong>tạm đóng cửa từ ngày 01/10/2024</strong> để phục vụ nâng cấp, xây mới và hiện chưa có lịch mở cửa đón khách đại trà trở lại.</li>
+    <li><strong>Cơ sở hoạt động thay thế ngay tại Quận 4:</strong> <a href="/dia-diem-hoc-boi/ho-boi-khanh-hoi-ho-boi-van-don-2-tphcm/">Hồ bơi Khánh Hội (quen gọi là Hồ bơi Vân Đồn 2)</a> tại số <strong>1A Vĩnh Hội</strong> (sát Công viên Khánh Hội) vẫn mở bán vé và tổ chức các lớp học bơi đều đặn.</li>
+  </ul>
+
+  <h2 id="thong-tin-ho-khanh-hoi-van-don-2">2. Địa chỉ, lịch học &amp; giá vé Hồ bơi Khánh Hội (Vân Đồn 2 – 1A Vĩnh Hội)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại cơ sở Vân Đồn 2 (Khánh Hội)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ đang mở cửa</strong></td>
+          <td>Số <strong>1A Vĩnh Hội</strong>, Phường 3, Quận 4, TP.HCM (cạnh Công viên Khánh Hội)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Thứ 3 – Thứ 6: <strong>07h00 – 19h45</strong> · Thứ 7 &amp; Chủ Nhật: <strong>07h00 – 18h30</strong> <em>(Thứ Hai nghỉ cả ngày để vệ sinh, thay nước)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé bơi lượt</strong></td>
+          <td>Trẻ em (&lt; 1m3): khoảng <strong>20.000đ/lượt</strong> · Người lớn: khoảng <strong>25.000đ – 30.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Thiết kế &amp; quy mô</strong></td>
+          <td>Hồ ngoài trời dài 25m kết hợp hồ nhỏ nông cho trẻ em, không gian thoáng mát cạnh cây xanh công viên</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Giáo viên phổ biến quy tắc xuống nước an toàn cho học viên trước buổi thực hành" loading="lazy" width="1920" height="1081" />
+    <figcaption>Cơ sở 1A Vĩnh Hội giữ mức vé bình dân 20k–30k và có tách riêng hồ trẻ em cho các lớp phổ cập bơi Quận 4.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-quan-4">3. Khóa học bơi kèm riêng Quận 4 &amp; Bảng giá Swim For Life</h2>
+  <p>
+    Bên cạnh các suất bơi tự do và lớp phổ cập hè của Trung tâm TDTT Quận 4 (liên hệ tham khảo văn phòng TDTT Q.4 `028.3826.3664`), bạn có thể chọn học kèm cùng HLV Swim For Life vào khung giờ cá nhân từ Thứ Ba đến Chủ Nhật:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi chắc chắn và đứng nước an toàn (chưa gồm vé vào cổng hồ).</li>
+    <li>Tham khảo chi tiết tại <a href="/bang-gia/">bảng giá Swim For Life</a>, mở rộng sang các điểm khác trong <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a> (như <a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/">Hồ Yết Kiêu Q.1</a> ngay bên kia cầu) hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-van-don-quan-4">4. Câu hỏi thường gặp khi đi bơi ở Hồ Vân Đồn Quận 4</h2>
+
+  <h3>Ngày Thứ Hai Hồ Khánh Hội (Vân Đồn 2) có mở cửa học bơi không?</h3>
+  <p>
+    Không. Cơ sở 1A Vĩnh Hội thường đóng cửa cả ngày Thứ Hai để thay nước và vệ sinh lọc hồ, hoạt động trở lại bình thường từ sáng Thứ Ba đến Chủ Nhật.
+  </p>
+
+  <h3>Đi bơi ở Hồ Khánh Hội vào mùa nắng nóng nên chọn giờ nào?</h3>
+  <p>
+    Do bể thiết kế ngoài trời thoáng gió, trẻ em và người lớn mới tập nên ưu tiên ca sáng (07h00–09h00) hoặc chiều muộn sau 16h30 để tránh nắng gắt.
+  </p>
+</BlogLayout>

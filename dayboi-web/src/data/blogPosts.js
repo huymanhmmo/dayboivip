@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Vân Đồn Quận 4: Lịch mở cửa & Cơ sở 2',
+    slug: 'dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm',
+    excerpt: 'Cập nhật mới khi học bơi ở Hồ bơi Vân Đồn Quận 4: cơ sở 120–122 Khánh Hội tạm đóng cải tạo từ 10/2024, chuyển sang Hồ Khánh Hội (Vân Đồn 2) 1A Vĩnh Hội vé 20k–30k.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 4'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-4'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Tản Đà Quận 5: Giá vé, Lịch mở & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-tan-da-tphcm',
     excerpt: 'Review học bơi ở Hồ bơi Tản Đà (69 Tản Đà, Quận 5): hồ có mái che kiên cố mở 06h00–18h30 (nghỉ Thứ 2), vé 30k–35k/lượt và khóa học kèm riêng 1:1.',

@@ -239,7 +239,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở hồ bơi tản đà | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/) | `NEW-POOL-TANDA` |
-| học bơi ở hồ bơi vân đồn quận 4 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
+| học bơi ở hồ bơi vân đồn quận 4 | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | học bơi ở hồ đại đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi ở hội an | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/hoi-an/` |
 | học bơi ở keangnam | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KEANGNAM` |
@@ -643,7 +643,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch học bơi cho người mới bắt đầu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | lịch học bơi hè ở bể bơi ciputra | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | lịch học bơi hồ bơi tây thạnh | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
-| lịch học bơi hồ bơi vân đồn quận 4 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
+| lịch học bơi hồ bơi vân đồn quận 4 | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | lịch học bơi hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | lịch học bơi lê quý đôn huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LQDH` |
 | kỹ năng học bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
@@ -974,7 +974,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi imperial | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi hồ bơi làng hoa gò vấp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
 | học bơi hồ bơi phú thọ lý thường kiệt | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| học bơi hồ bơi vân đồn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
+| học bơi hồ bơi vân đồn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | học bơi hồ bơi văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
 | học bơi hồ bơi ánh viên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
 | 0962450909 học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |

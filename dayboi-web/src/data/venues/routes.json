@@ -437,7 +437,8 @@
   "hoc-boi-tphcm:ho boi van don trung tam tdtt quan 4": {
     "slug": "ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi khanh hoi ho boi van don 2": {
     "slug": "ho-boi-khanh-hoi-ho-boi-van-don-2-tphcm",
