@@ -519,7 +519,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở ftu | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở ftu ở đâu | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở hcm sun swimming | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HIENNHAN` |
+| học bơi ể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-thcs-hien-nhan-da-nang/) | `NEW-POOL-HIENNHAN` |
 | học bơi ở | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở 10 10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi ở 115 quán thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
@@ -886,7 +886,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi bên chế lan viên tân phú | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi bình hưng hòa b | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi bể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HIENNHAN` |
+| học bơi bể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-thcs-hien-nhan-da-nang/) | `NEW-POOL-HIENNHAN` |
 | học bơi bể bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | học bơi bể bơi trường chinh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi định công | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dinh-cong/` |

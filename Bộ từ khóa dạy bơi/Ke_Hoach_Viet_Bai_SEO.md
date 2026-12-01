@@ -141,7 +141,7 @@
 | ✅ `NEW-POOL-VANBAO` | Học bơi Vạn Bảo (Ba Đình) | học bơi vạn bảo, học bơi bể vạn bảo | `/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/` |
 | ✅ `NEW-POOL-BENCAT` | Học bơi ở Bến Cát | học bơi ở bến cát bình dương, học bơi ở hồ bơi bến cát | `/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/` |
 | ✅ `NEW-POOL-DTD` | Học bơi ở Bể bơi Đặng Tiến Đông | học bơi ở bể bơi đặng tiến đông, học bơi bể đặng tiến đông | `/dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi/` |
-| `NEW-POOL-HIENNHAN` | Học bơi bể bơi Trường THCS Hiển Nhân | học bơi ể bơi của trường thcs hiển nhân, học bơi bể bơi của trường thcs hiển nhân | `/dia-diem-hoc-boi/hiennhan/` |
+| ✅ `NEW-POOL-HIENNHAN` | Học bơi bể bơi Trường THCS Hiển Nhân | học bơi ể bơi của trường thcs hiển nhân, học bơi bể bơi của trường thcs hiển nhân | `/ho-boi-truong-thcs-hien-nhan-da-nang/` |
 | `NEW-POOL-LANGHOA` | Học bơi ở Hồ bơi Làng Hoa (Gò Vấp) | học bơi ở hồ bơi làng hoa, học bơi hồ bơi làng hoa gò vấp | `/dia-diem-hoc-boi/langhoa/` |
 | `NEW-POOL-THIENTHAI` | Học bơi ở Hồ bơi Thiên Thai | học bơi ở hồ bơi thiên thai, dđăng ký học bơi ở hồ bơi thiên thai | `/dia-diem-hoc-boi/thienthai/` |
 | `NEW-POOL-LQDH` | Học bơi Trường Lê Quý Đôn (Huế) | học bơi ở lê quý đôn huế, lịch học bơi lê quý đôn huế | `/dia-diem-hoc-boi/lqdh/` |

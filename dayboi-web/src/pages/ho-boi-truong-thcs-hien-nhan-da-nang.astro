@@ -1,0 +1,168 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-truong-thcs-hien-nhan-da-nang');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trường THCS Hiển Nhân (Đà Nẵng) có bể bơi trong trường không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Trường THCS & THPT Hiển Nhân (204 Lương Nhữ Hộc, quận Cẩm Lệ, TP. Đà Nẵng) được đầu tư bể bơi ngay trong khuôn viên trường để giảng dạy môn bơi lội phòng chống đuối nước và mở một số khung giờ ngoài giờ học cho học viên lân cận."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Liên hệ hỏi lịch mở cửa và học bơi tại bể Trường Hiển Nhân qua số nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phụ huynh và người dân có thể liên hệ trực tiếp văn phòng Trường THCS & THPT Hiển Nhân qua số điện thoại 0236.3695691 để xác nhận khung giờ mở cổng cho khách ngoài (nhất là cuối tuần hoặc dịp nghỉ hè) trước khi tới bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần đường Lương Nhữ Hộc – Cẩm Lệ (Đà Nẵng) còn bể bơi công cộng nào khác không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài bể trong khuôn viên Trường Hiển Nhân, cư dân khu Cẩm Lệ và Hải Châu lân cận thường tập tại Hồ bơi Trung tâm Thể thao quận Cẩm Lệ hoặc Bể bơi Thành Tích Cao Đà Nẵng với lịch mở cửa công cộng cố định."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ học bơi ở Đà Nẵng mùa hè nên chọn lớp nhóm hay kèm riêng 1:1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bé chưa quen nước hoặc hay hoảng sợ khi úp mặt xuống bể, phụ huynh nên chọn lớp kèm riêng 1:1 hoặc nhóm nhỏ 2–3 bé để giáo viên theo sát từng nhịp thở trước khi chuyển sang luyện sức bền."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-be-boi-truong-hien-nhan', text: '1. Địa chỉ & Thông tin bể bơi Trường THCS Hiển Nhân (Đà Nẵng)' },
+  { id: 'quy-che-mo-cua-va-chat-luong-nuoc', text: '2. Đánh giá chất lượng nước & Quy định ra vào dành cho khách ngoài' },
+  { id: 'goi-y-be-boi-khu-cam-le-va-hai-chau', text: '3. Hồ bơi công cộng lân cận tại Cẩm Lệ & Trung tâm Đà Nẵng' },
+  { id: 'kinh-nghiem-dang-ky-lop-boi-hoc-duong', text: '4. Kinh nghiệm cho bé học bơi an toàn & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tập kỹ thuật bơi lội trong bể bơi học đường an toàn tại Đà Nẵng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tại khu vực quận Cẩm Lệ (<a href="/hoc-boi-da-nang/">TP. Đà Nẵng</a>), rất nhiều phụ huynh tìm kiếm từ khóa
+    <strong>học bơi bể bơi của Trường THCS Hiển Nhân</strong> khi muốn cho con tập bơi gần nhà trong môi trường trường học kín đáo, an toàn.
+    Bài viết dưới đây tổng hợp thông tin địa chỉ, SĐT văn phòng nhà trường cùng các điểm bơi thay thế trên trục Lương Nhữ Hộc – Cách Mạng Tháng Tám.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-be-boi-truong-hien-nhan">1. Địa chỉ &amp; Thông tin bể bơi Trường THCS Hiển Nhân (Đà Nẵng)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin cần biết</th>
+          <th>Chi tiết tại Trường THCS &amp; THPT Hiển Nhân</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>204 Lương Nhữ Hộc</strong>, khu vực P. Khuê Trung, Q. Cẩm Lệ, TP. Đà Nẵng</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại trường</strong></td>
+          <td><strong>0236.3695691</strong> (liên hệ kiểm tra suất bơi cuối tuần / khóa bơi hè)</td>
+        </tr>
+        <tr>
+          <td><strong>Mục đích chính</strong></td>
+          <td>Đào tạo thể chất và phổ cập bơi phòng chống đuối nước cho học sinh; hỗ trợ mở ngoài giờ/cuối tuần tùy kỳ học</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="quy-che-mo-cua-va-chat-luong-nuoc">2. Đánh giá chất lượng nước &amp; Quy định ra vào dành cho khách ngoài</h2>
+  <ul>
+    <li><strong>An toàn khuôn viên trường học:</strong> Bể nằm bên trong khuôn viên trường nên không gian trật tự, có bảo vệ kiểm soát người ra vào và phù hợp với tâm lý trẻ em cấp 1, cấp 2.</li>
+    <li><strong>Vệ sinh nguồn nước:</strong> Bể có lịch thay lọc nước định kỳ nhằm bảo đảm độ sạch cho học sinh học môn bơi chính khóa lẫn các buổi tập ngoại khóa.</li>
+    <li><strong>Lưu ý giờ mở cửa:</strong> Vì ưu tiên thời khóa biểu học sinh toàn trường, người ngoài không nên tự ý đi thẳng vào cổng buổi sáng ngày thường mà chưa hỏi trước lịch trực qua SĐT <code>0236.3695691</code> hoặc bộ phận quản lý bể theo từng mùa.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Giáo viên hướng dẫn học sinh kiểm tra độ sâu và an toàn nước trước khi xuống bể tại Đà Nẵng" loading="lazy" width="1920" height="1081" />
+    <figcaption>Trẻ em học bơi tại khu vực trường học vẫn cần giáo viên kèm sát trong 5 buổi đầu tập thở và nổi nước.</figcaption>
+  </figure>
+
+  <h2 id="goi-y-be-boi-khu-cam-le-va-hai-chau">3. Hồ bơi công cộng lân cận tại Cẩm Lệ &amp; Trung tâm Đà Nẵng</h2>
+  <p>
+    Nếu khung giờ của bạn không khớp với lịch mở cổng Trường Hiển Nhân, quanh khu Cẩm Lệ – Hải Châu trong danh bạ <a href="/hoc-boi-da-nang/">bể bơi Đà Nẵng</a> có 2 lựa chọn rộng rãi mở phục vụ đại trà:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-trung-tam-the-thao-quan-cam-le-da-nang/">Hồ bơi Trung tâm Thể thao Quận Cẩm Lệ</a>:</strong> Địa điểm bơi công cộng chính quy khu vực Cẩm Lệ, phù hợp học sinh và gia đình đi tập tự do lẫn đăng ký lớp bơi hè.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-thanh-tich-cao-da-nang-da-nang/">Bể bơi Thành Tích Cao Đà Nẵng</a>:</strong> Cơ sở chuẩn lớn thuận tiện cho trẻ nâng cao cự ly và người lớn muốn rèn luyện kỹ thuật dài hơi.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-dang-ky-lop-boi-hoc-duong">4. Kinh nghiệm cho bé học bơi an toàn &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Mục tiêu tối thiểu sau khóa đầu:</strong> Trẻ cần thành thạo thở nhịp dưới nước, tự nổi ngửa 30 giây và bơi liên tục được 25m không phụ thuộc phao tay (<a href="/huong-dan-hoc-boi/">xem hướng dẫn kỹ thuật bơi cơ bản</a>).</li>
+    <li><strong>Chuẩn bị cá nhân cho con:</strong> Mang kính bơi vừa vặn tránh cay mắt, nón bơi gọn tóc và khăn tắm khô để tránh nhiễm lạnh gió ngay sau khi lên bờ.</li>
+    <li>Tham khảo cấu trúc <a href="/lop-hoc-boi/">các lớp học bơi Swim For Life</a>, <a href="/bang-gia/">bảng giá tham khảo</a> hoặc đặt câu hỏi tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h3>Học sinh trường khác ở Cẩm Lệ có đăng ký học bơi ở Trường Hiển Nhân được không?</h3>
+  <p>
+    Vào các đợt nghỉ hè hoặc cuối tuần, một số lớp bơi cộng đồng tại bể trường vẫn tiếp nhận học sinh khu vực xung quanh; phụ huynh chỉ cần gọi trước số văn phòng trường để hỏi lịch khai giảng và vé cổng áp dụng theo năm học.
+  </p>
+</BlogLayout>

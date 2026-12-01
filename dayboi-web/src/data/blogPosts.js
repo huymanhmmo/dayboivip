@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi bể bơi Trường THCS Hiển Nhân (Cẩm Lệ, Đà Nẵng)',
+    slug: 'ho-boi-truong-thcs-hien-nhan-da-nang',
+    excerpt: 'Cập nhật thông tin học bơi tại bể bơi Trường THCS & THPT Hiển Nhân (204 Lương Nhữ Hộc, Cẩm Lệ, Đà Nẵng): lịch mở cửa ngoài giờ, SĐT 0236.3695691 và bể lân cận.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Địa điểm học bơi', 'Học bơi Đà Nẵng', 'Cẩm Lệ'],
+    tagSlugs: ['dia-diem-hoc-boi', 'hoc-boi-da-nang', 'cam-le'],
+    readTime: '5 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bể bơi Đặng Tiến Đông (Thái Thịnh): Vé & Học phí',
     slug: 'dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi',
     excerpt: 'Review Bể bơi bốn mùa 14 Đặng Tiến Đông – Thái Thịnh (Đống Đa): mở 05h00–21h30, vé trẻ em 70k–100k, người lớn 90k–120k, bể nước muối ấm và lớp kèm 1:1.',
