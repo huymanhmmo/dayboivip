@@ -268,7 +268,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi tại linh đàm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học bơi ở hồ bơi lido | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LIDO` |
-| học bơi ở hồ bơi nguyễn bỉnh khiêm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
+| học bơi ở hồ bơi nguyễn bỉnh khiêm | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | học bơi ở hồ bơi nguyễn tri phương | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTP` |
 | học bơi ở trịnh hoài đức | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THD` |
 | học bơi ở tân phú | 10 | - | 0.47 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
@@ -387,7 +387,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi rạch miễu 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi nghệ thuật | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ngoài trời nắng bị đen da | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DEN-DA` |
-| học bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
+| học bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | học bơi nguyễn thu trang | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ngữa | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ngua/` |
 | học bơi nhanh nhất bể bơi mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
@@ -610,7 +610,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | hồ bơi học viên hải quân nha trang | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | hồ bơi học viện bóng đá juventus | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| hồ bơi nguyễn bỉnh khiêm học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
+| hồ bơi nguyễn bỉnh khiêm học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | hồ bơi phú thọ học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | hồ bơi trường đại học giao thông vận tải | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
@@ -875,7 +875,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho 15 tuổi ở đâu sài gòn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi cho be 4 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
-| học boi hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
+| học boi hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | học boi hồ bơi đại đồng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/` |
 | học bơi 07 duy tân | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi 1 kèm 1 ha nô i | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
@@ -961,7 +961,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
 | bệnh viện miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | bể bơi thông minh nguyễn thái học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| cho be học bơi ở hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
+| cho be học bơi ở hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | chuẩn bị học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | chú ý những người học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | chưa học môn bơi có được xét tốt nghiệp | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm Quận 1: Giá vé & Lịch',
+    slug: 'dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm',
+    excerpt: 'Hướng dẫn học bơi ở Hồ bơi CLB Thể thao Nguyễn Bỉnh Khiêm (25 Nguyễn Bỉnh Khiêm, Quận 1): cập nhật giờ mở cửa, giá vé trẻ em – người lớn và học phí kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 1'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-1'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Hồ bơi Đại học Thể dục Thể thao: TP.HCM, Bắc Ninh & Đà Nẵng',
     slug: 'ho-boi-dai-hoc-the-duc-the-thao',
     excerpt: 'Review hồ bơi Đại học Thể dục Thể thao tại TP.HCM (Linh Trung Thủ Đức), Bắc Ninh (Từ Sơn) và Đà Nẵng (44 Dũng Sĩ Thanh Khê) kèm điểm bơi lân cận và học phí.',

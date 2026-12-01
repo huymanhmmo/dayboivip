@@ -323,7 +323,8 @@
   "hoc-boi-tphcm:ho boi clb the thao nguyen binh khiem": {
     "slug": "ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi ky dong": {
     "slug": "ho-boi-ky-dong-tphcm",

@@ -1,0 +1,178 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Nguyễn Bỉnh Khiêm nằm ở đâu và hiện nay còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi CLB Thể thao Nguyễn Bỉnh Khiêm nằm tại số 25 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, TP.HCM (ngay cạnh Thảo Cầm Viên Sài Gòn). Hồ vẫn đang mở cửa hoạt động đều đặn hằng ngày phục vụ cả bơi tự do lẫn các lớp học bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Nguyễn Bỉnh Khiêm Quận 1 là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa từ 06h00 đến 19h30 tất cả các ngày trong tuần và không chia suất gò bó theo ca. Giá vé lượt tham khảo khoảng 40.000đ/lượt cho trẻ em (một số khung trước đây 25.000đ–35.000đ) và khoảng 50.000đ/lượt cho người lớn, có bán vé tháng cho người bơi thường xuyên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cho bé học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm có khu nước nông an toàn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài bể chính dài 25m chia làn cho người lớn tập luyện và thi đấu phong trào, CLB Nguyễn Bỉnh Khiêm có tách riêng khu vực hồ vầy nước nông giúp trẻ em từ 5 tuổi làm quen nước, tập thở và nổi sấp an toàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí khóa học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi đăng ký qua Swim For Life, lớp nhóm 2–3 học viên có mức phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 cho bé hoặc người lớn sợ nước từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-nbk', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi CLB Nguyễn Bỉnh Khiêm' },
+  { id: 'review-khong-gian-cho-be-va-nguoi-lon', text: '2. Không gian 25m ngoài trời: Phù hợp cho bé & người đi làm Quận 1' },
+  { id: 'hoc-boi-kem-rieng-tai-nguyen-binh-khiem', text: '3. Các lớp học bơi tại Hồ bơi Nguyễn Bỉnh Khiêm & Học phí' },
+  { id: 'hoi-dap-ho-boi-nbk', text: '4. Giải đáp nhanh khi cho bé học bơi ở Nguyễn Bỉnh Khiêm' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi dưới sự hướng dẫn sát sao của huấn luyện viên tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay trung tâm Quận 1 cạnh Thảo Cầm Viên, <strong>Hồ bơi CLB Thể thao Nguyễn Bỉnh Khiêm</strong> là một trong những hồ công lập lâu năm,
+    dễ đi nhất cho cả cư dân <a href="/hoc-boi-tphcm/quan-1/">Quận 1</a> lẫn người ở Quận 3 và Bình Thạnh.
+    Dưới đây là thông tin giờ mở cửa, giá vé thực tế và kinh nghiệm đăng ký <strong>học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm</strong> cho trẻ em và người lớn.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-nbk">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi CLB Nguyễn Bỉnh Khiêm</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại cơ sở</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 25 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, TP.HCM (ngay cạnh Thảo Cầm Viên Sài Gòn)</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại liên hệ</strong></td>
+          <td>028.3822.4568 (Ban Quản lý &amp; quầy vé CLB)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td><strong>06h00 – 19h30</strong> hằng ngày (không chia suất gò bó theo ca; nên tới sớm buổi sáng hoặc sau 16h30 cho mát)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé bơi lượt tham khảo</strong></td>
+          <td>Trẻ em (&lt; 1m3): khoảng <strong>40.000đ/lượt</strong> · Người lớn: khoảng <strong>50.000đ/lượt</strong> (có vé tháng tiết kiệm)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-cho-be-va-nguoi-lon">2. Không gian 25m ngoài trời: Phù hợp cho bé &amp; người đi làm Quận 1</h2>
+  <ul>
+    <li><strong>Phân khu hồ lớn – hồ nhỏ tách biệt:</strong> Hồ chính dài 25m phân làn rõ cho người tập sải/ếch, bên cạnh có khu hồ vầy nước nông giúp các bé 5–9 tuổi bước xuống không bị ngợp.</li>
+    <li><strong>Vị trí cực kỳ thuận tiện:</strong> Phụ huynh khu vực Bến Nghé, Đa Kao, Thị Nghè hay người làm văn phòng tuyến Lê Duẩn – Đinh Tiên Hoàng – Nguyễn Thị Minh Khai đều có thể ghé bơi ngay sau giờ làm.</li>
+    <li><strong>Lưu ý nắng trưa:</strong> Vì đây là hồ bơi ngoài trời thoáng mát cây xanh quanh Thảo Cầm Viên, khi <em>cho bé học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm</em> bạn nên ưu tiên ca sáng (06h30–08h30) hoặc chiều muộn (16h30–18h30) để tránh nắng gắt.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên trực tiếp đứng kèm chỉnh động tác chân tay cho học viên mới tập bơi" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học bơi kèm riêng ở Hồ bơi Nguyễn Bỉnh Khiêm giúp người mới làm quen nước tự tin chỉ sau 3–4 buổi đầu tiên.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-kem-rieng-tai-nguyen-binh-khiem">3. Các lớp học bơi tại Hồ bơi Nguyễn Bỉnh Khiêm &amp; Học phí</h2>
+  <p>
+    Tại CLB Nguyễn Bỉnh Khiêm, bạn có thể tham gia khóa tập thể phong trào mùa hè tại CLB hoặc đặt lịch <a href="/lop-hoc-boi/">lớp học bơi</a> kèm riêng với huấn luyện viên Swim For Life theo giờ cá nhân:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (bạn bè hoặc anh chị em):</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 cho bé từ 5 tuổi hoặc người lớn sợ nước:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (cam kết biết bơi ếch chuẩn kỹ thuật, đứng nước và tự xử lý an toàn ở đầu sâu).</li>
+    <li><strong>Kết hợp lộ trình tự tập:</strong> Học viên nên đọc trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> để nắm 3 bước thở nước, lướt nước và phối hợp tay chân nhanh hơn.</li>
+  </ul>
+  <p>
+    Ngoài Nguyễn Bỉnh Khiêm, nếu muốn hồ thi đấu 50m có mái che trong cùng trung tâm Quận 1, bạn có thể xem thêm
+    <a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/">Hồ bơi Yết Kiêu (Số 1 Nguyễn Thị Minh Khai)</a>
+    hoặc <a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh)</a> ngay bên kia cầu Thị Nghè, đồng thời xem chi tiết phí tại <a href="/bang-gia/">bảng giá Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-ho-boi-nbk">4. Giải đáp nhanh khi cho bé học bơi ở Nguyễn Bỉnh Khiêm</h2>
+
+  <h3>Hồ bơi Nguyễn Bỉnh Khiêm có giới hạn thời gian mỗi lượt bơi không?</h3>
+  <p>
+    Theo quy định thường ngày của CLB, hồ không chia ca gò bó theo từng tiếng; bạn có thể linh hoạt lịch tập trong khung 06h00 – 19h30. Vào cuối tuần hoặc dịp cao điểm hè, nên hỏi trực tiếp quầy vé nếu có lịch giải bơi nội bộ.
+  </p>
+
+  <h3>Học phí kèm 1:1 tại Swim For Life đã bao gồm vé vào cổng hồ chưa?</h3>
+  <p>
+    Học phí 3.500.000đ – 4.500.000đ/khóa là chi phí giảng dạy 100% trọn khóa đến khi biết bơi; vé cổng của học viên (và thầy vào bể theo quy định từng hồ) được minh bạch ngay trước buổi học đầu tiên qua Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a>.
+  </p>
+</BlogLayout>
