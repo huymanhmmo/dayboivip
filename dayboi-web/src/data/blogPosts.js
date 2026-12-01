@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi theo buổi: Giá 1 buổi & Nên đóng lẻ hay trọn gói?',
+    slug: 'theo-buoi',
+    excerpt: 'Phân tích ưu nhược điểm học bơi theo buổi (giá thuê HLV kèm 1 buổi ở Hà Nội, TP.HCM & Gò Vấp) so với khóa trọn gói, giúp chọn hình thức học tiết kiệm và hiệu quả.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Lớp học bơi', 'Góc tư vấn', 'Bảng giá'],
+    tagSlugs: ['lop-hoc-boi', 'goc-tu-van', 'bang-gia'],
+    readTime: '5 phút đọc',
+  },
+  {
     title: 'Học bơi Trường Trần Văn Ơn (161B Nguyễn Văn Thủ, Quận 1)',
     slug: 'ho-boi-truong-tran-van-on',
     excerpt: 'Review hồ bơi Trường THCS Trần Văn Ơn (161B Nguyễn Văn Thủ, Đa Kao, Quận 1): giá vé bình dân 20k–30k, giờ mở cửa theo lịch trường và lớp học bơi kèm Quận 1.',

@@ -399,8 +399,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi trường trần văn ơn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-tran-van-on/) | `NEW-POOL-TVO` |
 | học bơi suối lồ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi sớm có tốt k | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
-| học bơi theo buổi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-THEO-BUOI` |
-| học bơi theo buổi gò vấp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-THEO-BUOI` |
+| học bơi theo buổi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/theo-buoi/) | `NEW-TOPIC-THEO-BUOI` |
+| học bơi theo buổi gò vấp | 0 | - | 0.00 | - | ✅ Đã xuất bản (/theo-buoi/) | `NEW-TOPIC-THEO-BUOI` |
 | học bơi theo phương pháp swim smooth | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tiếng anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi total immersion | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

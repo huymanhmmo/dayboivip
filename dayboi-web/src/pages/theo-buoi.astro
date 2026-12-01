@@ -1,0 +1,176 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'theo-buoi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi theo buổi (đóng tiền từng buổi) hiện có giá khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chi phí thuê giáo viên dạy kèm riêng từng buổi lẻ thường dao động từ 250.000đ – 400.000đ/buổi 60–90 phút (chưa gồm vé vào bể), cao hơn khá nhiều so với đơn giá quy đổi 180.000đ – 250.000đ/buổi khi đăng ký khóa trọn gói 10–12 buổi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có nhận dạy học bơi theo buổi tại Gò Vấp, TP.HCM không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu vực Gò Vấp (như các hồ Đạt Đức, K690, Văn hóa Q. Gò Vấp), đa số giáo viên ưu tiên nhận khóa trọn gói 2.000.000đ – 3.000.000đ (cam kết biết bơi), nhưng vẫn linh hoạt dạy lẻ theo buổi cho học viên đã biết bơi cơ bản cần sửa một vài buổi kỹ thuật sải/ngửa hoặc luyện thi gấp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ai nên chọn học bơi theo buổi lẻ và ai nên học trọn gói?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Người đã biết nổi hoặc biết bơi 1 kiểu muốn sửa lỗi nhịp thở, chỉnh kỹ thuật trong 2–4 buổi rất hợp học theo buổi. Ngược lại, người chưa biết bơi từ đầu hoặc từng sợ nước nên chọn khóa trọn gói có cam kết biết bơi để không bị phát sinh chi phí khi kéo dài số buổi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đóng tiền theo buổi có cần mua vé cổng cho thầy không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quy định này tùy từng trung tâm và bể bơi. Tại Swim For Life, bạn cần hỏi rõ ngay từ đầu xem mức báo giá theo buổi đã bao gồm vé vào cổng của HLV hay học viên thanh toán riêng vé cổng tại quầy."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-boi-theo-buoi-la-gi-gia-bao-nhieu', text: '1. Học bơi theo buổi là gì & Đơn giá tham khảo 1 buổi lẻ' },
+  { id: 'so-sanh-theo-buoi-va-tron-goi', text: '2. So sánh đóng theo buổi vs. Khóa trọn gói cam kết biết bơi' },
+  { id: 'hoc-boi-theo-buoi-go-vap-ha-noi', text: '3. Thực tế tìm lớp học bơi theo buổi tại Gò Vấp, TP.HCM & Hà Nội' },
+  { id: 'goi-y-cach-dong-hoc-phi-an-toan', text: '4. Kinh nghiệm chọn gói học tiết kiệm & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên chuẩn bị xuống nước trong buổi học bơi kèm riêng linh hoạt"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều người đi làm bận rộn hoặc phụ huynh muốn thử cho con làm quen nước trước khi đầu tư dài hạn thường tìm hiểu hình thức
+    <strong>học bơi theo buổi</strong> (đóng học phí lẻ từng buổi sau khi tập xong).
+    Vậy đơn giá 1 buổi lẻ bao nhiêu, ưu nhược điểm so với đăng ký <a href="/lop-hoc-boi/">khóa học trọn gói</a> là gì và khu vực như <strong>học bơi theo buổi Gò Vấp</strong> hay Hà Nội áp dụng ra sao?
+  </p>
+
+  <h2 id="hoc-boi-theo-buoi-la-gi-gia-bao-nhieu">1. Học bơi theo buổi là gì &amp; Đơn giá tham khảo 1 buổi lẻ</h2>
+  <p>
+    <strong>Học bơi theo buổi</strong> là hình thức thỏa thuận lịch trực tiếp theo từng buổi tập 60–90 phút cùng huấn luyện viên thay vì ký lộ trình khóa cố định 10–12 buổi.
+    Hiện nay chi phí thuê giáo viên kèm 1:1 theo buổi lẻ dao động từ <strong>250.000đ – 400.000đ/buổi</strong> (tùy khu vực bể trung tâm và kinh nghiệm HLV, thường chưa tính vé vào cổng bể).
+  </p>
+
+  <h2 id="so-sanh-theo-buoi-va-tron-goi">2. So sánh đóng theo buổi vs. Khóa trọn gói cam kết biết bơi</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>Đóng lẻ theo từng buổi</th>
+          <th>Khóa trọn gói (8–12 buổi / bảo hành)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Chi phí trung bình 1 buổi</strong></td>
+          <td>Khoảng <strong>250.000đ – 400.000đ/buổi</strong></td>
+          <td>Quy đổi khoảng <strong>180.000đ – 280.000đ/buổi</strong> (hoặc rẻ hơn nếu ghép nhóm)</td>
+        </tr>
+        <tr>
+          <td><strong>Tổng chi phí nếu chậm tiếp thu</strong></td>
+          <td>Dễ đội lên <strong>4.500.000đ – 6.000.000đ</strong> nếu người sợ nước cần tới 14–16 buổi</td>
+          <td>Cố định theo <a href="/bang-gia/">bảng giá khóa học</a>; kèm 1:1 Swim For Life có bảo hành đến khi biết bơi</td>
+        </tr>
+        <tr>
+          <td><strong>Áp lực giữ giáo án xuyên suốt</strong></td>
+          <td>Dễ ngắt quãng lịch khi bận việc, làm gián đoạn cảm giác nước</td>
+          <td>Có lộ trình từng buổi rõ ràng từ thở nước, nổi ngửa tới đứng nước sâu</td>
+        </tr>
+        <tr>
+          <td><strong>Phù hợp nhất với ai?</strong></td>
+          <td>Người <strong>đã biết bơi</strong> cần chỉnh động tác, tập thêm kỹ năng sải/bướm trong 2–4 buổi</td>
+          <td>Người chưa biết bơi từ đầu, người lớn nhát nước hoặc trẻ em học nền tảng</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg" alt="Giáo viên sửa kỹ thuật chân và nhịp thở bơi ếch trong buổi kèm riêng" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người đã biết bơi muốn sửa một lỗi kỹ thuật cụ thể rất hợp đăng ký gói vài buổi lẻ để tối ưu ngân sách.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-theo-buoi-go-vap-ha-noi">3. Thực tế tìm lớp học bơi theo buổi tại Gò Vấp, TP.HCM &amp; Hà Nội</h2>
+  <p>
+    Trên thực tế vận hành ở các cụm hồ đông học viên như <a href="/hoc-boi-tphcm/go-vap/">bể bơi quận Gò Vấp (TP.HCM)</a> (Hồ bơi K690, Đạt Đức, Trung tâm VH Gò Vấp) hay <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Với người chưa biết bơi:</strong> Phần lớn giáo viên chuyên nghiệp không khuyến khích thu lẻ buổi đầu đến cuối vì học viên nhát nước thường mất 3–4 buổi đầu chỉ để vượt qua cảm giác sợ nước; nếu trả lẻ dễ bị tâm lý nôn nóng hoặc bỏ ngang giữa chừng.</li>
+    <li><strong>Với học viên đã biết bơi cơ bản / luyện thi chứng chỉ:</strong> Tại Gò Vấp hay các quận trung tâm, HLV vẫn sẵn sàng nhận dạy theo block ngắn 2–5 buổi để sửa <a href="/huong-dan-hoc-boi/">kỹ thuật bơi sải</a>, tập đứng nước sâu hoặc tăng tốc độ xuất phát.</li>
+    <li><strong>Giải pháp trung hòa (Học thử buổi đầu rồi mới chốt khóa):</strong> Nhiều người muốn đóng 1 buổi đầu thực chất là vì sợ thầy dạy không hợp. Bạn chỉ cần chọn đơn vị cho kiểm tra cách truyền đạt ở buổi đầu tiên hoặc chia 2 đợt đóng học phí cho yên tâm.</li>
+  </ul>
+
+  <h2 id="goi-y-cach-dong-hoc-phi-an-toan">4. Kinh nghiệm chọn gói học tiết kiệm &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Nếu hoàn toàn chưa biết bơi:</strong> Hãy chọn luôn gói nhóm nhỏ 2–3 người (2.000.000đ – 2.800.000đ/người) hoặc kèm riêng 1:1 (3.500.000đ – 4.500.000đ/khóa) dành cho <a href="/hoc-boi-nguoi-lon/">lớp người lớn</a> và trẻ em để được cam kết đầu ra thay vì trả tiền lẻ thiếu dự phòng.</li>
+    <li><strong>Nếu cần 2–3 buổi sửa kỹ thuật / ôn thi gấp:</strong> Liên hệ trực tiếp qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để trao đổi trước mục tiêu thực tế và nhận báo phí chính xác theo số buổi cần thiết.</li>
+  </ul>
+
+  <h3>Học 1 tuần 1 buổi theo lịch rảnh có biết bơi được không?</h3>
+  <p>
+    Vẫn tập được nếu bạn duy trì đều đặn, nhưng tiến độ nhớ phản xạ nước sẽ chậm hơn lịch chuẩn 2–3 buổi/tuần. Ở 3–5 buổi đầu tiên làm quen nước và tập thở, tốt nhất nên thu xếp đi đều tối thiểu 2 buổi/tuần.
+  </p>
+</BlogLayout>
