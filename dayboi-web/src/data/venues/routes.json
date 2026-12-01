@@ -2167,5 +2167,10 @@
     "slug": "ho-boi-nuoc-man-khach-san-equatorial-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nuoc-man-khach-san-equatorial-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi chanh hung": {
+    "slug": "ho-boi-chanh-hung-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-chanh-hung-tphcm/",
+    "indexable": false
   }
 }

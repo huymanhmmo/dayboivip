@@ -123,7 +123,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giải bơi lội học sinh toàn quốc | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi có khó không | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CO-KHO` |
 | học bơi hồ kỳ đồng | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
-| học bơi hồ bơi hòa bình quận 8 | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
+| học bơi hồ bơi hòa bình quận 8 | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi khu vực hai bà trưng | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
 | kinh nghiệm học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/` |
 | mẫu thông báo tuyển sinh học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -221,7 +221,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
 | học bơi quận 4 | 10 | - | 0.70 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
-| học bơi quận 8 | 10 | - | 2.08 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
+| học bơi quận 8 | 10 | - | 2.08 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi quận 9 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
 | học bơi quận bình thạnh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi tự cứu | 10 | - | 0.00 | - | ✅ Đã có | `/phong-chong-duoi-nuoc-tre-em/` |
@@ -255,7 +255,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở cần thơ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi ở quận 4 | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
 | học bơi ở quận 7 | 10 | - | 0.83 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
-| học bơi ở quận 8 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
+| học bơi ở quận 8 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi ở quận 9 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
 | học bơi ở quận bình thạnh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi ở quận bình tân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
@@ -1052,7 +1052,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tự học bơi sải | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | cách học bơi sải nhanh nhất | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | hướng dẫn tự học bơi sải | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
-| học bơi sải ở quận 8 giá bao nhiêu tiền | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
+| học bơi sải ở quận 8 giá bao nhiêu tiền | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi sải đường dài | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi sải nâng cao | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | học bơi sải có khó như bơi ếch không | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
@@ -1658,7 +1658,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | người lớn học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | đăng ký học bơi cho người lớn | 10 | - | 0.60 | - | ✅ Đã có | `/hoc-boi-nguoi-lon/` |
 | học bơi người lớn đà nẵng học phí | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| học bơi người lớn quận 8 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
+| học bơi người lớn quận 8 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi người lớn otofun site www.otofun.net | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi người lớn otofun | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại long biên cho người lớn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |

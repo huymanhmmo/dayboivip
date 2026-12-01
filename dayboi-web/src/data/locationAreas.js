@@ -200,6 +200,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp gia đình Phú Mỹ Hưng cần hồ sạch/nước mặn cho trẻ nhỏ, người đi làm học kèm 1-1 ở chung cư hoặc học viên cần vé giá rẻ quanh Tân Thuận.',
     localAdvice: 'Phân biệt rõ hồ mở vé ngoài (HAGL, KCX Tân Thuận, Maia Club) với hồ nội khu cần thẻ cư dân hoặc HLV đón sảnh (Jamona City, Golden Star, Sky Garden).',
   },
+  'quan-8': {
+    name: 'Quận 8', shortName: 'Quận 8', seoPlace: 'Quận 8, TP.HCM',
+    nearbyAreas: ['Hồ bơi Hòa Bình', 'Phạm Hùng', 'Tạ Quang Bửu', 'Chánh Hưng'],
+    relatedSlugs: ['quan-5', 'quan-7', 'quan-6', 'quan-4'],
+    audienceFocus: 'Phù hợp người lớn, trẻ em và người đi làm muốn học bơi tại Hồ bơi Hòa Bình Quận 8 (Số 9 Phạm Hùng), Hồ bơi Chánh Hưng (306/1 Phạm Hùng) hoặc Hồ bơi Samland Giai Việt (854 Tạ Quang Bửu) từ lớp bơi ếch cơ bản đến học bơi sải chuyên sâu.',
+    localAdvice: 'Hồ bơi Hòa Bình đóng cửa vào Thứ Hai hằng tuần để vệ sinh nước (vé 25k–35k/lượt); người lớn hỏi học bơi sải ở Quận 8 tại Swim For Life có thể chọn nhóm 2–3 người (2.000.000đ – 2.800.000đ) hoặc kèm riêng 1:1 (3.500.000đ – 4.500.000đ, chưa gồm vé hồ).',
+  },
   'quan-12': {
     name: 'Quận 12', shortName: 'Quận 12',
     nearbyAreas: ['Thạnh Lộc', 'Tô Ký', 'Trung Mỹ Tây', 'Hà Huy Giáp'],
