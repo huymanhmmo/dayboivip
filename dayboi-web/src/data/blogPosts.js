@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi có khó không? 5 khó khăn thường gặp & Cách vượt qua',
+    slug: 'hoc-boi-co-kho-khong',
+    excerpt: 'Giải đáp học bơi có khó không với người lớn & trẻ nhỏ: phân tích 5 rào cản tâm lý sợ nước, hụt hơi, sặc nước và cách khắc phục dễ nhất chỉ sau 8–12 buổi.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Học bơi người lớn'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'hoc-boi-nguoi-lon'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Bể bơi Đại học Hàng hải Hải Phòng: Lịch bơi, Giờ mở & Vé',
     slug: 'be-boi-dai-hoc-hang-hai-hai-phong',
     excerpt: 'Review Bể bơi Đại học Hàng hải Hải Phòng (484 Lạch Tray): giờ mở cửa 06h–18h, lịch bơi theo mùa, giá vé 20k–60k/lượt và gợi ý bể bốn mùa lân cận Hải Phòng.',

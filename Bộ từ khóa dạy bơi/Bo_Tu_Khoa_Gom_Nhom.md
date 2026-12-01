@@ -121,7 +121,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi sun swimming | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi lội học sinh toàn quốc | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi có khó không | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CO-KHO` |
+| học bơi có khó không | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-co-kho-khong/` |
 | học bơi hồ kỳ đồng | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học bơi hồ bơi hòa bình quận 8 | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi khu vực hai bà trưng | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
@@ -684,7 +684,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | môn bơi trong trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | môn bơi ở đại học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phát hiện xác chết trong hồ bơi trường đại học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| những khó khăn khi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CO-KHO` |
+| những khó khăn khi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-co-kho-khong/` |
 | những nỗi sợ hãi khi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | những điều cần chú ý khi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | những điều cần lưu ý khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
