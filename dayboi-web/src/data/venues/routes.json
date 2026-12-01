@@ -2182,5 +2182,20 @@
     "slug": "ho-boi-cong-vien-nuoc-dam-sen-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-cong-vien-nuoc-dam-sen-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi trung tam the duc the thao quan 9": {
+    "slug": "ho-boi-trung-tam-the-duc-the-thao-quan-9-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-quan-9-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi anh vien kdc gia hoa": {
+    "slug": "ho-boi-anh-vien-kdc-gia-hoa-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-anh-vien-kdc-gia-hoa-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi vinhomes grand park": {
+    "slug": "ho-boi-vinhomes-grand-park-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-vinhomes-grand-park-tphcm/",
+    "indexable": false
   }
 }

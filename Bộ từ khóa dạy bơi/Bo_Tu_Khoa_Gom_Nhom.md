@@ -222,7 +222,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học bơi quận 4 | 10 | - | 0.70 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
 | học bơi quận 8 | 10 | - | 2.08 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
-| học bơi quận 9 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
+| học bơi quận 9 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-9/` |
 | học bơi quận bình thạnh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi tự cứu | 10 | - | 0.00 | - | ✅ Đã có | `/phong-chong-duoi-nuoc-tre-em/` |
 | học bơi vũng tàu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/vung-tau/` |
@@ -256,7 +256,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quận 4 | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
 | học bơi ở quận 7 | 10 | - | 0.83 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | học bơi ở quận 8 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
-| học bơi ở quận 9 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
+| học bơi ở quận 9 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-9/` |
 | học bơi ở quận bình thạnh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi ở quận bình tân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học bơi ở quận gò vấp | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -563,7 +563,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu sạch | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | học bơi ở đâu tại quận hoàng mai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
 | học bơi ở đâu tốt nhất | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
-| học bơi ở the duc the thao quan 9 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
+| học bơi ở the duc the thao quan 9 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-9/` |
 | học bơi ở thhcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở thuận an | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thuan-an/` |
 | học bơi ở thạch bàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |

@@ -193,6 +193,13 @@ const hcmAreaProfiles = {
     audienceFocus: 'Phù hợp gia đình cần chương trình bơi sinh tồn cho trẻ nhỏ, lộ trình kỹ thuật hoặc lớp phổ thông tại các cụm Thảo Điền và Linh Chiểu.',
     localAdvice: 'Thủ Đức có diện tích lớn; hãy chọn theo cụm dân cư thay vì chỉ theo tên thành phố và xác nhận quyền vào bể trường học hoặc nội khu.',
   },
+  'quan-9': {
+    name: 'Quận 9', shortName: 'Quận 9', seoPlace: 'Quận 9 (TP. Thủ Đức), TP.HCM',
+    nearbyAreas: ['TDTT Quận 9', 'Lê Văn Việt', 'Đỗ Xuân Hợp', 'Vinhomes Grand Park'],
+    relatedSlugs: ['thu-duc', 'binh-thanh', 'di-an', 'quan-1'],
+    audienceFocus: 'Phù hợp người dân khu Quận 9 cũ (Hiệp Phú, Phước Long B, Tăng Nhơn Phú, Long Thạnh Mỹ) muốn học bơi ở Thể dục Thể thao Quận 9 (343 Lê Văn Việt), Hồ bơi Ánh Viên (523A Đỗ Xuân Hợp) hoặc cụm bể cư dân Vinhomes Grand Park.',
+    localAdvice: 'Hồ bơi Trung tâm TDTT Quận 9 (343 Lê Văn Việt) thường nghỉ sáng Thứ Hai vệ sinh nước (vé 25k–30k); còn các bể trong Vinhomes Grand Park Nguyễn Xiển chỉ dành riêng cho cư dân có thẻ định danh.',
+  },
   'quan-4': {
     name: 'Quận 4', shortName: 'Quận 4',
     nearbyAreas: ['Khánh Hội', 'Vân Đồn', 'Vĩnh Hội', 'Bến Vân Đồn'],
