@@ -624,7 +624,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | làm sao để học bơi mà không bị đen da | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | làm đơn xin miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | lơi ích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
-| lơp học bơi cuối tuần | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CUOI-TUAN` |
+| lơp học bơi cuối tuần | 0 | - | 0.00 | - | ✅ Đã xuất bản (/cuoi-tuan/) | `NEW-TOPIC-CUOI-TUAN` |
 | không biết bơi học ở tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | khẩu hiệu học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kinh nghiệm học bơi ở starfish | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Lớp học bơi cuối tuần (T7 & CN): Lộ trình & Mẹo đỡ đông',
+    slug: 'cuoi-tuan',
+    excerpt: 'Hướng dẫn đăng ký lớp học bơi cuối tuần (Thứ 7 và Chủ nhật) cho người đi làm & học sinh: lộ trình 4–6 tuần biết bơi, mẹo chọn ca ít người & học phí tham khảo.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Tư Vấn Khóa Học',
+    categorySlug: 'goc-tu-van',
+    tags: ['Lớp học bơi', 'Hướng dẫn học bơi', 'Học bơi người lớn'],
+    tagSlugs: ['lop-hoc-boi', 'huong-dan-hoc-boi', 'hoc-boi-nguoi-lon'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Hồ bơi Tô Ký (559 Tô Ký Quận 12): Vé 30k & Giờ mở',
     slug: 'dia-diem-hoc-boi/ho-boi-to-ky-tphcm',
     excerpt: 'Review Hồ bơi Tô Ký Quận 12 (559 Tô Ký, Trung Mỹ Tây): giờ mở 06h00–19h00/21h00, giá vé 30.000đ/lượt, SĐT 0912.502.893, phân khu nông – sâu & lớp kèm 1:1.',

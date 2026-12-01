@@ -1,0 +1,189 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'cuoi-tuan');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Chỉ đi học lớp học bơi cuối tuần (Thứ 7 và Chủ nhật) có biết bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Được. Nếu duy trì đều 2 buổi Thứ 7 và Chủ nhật mỗi tuần (mỗi buổi khoảng 45–60 phút) cùng phương pháp kèm riêng sát động tác, đa số trẻ em và người lớn hoàn thành bơi ếch cơ bản sau khoảng 4–6 tuần (tương đương 8–12 buổi)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cuối tuần nên chọn khung giờ nào ở bể bơi để tránh đông người?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai khung giờ mặt nước thoáng nhất vào Thứ 7 và Chủ nhật là sáng sớm (06h00–08h00) và buổi trưa (11h30–14h00). Khung 16h00–18h30 cuối tuần thường rất đông gia đình và trẻ nhỏ vui chơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi cuối tuần có đắt hơn ngày thường không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí khóa kèm riêng 1:1 hoặc nhóm nhỏ vào Thứ 7 – Chủ nhật thường giữ nguyên như ngày thường (khoảng 2.000.000đ – 4.500.000đ tùy hình thức và địa phương), nhưng vé vào cổng tại một số bể có thể cao hơn ngày thường khoảng 10.000đ – 20.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Làm sao để không bị quên cảm giác nước từ Chủ nhật tuần này sang Thứ 7 tuần sau?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong 5 ngày đi làm/đi học giữa tuần, bạn nên dành 5–10 phút mỗi tối tập thở nước bằng chậu nước hoặc mô phỏng động tác tay – chân trên cạn để cơ thể ghi nhớ nhịp thở và tiết kiệm thời gian ôn lại vào sáng Thứ 7."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-boi-cuoi-tuan-co-hieu-qua', text: '1. Chỉ học Thứ 7 & Chủ nhật có biết bơi không? Mất mấy tuần?' },
+  { id: 'chon-khung-gio-cuoi-tuan-it-dong', text: '2. Bảng gợi ý khung giờ cuối tuần thoáng nước & so sánh học phí' },
+  { id: 'bi-quyet-giu-nhip-giua-hai-tuan', text: '3. Mẹo tự ôn trên cạn giữa tuần để không quên động tác' },
+  { id: 'luu-y-dang-ky-va-faq-cuoi-tuan', text: '4. Kinh nghiệm chọn bể & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật động tác tay bơi cho học viên lớp cuối tuần"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Không phải ai đi làm giờ hành chính hay học sinh lịch học kín từ Thứ 2 đến Thứ 6 cũng sắp xếp được thời gian ra bể vào ngày thường. Vì thế, nhu cầu tìm <strong>lớp học bơi cuối tuần</strong> (Thứ 7 &amp; Chủ nhật) luôn tăng cao suốt cả năm. Bài viết phân tích tốc độ tiến bộ thực tế của lịch 2 buổi cuối tuần, cách né khung giờ cao điểm ở bể và mẹo giữ nhịp động tác xuyên suốt tuần bận rộn.
+  </p>
+
+  <h2 id="hoc-boi-cuoi-tuan-co-hieu-qua">1. Chỉ học Thứ 7 &amp; Chủ nhật có biết bơi không? Mất mấy tuần?</h2>
+  <p>
+    Câu trả lời thực tế là <strong>hoàn toàn biết bơi chuẩn kỹ thuật</strong> nếu bạn đi học đều cả 2 ngày Thứ 7 và Chủ nhật liên tiếp, không bỏ ngắt quãng giữa chừng.
+  </p>
+  <ul>
+    <li><strong>Thời lượng tiêu chuẩn:</strong> Một khóa cơ bản thường kéo dài <code>8 – 12 buổi</code> (mỗi buổi 45–60 phút), tương đương khoảng <strong>4 – 6 tuần</strong> theo lịch cuối tuần. Bạn có thể đọc thêm phân tích chi tiết trong bài <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>.</li>
+    <li><strong>Ưu điểm của hai buổi liền kề T7 &amp; CN:</strong> Phản xạ thở và cảm giác thăng bằng học được ngày Thứ 7 còn rất mới khi bước vào buổi Chủ nhật, giúp bạn sửa lỗi sai ngay hôm sau thay vì để cách quãng quá lâu.</li>
+    <li><strong>Hạn chế cần bù:</strong> Khoảng nghỉ 5 ngày từ Thứ 2 tới Thứ 6 khá dài với người mới còn sợ nước, nên bạn cần chọn <a href="/lop-hoc-boi/">lớp học bơi</a> ít người (nhóm 2–3 hoặc kèm 1:1) để thời gian thực hành dưới nước nhiều hơn.</li>
+  </ul>
+
+  <h2 id="chon-khung-gio-cuoi-tuan-it-dong">2. Bảng gợi ý khung giờ cuối tuần thoáng nước &amp; so sánh học phí</h2>
+  <p>
+    Cuối tuần thường là lúc gia đình đưa trẻ đi vui chơi ở hồ bơi, khiến làn bơi dễ bị chật chội vào một số khung giờ. Lựa chọn đúng khung giờ quyết định đáng kể hiệu quả buổi tập:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ Thứ 7 &amp; CN</th>
+        <th>Mật độ mặt bể</th>
+        <th>Gợi ý phù hợp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng sớm (06h00 – 08h00)</td>
+        <td>Thoáng, nước sạch sau lọc đêm</td>
+        <td>Người lớn tập trung học kỹ thuật, tránh nắng</td>
+      </tr>
+      <tr>
+        <td>Trưa / Đầu chiều (11h30 – 14h30)</td>
+        <td>Ít người (hợp bể trong nhà bốn mùa)</td>
+        <td>Người mới sợ nước muốn không gian yên tĩnh</td>
+      </tr>
+      <tr>
+        <td>Chiều cao điểm (16h00 – 18h30)</td>
+        <td>Đông khách vui chơi tự do</td>
+        <td>Hạn chế cho trẻ mới tập nếu bể không tách làn dạy</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Về chi phí, đa số giáo viên không phụ thu thêm tiền dạy vào cuối tuần; mức <a href="/bang-gia/">bảng giá học bơi</a> phổ biến giữ ở khoảng <code>2.000.000đ – 2.800.000đ</code> (nhóm nhỏ) và <code>2.800.000đ – 4.500.000đ</code> (kèm riêng 1:1), riêng vé vào cổng bể cuối tuần tại một số cơ sở có thể nhỉnh hơn ngày thường khoảng 10.000đ – 20.000đ/lượt.
+  </p>
+
+  <figure class="my-6">
+    <img
+      src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg"
+      alt="Học viên thực hành phối hợp tay chân bơi ếch dưới sự theo dõi của huấn luyện viên"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Kèm sát động tác trực tiếp giúp học viên lớp cuối tuần sửa nhanh lỗi đạp chân và ngẩng đầu lấy hơi.
+    </figcaption>
+  </figure>
+
+  <h2 id="bi-quyet-giu-nhip-giua-hai-tuan">3. Mẹo tự ôn trên cạn giữa tuần để không quên động tác</h2>
+  <p>
+    Để tránh cảnh Thứ 7 tuần sau lên bể lại phải ôn từ đầu như buổi 1, bạn chỉ cần dành 5–10 phút mỗi tối thứ 3 và thứ 5 làm quen bài tập bổ trợ:
+  </p>
+  <ol>
+    <li><strong>Tập nhịp thở trên cạn:</strong> Tham khảo các động tác trong bài <a href="/hoc-boi-tren-can/">học bơi trên cạn</a> (hít bằng miệng, xì hơi đều qua mũi trong 3–4 giây).</li>
+    <li><strong>Mô phỏng động tác chân ếch trước gương:</strong> Co gót về mông – bẻ bàn chân – đạp mở vòng cung – khép thẳng chân giữ 2 giây.</li>
+    <li><strong>Kết hợp thêm 1 buổi tối giữa tuần (nếu có):</strong> Nếu tuần nào công việc rảnh hơn, bạn có thể chèn thêm 1 buổi thuộc lịch <a href="/hoc-boi-buoi-toi/">học bơi buổi tối</a> tại bể gần văn phòng để tăng tốc gấp đôi.</li>
+  </ol>
+
+  <h2 id="luu-y-dang-ky-va-faq-cuoi-tuan">4. Kinh nghiệm chọn bể &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Khi đăng ký học cuối tuần, ưu tiên bể gần nhà hoặc thuận đường đưa đón con để duy trì động lực suốt 4–6 tuần. Xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> để nắm chuẩn bị kính, mũ bơi và đồ cá nhân.
+  </p>
+
+  <h3>Tôi có thể học bù nếu một ngày cuối tuần bận công tác đột xuất không?</h3>
+  <p>Với lớp kèm riêng 1:1 hoặc nhóm nhỏ linh hoạt, bạn chỉ cần báo trước giáo viên tối thiểu 4–6 tiếng để dời lịch sang sáng/chiều hôm sau hoặc tuần kế tiếp mà không bị mất buổi.</p>
+
+  <h3>Trẻ nhỏ học lớp cuối tuần có bị mệt nếu học cả sáng Thứ 7 lẫn sáng Chủ nhật không?</h3>
+  <p>Mỗi buổi học cơ bản kéo dài 45–60 phút với cường độ vừa phải và có thời gian nghỉ giữa các lượt lướt nên trẻ từ 5 tuổi trở lên hoàn toàn theo kịp lịch Thứ 7 – Chủ nhật.</p>
+
+  <h3>Lớp cuối tuần nên bắt đầu học kiểu bơi ếch hay bơi sải trước?</h3>
+  <p>Đa số người mới bận rộn nên bắt đầu bằng bơi ếch để làm chủ nhịp thở nổi và kỹ năng đứng nước nhanh chóng trong 4–6 tuần trước khi chuyển tiếp sang bơi sải nâng cao.</p>
+</BlogLayout>
