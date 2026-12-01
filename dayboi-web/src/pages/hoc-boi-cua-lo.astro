@@ -1,0 +1,198 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-cua-lo');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ở Cửa Lò (Nghệ An) có những hồ bơi nào mở cho khách vãng lai học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu vực Cửa Lò, phần lớn hồ bơi nằm trong các khách sạn nghỉ dưỡng như Summer Cửa Lò (0238.395.6666) hay Mường Thanh Grand Cửa Lò (232 Bình Minh, 0238.395.8888) và ưu tiên khách lưu trú. Nếu cần học bơi bài bản dài ngày bằng vé công cộng, người dân Cửa Lò thường chạy theo đại lộ Vinh – Cửa Lò sang các bể ở trung tâm Vinh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Từ Cửa Lò đi vào trung tâm Vinh học bơi ở bể nào thuận tiện?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo đại lộ Vinh – Cửa Lò mất khoảng 15–20 phút để đến Bể bơi Nhà Văn hóa Lao động Nghệ An hoặc Bể bơi Quân Khu 4 tại TP. Vinh cũ, nơi có bể tiêu chuẩn, vé phổ thông và các lớp dạy bơi quanh năm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có nên tập bơi trực tiếp ngoài bãi biển Cửa Lò cho trẻ nhỏ chưa biết bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không nên. Nước biển có sóng vỗ, dòng chảy ngang và độ mặn gây cay mắt nên trẻ nhỏ chưa biết bơi rất dễ hoảng sợ hoặc bị hụt chân. Hãy tập thở, giữ nổi và đứng nước thành thạo trong hồ bơi phẳng lặng trước khi ra tắm biển."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí học bơi cho trẻ em và người lớn tại khu vực Cửa Lò – Vinh khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp phổ cập nhóm tại khu vực Nghệ An thường từ 1.000.000đ – 1.800.000đ/người; còn khóa kèm riêng 1:1 cho trẻ em nhát nước hoặc người lớn bận rộn dao động khoảng 2.500.000đ – 3.500.000đ/khóa (chưa gồm vé cổng bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-ho-boi-tai-cua-lo', text: '1. Thực tế hệ thống hồ bơi tại Cửa Lò (Nghệ An)' },
+  { id: 'cac-cum-ho-boi-cua-lo-va-vinh', text: '2. Danh sách hồ bơi Cửa Lò & điểm tập gần nhất tại Vinh' },
+  { id: 'ky-nang-an-toan-bien-cua-lo', text: '3. Lộ trình học bơi & kỹ năng an toàn vùng biển Cửa Lò' },
+  { id: 'hoc-phi-va-faq-cua-lo', text: '4. Học phí tham khảo & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Trẻ em tập kỹ năng bơi lội cùng giáo viên hướng dẫn tại bể bơi đạt chuẩn"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Mỗi dịp hè về, nhu cầu tìm nơi <strong>học bơi ở Cửa Lò</strong> cho học sinh địa phương lẫn gia đình nghỉ dưỡng dọc bãi biển Bình Minh tăng lên rõ rệt. Tuy nhiên, không giống khu vực trung tâm Vinh có nhiều bể thể thao công lập, phần lớn hồ bơi tại <a href="/hoc-boi-nghe-an/cua-lo/">phường Cửa Lò</a> lại gắn với hệ thống khách sạn nghỉ dưỡng. Bài viết tổng hợp thực tế từng hồ tại Cửa Lò cùng phương án chọn bể lân cận thuận tiện nhất trên trục <a href="/hoc-boi-nghe-an/">Học bơi Nghệ An</a>.
+  </p>
+
+  <h2 id="thuc-te-ho-boi-tai-cua-lo">1. Thực tế hệ thống hồ bơi tại Cửa Lò (Nghệ An)</h2>
+  <p>
+    Trước khi đặt lịch đưa trẻ đi tập hoặc thuê giáo viên dạy kèm, phụ huynh khu vực Nghi Thu – Nghi Hương – Thu Thủy cần nắm hai đặc điểm thực tế:
+  </p>
+  <ul>
+    <li><strong>Hồ khách sạn ưu tiên khách lưu trú:</strong> Nhiều khách sạn 4–5 sao dọc đường Bình Minh có hồ bơi rất đẹp nhưng không bán vé lẻ đại trà cho người ngoài vào mùa cao điểm du lịch hè. Bạn luôn cần gọi trước bộ phận lễ tân để hỏi chính sách tiếp nhận khách không lưu trú.</li>
+    <li><strong>Tách bạch tập bể và tắm biển:</strong> Biển Cửa Lò có bãi thoải nhưng mùa gió nồm chiều tối vẫn có sóng lớn và dòng chảy ngang, vì vậy người mới cần hoàn thành các bước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> trong bể lặng trước.</li>
+  </ul>
+
+  <h2 id="cac-cum-ho-boi-cua-lo-va-vinh">2. Danh sách hồ bơi Cửa Lò &amp; điểm tập gần nhất tại Vinh</h2>
+  <p>
+    Dưới đây là các cơ sở hồ bơi nổi bật tại Cửa Lò và hai cụm bể công cộng mở rộng ở trung tâm Vinh nằm ngay cuối đại lộ Vinh – Cửa Lò:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Cơ sở hồ bơi</th>
+        <th>Địa điểm / Liên hệ tham khảo</th>
+        <th>Ghi chú vào hồ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/ho-boi-vo-cuc-khach-san-summer-cua-lo-nghe-an/">Hồ bơi vô cực KS Summer Cửa Lò</a></td>
+        <td>Tầng 20, đường Bình Minh — SĐT: 0238.395.6666</td>
+        <td>Ưu tiên khách đặt phòng; cần gọi hỏi chính sách vé ngày theo đợt</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-khach-san-muong-thanh-grand-cua-lo-nghe-an/">Bể bơi KS Mường Thanh Grand Cửa Lò</a></td>
+        <td>Số 232 Bình Minh, Cửa Lò — SĐT: 0238.395.8888</td>
+        <td>Chủ yếu phục vụ khách lưu trú nghỉ dưỡng và khách hội nghị</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-nha-van-hoa-lao-dong-nghe-an-nghe-an/">Bể bơi Nhà VHLĐ Nghệ An (Vinh)</a></td>
+        <td>Khu vực trung tâm Vinh (chạy ĐL Vinh – Cửa Lò ~15–20 phút)</td>
+        <td>Mở bán vé lượt &amp; vé tháng cho học sinh, người dân</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-quan-khu-4-nghe-an/">Bể bơi Quân Khu 4 (Vinh)</a></td>
+        <td>Cụm thể thao trung tâm Vinh</td>
+        <td>Hồ rộng, có phân làn và nhiều <a href="/lop-hoc-boi/">lớp học bơi</a> hè</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-trang-bi-phao.jpg"
+      alt="Học sinh chuẩn bị phao hỗ trợ an toàn trước buổi tập bơi và nổi nước"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Trẻ em vùng biển nên học kỹ quy tắc giữ thăng bằng và nín thở trong bể trước khi ra biển tự nhiên.
+    </figcaption>
+  </figure>
+
+  <h2 id="ky-nang-an-toan-bien-cua-lo">3. Lộ trình học bơi &amp; kỹ năng an toàn vùng biển Cửa Lò</h2>
+  <p>
+    Để trẻ em và người lớn sống ở Cửa Lò tự tin phòng tránh tai nạn đuối nước, lộ trình học chuẩn thường đi qua 4 kỹ năng cốt lõi thay vì chỉ cố đạp chân di chuyển:
+  </p>
+  <ol>
+    <li><strong>Thở nước &amp; mở mắt dưới nước:</strong> Tập thở ra bằng mũi dưới nước, không hít sặc khi sóng tạt nhẹ (bạn có thể xem thêm hướng dẫn trong bài <a href="/hoc-lan/">học bơi có phải học lặn không</a>).</li>
+    <li><strong>Thả nổi ngửa và lật người giữ sức:</strong> Kỹ năng quan trọng giúp thả lỏng cơ thể chờ người hỗ trợ nếu bị chuột rút hoặc mệt giữa nước sâu.</li>
+    <li><strong>Đứng nước tại chỗ tối thiểu 30–60 giây:</strong> Giúp giữ đầu cao khỏi mặt sóng và định hướng bờ an toàn.</li>
+    <li><strong>Hoàn thiện bơi ếch hoặc bơi sải 25m liên tục:</strong> Bơi đúng nhịp thở phối hợp tay – chân giúp tiết kiệm thể lực.</li>
+  </ol>
+
+  <h2 id="hoc-phi-va-faq-cua-lo">4. Học phí tham khảo &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Tùy lựa chọn lớp nhóm hè hay khóa kèm riêng với huấn luyện viên, mức học phí tham khảo tại khu vực Cửa Lò – Vinh thường dao động:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm cơ bản cho học sinh (5–8 bạn):</strong> Khoảng <code>1.000.000đ – 1.800.000đ/người</code>.</li>
+    <li><strong>Lớp kèm riêng 1:1 hoặc nhóm gia đình 2–3 người:</strong> Khoảng <code>2.200.000đ – 3.500.000đ/khóa</code> (hướng dẫn trực tiếp đến khi biết bơi cơ bản, thường tách riêng vé cổng hồ).</li>
+  </ul>
+  <p>
+    Xem thêm chi tiết tại <a href="/bang-gia/">bảng giá học bơi</a> hoặc tra cứu từng địa điểm trên trang <a href="/hoc-boi-nghe-an/cua-lo/">danh bạ Học bơi Cửa Lò</a>.
+  </p>
+
+  <h3>Không ở khách sạn Summer hay Mường Thanh Cửa Lò có mua vé bơi vào buổi chiều được không?</h3>
+  <p>Vào cao điểm mùa hè (tháng 5–8), các khách sạn thường chỉ phục vụ khách thuê phòng; vào tháng thấp điểm hơn, bạn nên gọi trước số lễ tân (Summer 0238.395.6666 / Mường Thanh 0238.395.8888) để hỏi xem có bán vé khách ngoài hay không.</p>
+
+  <h3>Từ Cửa Lò chạy vào trung tâm Vinh học bơi có mất nhiều thời gian không?</h3>
+  <p>Nhờ đại lộ Vinh – Cửa Lò thông thoáng, quãng đường di chuyển bằng ô tô hoặc xe máy chỉ mất khoảng 15–20 phút nên rất nhiều gia đình chọn đưa con vào học tại Vinh 2–3 buổi/tuần.</p>
+
+  <h3>Trẻ mấy tuổi ở Cửa Lò nên bắt đầu học bơi phòng chống đuối nước?</h3>
+  <p>Trẻ từ 5–6 tuổi trở lên đã đủ khả năng tiếp thu tốt nhịp thở và động tác bơi ếch cơ bản; ở độ tuổi nhỏ hơn phụ huynh nên cho bé làm quen nước có người lớn hoặc giáo viên kèm sát 1:1.</p>
+</BlogLayout>

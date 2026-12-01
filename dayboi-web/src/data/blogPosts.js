@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Cửa Lò Nghệ An: Điểm tập, Lưu ý hồ & Lớp 1:1',
+    slug: 'hoc-boi-cua-lo',
+    excerpt: 'Hướng dẫn học bơi ở Cửa Lò Nghệ An: cập nhật thực tế hồ bơi Summer, Mường Thanh Grand 232 Bình Minh, cách chọn bể tại Vinh lân cận & kỹ năng bơi biển an toàn.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Học bơi trẻ em'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tre-em'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Cung Thể thao Tiên Sơn Đà Nẵng: Sự thật & 3 bể gần',
     slug: 'ho-boi-cung-the-thao-tien-son',
     excerpt: 'Giải đáp Cung Thể thao Tiên Sơn Đà Nẵng có hồ bơi không: nhà thi đấu 03 Phan Đăng Lưu không mở bể công cộng; gợi ý 3 bể bơi sát cạnh trên đường 2/9 & Duy Tân.',
