@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi buổi tối TP.HCM, Bình Thạnh & Đà Nẵng đến 21h00',
+    slug: 'hoc-boi-buoi-toi',
+    excerpt: 'Tổng hợp hồ bơi mở cửa muộn 20h–22h để học bơi buổi tối TP.HCM, Bình Thạnh, Đà Nẵng và Hà Nội: học phí lớp kèm 1:1 giá hợp lý, khung giờ sau giờ làm.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Lớp Học Bơi',
+    categorySlug: 'lop-hoc-boi',
+    tags: ['Lớp học bơi', 'Học bơi TP.HCM', 'Học bơi người lớn'],
+    tagSlugs: ['lop-hoc-boi', 'hoc-boi-tphcm', 'hoc-boi-nguoi-lon'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi cấp tốc 5–7 buổi ở Hà Nội & TP.HCM: Lộ trình & Học phí',
     slug: 'khoa-hoc-boi-cap-toc',
     excerpt: 'Lộ trình học bơi ếch cấp tốc 5–7 buổi cho người đi làm, đi du lịch tại Hà Nội & TP.HCM: bảng học phí kèm riêng 1:1, lưu ý an toàn và tiêu chí chọn HLV uy tín.',

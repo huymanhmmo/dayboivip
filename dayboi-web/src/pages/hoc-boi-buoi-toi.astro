@@ -1,0 +1,205 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-buoi-toi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi buổi tối ở đâu TP.HCM mở cửa muộn tới 20h00 – 22h00?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, người đi làm có thể chọn các hồ mở muộn đến 20h00–22h00 như Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh), Hồ bơi Lido (290 Nơ Trang Long), Hồ bơi Văn Thánh (48/10 Điện Biên Phủ), Hồ bơi ĐH Văn Lang Đặng Thùy Trâm (tới 22h00 trừ CN) hoặc cụm hồ chung cư có HLV kèm riêng 1:1 linh hoạt theo giờ tối."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi buổi tối ở Bình Thạnh nên chọn hồ nào vừa sạch vừa tiện gửi xe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu vực Bình Thạnh tập trung rất nhiều hồ mở buổi tối thuận tiện như Hồ bơi Hải Quân (sát cầu Thủ Thiêm – Nguyễn Hữu Cảnh, có mái che), Hồ bơi Văn Thánh (nhiều cây xanh, thoáng) và Hồ bơi Lido (290 Nơ Trang Long) hoạt động đến 20h00 hằng ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi buổi tối tại Đà Nẵng có bể nước ấm trong nhà không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Tại Đà Nẵng, Bể bơi Bốn Mùa 30/4 (số 39 đường 30 Tháng 4, quận Hải Châu) có hệ thống mái che gia nhiệt nước ấm và mở ca chiều tối đến 20h00 suốt cả tuần. Ngoài ra còn có Bể bơi DAT Thành Đoàn (71 Xuân Thủy, Cẩm Lệ) hoạt động đến 20h00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bơi buổi tối có dễ bị cảm lạnh hoặc khó ngủ không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bạn hoàn thành buổi tập trước 20h30–21h00, chọn bể bốn mùa hoặc bể kín gió, khởi động đủ 10 phút trên bờ, tắm tráng nước ấm và lau khô tai ngay sau khi lên bể thì bơi buổi tối giúp thư giãn cơ cổ vai gáy và dễ ngủ sâu hơn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'loi-ich-lop-hoc-boi-buoi-toi', text: '1. Vì sao người đi làm chuộng lớp học bơi buổi tối (18h00 – 21h00)?' },
+  { id: 'hoc-boi-buoi-toi-o-tphcm-binh-thanh', text: '2. Học bơi buổi tối ở đâu TP.HCM & Bình Thạnh mở cửa muộn?' },
+  { id: 'hoc-boi-buoi-toi-da-nang-ha-noi', text: '3. Địa điểm học bơi buổi tối tại Đà Nẵng & Hà Nội đến 20h00 – 21h30' },
+  { id: 'hoc-phi-va-luu-y-suc-khoe', text: '4. Học phí học bơi buổi tối & Lưu ý ăn uống, giữ ấm an toàn' },
+  { id: 'hoi-dap-hoc-boi-buoi-toi', text: '5. Câu hỏi thường gặp khi đăng ký học bơi ca tối' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life kèm kỹ thuật quạt tay bơi sải cho học viên người lớn vào ca tối"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với dân văn phòng, lịch làm việc kéo dài từ sáng đến 17h30 khiến khung giờ học ban ngày gần như bất khả thi.
+    Lựa chọn <strong>học bơi buổi tối</strong> giúp bạn vừa chủ động sắp xếp thời gian sau giờ tan làm, vừa tránh được nắng gắt cháy da.
+    Bài viết dưới đây tổng hợp các hồ bơi còn nhận khách muộn đến 20h00–22h00 để giải đáp trọn vẹn thắc mắc
+    <em>học bơi buổi tối HCM, Bình Thạnh, Đà Nẵng và Hà Nội</em> ở đâu vừa thuận đường vừa hợp túi tiền.
+  </p>
+
+  <h2 id="loi-ich-lop-hoc-boi-buoi-toi">1. Vì sao người đi làm chuộng lớp học bơi buổi tối (18h00 – 21h00)?</h2>
+  <ul>
+    <li><strong>Tránh tia UV hoàn toàn:</strong> Nhiều hồ ngoài trời ở TP.HCM rất nắng gắt ban trưa; chuyển sang ca 18h00–20h00 giúp da không bị bắt nắng mà nước hồ vẫn giữ độ mát dễ chịu.</li>
+    <li><strong>Thư giãn cơ lưng và vai gáy:</strong> Sau 8 tiếng ngồi máy tính, 60 phút tập thở nước và vươn người trong nước giúp giải tỏa áp lực lên cột sống.</li>
+    <li><strong>Ít gián đoạn công việc:</strong> Kết hợp các <a href="/lop-hoc-boi/">lớp học bơi kèm riêng 1:1</a> buổi tối giúp bạn duy trì đều 2–3 buổi/tuần không cần xin nghỉ phép hay đi học gấp cuối tuần.</li>
+  </ul>
+
+  <h2 id="hoc-boi-buoi-toi-o-tphcm-binh-thanh">2. Học bơi buổi tối ở đâu TP.HCM &amp; Bình Thạnh mở cửa muộn?</h2>
+  <p>
+    Rất nhiều hồ bơi công lập truyền thống ở Sài Gòn đóng cửa lúc 18h00–18h30 nên nếu bạn tan làm lúc 17h30–18h00 cần nhắm đúng những hồ mở tới <strong>20h00 – 22h00</strong> dưới đây (đặc biệt dày đặc tại khu vực <strong>học bơi buổi tối ở Bình Thạnh</strong>):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hồ bơi mở buổi tối tại TP.HCM</th>
+          <th>Địa chỉ &amp; Quận</th>
+          <th>Giờ đóng cửa &amp; Đặc điểm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân</a></strong></td>
+          <td>12 Nguyễn Hữu Cảnh, P.22, Bình Thạnh</td>
+          <td>Mở 05h30 – <strong>20h00</strong> hằng ngày; có mái che, tiện đường từ Quận 1 &amp; Vinhomes Central Park</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Lido</strong></td>
+          <td>290 Nơ Trang Long, P.12, Bình Thạnh</td>
+          <td>Mở 05h30 – <strong>20h00</strong> hằng ngày; khu hồ sâu rộng rãi cho người lớn tập kỹ thuật</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Văn Thánh</strong></td>
+          <td>48/10 Điện Biên Phủ, P.22, Bình Thạnh</td>
+          <td>Mở 06h00 – <strong>20h00</strong>; nhiều cây xanh, không gian nghỉ dưỡng thoáng</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Olympic ĐH Văn Lang</strong></td>
+          <td>66/69 Đặng Thùy Trâm, P.13, Bình Thạnh</td>
+          <td>Mở 07h00 – <strong>22h00</strong> (trừ Chủ Nhật); phù hợp nhất cho người về muộn sau 19h30</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Bình Lợi Trung</strong></td>
+          <td>179 Đặng Thùy Trâm, P.13, Bình Thạnh</td>
+          <td>Thứ 2 – Thứ 6 mở ca tối 17h00 – <strong>20h00</strong>; cuối tuần mở tới 20h00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Ngoài cụm <a href="/hoc-boi-tphcm/binh-thanh/">hồ bơi Bình Thạnh</a> kể trên, nếu bạn tìm chỗ <strong>học bơi buổi tối ở đâu rẻ TP.HCM</strong> và có thể tới hồ trước 17h15–17h30 để kịp suất chiều muộn, nhóm hồ công lập vé 20k–30k như <a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng</a>, <a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng</a> hay <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a> (xem thêm mục <a href="/hoc-boi-gia-re-tphcm/">học bơi giá rẻ TP.HCM</a>) cũng rất đáng cân nhắc.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên Swim For Life kèm học viên chỉnh góc xoay vai thở nghiêng trong ca tối" loading="lazy" width="1920" height="1280" />
+    <figcaption>Chọn hồ có đèn chiếu sáng tốt và kèm 1:1 vào ca 18h00–20h00 giúp người đi làm tập trung tối đa mà không lo kẹt giờ.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-buoi-toi-da-nang-ha-noi">3. Địa điểm học bơi buổi tối tại Đà Nẵng &amp; Hà Nội đến 20h00 – 21h30</h2>
+  <ul>
+    <li>
+      <strong>Học bơi buổi tối tại Đà Nẵng:</strong> Nổi bật nhất là <a href="/dia-diem-hoc-boi/be-boi-bon-mua-30-4-da-nang/">Bể bơi Bốn Mùa 30/4</a> (số 39 đường 30 Tháng 4, Hải Châu) mở ca chiều tối <strong>15h00 – 20h00</strong> với nước ấm kín gió quanh năm. Tại quận Cẩm Lệ còn có Bể bơi DAT Thành Đoàn (71 Xuân Thủy) và Khuê Trung cùng mở tới 20h00 — tra cứu đầy đủ tại <a href="/hoc-boi-da-nang/">Học bơi Đà Nẵng</a>.
+    </li>
+    <li>
+      <strong>Học bơi buổi tối tại Hà Nội:</strong> Do thời tiết miền Bắc có mùa thu – đông se lạnh về đêm, người học ca tối thường ưu tiên hệ thống bể bốn mùa nước ấm mở tới 21h00–21h30 như Green Pool (20 Thụy Khuê, 24 Nguyễn Cơ Thạch), Hapulico hay <a href="/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/">Cung Thể thao Mỹ Đình</a> trong <a href="/hoc-boi-ha-noi/">danh bạ Hà Nội</a>.
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Huấn luyện viên hướng dẫn học viên giữ thẳng người lướt nước trong buổi học chiều tối" loading="lazy" width="1920" height="1169" />
+    <figcaption>Sau 8–12 buổi tập đều đặn các tối 2-4-6 hoặc 3-5-7, hầu hết người trưởng thành đều tự bơi được hết chiều dài bể.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-va-luu-y-suc-khoe">4. Học phí học bơi buổi tối &amp; Lưu ý ăn uống, giữ ấm an toàn</h2>
+  <p>
+    Tại Swim For Life ở cả TP.HCM (<a href="/hoc-boi-tphcm/">xem mạng lưới bể</a>), Hà Nội và Đà Nẵng, ca học buổi tối <strong>không phụ thu thêm phí ngoài giờ</strong> so với ca ngày: nhóm nhỏ 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ/khóa</strong> và lớp kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> (chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>; chưa gồm vé vào bể).
+  </p>
+  <p>
+    Khi đi bơi buổi tối, bạn nên nhớ ăn nhẹ (bánh mì, chuối, sữa hạt) trước khi xuống nước 60 phút thay vì nhịn đói từ chiều cho tới tận 20h mới tập; kiểm tra đủ đồ theo <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">checklist chuẩn bị đi học bơi</a>; và tuyệt đối tắm tráng ấm, sấy khô tóc trước khi chạy xe máy ngoài trời gió đêm.
+    Để chốt lịch học tối gần công ty hay gần nhà nhất, bạn tham khảo thêm <a href="/huong-dan-hoc-boi/">giáo trình hướng dẫn học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-buoi-toi">5. Câu hỏi thường gặp khi đăng ký học bơi ca tối</h2>
+
+  <h3>18h30 mới tan làm ở Quận 1 hay Bình Thạnh thì còn kịp học 1 buổi 60 phút không?</h3>
+  <p>
+    Kịp nếu bạn chọn các hồ đóng lúc 20h00 trở đi (Hải Quân, Lido, Văn Thánh) hoặc hồ ĐH Văn Lang mở đến 22h00. Với học viên làm muộn hơn nữa, HLV kèm riêng 1:1 sẽ chủ động tư vấn lịch vào lúc 19h00–20h00 tại bể chung cư hoặc bể khách sạn mở đến 21h00.
+  </p>
+
+  <h3>Tập bơi buổi tối có mất bao lâu hơn so với học buổi sáng không?</h3>
+  <p>
+    Tốc độ biết bơi phụ thuộc vào số buổi mỗi tuần (2–3 buổi/tuần thường mất khoảng 8–12 buổi theo <a href="/hoc-boi-mat-bao-lau/">lộ trình trung bình</a>) chứ không chậm hơn buổi sáng, miễn là bạn đảm bảo ăn nhẹ trước khi tập để giữ sức bền tốt.
+  </p>
+</BlogLayout>

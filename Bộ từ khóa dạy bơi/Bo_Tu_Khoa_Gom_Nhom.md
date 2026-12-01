@@ -101,7 +101,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quận 10 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-10/` |
 | học bơi ở phú thọ | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi ở hồ bơi hòa bình | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOABINH` |
-| học bơi buổi tối hcm | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
+| học bơi buổi tối hcm | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
 | có 30 em học sinh đang tập bơi | 30 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở quận 12 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
 | lịch kiểm tra bơi đại học bách khoa | 30 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -337,7 +337,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi 1 kèm 1 | 10 | - | 0.65 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
 | học bơi aeon mall | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
-| học bơi buổi tối | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
+| học bơi buổi tối | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
 | học bơi bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | dạy học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -881,8 +881,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi 1 kèm 1 ha nô i | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/1-kem-1/` |
 | học bơi an toàn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ban đêm cho người đi làm | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi buổi tối tại đà nẵng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
-| học bơi buổi tối ở bình thạnh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
+| học bơi buổi tối tại đà nẵng | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
+| học bơi buổi tối ở bình thạnh | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
 | học bơi bên chế lan viên tân phú | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi bình hưng hòa b | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể bơi bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1628,8 +1628,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho trẻ em tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi cao cấp tp hcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi cho bé ở thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
-| học bơi buổi tối ở đâu tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
-| học bơi buổi tối ở đâu rẻ tphcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BUOI-TOI` |
+| học bơi buổi tối ở đâu tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
+| học bơi buổi tối ở đâu rẻ tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
 | hphí học bơi tại cung văn hóa thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | gia học bơi ở tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | cho bé dưới 5 tuổi học bơi ở đâu tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
