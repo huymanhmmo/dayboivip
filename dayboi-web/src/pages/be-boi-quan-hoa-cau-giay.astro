@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-quan-hoa-cau-giay');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Quan Hoa nằm chính xác ở địa chỉ nào tại Cầu Giấy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Quan Hoa nằm tại khu vực số 165 (ngõ 165) đường Cầu Giấy / Quan Hoa, quận Cầu Giấy, Hà Nội, thuận tiện di chuyển từ trục Nguyễn Khánh Toàn, Chùa Hà và Xuân Thủy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé lượt Bể bơi Quan Hoa bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể thường mở cửa phục vụ mùa nắng nóng theo ca sáng (06h00–08h00 ngày thường, 06h00–10h00 cuối tuần) và ca chiều (15h00–19h00 ngày thường, 14h30–19h00 cuối tuần). Giá vé lượt tham khảo khoảng 40.000đ – 80.000đ/lượt tùy đối tượng trẻ em hay người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa đông Bể bơi Quan Hoa có nước ấm bốn mùa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do Bể bơi Quan Hoa là mô hình bể ngoài trời thoáng mát nên hoạt động chính vào mùa hè – đầu thu. Vào mùa lạnh, người bơi ở Cầu Giấy thường chuyển sang Bể bơi bốn mùa Nghĩa Tân (14 Tô Hiệu) hoặc Bể bơi bốn mùa số 7 Tôn Thất Thuyết."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi quanh khu vực Quan Hoa – Cầu Giấy khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Cầu Giấy, học phí nhóm ghép 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-be-boi-quan-hoa', text: '1. Địa chỉ, giờ mở cửa & giá vé Bể bơi Quan Hoa (165 Cầu Giấy)' },
+  { id: 'danh-gia-khong-gian-va-phan-khu-be-quan-hoa', text: '2. Đánh giá bể ngoài trời, phân khu nông sâu & tiện ích' },
+  { id: 'lop-hoc-boi-be-boi-quan-hoa-cau-giay', text: '3. Khóa học bơi quanh Quan Hoa – Cầu Giấy & Học phí kèm 1:1' },
+  { id: 'be-bon-mua-du-phong-o-cau-giay', text: '4. Lựa chọn bể bốn mùa gần đó vào mùa lạnh & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên thực hành động tác chân bơi ếch trên thành bể tại khu vực Cầu Giấy Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với cư dân và sinh viên quanh nút giao Cầu Giấy – Chùa Hà – Nguyễn Khánh Toàn (<a href="/hoc-boi-ha-noi/cau-giay/">quận Cầu Giấy</a>),
+    cụm từ <strong>bể bơi Quan Hoa học bơi</strong> nhắc tới một trong những bể ngoài trời bình dân lâu năm nhất khu vực: <strong>Bể bơi 165 Cầu Giấy</strong>.
+    Dưới đây là giờ mở cửa từng ca, giá vé tham khảo và gợi ý học bơi kèm sát cho cả trẻ em lẫn người lớn.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-be-boi-quan-hoa">1. Địa chỉ, giờ mở cửa &amp; giá vé Bể bơi Quan Hoa (165 Cầu Giấy)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Bể bơi Quan Hoa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ khu vực</strong></td>
+          <td>Khu vực số <strong>165 (ngõ 165) Cầu Giấy / Quan Hoa</strong>, Q. Cầu Giấy, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở Thứ 2 – Thứ 6</strong></td>
+          <td>Sáng: <strong>06h00 – 08h00</strong> | Chiều: <strong>15h00 – 19h00</strong> (hoạt động chính mùa nóng)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở Thứ 7 – Chủ Nhật</strong></td>
+          <td>Sáng: <strong>06h00 – 10h00</strong> | Chiều: <strong>14h30 – 19h00</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>40.000đ – 80.000đ/lượt</strong> tùy đối tượng trẻ em / người lớn và thời điểm mùa hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="danh-gia-khong-gian-va-phan-khu-be-quan-hoa">2. Đánh giá bể ngoài trời, phân khu nông sâu &amp; tiện ích</h2>
+  <ul>
+    <li><strong>Không gian ngoài trời thoáng khí:</strong> Bể có dạng hình chữ nhật tiêu chuẩn, xung quanh trồng cây xanh tạo độ râm vào đầu giờ sáng và cuối buổi chiều, tránh cảm giác ngột ngạt mùa hè.</li>
+    <li><strong>Chia khu người lớn &amp; trẻ em tách biệt:</strong> Học viên mới sợ nước và trẻ nhỏ được làm quen ở phần nước nông trước khi tập kéo cự ly dài ở làn chính.</li>
+    <li><strong>Mức chi phí dễ tiếp cận:</strong> So với các bể thương mại bốn mùa tại khu Cầu Giấy, giá vé tại Quan Hoa thuộc nhóm bình dân cho sinh viên (ĐH Giao thông Vận tải, ĐH Quốc gia, ĐH Sư phạm) và gia đình tới tập thường xuyên.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học viên nhỏ tuổi khởi động chân trên thành bể trước giờ xuống tập ở Cầu Giấy" loading="lazy" width="1920" height="1081" />
+    <figcaption>Với người mới tập, ca sáng sớm 06h00–08h00 hoặc cuối giờ chiều sau 17h00 giúp tránh nắng và ít bị xô đẩy trên làn bơi.</figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-be-boi-quan-hoa-cau-giay">3. Khóa học bơi quanh Quan Hoa – Cầu Giấy &amp; Học phí kèm 1:1</h2>
+  <p>
+    Khi đăng ký lịch tập cùng giáo viên Swim For Life tại các điểm trong <a href="/hoc-boi-ha-noi/">hệ thống bể bơi Hà Nội</a> khu Cầu Giấy:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ từ 5 tuổi &amp; Người lớn sợ nước):</strong> Học phí trọn khóa từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành bơi đúng <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a> và đứng nước sâu an toàn (chưa gồm vé cổng).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (Sinh viên / Gia đình):</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> cho khóa 8–12 buổi linh hoạt lịch cuối tuần.</li>
+    <li>Xem chi tiết toàn bộ <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn gói</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để kiểm tra giờ trống gần 165 Cầu Giấy.</li>
+  </ul>
+
+  <h2 id="be-bon-mua-du-phong-o-cau-giay">4. Lựa chọn bể bốn mùa gần đó vào mùa lạnh &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Do Bể bơi Quan Hoa chủ yếu phục vụ mùa nắng nóng (tầm tháng 4 đến tháng 9), nếu bạn muốn tiếp tục luyện tập vào mùa thu đông hoặc trời mưa lạnh ngay tại Cầu Giấy, hãy chuyển sang:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/">Bể bơi bốn mùa Nghĩa Tân (14 Tô Hiệu)</a>:</strong> Trong nhà nước ấm quanh năm, rất gần nút giao Nguyễn Phong Sắc – Tô Hiệu.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa số 7 Tôn Thất Thuyết</a>:</strong> Hoạt động xuyên suốt mùa đông, thuận tiện cho khu Dịch Vọng Hậu – Duy Tân – Phạm Hùng.</li>
+  </ul>
+
+  <h3>Đi bơi ở Bể bơi Quan Hoa có cần gọi kiểm tra trước ngày đầu hè không?</h3>
+  <p>
+    Với các bể ngoài trời theo mùa tại Hà Nội, thời điểm mở cửa lại đầu hè (cuối tháng 4 hoặc đầu tháng 5) và lịch vệ sinh định kỳ hằng tuần có thể thay đổi theo thời tiết. Bạn nên ghé xem bảng thông báo tại cổng 165 Cầu Giấy hoặc kiểm tra lịch cùng HLV trước buổi đầu tiên.
+  </p>
+</BlogLayout>

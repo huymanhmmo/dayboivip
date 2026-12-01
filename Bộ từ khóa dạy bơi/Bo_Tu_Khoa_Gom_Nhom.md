@@ -374,7 +374,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | bể bơi lắp ghép trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-thang-long/) | `NEW-POOL-DHTL-HN` |
-| bể bơi quan hoa học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANHOA` |
+| bể bơi quan hoa học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-quan-hoa-cau-giay/) | `NEW-POOL-QUANHOA` |
 | bể bơi hiện đại tại trường học tại anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viên ngân hàng | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-ngan-hang/) | `NEW-POOL-HVNH` |
 | bể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Quan Hoa (165 Cầu Giấy): Giá vé, Giờ mở & Học bơi',
+    slug: 'be-boi-quan-hoa-cau-giay',
+    excerpt: 'Review Bể bơi Quan Hoa (số 165 Cầu Giấy, Hà Nội): mở cửa theo ca sáng chiều mùa hè, giá vé 40k–80k/lượt, phân khu người lớn – trẻ em và lớp kèm bơi ếch 1:1.',
+    image: '/images/classes/hoc-sinh-tap-tren-thanh-be.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Cầu Giấy'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'cau-giay'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Phát triển Phụ nữ & Trung tâm 20 Thụy Khuê',
     slug: 'be-boi-hoc-vien-phat-trien-phu-nu',
     excerpt: 'Phân biệt Bể bơi Học viện Phụ nữ (68 Nguyễn Chí Thanh không có bể thương mại, gợi ý Bảo Sơn 50 NCT) với Bể bơi bốn mùa Trung tâm Phụ nữ & Phát triển 20 Thụy Khuê.',
