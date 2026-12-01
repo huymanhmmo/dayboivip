@@ -1,0 +1,267 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Yết Kiêu – Trung tâm Thể thao Dưới nước Yết Kiêu",
+  "description": "Trung tâm thể thao dưới nước lâu đời tại Số 1 Nguyễn Thị Minh Khai, phường Bến Nghé, Quận 1, TP.HCM với hồ 50m chuẩn thi đấu, hồ 25m và hồ trẻ em.",
+  "telephone": "+84-28-3829-6914",
+  "image": [
+    "https://dayboi.vip/images/classes/lop-hoc-boi-tre-em-tphcm.jpg",
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 1 Nguyễn Thị Minh Khai, Phường Bến Nghé, Quận 1",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "05:30",
+      "closes": "17:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "18:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Hồ bơi Yết Kiêu Quận 1 hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Yết Kiêu có hai mức học phí tùy hình thức: lớp học bơi cơ bản theo nhóm tại CLB trung tâm khoảng 1.080.000đ – 1.500.000đ/khóa 12 buổi; còn nếu đăng ký lớp kèm riêng Swim For Life theo giờ linh hoạt, học phí nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và kèm 1:1 từ 3.500.000đ – 4.500.000đ (chưa gồm vé cổng)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi lẻ và giờ mở cửa tại Hồ bơi Yết Kiêu như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé bơi lượt tại Hồ bơi Yết Kiêu (Số 1 Nguyễn Thị Minh Khai, Quận 1) khoảng 25.000đ – 30.000đ/lượt cho trẻ em và 30.000đ – 35.000đ/lượt cho người lớn. Ngày thường mở theo 3 khung suất chính: 05h30–07h00, 11h00–13h00 và 16h00–17h30; cuối tuần tăng thêm suất sáng 07h30–09h00 và chiều đến 18h00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nên học bơi ở Hồ bơi Yết Kiêu hay chọn hồ bơi lân cận Quận 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nên học ở Yết Kiêu nếu bạn cần một hồ rộng 50m chuẩn Olympic, nhiều mái che và giá vé bình dân ngay trung tâm Quận 1. Tuy nhiên vào mùa hè và cuối tuần hồ thường khá đông hoặc trùng lịch tập của đội tuyển, nên nếu bạn thích không gian vắng để tập 1:1 có thể cân nhắc thêm Hồ bơi CLB Nguyễn Bỉnh Khiêm hoặc Hồ bơi Hải Quân ngay gần đó."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Yết Kiêu có lớp phổ cập bơi miễn phí không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hằng năm theo kế hoạch của Sở Văn hóa và Thể thao TP.HCM (thường vào dịp cao điểm hè), Trung tâm Thể thao Dưới nước Yết Kiêu có triển khai các đợt lớp học bơi phổ cập miễn phí cho người dân và học sinh theo lịch đăng ký trực tiếp tại quầy lễ tân."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-ho-boi-yet-kieu', text: '1. Tổng quan Trung tâm Thể thao Dưới nước Yết Kiêu (Quận 1)' },
+  { id: 'lich-hoc-boi-va-gia-ve-yet-kieu', text: '2. Lịch mở suất bơi tự do & Giá vé Hồ bơi Yết Kiêu mới nhất' },
+  { id: 'hoc-phi-hoc-boi-tai-yet-kieu', text: '3. Học phí học bơi ở Yết Kiêu (Lớp CLB & Lớp kèm riêng 1:1)' },
+  { id: 'nen-hoc-boi-o-yet-kieu-khong', text: '4. Có nên học bơi ở Hồ bơi Yết Kiêu không? Đánh giá thực tế' },
+  { id: 'luu-y-va-so-sanh-quan-1', text: '5. Quy định trang phục & Gợi ý hồ bơi lân cận Quận 1' },
+  { id: 'hoi-dap-hoc-boi-yet-kieu', text: '6. Câu hỏi thường gặp khi học bơi tại Yết Kiêu TP.HCM' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi theo dõi kỹ thuật tại TP.HCM cùng huấn luyện viên Swim For Life"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc tới địa chỉ học bơi uy tín lâu năm ngay trung tâm Sài Gòn, <strong>Hồ bơi Yết Kiêu</strong> (Trung tâm Thể thao Dưới nước Yết Kiêu)
+    tại Số 1 Nguyễn Thị Minh Khai, Quận 1 luôn nằm trong danh sách tìm kiếm hàng đầu.
+    Trước khi đăng ký <strong>học bơi tại Yết Kiêu</strong>, bạn cần nắm rõ đặc thù chia suất bơi dành đường cho vận động viên,
+    bảng giá vé lượt, cũng như sự khác biệt giữa <em>lớp học phí CLB giá rẻ</em> và <em>lớp kèm riêng 1:1</em>.
+  </p>
+
+  <h2 id="tong-quan-ho-boi-yet-kieu">1. Tổng quan Trung tâm Thể thao Dưới nước Yết Kiêu (Quận 1)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số hồ bơi</th>
+          <th>Chi tiết xác minh tại Trung tâm TTDN Yết Kiêu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 1 Nguyễn Thị Minh Khai, phường Bến Nghé, Quận 1, TP.HCM (ngay chân cầu Thị Nghè, cạnh Thảo Cầm Viên)</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại liên hệ</strong></td>
+          <td>028.3829.6914 – 028.3829.6917</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ thống bể</strong></td>
+          <td>Hồ thi đấu chuẩn Olympic dài 50m (có mái che), hồ khởi động 25m và khu hồ trẻ em nông riêng biệt</td>
+        </tr>
+        <tr>
+          <td><strong>Đặc thù vận hành</strong></td>
+          <td>Trung tâm huấn luyện thể thao trọng điểm của TP.HCM, kết hợp mở bán vé cho dân và tổ chức giải đấu</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lich-hoc-boi-va-gia-ve-yet-kieu">2. Lịch mở suất bơi tự do &amp; Giá vé Hồ bơi Yết Kiêu mới nhất</h2>
+  <p>
+    Khác với nhiều hồ bơi giải trí mở liên tục từ sáng tới tối, Yết Kiêu chia khung giờ theo <strong>suất bơi cố định</strong> để cân đối thời gian tập luyện cho đội tuyển năng khiếu:
+  </p>
+  <ul>
+    <li><strong>Thứ Hai đến Thứ Sáu:</strong> Sáng <strong>05h30 – 07h00</strong> | Trưa <strong>11h00 – 13h00</strong> | Chiều <strong>16h00 – 17h30</strong>.</li>
+    <li><strong>Thứ Bảy, Chủ Nhật &amp; Ngày lễ:</strong> Tăng cường thêm suất sáng <strong>07h30 – 09h00</strong>, suất trưa <strong>11h00 – 13h00 / 14h00 – 15h00</strong> và khung chiều từ <strong>15h00 – 18h00</strong> (có thể thay đổi nhẹ vào ngày tổ chức giải bơi lội).</li>
+    <li><strong>Giá vé bơi lẻ tham khảo:</strong> Trẻ em <strong>25.000đ – 30.000đ/lượt</strong>, người lớn <strong>30.000đ – 35.000đ/lượt</strong> (dịp cuối tuần/lễ có thể chênh nhẹ 5.000đ; thuộc nhóm <a href="/hoc-boi-gia-re-tphcm/">hồ bơi công lập giá rẻ ở TP.HCM</a>).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên Swim For Life thị phạm động tác quạt tay sải cho học viên đăng ký lớp kèm tại TP.HCM" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học viên đăng ký khóa kèm riêng tại Hồ bơi Yết Kiêu được HLV chỉnh kỹ thuật quạt tay và nhịp thở trực tiếp từ buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-tai-yet-kieu">3. Học phí học bơi ở Yết Kiêu (Lớp CLB &amp; Lớp kèm riêng 1:1)</h2>
+  <p>
+    Khi hỏi <strong>học phí học bơi ở Hồ bơi Yết Kiêu</strong>, nhiều học viên dễ bị rối vì tại đây song song tồn tại lớp nhóm phong trào của CLB lẫn lớp huấn luyện viên kèm riêng. Bảng dưới đây giúp bạn so sánh nhanh:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hình thức lớp học bơi tại Yết Kiêu</th>
+          <th>Học phí tham khảo</th>
+          <th>Ai nên chọn hình thức này?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp cơ bản theo nhóm CLB</strong> (12 buổi)</td>
+          <td>1.080.000đ – 1.500.000đ/khóa</td>
+          <td>Học sinh, sinh viên tự tin với nước, đi được theo giờ cố định của lớp đông (từ 6–15 người/thầy)</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp nâng cao / sửa kỹ thuật CLB</strong> (12 buổi)</td>
+          <td>1.440.000đ – 2.364.000đ/khóa</td>
+          <td>Người đã biết bơi muốn học thêm sải, ngửa, bướm chuẩn kỹ thuật CLB</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ Swim For Life</strong> (2–3 người)</td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Nhóm bạn hoặc anh chị em cần thầy theo sát riêng từng lỗi sai mà vẫn tối ưu chi phí</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp trẻ em &amp; Kèm riêng 1:1 Swim For Life</strong></td>
+          <td>2.500.000đ – 4.500.000đ/khóa</td>
+          <td>Người lớn sợ nước nặng, bé nhỏ nhát nước hoặc người đi làm cần linh hoạt giờ giấc (xem <a href="/bang-gia/">bảng giá chi tiết</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>Mẹo tiết kiệm:</em> Hằng năm vào đầu hè, Sở VHTT TP.HCM thường thông báo đợt <strong>lớp học bơi phổ cập miễn phí</strong> cho người dân và học sinh tại Yết Kiêu — bạn có thể gọi số <strong>028.3829.6914</strong> để hỏi lịch đăng ký đợt gần nhất.
+  </p>
+
+  <h2 id="nen-hoc-boi-o-yet-kieu-khong">4. Có nên học bơi ở Hồ bơi Yết Kiêu không? Đánh giá thực tế</h2>
+  <p>
+    Câu trả lời là <strong>RẤT NÊN</strong> nếu bạn đáp ứng tốt các điều kiện giờ giấc của trung tâm, bởi Yết Kiêu sở hữu lợi thế mà ít hồ thương mại ở Quận 1 sánh được:
+  </p>
+  <ul>
+    <li><strong>Ưu điểm:</strong> Mặt hồ dài 50m chuẩn thi đấu giúp người học trải nghiệm cảm giác bơi đường trường rất "đã", có mái che hạn chế nắng gắt buổi trưa, học phí CLB lẫn vé bơi tự do đều rẻ so với mặt bằng Quận 1.</li>
+    <li><strong>Hạn chế cần biết trước:</strong> Giờ mở cửa cho dân chia theo ca (đặc biệt ngày thường nghỉ ca 07h00–11h00 và 13h00–16h00 để VĐV tập); chiều 16h00–17h30 và cuối tuần khá đông nên người mới sợ nước hoàn toàn cần có HLV 1:1 theo sát ngay bên cạnh.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Huấn luyện viên trực tiếp chỉnh nhịp thở và thế thân lướt nước cho học viên mới tập" loading="lazy" width="1920" height="1169" />
+    <figcaption>Người mới sợ nước hoặc cần biết bơi nhanh trong 8–12 buổi nên ưu tiên học khung giờ sáng sớm hoặc trưa ít đông để làm quen nước hiệu quả.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-va-so-sanh-quan-1">5. Quy định trang phục &amp; Gợi ý hồ bơi lân cận Quận 1</h2>
+  <p>
+    Trung tâm TTDN Yết Kiêu kiểm soát rất chặt quy chuẩn vệ sinh nước: nam mặc quần bơi chuyên dụng, nữ mặc đồ bơi liền hoặc 2 mảnh gọn gàng (tuyệt đối không mặc áo phông cotton, quần jean hay đồ có khóa kéo xuống hồ), trẻ em dưới 12 tuổi phải có người lớn giám sát và chỉ tập ở khu hồ trẻ em.
+  </p>
+  <p>
+    Nếu lịch rảnh của bạn rơi vào khung giờ hành chính giữa buổi mà Yết Kiêu đóng suất, bạn có thể tham khảo các hồ mở xuyên suốt khác trong <a href="/hoc-boi-tphcm/quan-1/">danh bạ học bơi Quận 1</a> như
+    <a href="/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/">Hồ bơi CLB Nguyễn Bỉnh Khiêm</a> (P. Đa Kao) hay <a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân</a> gần công trường Mê Linh.
+    Để đặt lịch thầy/cô dạy bơi kèm riêng tại Yết Kiêu hoặc Quận 1, bạn xem trọn hệ thống <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>
+    hoặc liên hệ Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-yet-kieu">6. Câu hỏi thường gặp khi học bơi tại Yết Kiêu TP.HCM</h2>
+
+  <h3>Chiều cuối tuần Hồ bơi Yết Kiêu có mở liên tục không?</h3>
+  <p>
+    Cuối tuần Yết Kiêu tăng cường nhiều ca từ 05h30 sáng đến 18h00 chiều, nhưng thỉnh thoảng sẽ nhường hồ nếu có giải bơi lội cấp thành phố hoặc cấp quận. Trước khi đi vào Thứ Bảy/Chủ Nhật, bạn nên gọi trước số quầy vé <strong>028.3829.6914</strong> để chắc chắn hồ không đóng tổ chức giải.
+  </p>
+
+  <h3>Học phí kèm riêng 1:1 tại Yết Kiêu đã bao gồm tiền vé vào cổng chưa?</h3>
+  <p>
+    Thông thường học phí lớp kèm riêng (3.500.000đ – 4.500.000đ/khóa tại Swim For Life) là tiền công giảng dạy trọn gói đến khi biết bơi chuẩn kỹ thuật (<a href="/hoc-boi-mat-bao-lau/">thời gian trung bình 8–12 buổi</a>), chưa bao gồm vé vào cổng hồ bơi khoảng 30.000đ–35.000đ/lượt của học viên và HLV (tùy thỏa thuận từng gói).
+  </p>
+</BlogLayout>

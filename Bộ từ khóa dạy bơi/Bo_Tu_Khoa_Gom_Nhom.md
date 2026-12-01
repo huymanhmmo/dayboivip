@@ -135,7 +135,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quy nhơn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-binh-dinh/quy-nhon/` |
 | học bơi đà lạt | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
 | học bơi trong bao lâu | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
-| học bơi yết kiêu | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi yết kiêu | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi cần thơ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
 | học bơi ở bà rịa | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BARIA` |
 | hồ bơi làng đại học | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
@@ -274,7 +274,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở tân phú | 10 | - | 0.47 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi ở tây ninh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi ở vinh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nghe-an/thanh-vinh/` |
-| học bơi ở yết kiêu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi ở yết kiêu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi ở đà lạt | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
 | học bơi ở khách sạn mường thanh | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh đà lạt | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -471,7 +471,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại trại hè bán trú có gì tốt | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại việt trì | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-phu-tho/viet-tri/` |
 | học bơi tại vũ tông phan khương trung | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/khuong-dinh/` |
-| học bơi tại yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi tại yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi tại đà lạt | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
 | học bơi tại long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | học bơi tại lào cai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lao-cai/` |
@@ -691,7 +691,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | nên bắt đầu học bơi thế nào | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | nên học bơi buổi nào | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | nên học bơi giao viên nữ hay nam | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GV-NAM-NU` |
-| nên học bơi ở yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| nên học bơi ở yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | nơi học bơi ở tp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | môn học bơi tập làm văn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | mũ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/dung-cu-hoc-boi/` |
@@ -700,7 +700,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | mẫu đơn xin miễn học bơi ở trường | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | mặc gì khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | phí học bơi tại nha trang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
-| phí học bơi yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| phí học bơi yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | phản học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phổ cập kỹ năng bơi trong trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | quy chế hoạt động về bể bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
@@ -1002,7 +1002,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nam từ liêm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
 | học bơi kiểu nào tự cứu hiệu quả nhất | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | học bơi hồ văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
-| học bơi hồ yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi hồ yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 
 ### Kỹ thuật: Bơi Bướm (7 từ khóa)
 
@@ -1218,7 +1218,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học bơi đà nẵng giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở gò vấp giá rẻ | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
-| học phí học bơi ở hồ bơi yết kiêu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học phí học bơi ở hồ bơi yết kiêu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học phí học bơi ở hồ bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học phí học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí bơi | 10 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1361,7 +1361,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | trung tâm dạy học bơi quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | phim lớp học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nội quy lớp học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
-| học bơi trung tâm yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi trung tâm yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi trung tâm văn hóa quận gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi trung tâm phạm đình hổ | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở trung tâm văn hóa gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -1418,7 +1418,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi ở thạch bàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | lớp học bơi ở bể bơi vĩnh tuy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/vinh-tuy/` |
 | lớp học bơi ở bể bơi hapu swimming pool | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
-| lớp học bơi yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| lớp học bơi yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | phim lớp học tập bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | phim lớp học bơi hàn quốc | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phí khóa học bơi tại tttm aoen | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
@@ -1601,7 +1601,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu ở tphcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở đâu tp hcm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở đâu thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
-| học bơi ở yết kiêu tp hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
+| học bơi ở yết kiêu tp hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học nhảy cầu hồ bơi tại tphcm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hội khỏe phù đổng cấp tiểu học tphcm bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | hồ bơi đại học giao thông vận tải tp hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |

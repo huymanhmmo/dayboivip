@@ -316,7 +316,8 @@
   "hoc-boi-tphcm:ho boi yet kieu trung tam the thao duoi nuoc yet kieu": {
     "slug": "ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi clb the thao nguyen binh khiem": {
     "slug": "ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm",

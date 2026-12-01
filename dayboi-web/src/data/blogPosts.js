@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi Yết Kiêu Quận 1: Học phí, Lịch mở & Giá vé',
+    slug: 'dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm',
+    excerpt: 'Học bơi Hồ bơi Yết Kiêu (1 Nguyễn Thị Minh Khai, Quận 1): lịch bơi theo suất, giá vé 25k–35k/lượt, học phí lớp CLB & kèm 1:1 Swim For Life kèm SĐT quầy vé.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 1'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-1'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Hành chính Quốc gia: Địa chỉ & Nơi thay thế',
     slug: 'be-boi-hoc-vien-hanh-chinh-quoc-gia',
     excerpt: 'Cập nhật thực tế bể bơi Học viện Hành chính Quốc gia (77 Nguyễn Chí Thanh, ngã ba Phạm Tuấn Tài & Phân hiệu TP.HCM): SĐT, giá vé cũ & các điểm bơi gần nhất.',
