@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Tiêu chuẩn thiết kế bể bơi trường học & Quy định vận hành 2026',
+    slug: 'tieu-chuan-thiet-ke-be-boi-truong-hoc',
+    excerpt: 'Tổng hợp tiêu chuẩn thiết kế bể bơi trường học theo TCVN 4260:2012 & Thông tư 03/2018: kích thước, độ sâu mầm non đến THPT, chất lượng nước & quy chế an toàn học đường.',
+    image: '/images/classes/hoc-sinh-lang-nghe-an-toan.jpg',
+    date: '01/12',
+    category: 'An Toàn Bơi Lội',
+    categorySlug: 'an-toan-boi-loi',
+    tags: ['An toàn bơi lội', 'Học bơi trẻ em', 'Kiến thức bơi lội'],
+    tagSlugs: ['an-toan-boi-loi', 'hoc-boi-tre-em', 'kien-thuc-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học chứng chỉ dạy bơi: Nơi cấp, Điều kiện & Lộ trình HLV bơi',
     slug: 'hoc-chung-chi-day-boi',
     excerpt: 'Hướng dẫn học chứng chỉ dạy bơi và làm huấn luyện viên bơi lội chuẩn Thông tư 03/2018 tại Hà Nội, TP.HCM: điều kiện thi, nơi cấp hợp pháp và lưu ý tránh bằng giả.',

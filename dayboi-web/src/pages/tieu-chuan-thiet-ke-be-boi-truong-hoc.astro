@@ -1,0 +1,222 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'tieu-chuan-thiet-ke-be-boi-truong-hoc');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Tiêu chuẩn thiết kế bể bơi trường học hiện nay căn cứ theo quy định nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Việc thiết kế, thi công và vận hành bể bơi trường học tuân thủ tiêu chuẩn kỹ thuật công trình thể thao – bể bơi TCVN 4260:2012, kết hợp quy chuẩn chất lượng nước sinh hoạt/bể bơi QCVN 02:2009/BYT (hoặc TCVN 5502:2003) và quy định về trang thiết bị, cứu hộ, nhân viên chuyên môn theo Thông tư 03/2018/TT-BVHTTDL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Độ sâu và kích thước hồ bơi trong trường tiểu học – THCS tiêu chuẩn là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Đối với bể bơi trường tiểu học và THCS, diện tích mặt nước phổ biến từ 150m² – 300m² (kích thước khoảng 10–12m × 15–25m), độ sâu mực nước từ 0,4m – 0,9m cho nhóm tiểu học nhỏ hoặc dốc thoải từ 0,8m – 1,2m (tối đa khoảng 1,4m), chia làn rộng khoảng 2,5m/làn để học sinh tập bơi an toàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chất lượng nước bể bơi trường học đạt chuẩn cần chỉ số pH và Clo dư bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo tiêu chuẩn vệ sinh nước bể bơi, độ pH cần duy trì ổn định trong ngưỡng 7,2 – 7,6, hàm lượng Clo dư trong khoảng 1 – 3 ppm để diệt khuẩn an toàn cho da và mắt học sinh, đồng thời hệ thống lọc tuần hoàn phải kiểm soát độ đục dưới 5 NTU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quy chế hoạt động bể bơi trong trường học bắt buộc có nhân sự nào túc trực?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong suốt giờ học bơi hoặc sinh hoạt dưới nước của học sinh, bắt buộc phải có giáo viên hướng dẫn chuyên môn và nhân viên cứu hộ sở hữu giấy chứng nhận tập huấn theo Thông tư 03/2018/TT-BVHTTDL túc trực giám sát cùng đầy đủ phao cứu sinh, sào cứu hộ và tủ sơ cấp cứu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'khung-quy-dinh-phap-ly-be-boi-truong-hoc', text: '1. Khung tiêu chuẩn & quy định về bể bơi trong trường học hiện hành' },
+  { id: 'kich-thuoc-va-do-sau-theo-cap-hoc', text: '2. Bảng kích thước & độ sâu hồ bơi trong trường học theo từng cấp (Mầm non đến THPT)' },
+  { id: 'tieu-chuan-nuoc-va-thiet-bi-be-boi-truong-hoc', text: '3. Tiêu chuẩn chất lượng nước & cung cấp thiết bị bể bơi trường học an toàn' },
+  { id: 'quy-che-hoat-dong-be-boi-truong-hoc', text: '4. Quy chế hoạt động về bể bơi trong trường học: Nhân sự cứu hộ & quản lý ca bơi' },
+  { id: 'ky-nang-hoc-boi-trong-truong-hoc', text: '5. Các kỹ năng học bơi trong trường học trọng tâm cho học sinh' },
+  { id: 'hoi-dap-tieu-chuan-be-truong-hoc', text: '6. Câu hỏi thường gặp về thiết kế & vận hành hồ bơi trường học' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tiểu học tập trung nghe hướng dẫn quy định an toàn tại thành bể bơi trường học"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Đưa bơi lội vào giáo dục thể chất học đường là chủ trương lớn nhằm giảm tai nạn đuối nước ở lứa tuổi thanh thiếu niên.
+    Dù đầu tư bể bơi xây dựng cố định hay bể bơi lắp ghép khung kim loại trong trường, ban giám hiệu và đơn vị thi công đều phải tuân thủ nghiêm ngặt
+    <strong>tiêu chuẩn thiết kế bể bơi trường học</strong>, các thông số kỹ thuật nước cũng như <strong>quy chế hoạt động về bể bơi trong trường học</strong>
+    theo quy chuẩn quốc gia và hướng dẫn của ngành Văn hóa – Thể thao – Giáo dục.
+  </p>
+
+  <h2 id="khung-quy-dinh-phap-ly-be-boi-truong-hoc">1. Khung tiêu chuẩn &amp; quy định về bể bơi trong trường học hiện hành</h2>
+  <p>
+    Hệ thống văn bản và tiêu chuẩn kỹ thuật cốt lõi điều chỉnh khâu xây dựng, trang thiết bị và tổ chức dạy học ở <strong>hồ bơi ở trường học</strong> gồm 3 nhóm chính:
+  </p>
+  <ul>
+    <li><strong>Tiêu chuẩn công trình TCVN 4260:2012:</strong> Quy định các thông số thiết kế công trình thể thao – bể bơi (kích thước làn, độ dốc đáy bể, hành lang chống trơn, thông gió và chiếu sáng).</li>
+    <li><strong>Thông tư 03/2018/TT-BVHTTDL:</strong> Quy định điều kiện cơ sở vật chất, trang thiết bị cứu hộ (phao, sào, dây phao, bảng nội quy), mật độ học viên trên mặt nước và tiêu chuẩn tập huấn chuyên môn cho <a href="/hoc-chung-chi-day-boi/">giáo viên dạy bơi</a> lẫn <a href="/chung-chi-cuu-ho-be-boi/">nhân viên cứu hộ bể bơi</a>.</li>
+    <li><strong>Quy chuẩn chất lượng nước QCVN 02:2009/BYT &amp; TCVN 5502:2003:</strong> Yêu cầu lọc tuần hoàn liên tục, kiểm soát độ pH, dư lượng hóa chất khử trùng và vi sinh bảo vệ mắt, da, đường hô hấp của học sinh.</li>
+  </ul>
+
+  <h2 id="kich-thuoc-va-do-sau-theo-cap-hoc">2. Bảng kích thước &amp; độ sâu hồ bơi trong trường học theo từng cấp (Mầm non đến THPT)</h2>
+  <p>
+    Thông số quan trọng nhất khi xác định <strong>kích thước hồ bơi trong trường học</strong> là chiều cao trung bình của học sinh ở từng bậc học, tránh làm bể quá sâu cho học sinh nhỏ hoặc quá nông khiến học sinh lớn không tập lặn – lướt nước được:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cấp học &amp; Độ tuổi</th>
+          <th>Diện tích / Kích thước tham khảo</th>
+          <th>Độ sâu mực nước khuyến nghị</th>
+          <th>Yêu cầu thiết kế bổ sung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trường Mầm non (3–5 tuổi)</strong></td>
+          <td>50m² – 100m² (khoảng 8–10m × 10–12m)</td>
+          <td><strong>0,1m – 0,5m</strong> (hoặc tối đa 0,4m – 0,6m)</td>
+          <td>Nhiều ánh sáng nhưng kín gió, lát chống trơn tuyệt đối quanh thành và bậc thang nông</td>
+        </tr>
+        <tr>
+          <td><strong>Trường Tiểu học &amp; THCS (6–15 tuổi)</strong></td>
+          <td>150m² – 300m² (khoảng 10–12m × 15–25m)</td>
+          <td><strong>0,4m – 0,9m</strong> (tiểu học nhỏ) hoặc thoải dần <strong>0,8m – 1,2m / 1,4m</strong></td>
+          <td>Kẻ làn tập chuẩn rộng ~2,5m/làn; dốc đáy êm dần, có vạch phân tách vùng nông – sâu</td>
+        </tr>
+        <tr>
+          <td><strong>Trường THPT (15–18 tuổi)</strong></td>
+          <td>Chiều dài tối thiểu <strong>25m</strong> (chia 4–8 làn, mỗi làn rộng 2,5m)</td>
+          <td><strong>1,0m – 1,8m</strong> (chia rõ đầu cạn tập mới và đầu sâu rèn thể lực)</td>
+          <td>Phù hợp giảng dạy cả 4 kiểu bơi thể thao, thi đấu phong trào và rèn kỹ năng cứu đuối</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học sinh tiểu học luyện tập khởi động chân trên thành bể chống trơn trượt trước khi xuống nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Hành lang thành bể rộng tối thiểu 1m bằng vật liệu chống trơn giúp học sinh di chuyển và khởi động an toàn theo quy chuẩn TCVN.</figcaption>
+  </figure>
+
+  <h2 id="tieu-chuan-nuoc-va-thiet-bi-be-boi-truong-hoc">3. Tiêu chuẩn chất lượng nước &amp; cung cấp thiết bị bể bơi trường học an toàn</h2>
+  <p>
+    Để nhận nghiệm thu đạt chuẩn, hạng mục <strong>cung cấp thiết bị bể bơi trường học</strong> và xử lý nước phải đáp ứng đồng bộ 4 nhóm chi tiết kỹ thuật sau:
+  </p>
+  <ul>
+    <li><strong>Hệ thống lọc tuần hoàn &amp; hóa chất đạt ngưỡng y tế:</strong> Độ <strong>pH luôn duy trì 7,2 – 7,6</strong>; hàm lượng <strong>Clo dư 1 – 3 ppm</strong>; độ đục nước dưới <strong>5 NTU</strong>. Cần có bộ dụng cụ test kiểm tra nước hằng ngày trước ca học sáng và chiều.</li>
+    <li><strong>Hành lang thoát nước &amp; chống trượt:</strong> Lối đi quanh bể tối thiểu rộng <strong>1m</strong>, có rãnh thu nước tràn chống đọng vũng và thảm/gạch nhám chống trơn trượt (lỗi té ngã trên bờ xảy ra thường xuyên hơn cả dưới nước nếu sàn bị rêu trơn).</li>
+    <li><strong>Khu thay đồ, tắm tráng &amp; vệ sinh học đường:</strong> Phòng thay đồ và nhà tắm tráng nam – nữ tách biệt, có móc treo và lối đi một chiều qua bồn rửa chân khử trùng trước khi bước vào thành bể.</li>
+    <li><strong>Bộ thiết bị cứu hộ &amp; bảng biển bắt buộc:</strong> Biển báo độ sâu đặt dễ thấy ở cả hai đầu bể, bảng nội quy đặt ngay cửa vào, tối thiểu có sào cứu sinh vươn tới khu vực giữa bể, phao tròn/phao kéo cứu hộ treo ở tầm tay dọc hai bên thành bể, ghế cao quan sát và tủ thuốc sơ cấp cứu đầy đủ.</li>
+  </ul>
+
+  <h2 id="quy-che-hoat-dong-be-boi-truong-hoc">4. Quy chế hoạt động về bể bơi trong trường học: Nhân sự cứu hộ &amp; quản lý ca bơi</h2>
+  <p>
+    Hạ tầng đẹp nhưng thiếu kỷ luật vận hành vẫn tiềm ẩn rủi ro lớn. Một bộ <strong>quy chế hoạt động về bể bơi trong trường học</strong> chặt chẽ cần đảm bảo:
+  </p>
+  <ol>
+    <li><strong>Nhân sự trực hồ đúng chuyên môn:</strong> Mỗi ca học phải có giáo viên trực tiếp đứng lớp kết hợp nhân viên cứu hộ trực quan sát toàn mặt bể (có chứng chỉ tập huấn chuyên môn theo Thông tư 03/2018). Tuyệt đối không để giáo viên vừa bận chỉnh sửa học sinh dưới nước vừa kiêm nhiệm quan sát toàn bộ lớp đông không có cứu hộ riêng.</li>
+    <li><strong>Kiểm soát khóa cổng khi hết tiết học:</strong> Sau mỗi buổi dạy thể chất hoặc giờ nghỉ trưa, cổng hàng rào bao quanh khu vực bể bơi trường học bắt buộc phải khóa chốt chắc chắn, ngăn học sinh tự ý leo vào bể khi không có người giám sát.</li>
+    <li><strong>Giới hạn sĩ số theo nhóm năng lực:</strong> Phân tách rõ nhóm đã biết bơi và nhóm chưa biết bơi (dùng màu mũ bơi khác nhau để cứu hộ dễ nhận diện), đảm bảo không vượt mật độ cho phép trên diện tích mặt nước.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học sinh được trang bị phao hỗ trợ an toàn và xếp hàng trật tự trước khi xuống làn nước thực hành" loading="lazy" width="1920" height="1081" />
+    <figcaption>Phân nhóm học sinh rõ ràng, trang bị phao đạt chuẩn và kiểm soát sĩ số từng ca học là nguyên tắc cốt lõi của bể bơi trường học.</figcaption>
+  </figure>
+
+  <h2 id="ky-nang-hoc-boi-trong-truong-hoc">5. Các kỹ năng học bơi trong trường học trọng tâm cho học sinh</h2>
+  <p>
+    Dù cơ sở vật chất thuộc <a href="/day-boi-hoc-sinh-tieu-hoc/">chương trình dạy bơi học sinh tiểu học</a> hay bậc THCS/THPT, mục tiêu đầu ra thực chất của
+    <strong>kỹ năng học bơi trong trường học</strong> tập trung vào 5 năng lực sinh tồn trong chương trình <a href="/phong-chong-duoi-nuoc-tre-em/">phòng chống đuối nước trẻ em</a>:
+  </p>
+  <ul>
+    <li>Khởi động khớp và <a href="/hoc-boi-tren-can/">tập nhịp thở – động tác trên cạn</a> trước khi xuống bể.</li>
+    <li>Úp mặt thổi hơi qua mũi/miệng nhịp nhàng, không hoảng loạn khi nước bắn vào mặt.</li>
+    <li>Thả nổi ngửa (Back Float) và lướt nước giữ thăng bằng thân ngang mặt nước.</li>
+    <li>Đứng nước tại chỗ tối thiểu 30–60 giây ở khu vực không chạm chân tới đáy.</li>
+    <li>Bơi ếch liên hoàn cự ly tối thiểu 25m kết hợp cách gọi cứu hộ và ném phao cứu đuối gián tiếp từ trên bờ (không tự ý nhảy xuống kéo bạn khi chưa qua huấn luyện cứu nạn).</li>
+  </ul>
+  <p>
+    Bạn có thể tham khảo các mô hình bể trường học vận hành thực tế đã được khảo sát trên hệ thống như
+    <a href="/be-boi-quoc-hoc-hue/">Bể bơi Quốc học Huế</a>, <a href="/be-boi-tieu-hoc-dich-vong-b/">Bể bơi Tiểu học Dịch Vọng B</a>
+    hay nhóm bể đại học mở cộng đồng như <a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi</a>.
+    Nếu nhà trường hoặc phụ huynh cần tư vấn triển khai lớp kỹ năng bơi chuẩn giáo án cho học sinh tại <a href="/hoc-boi-ha-noi/">Hà Nội</a> và <a href="/hoc-boi-tphcm/">TP.HCM</a>,
+    vui lòng xem biểu phí tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc liên hệ Hotline <strong>0979.121.097</strong> (<a href="/lien-he/">Liên hệ Swim For Life</a>).
+  </p>
+
+  <h2 id="hoi-dap-tieu-chuan-be-truong-hoc">6. Câu hỏi thường gặp về thiết kế &amp; vận hành hồ bơi trường học</h2>
+
+  <h3>Bể bơi lắp ghép khung kim loại đặt trong sân trường có cần áp dụng tiêu chuẩn nước và cứu hộ không?</h3>
+  <p>
+    Có. Dù sử dụng bể xây bê tông cố định hay bể bạt lắp ghép di động phổ cập bơi mùa hè, khi tổ chức cho học sinh xuống nước đều phải đảm bảo tiêu chuẩn lọc tuần hoàn, chỉ số pH/Clo, lối đi chống trượt, bảng nội quy và đội ngũ nhân sự cứu hộ – giáo viên đủ chứng nhận chuyên môn theo Thông tư 03/2018.
+  </p>
+
+  <h3>Nên đặt bể bơi trường học ngoài trời hay trong nhà có mái che?</h3>
+  <p>
+    Nếu ngân sách cho phép, mô hình bể bán mái che hoặc trong nhà giúp trường sử dụng ổn định quanh năm (tránh nắng gắt trưa hè và mưa giông), bảo vệ da học sinh và kéo dài tuổi thọ nước lọc nhờ giảm bụi bẩn, lá cây rơi xuống mặt bể.
+  </p>
+</BlogLayout>

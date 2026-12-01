@@ -112,7 +112,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi công viên lê thị riêng | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LTR` |
 | học chứng chỉ bơi lội | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
 | nên học bơi kiểu nào trước | 20 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
-| tiêu chuẩn thiết kế bể bơi trường học | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| tiêu chuẩn thiết kế bể bơi trường học | 20 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | đăng ký học bơi | 20 | - | 0.34 | - | ✅ Đã có | `/` |
 | kế hoạch dạy bơi cho học sinh thcs | 20 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | lịch học bơi hồ bơi đại đồng | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DAIDONG` |
@@ -327,7 +327,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | nên học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | nội quy bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
 | nội quy hồ bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-NOI-QUY` |
-| quy định về bể bơi trong trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| quy định về bể bơi trong trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | sợ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
 | học bơi có cao không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHIEU-CAO` |
 | học bơi có giảm cân không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GIAM-CAN` |
@@ -345,9 +345,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi tại hồ bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | các bệnh được miễn học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | thông báo học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| tiêu chuẩn bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| tiêu chuẩn bể bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | các bước học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
-| bể bơi trường học | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| bể bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | đăng ký học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi hồ bơi kỳ hoa sư vạn hạnh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
 | bài học kinh nghiemj dạy môn bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -616,7 +616,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | hồ bơi đại học gtvt | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
 | hồ bơi đại học ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
-| hồ bơi ở trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| hồ bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | jav dạy bơi chơi luôn e học viên | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh bơi lội an giang | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | làm các nào để học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
@@ -630,7 +630,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | kinh nghiệm học bơi ở starfish | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kiểm tra bơi đại học bách khoa k63 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kiểu bơi cho người mới học | 0 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
-| kích thước hồ bơi trong trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| kích thước hồ bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | khoá học bơi gym | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khoá học bơi yoga | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khu hồ bơi đại học giao thông | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -646,7 +646,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch học bơi hồ bơi vân đồn quận 4 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANDON` |
 | lịch học bơi hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | lịch học bơi lê quý đôn huế | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LQDH` |
-| kỹ năng học bơi trong trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| kỹ năng học bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | loeps học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lop học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | loớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
@@ -703,7 +703,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | phí học bơi yết kiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-YETKIEU` |
 | phản học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | phổ cập kỹ năng bơi trong trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| quy chế hoạt động về bể bơi trong trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| quy chế hoạt động về bể bơi trong trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | quy định bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | nơi nào học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | nỗ lực học bơi một cách vui vẻ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -924,7 +924,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giờ làm việc bể bơi quốc học huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | gò vấp học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | coó bầu học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| cung cấp thiết bị bể bơi trường học | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-TIEU-CHUAN-BE` |
+| cung cấp thiết bị bể bơi trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | cung văn hóa học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | các bước cơ bản học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | các bước học bơi cho người mới bắt đầu | 0 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
