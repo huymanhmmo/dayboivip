@@ -267,7 +267,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi kỳ hòa | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi tại hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi tại linh đàm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
-| học bơi ở hồ bơi lido | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LIDO` |
+| học bơi ở hồ bơi lido | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lido-binh-thanh/) | `NEW-POOL-LIDO` |
 | học bơi ở hồ bơi nguyễn bỉnh khiêm | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |
 | học bơi ở hồ bơi nguyễn tri phương | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/) | `NEW-POOL-NTP` |
 | học bơi ở trịnh hoài đức | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THD` |

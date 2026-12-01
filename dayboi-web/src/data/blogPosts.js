@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Lido Bình Thạnh: Giá vé, Lịch & Học phí',
+    slug: 'ho-boi-lido-binh-thanh',
+    excerpt: 'Review học bơi ở Hồ bơi Lido (290 Nơ Trang Long, Bình Thạnh): mở cửa 05h30–20h00 (nghỉ Thứ 2), giá vé bình dân 30k–35k/lượt, vé tháng và khóa học kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Bình Thạnh'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'binh-thanh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Etown Cộng Hòa (Tân Bình): Vé, Giờ mở & Học phí',
     slug: 'ho-boi-etown-cong-hoa',
     excerpt: 'Review học bơi ở Hồ bơi Etown (364 Cộng Hòa, Tân Bình): giá vé bình dân 30k–35k/lượt, giờ mở cửa 06h30–18h30, lưu ý ra vào tòa nhà văn phòng và học phí 1:1.',

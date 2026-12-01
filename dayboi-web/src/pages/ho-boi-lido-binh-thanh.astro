@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-lido-binh-thanh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Lido Bình Thạnh nằm ở đâu và có mở cửa đều đặn không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Lido nằm tại số 290 Nơ Trang Long, Phường 12, Quận Bình Thạnh, TP.HCM. Hồ hiện mở cửa hoạt động bình thường từ Thứ Ba đến Chủ Nhật và thường nghỉ ngày Thứ Hai hằng tuần để vệ sinh, thay lọc nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé lượt Hồ bơi Lido là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa từ 05h30 sáng đến 20h00 tối (Thứ Ba – Chủ Nhật). Giá vé lượt tham khảo rất bình dân: khoảng 30.000đ/lượt cho trẻ em và 35.000đ/lượt cho người lớn, ngoài ra còn có bán vé tháng cho người bơi thường xuyên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nên đi tập bơi ở Hồ bơi Lido khung giờ nào để vắng và mát nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khung sáng sớm 05h30 – 08h00 nước trong sạch và khá vắng khách, còn từ 16h00 – 19h00 chiều là giờ cao điểm đông nhất. Nếu muốn học sau giờ làm, bạn có thể chọn ca sau 18h30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Hồ bơi Lido kèm riêng khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi đăng ký qua Swim For Life tại khu vực Bình Thạnh, lớp nhóm 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-lido', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi Lido (290 Nơ Trang Long)' },
+  { id: 'review-khong-gian-lido-binh-thanh', text: '2. Điểm cộng của Hồ bơi Lido & Khung giờ vắng nên chọn' },
+  { id: 'khoa-hoc-boi-tai-lido-binh-thanh', text: '3. Lộ trình học bơi ở Lido & Gợi ý hồ lân cận trên trục Nơ Trang Long' },
+  { id: 'hoi-dap-ho-boi-lido', text: '4. Câu hỏi thường gặp khi đi bơi tại Hồ Lido' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi tại khu vực Bình Thạnh TP.HCM dưới sự hướng dẫn của giáo viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhờ mức giá bình dân và khung giờ mở cửa kéo dài tới tối muộn ngay giữa <a href="/hoc-boi-tphcm/binh-thanh/">Quận Bình Thạnh</a>,
+    <strong>học bơi ở Hồ bơi Lido</strong> (290 Nơ Trang Long) là điểm đến quen thuộc của sinh viên, người đi làm lẫn nhiều hộ gia đình.
+    Dưới đây là thông tin giờ mở cửa (lưu ý ngày nghỉ Thứ Hai), bảng giá vé và gợi ý xếp lịch tập phù hợp.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-lido">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi Lido (290 Nơ Trang Long)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Hồ bơi Lido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>290 Nơ Trang Long</strong>, Phường 12, Quận Bình Thạnh, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại tham khảo</strong></td>
+          <td>0582.361.831 (liên hệ kiểm tra suất bơi hoặc bảo trì theo ngày)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td><strong>05h30 – 20h00</strong> từ Thứ Ba đến Chủ Nhật <em>(Thứ Hai nghỉ thay nước và vệ sinh hồ)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: khoảng <strong>30.000đ/lượt</strong> · Người lớn: khoảng <strong>35.000đ/lượt</strong> (có vé tháng tiết kiệm)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-lido-binh-thanh">2. Điểm cộng của Hồ bơi Lido &amp; Khung giờ vắng nên chọn</h2>
+  <ul>
+    <li><strong>Thoáng gió tự nhiên, giá vé mềm:</strong> Không gian mở dọc khu vực Nơ Trang Long thoáng mát, chi phí 30k–35k/lượt rất phù hợp cho người muốn bơi đều đặn 3–4 buổi/tuần.</li>
+    <li><strong>Phù hợp cho cả người học buổi tối:</strong> Nhờ mở đến 20h00, Hồ Lido nằm trong nhóm địa điểm thuận tiện cho khóa <a href="/hoc-boi-buoi-toi/">học bơi buổi tối</a> tại Bình Thạnh.</li>
+    <li><strong>Mẹo chọn khung giờ tập:</strong> Khoảng <strong>16h00 – 19h00</strong> thường khá đông học sinh và khách bơi chiều; nếu mới tập thở và lướt nước, bạn nên chọn ca sáng <strong>05h30 – 08h00</strong> hoặc ca muộn sau 18h45.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên chỉnh kỹ thuật tay chân bơi ếch trực tiếp dưới nước cho học viên Bình Thạnh" loading="lazy" width="1920" height="1169" />
+    <figcaption>Người mới sợ nước dễ làm quen nhanh tại các hồ có độ sâu an toàn khi được giáo viên theo sát từng nhịp thở.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-tai-lido-binh-thanh">3. Lộ trình học bơi ở Lido &amp; Gợi ý hồ lân cận trên trục Nơ Trang Long</h2>
+  <p>
+    Ngay trên cùng trục đường Nơ Trang Long – Nguyễn Hữu Cảnh ở Bình Thạnh, bạn có thể linh hoạt kết hợp hoặc tham khảo thêm 2 cơ sở lân cận nếu trùng lịch bảo trì:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng (25A Nơ Trang Long)</a>:</strong> Nằm đầu đường Nơ Trang Long gần Bệnh viện Ung Bướu, mở 05h30–19h00 (nghỉ Thứ Hai).</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh)</a>:</strong> Mở cửa 05h00–20h00 hằng ngày, giá vé 25k–35k/lượt.</li>
+    <li><strong>Học phí khóa <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> tại Bình Thạnh:</strong> Nhóm 2–3 người chỉ <strong>2.000.000đ – 2.800.000đ/người</strong>; kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (xem thêm trong <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> và <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-boi-lido">4. Câu hỏi thường gặp khi đi bơi tại Hồ Lido</h2>
+
+  <h3>Ngày Thứ Hai Hồ bơi Lido có mở cửa buổi tối không?</h3>
+  <p>
+    Không. Hồ bơi Lido thường dành trọn ngày Thứ Hai để xả lọc và xử lý nước; nếu cần đi bơi vào Thứ Hai ở gần Bình Thạnh, bạn có thể ghé Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh) hoặc liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được chỉ dẫn hồ đang mở cùng ngày.
+  </p>
+
+  <h3>Trẻ em dưới 6 tuổi mới học bơi ở Hồ Lido nên đăng ký lớp nào?</h3>
+  <p>
+    Bé 5–6 tuổi hoặc trẻ nhát nước nên học lớp kèm riêng 1:1 để HLV kèm 100% dưới nước trong toàn bộ buổi học, giúp bé giữ an toàn và tự nổi chỉ sau 2–3 buổi.
+  </p>
+</BlogLayout>
