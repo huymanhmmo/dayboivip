@@ -155,7 +155,7 @@
 | ✅ `NEW-POOL-NGHIATAN` | Học bơi Trường Nghĩa Tân (Cầu Giấy) | học bơi trường nghĩa tân | `/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/` |
 | ✅ `NEW-BD-TANUYEN` | Học bơi Tân Uyên Bình Dương | học bơi tân uyên bình dương | `/hoc-boi-tphcm/tan-uyen/` |
 | ✅ `NEW-LOC-NINHTHUAN` | Học bơi tại Ninh Thuận | học bơi tại ninh thuận | `/hoc-boi-ninh-thuan/` |
-| `NEW-POOL-CVHLD` | Học bơi Cung Văn hóa Lao động TP.HCM | học bơi tại cung văn hóa lao động | `/dia-diem-hoc-boi/cvhld/` |
+| ✅ `NEW-POOL-CVHLD` | Học bơi Cung Văn hóa Lao động TP.HCM | học bơi tại cung văn hóa lao động | `/dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm/` |
 | `NEW-TOPIC-KINH-CAN` | Kinh nghiệm học bơi với kính cận: Cách chọn độ & Bảo vệ mắt | học bơi với kính cận | `/kinh-can/` |
 | `NEW-POOL-75TT` | Học bơi ở Bể bơi 75 Tam Trinh | học bơi ở bể bơi 75 tam trinh | `/dia-diem-hoc-boi/75tt/` |
 | `NEW-POOL-TOHIEU` | Học bơi ở Bể bơi Tô Hiệu | học bơi ở bể tô hiệu | `/dia-diem-hoc-boi/tohieu/` |

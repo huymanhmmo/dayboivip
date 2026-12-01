@@ -513,7 +513,8 @@
   "hoc-boi-tphcm:ho boi cung van hoa lao dong tp hcm": {
     "slug": "ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi khach san pullman saigon centre": {
     "slug": "ho-boi-khach-san-pullman-saigon-centre-tphcm",

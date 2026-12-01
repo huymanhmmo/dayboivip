@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Cung Văn hóa Lao động TP.HCM: Vé 30k–40k & 6 suất',
+    slug: 'dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm',
+    excerpt: 'Review Hồ bơi Cung Văn hóa Lao động TP.HCM (6 Huyền Trân Công Chúa, Q.1): SĐT 028.3930.7512, lịch 6 suất 06h–19h, giá vé 30k–40k và lớp kèm 1:1.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'TP.HCM'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tphcm'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi tại Ninh Thuận (Phan Rang): 4 hồ bơi & lớp 1:1',
     slug: 'hoc-boi-ninh-thuan',
     excerpt: 'Tổng hợp 4 địa điểm học bơi tại Ninh Thuận (Phan Rang - Tháp Chàm): Long Thuận Yên Ninh, TTC Ninh Chử, Nắng Mới 21/8 kèm giờ mở, giá vé 25k–100k và lớp 1:1.',

@@ -1,0 +1,228 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Cung Văn hóa Lao động TP.HCM",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 6 Huyền Trân Công Chúa (cổng chính 55B Nguyễn Thị Minh Khai), phường Bến Thành",
+    "addressLocality": "Quận 1",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "telephone": "028.3930.7512",
+  "openingHours": "Mo-Su 06:00-19:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Cung Văn hóa Lao động TP.HCM đi cổng nào và SĐT liên hệ là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khuôn viên Cung Văn hóa Lao động nằm tại 55B Nguyễn Thị Minh Khai, phường Bến Thành, Quận 1, TP.HCM; lối vào trực tiếp khu hồ bơi nằm ở cổng số 6 Huyền Trân Công Chúa. Số điện thoại lễ tân hồ tham khảo: 028.3930.7512."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch mở cửa theo suất tại Hồ bơi Cung Văn hóa Lao động như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở từ 06h00 đến 19h00 hằng ngày và chia làm 6 suất chính: 06h00–07h30, 08h00–09h30, 10h00–11h30, 12h00–13h30, 14h00–15h30 và 16h00–19h00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và vé 30 lần tại Hồ bơi Cung Văn hóa Lao động bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé người lớn tham khảo là 35.000đ/suất từ Thứ 2 đến Thứ 6 và 40.000đ/suất vào cuối tuần, ngày lễ; vé trẻ em dưới 1m2 dao động 30.000đ – 35.000đ/suất. Ngoài ra quầy có vé tháng 30 lần khoảng 900.000đ (hạn dùng 45 ngày)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới sợ nước hoặc trẻ em học bơi ở Cung Văn hóa Lao động có tiện không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài hồ 50m sâu tới 4m dành cho tập luyện chuyên sâu, cụm hồ còn có hồ 25m (độ sâu 1,2m–2m) và hồ trẻ em nông (0,4m–0,8m), thuận tiện cho trẻ nhỏ lẫn người lớn mới tập thở và đứng nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-cvhld', text: '1. Địa chỉ cổng vào, SĐT, 6 suất bơi & giá vé Cung VHLĐ TP.HCM' },
+  { id: 'phan-khu-ba-ho-va-chat-luong-nuoc', text: '2. Đánh giá 3 cụm hồ (50m, 25m, trẻ em) & không gian Quận 1' },
+  { id: 'hoc-phi-lop-hoc-boi-cvhld', text: '3. Học phí & lớp học bơi trẻ em, người lớn tại Cung VHLĐ' },
+  { id: 'kinh-nghiem-chon-suat-va-faq', text: '4. Kinh nghiệm chọn suất vắng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi có huấn luyện viên kèm sát an toàn tại hồ bơi trung tâm TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay trung tâm phường <a href="/hoc-boi-tphcm/ben-thanh/">Bến Thành</a> (Quận 1 cũ), sát công viên Tao Đàn rợp bóng cây, <strong>Hồ bơi Cung Văn hóa Lao động TP.HCM</strong> là điểm tập bơi lâu đời được giới văn phòng, học sinh và các vận động viên phong trào lựa chọn nhiều thập kỷ. Bài viết cập nhật chi tiết cổng vào thực tế, bảng giờ 6 suất bơi, giá vé lượt – vé tháng và chi phí đăng ký học bơi kèm riêng tại đây.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-cvhld">1. Địa chỉ cổng vào, SĐT, 6 suất bơi &amp; giá vé Cung VHLĐ TP.HCM</h2>
+  <p>
+    Khách lần đầu ghé bơi thường hay đi nhầm vào cổng sự kiện chính trên đường Nguyễn Thị Minh Khai, trong khi cổng gửi xe tiện xuống hồ bơi lại nằm phía sau công viên:
+  </p>
+  <ul>
+    <li><strong>Địa chỉ khuôn viên:</strong> <code>55B Nguyễn Thị Minh Khai</code> (cổng vào khu hồ bơi tại <code>Số 6 Huyền Trân Công Chúa</code>), phường Bến Thành, Quận 1, TP.HCM.</li>
+    <li><strong>Số điện thoại lễ tân tham khảo:</strong> <code>028.3930.7512</code>.</li>
+    <li><strong>Giờ mở cửa (chia theo 6 suất hằng ngày):</strong>
+      <ul>
+        <li>Suất 1: <code>06h00 – 07h30</code> (rất phù hợp người đi làm khu Quận 1, Quận 3)</li>
+        <li>Suất 2: <code>08h00 – 09h30</code></li>
+        <li>Suất 3: <code>10h00 – 11h30</code></li>
+        <li>Suất 4: <code>12h00 – 13h30</code> (thích hợp dân văn phòng tranh thủ nghỉ trưa)</li>
+        <li>Suất 5: <code>14h00 – 15h30</code></li>
+        <li>Suất 6: <code>16h00 – 19h00</code> (khung giờ đông học viên và gia đình nhất trong ngày)</li>
+      </ul>
+    </li>
+    <li><strong>Giá vé lượt tham khảo:</strong>
+      <ul>
+        <li>Người lớn Thứ 2 – Thứ 6: khoảng <code>35.000đ/suất</code>; Thứ 7, Chủ nhật &amp; Lễ: khoảng <code>40.000đ/suất</code>.</li>
+        <li>Trẻ em dưới 1m2: khoảng <code>30.000đ/suất</code> ngày thường và <code>35.000đ/suất</code> cuối tuần.</li>
+        <li>Vé 30 lần bơi: khoảng <code>900.000đ</code> (thời hạn sử dụng 45 ngày, tính bình quân còn 30.000đ/suất).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Lưu ý giờ bảo trì &amp; chuyển suất:</strong> Giữa các suất sáng – chiều có khoảng nghỉ ngắn để kiểm tra vệ sinh và điều tiết người xuống hồ. Trước khi đến vào ngày lễ hoặc sáng Thứ Hai, bạn nên gọi trước số <code>028.3930.7512</code> để xác nhận suất mở bình thường.
+  </div>
+
+  <h2 id="phan-khu-ba-ho-va-chat-luong-nuoc">2. Đánh giá 3 cụm hồ (50m, 25m, trẻ em) &amp; không gian Quận 1</h2>
+  <p>
+    Sau đợt cải tạo nâng cấp cơ sở vật chất, cụm hồ tại Cung Văn hóa Lao động duy trì không gian thoáng rộng giữa hàng cây cổ thụ Tao Đàn với 3 khu bể tách biệt rõ ràng:
+  </p>
+  <ul>
+    <li><strong>Hồ tiêu chuẩn Olympic 50m:</strong> Độ sâu tăng dần từ <code>0,6m – 4m</code> (có khu vực sâu phục vụ tập nhảy cầu, lặn và rèn sức bền đường dài), giăng dây phân làn gọn gàng cho người bơi thể lực.</li>
+    <li><strong>Hồ trung bình 25m:</strong> Độ sâu khoảng <code>1,2m – 2m</code>, thuận lợi cho các học viên đã biết đứng nước, đang luyện bơi ếch, bơi sải hoặc hoàn thiện kỹ thuật xoay đầu thở.</li>
+    <li><strong>Hồ trẻ em:</strong> Độ sâu an toàn <code>0,4m – 0,8m</code>, tách hẳn khỏi luồng bơi nhanh của người lớn giúp trẻ 4–8 tuổi thoải mái làm quen nước.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Giáo viên hướng dẫn chỉnh động tác tay và nhịp thở cho học viên tại hồ bơi"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới được kèm sát kỹ thuật thở và nổi người trong làn bơi dành riêng cho lớp học.
+    </figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-lop-hoc-boi-cvhld">3. Học phí &amp; lớp học bơi trẻ em, người lớn tại Cung VHLĐ</h2>
+  <p>
+    Nếu bạn tìm <a href="/hoc-boi-tphcm/">lớp học bơi tại TP.HCM</a> quanh khu Quận 1 – Quận 3 – Quận 10, Cung Văn hóa Lao động có nhiều khung giờ linh hoạt cho cả nhóm cơ bản lẫn <a href="/lop-hoc-boi/">lớp kèm riêng</a>. Chi phí học tham khảo gồm hai phần rõ ràng:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức học</th>
+        <th>Số buổi / Lịch học</th>
+        <th>Mức học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm CLB phổ thông (6–10 người)</td>
+        <td>12 buổi cố định theo suất</td>
+        <td>1.500.000đ – 2.200.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Kèm nhóm gia đình / 2–3 bạn</td>
+        <td>Linh hoạt lịch theo suất 06h–19h</td>
+        <td>2.200.000đ – 2.800.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Kèm riêng 1:1 (người lớn sợ nước / trẻ nhỏ)</td>
+        <td>Đến khi tự bơi chuẩn kỹ thuật</td>
+        <td>3.500.000đ – 4.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Mức phí lớp kèm 1:1 chưa bao gồm vé vào cổng hồ bơi (tính theo suất <code>30k–40k/lượt</code>). Trước buổi học đầu, bạn có thể xem thêm <a href="/bang-gia/">bảng giá học bơi</a> tổng hợp và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi đúng cách</a> để chuẩn bị kính, mũ bơi đầy đủ.
+  </p>
+  <p>
+    Ngoài Cung Văn hóa Lao động, khu vực trung tâm TP.HCM còn có <a href="/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/">Hồ bơi Nguyễn Bỉnh Khiêm (Quận 1)</a> và <a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng (Quận 3)</a> rất thuận tiện luân chuyển giờ học khi cần. Lưu ý phân biệt với cơ sở cùng tên ở miền Bắc là Cung VHLĐ Hữu nghị Việt – Tiệp tại <a href="/hoc-boi-hai-phong/">Hải Phòng</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-chon-suat-va-faq">4. Kinh nghiệm chọn suất vắng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Suất bơi thoáng nhất:</strong> Suất 1 (<code>06h00–07h30</code>) và suất 4 buổi trưa (<code>12h00–13h30</code>) mặt nước ít người hơn hẳn suất 6 chiều muộn, rất phù hợp người mới học muốn tránh va chạm khi tập lướt.</li>
+    <li><strong>Bơi ngoài trời sáng sớm &amp; chiều mát:</strong> Vì đây là hồ bơi ngoài trời, đi vào khung trước 09h30 hoặc sau 16h00 sẽ tránh được nắng gắt giữa trưa Sài Gòn.</li>
+  </ul>
+
+  <h3>Hồ bơi Cung Văn hóa Lao động TP.HCM có mái che không?</h3>
+  <p>Khu hồ bơi là hồ ngoài trời thoáng mát được bao quanh bởi tán cây xanh đường Huyền Trân Công Chúa, không có mái che kín toàn phần.</p>
+
+  <h3>Đi bơi tại số 6 Huyền Trân Công Chúa gửi xe ở đâu?</h3>
+  <p>Bạn chạy vào cổng <code>6 Huyền Trân Công Chúa</code> (phía hông công viên Tao Đàn, cắt Nguyễn Du – Nguyễn Thị Minh Khai) có bãi giữ xe máy sát khu hồ bơi rất tiện di chuyển vào quầy vé.</p>
+
+  <h3>Vé 30 lần 900.000đ dùng cho nhiều người cùng lúc được không?</h3>
+  <p>Chính sách quẹt thẻ nhiều lượt hay chỉ đích danh từng người theo từng đợt phát hành tại quầy vé có thể thay đổi; bạn hãy hỏi trực tiếp nhân viên quầy trước khi mua vé 30 lần.</p>
+</BlogLayout>
