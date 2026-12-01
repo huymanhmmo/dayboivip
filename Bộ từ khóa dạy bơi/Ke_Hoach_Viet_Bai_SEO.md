@@ -168,7 +168,7 @@
 | ✅ `NEW-POOL-TOKY` | Học bơi ở Tô Ký (Quận 12) | học bơi ở tô ký | `/dia-diem-hoc-boi/ho-boi-to-ky-tphcm/` |
 | ✅ `NEW-TOPIC-CUOI-TUAN` | Lớp học bơi cuối tuần (Thứ 7 & Chủ nhật) cho người bận rộn | lơp học bơi cuối tuần | `/cuoi-tuan/` |
 | ✅ `NEW-TOPIC-MUA-DO-BOI` | Mua đồ học bơi ở đâu uy tín? Gợi ý shop & Tiêu chí chọn mua | mua đồ học bơi ở đâu | `/mua-do-boi/` |
-| `NEW-TOPIC-GV-NAM-NU` | Nên học bơi giáo viên nam hay nữ? Kinh nghiệm chọn HLV phù hợp | nên học bơi giao viên nữ hay nam | `/gv-nam-nu/` |
+| ✅ `NEW-TOPIC-GV-NAM-NU` | Nên học bơi giáo viên nam hay nữ? Kinh nghiệm chọn HLV phù hợp | nên học bơi giao viên nữ hay nam | `/gv-nam-nu/` |
 
 </details>
 

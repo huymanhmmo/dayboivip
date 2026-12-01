@@ -1,0 +1,189 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'gv-nam-nu');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Phụ nữ lần đầu đi học bơi nên chọn giáo viên nữ hay nam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bạn ngại tiếp xúc cơ thể khi giáo viên đỡ tay, đỡ hông dưới nước hoặc cảm thấy gượng gạo khi mặc đồ bơi, giáo viên nữ sẽ giúp bạn thả lỏng tâm lý tốt hơn. Ngược lại, yếu tố quyết định tốc độ biết bơi vẫn là phương pháp dạy thở và nổi chuẩn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em nhỏ 5–8 tuổi học bơi cô giáo hay thầy giáo sẽ tiếp thu nhanh hơn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trẻ nhút nhát hoặc lần đầu xa bố mẹ thường dễ hợp tác với giáo viên nữ nhờ giọng nói nhẹ nhàng; trong khi trẻ hiếu động, bướng bỉnh đôi khi lại nghe lời giáo viên nam rèn kỷ luật nhanh hơn. Quan trọng là giáo viên biết tạo không khí vui và kỷ luật rõ ràng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dạy bơi kèm riêng giáo viên có phải đỡ trực tiếp vào người học viên không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ở bước làm quen nổi người hoặc sửa góc đạp chân, giáo viên có thể đỡ nhẹ phần lưng/bụng hoặc hướng dẫn bằng phao hỗ trợ trung gian để giữ an toàn. Với giáo viên chuyên nghiệp, mọi hỗ trợ đều báo trước và có khoảng cách lịch sự."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp có giáo viên nữ dạy kèm riêng có cao hơn giáo viên nam không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thông thường mức học phí chuẩn theo chương trình là như nhau giữa giáo viên nam và nữ; tuy nhiên tại một số khu vực có ít huấn luyện viên nữ hơn vào cao điểm hè, bạn nên đặt lịch trước vài ngày để giữ đúng ca mong muốn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'nen-hoc-gv-nu-hay-nam', text: '1. So sánh khách quan: Giáo viên nữ và giáo viên nam khi dạy bơi' },
+  { id: 'chon-giao-vien-theo-doi-tuong', text: '2. Gợi ý chọn giáo viên phù hợp cho 4 nhóm học viên phổ biến' },
+  { id: 'tieu-chi-chuyen-mon-cua-hlv', text: '3. 4 tiêu chí chuyên môn quan trọng hơn giới tính giáo viên' },
+  { id: 'luu-y-dang-ky-va-faq-gv-nam-nu', text: '4. Lưu ý trao đổi trước buổi học thử & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật động tác tay và nhịp thở cho học viên tại hồ bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> kèm riêng 1:1 hoặc nhóm gia đình, nhiều học viên nữ và phụ huynh thường đắn đo câu hỏi: <strong>nên học bơi giáo viên nữ hay nam</strong> để vừa thoải mái tâm lý lại nhanh biết bơi? Thực tế năng lực sư phạm không phân biệt nam hay nữ, nhưng sự phù hợp về tâm lý và cách giao tiếp dưới nước lại ảnh hưởng rất lớn tới tốc độ thả lỏng trong 3 buổi đầu.
+  </p>
+
+  <h2 id="nen-hoc-gv-nu-hay-nam">1. So sánh khách quan: Giáo viên nữ và giáo viên nam khi dạy bơi</h2>
+  <p>
+    Mỗi giáo viên có phong cách giảng dạy riêng, tuy vậy về mặt tâm lý tiếp cận và đặc điểm lớp học thường gặp một số điểm khác biệt dễ nhận thấy:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khía cạnh</th>
+        <th>Giáo viên nữ</th>
+        <th>Giáo viên nam</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tâm lý thoải mái của học viên nữ</td>
+        <td>Giúp phụ nữ, mẹ bầu hoặc bé gái dễ thả lỏng, đỡ ngại tiếp xúc</td>
+        <td>Một số học viên nữ mới tập có thể hơi dè dặt ở 1–2 buổi đầu</td>
+      </tr>
+      <tr>
+        <td>Phong cách hướng dẫn</td>
+        <td>Thường nhẹ nhàng, tỉ mỉ từng bước với trẻ nhút nhát</td>
+        <td>Thường dứt khoát, rèn kỷ luật tốt với trẻ hiếu động</td>
+      </tr>
+      <tr>
+        <td>Hỗ trợ kỹ thuật nâng cao &amp; thể lực</td>
+        <td>Hướng dẫn chuẩn kỹ thuật ếch, sải, ngửa và chỉnh dáng mềm mại</td>
+        <td>Thuận lợi thị phạm lực quạt tay sải, bơi bướm cường độ cao</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-box">
+    <strong>Điểm cốt lõi cần nhớ:</strong> Khi học viên bị căng thẳng tinh thần vì e ngại, cơ thể sẽ tự động gồng cứng và dễ chìm chân. Vì vậy nếu bạn biết rõ bản thân thoải mái hơn khi học cùng cô giáo hay thầy giáo, hãy nêu rõ nguyện vọng ngay lúc đặt lịch.
+  </div>
+
+  <h2 id="chon-giao-vien-theo-doi-tuong">2. Gợi ý chọn giáo viên phù hợp cho 4 nhóm học viên phổ biến</h2>
+  <ul>
+    <li><strong>Phụ nữ ngại tiếp xúc gần &amp; mẹ bầu:</strong> Nên ưu tiên <strong>giáo viên nữ</strong> để tự tin hoàn toàn khi mặc trang phục bơi, trao đổi vấn đề chu kỳ hoặc tập thả lỏng trong bài học dành cho <a href="/ba-bau/">bà bầu học bơi</a>. Bạn cũng có thể xem thêm bài <a href="/con-gai-nen-hoc-boi-kieu-nao/">con gái nên học bơi kiểu nào</a> để chọn lộ trình hợp vóc dáng.</li>
+    <li><strong>Trẻ nhỏ 4–7 tuổi nhút nhát hoặc lần đầu tách bố mẹ:</strong> Cô giáo thường dễ tạo cảm giác gần gũi trong 1–2 buổi đầu, giúp bé hết khóc và quen mặt nước.</li>
+    <li><strong>Trẻ hiếu động, thiếu niên hoặc người tập bơi đường dài:</strong> Có thể chọn giáo viên nam hoặc nữ có phong cách rèn nề nếp rõ ràng, giúp giữ đúng nhịp bài tập không bị chểnh mảng.</li>
+    <li><strong>Người lớn tuổi và <a href="/khoa-hoc-boi/nguoi-so-nuoc/">người sợ nước</a> lâu năm:</strong> Không cần đặt nặng giới tính bằng việc chọn người kiên nhẫn cho tập thở, đứng nước từng milimet thay vì ép lướt ngay ra chỗ sâu.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Giáo viên hướng dẫn giữ thăng bằng và điều chỉnh tư thế tay cho học viên trong nước"
+      width="1920"
+      height="1169"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Sự phối hợp ăn ý và giao tiếp rõ ràng trước mỗi động tác giúp học viên an tâm xuống nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="tieu-chi-chuyen-mon-cua-hlv">3. 4 tiêu chí chuyên môn quan trọng hơn giới tính giáo viên</h2>
+  <p>
+    Dù chọn giáo viên nam hay nữ, 4 yếu tố chuyên môn dưới đây mới thực sự quyết định kết quả sau khóa học:
+  </p>
+  <ol>
+    <li><strong>Nền tảng đào tạo &amp; chứng chỉ an toàn:</strong> Giáo viên có đào tạo chuyên ngành TDTT, <a href="/hoc-chung-chi-day-boi/">chứng chỉ dạy bơi</a> và kỹ năng cứu hộ bể bơi để xử lý bình tĩnh mọi tình huống sặc nước hay chuột rút.</li>
+    <li><strong>Giáo án đi từ thở – nổi đúng trình tự:</strong> Áp dụng chuẩn <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> từ cách thở nước, thả nổi cân bằng rồi mới ghép tay chân, không dùng mẹo đốt cháy giai đoạn.</li>
+    <li><strong>Nguyên tắc hỗ trợ lịch sự trên mặt nước:</strong> Luôn giải thích trước khi đỡ tay vào hông/bụng, hoặc dùng phao lưng, phao ván làm công cụ hỗ trợ để học viên tự giữ trục cơ thể.</li>
+    <li><strong>Trực tiếp xuống nước cùng học viên:</strong> Trong các buổi đầu làm quen nước, giáo viên xuống bể làm mẫu ngang tầm mắt giúp người học yên tâm hơn nhiều so với việc chỉ đứng trên bờ hô khẩu lệnh.</li>
+  </ol>
+
+  <h2 id="luu-y-dang-ky-va-faq-gv-nam-nu">4. Lưu ý trao đổi trước buổi học thử &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Vào mùa cao điểm hè (tháng 5–8), số lượng huấn luyện viên nữ thường kín lịch sớm hơn giáo viên nam tại một số cụm bể đông khách. Nếu muốn chọn đích danh cô giáo hoặc thầy giáo, phụ huynh nên đặt lịch giữ ca trước khoảng 3–5 ngày.
+  </p>
+
+  <h3>Nếu học 1–2 buổi đầu cảm thấy chưa hợp cách truyền đạt của giáo viên thì sao?</h3>
+  <p>Tại các lớp kèm chuyên nghiệp, bạn hoàn toàn có quyền trao đổi lại với quản lý lớp để điều chỉnh giáo án hoặc đổi sang giáo viên khác phù hợp tâm lý hơn.</p>
+
+  <h3>Nhóm gia đình gồm cả vợ, chồng và con nhỏ nên chọn giáo viên nào?</h3>
+  <p>Cả nhà có thể chọn 1 giáo viên chuyên kèm gia đình (nam hoặc nữ tùy vợ cảm thấy thoải mái hơn), hoặc học theo từng khung ca nối tiếp nếu các thành viên chênh lệch lớn về tuổi và chiều cao.</p>
+
+  <h3>Học kèm riêng với giáo viên nữ có cần mua thêm dụng cụ gì khác không?</h3>
+  <p>Không. Học viên nam hay nữ đều chỉ cần trang bị cơ bản gồm đồ bơi vừa người, kính bơi, mũ bơi và khăn giữ ấm.</p>
+</BlogLayout>

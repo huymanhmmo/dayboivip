@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Nên học bơi giáo viên nữ hay nam? 4 tiêu chí chọn HLV hợp',
+    slug: 'gv-nam-nu',
+    excerpt: 'Giải đáp nên học bơi giáo viên nữ hay nam cho nữ giới, mẹ bầu và trẻ em: so sánh khách quan, tiêu chí tâm lý thoải mái và 4 yếu tố chuyên môn cần hỏi trước khi học.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Tư Vấn Khóa Học',
+    categorySlug: 'goc-tu-van',
+    tags: ['Lớp học bơi', 'Hướng dẫn học bơi', 'Học bơi người lớn'],
+    tagSlugs: ['lop-hoc-boi', 'huong-dan-hoc-boi', 'hoc-boi-nguoi-lon'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Mua đồ học bơi ở đâu? Địa chỉ shop Hà Nội, TP.HCM & Lưu ý',
     slug: 'mua-do-boi',
     excerpt: 'Giải đáp mua đồ học bơi ở đâu tại Hà Nội & TP.HCM: gợi ý Decathlon, KinhBoi.com, SOBIE kèm checklist chọn kính bơi, mũ bơi, quần áo kháng clo và chi phí chuẩn.',

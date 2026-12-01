@@ -690,7 +690,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | những điều cần lưu ý khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | nên bắt đầu học bơi thế nào | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | nên học bơi buổi nào | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| nên học bơi giao viên nữ hay nam | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GV-NAM-NU` |
+| nên học bơi giao viên nữ hay nam | 0 | - | 0.00 | - | ✅ Đã xuất bản (/gv-nam-nu/) | `NEW-TOPIC-GV-NAM-NU` |
 | nên học bơi ở yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | nơi học bơi ở tp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | môn học bơi tập làm văn | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
