@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-truong-nguyen-thuong-hien');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Trường học Nguyễn Thượng Hiền nằm ở cổng nào tại Tân Bình?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi CLB Trường THPT Nguyễn Thượng Hiền nằm trong khuôn viên trường, lối vào khu vực thể thao ở phía đường Lê Bình (Số 1 Lê Bình, Phường 4) hoặc mặt đường Hoàng Văn Thụ (khoảng số 649–694 Hoàng Văn Thụ), ngay gần ngã tư Bảy Hiền và Bệnh viện Thống Nhất."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người ngoài không phải học sinh có vào Hồ bơi Nguyễn Thượng Hiền học bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài các giờ học thể chất của học sinh THPT Nguyễn Thượng Hiền, câu lạc bộ hồ bơi có mở bán vé và đón học viên bên ngoài vào các khung chiều tối ngày thường (khoảng 17h00–20h00) và cuối tuần."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi ở Hồ bơi Trường Nguyễn Thượng Hiền bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mức giá vé tại đây rất bình dân so với khu trung tâm Tân Bình: khoảng 20.000đ – 25.000đ/lượt cho trẻ em và khoảng 30.000đ/lượt cho người lớn (có thể thay đổi nhẹ theo quy định ban quản lý CLB từng thời điểm)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi kèm riêng ở khu vực Trường Nguyễn Thượng Hiền – Tân Bình tốn bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí tại Swim For Life khu vực Tân Bình là 2.000.000đ – 2.800.000đ/người cho lớp nhóm 2–3 người và 3.500.000đ – 4.500.000đ/khóa kèm riêng 1:1 bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-cong-vao-nth', text: '1. Địa chỉ chính xác, giá vé & giờ mở cho khách ngoài tại Trường Nguyễn Thượng Hiền' },
+  { id: 'uu-diem-ho-boi-truong-hoc', text: '2. Đánh giá hồ bơi có mái che trong trường THPT Nguyễn Thượng Hiền' },
+  { id: 'hoc-boi-va-be-lan-can-tan-binh', text: '3. Khóa học bơi quanh Tân Bình & Các hồ thay thế giờ hành chính' },
+  { id: 'hoi-dap-ho-nth', text: '4. Giải đáp nhanh khi tới Hồ bơi Nguyễn Thượng Hiền' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi tại khu vực Tân Bình TP.HCM có giáo viên hướng dẫn"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Ngay gần vòng xoay Lăng Cha Cả và ngã tư Bảy Hiền (<a href="/hoc-boi-tphcm/tan-binh/">Quận Tân Bình</a>),
+    <strong>hồ bơi trường học Nguyễn Thượng Hiền</strong> là địa điểm bơi lội bình dân có mái che được rất nhiều phụ huynh và học sinh tìm đến sau giờ tan học.
+    Bài viết cập nhật đúng cổng vào phía Lê Bình – Hoàng Văn Thụ cùng lịch mở cửa dành cho khách ngoài.
+  </p>
+
+  <h2 id="dia-chi-cong-vao-nth">1. Địa chỉ chính xác, giá vé &amp; giờ mở cho khách ngoài tại Trường Nguyễn Thượng Hiền</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại cơ sở</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vị trí &amp; cổng vào</strong></td>
+          <td>Khuôn viên Trường THPT Nguyễn Thượng Hiền — cổng khu thể thao phía <strong>Số 1 Lê Bình</strong> hoặc mặt <strong>Hoàng Văn Thụ</strong> (khu 649–694 Hoàng Văn Thụ, P.4, Tân Bình)</td>
+        </tr>
+        <tr>
+          <td><strong>Thiết kế hồ</strong></td>
+          <td>Hồ bơi trường học <strong>có mái che</strong>, sạch sẽ, không lo nắng mưa bất chợt</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: khoảng <strong>20.000đ – 25.000đ/lượt</strong> · Người lớn: khoảng <strong>30.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ đón khách ngoài tham khảo</strong></td>
+          <td>Thứ 2 – Thứ 6: chủ yếu chiều tối (khoảng <strong>17h00 – 20h00</strong> sau giờ học sinh) · Thứ 7: khoảng <strong>14h00 – 20h00</strong> · Chủ Nhật: khoảng <strong>07h00 – 20h00</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="uu-diem-ho-boi-truong-hoc">2. Đánh giá hồ bơi có mái che trong trường THPT Nguyễn Thượng Hiền</h2>
+  <ul>
+    <li><strong>Có mái che &amp; môi trường học đường văn minh:</strong> Nhờ nằm trong khuôn viên trường học lớn, khu vực hồ giữ nề nếp trật tự tốt, phù hợp cho phụ huynh đưa trẻ nhỏ tới tập bơi vào cuối chiều hoặc cuối tuần.</li>
+    <li><strong>Chi phí vé cổng tiết kiệm:</strong> Với mức vé chỉ 20.000đ – 30.000đ/lượt, đây là một trong những hồ có mái che giá mềm nhất trong <a href="/hoc-boi-tphcm/">hệ thống hồ bơi TP.HCM</a> quanh Bảy Hiền – Lăng Cha Cả.</li>
+    <li><strong>Lưu ý lịch học thể dục nhà trường:</strong> Vào ban ngày từ Thứ Hai đến Thứ Sáu, hồ ưu tiên tiết học bơi của học sinh trường. Khách ngoài nên tới sau 17h00 hoặc chọn chiều Thứ Bảy – Chủ Nhật, hoặc hỏi trực tiếp bảo vệ cổng đường Lê Bình khi có lịch thi/sự kiện trường.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học sinh tập động tác chân và giữ thăng bằng trên thành bể dưới sự kèm sát của thầy" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người mới tập quanh ngã tư Bảy Hiền dễ chọn lịch học cuối giờ chiều hoặc cuối tuần tại cụm hồ Tân Bình.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-va-be-lan-can-tan-binh">3. Khóa học bơi quanh Tân Bình &amp; Các hồ thay thế giờ hành chính</h2>
+  <p>
+    Nếu bạn cần tập bơi vào khung sáng – đầu giờ chiều các ngày Thứ Hai đến Thứ Sáu trong khi hồ trường học ưu tiên học sinh, bạn có thể chọn các hồ công cộng gần ngay sát cạnh:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Công viên Lê Thị Riêng (875 Cách Mạng Tháng 8)</a>:</strong> Ngay đoạn Bảy Hiền nối xuống Quận 10, vé 22k–40k/lượt, mở rộng cả ngày.</li>
+    <li><strong>Hồ bơi Cộng Hòa (1034 CMT8) &amp; Hồ Etown (364 Cộng Hòa):</strong> Thuận tiện cho người đi làm khu Tân Bình muốn bơi sáng sớm hoặc trưa.</li>
+    <li><strong>Học phí kèm Swim For Life khu vực Tân Bình:</strong> Lớp nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>; lớp kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (chi tiết tại <a href="/bang-gia/">bảng giá Swim For Life</a>). Liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để xếp HLV khớp giờ rảnh.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-nth">4. Giải đáp nhanh khi tới Hồ bơi Nguyễn Thượng Hiền</h2>
+
+  <h3>Gửi xe khi vào Hồ bơi Trường Nguyễn Thượng Hiền ở cổng nào?</h3>
+  <p>
+    Với khách ngoài tới bơi vào khung giờ chiều tối hoặc cuối tuần, hãy đi cổng phụ phía đường Lê Bình (Số 1 Lê Bình, P.4, Tân Bình) cạnh Bệnh viện Thống Nhất để gửi xe và vào thẳng khu thể chất gần nhất.
+  </p>
+
+  <h3>Hồ có nhận dạy kèm cho học sinh cấp 1 chưa biết bơi không?</h3>
+  <p>
+    Có. Khu vực này có nhiều lớp phổ cập cho trẻ nhỏ lẫn học viên cấp 2–3 tập bơi tăng sức bền. Với trẻ mới làm quen nước hoặc sợ nước sâu, nên học kèm 1:1 hoặc nhóm nhỏ 2–3 bạn để giáo viên theo sát từng nhịp thở.
+  </p>
+</BlogLayout>

@@ -304,7 +304,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | những bước học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi học viện hải quân nha trang | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
-| hồ bơi trường học nguyễn thượng hiền | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTH` |
+| hồ bơi trường học nguyễn thượng hiền | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-nguyen-thuong-hien/) | `NEW-POOL-NTH` |
 | hồ bơi trường trung học phổ thông nguyễn đình chiểu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NDC` |
 | kiểm tra bơi đại học bách khoa | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kế hoạch tổ chức dạy bơi cho học sinh | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
@@ -395,7 +395,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nhà thi đấu hà đông | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi nhà thi đấu phú thọ hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi nhà thi đấu rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi trường nguyễn thượng hiền | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NTH` |
+| học bơi trường nguyễn thượng hiền | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-nguyen-thuong-hien/) | `NEW-POOL-NTH` |
 | học bơi trường trần văn ơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TVO` |
 | học bơi suối lồ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi sớm có tốt k | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |

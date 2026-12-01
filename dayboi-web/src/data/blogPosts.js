@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Trường Nguyễn Thượng Hiền Tân Bình: Vé & Lịch mở',
+    slug: 'ho-boi-truong-nguyen-thuong-hien',
+    excerpt: 'Review hồ bơi Trường THPT Nguyễn Thượng Hiền (Lê Bình – Hoàng Văn Thụ, Tân Bình): hồ có mái che sạch sẽ, giá vé bình dân 20k–30k, giờ mở cho khách ngoài và học phí.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Tân Bình'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'tan-binh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Kỹ thuật học nổi khi bơi không bị chìm cho người sợ nước',
     slug: 'hoc-noi',
     excerpt: 'Hướng dẫn kỹ thuật học nổi khi bơi cho người mới sợ nước: cách thả lỏng gáy, nổi sấp chữ X, nổi ngửa thư giãn và mẹo thu gối đứng lại an toàn chỉ sau 1 buổi.',
