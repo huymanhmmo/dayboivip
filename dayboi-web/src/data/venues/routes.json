@@ -344,7 +344,8 @@
   "hoc-boi-tphcm:ho boi lam son clb the thao duoi nuoc lam son": {
     "slug": "ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi tan da": {
     "slug": "ho-boi-tan-da-tphcm",

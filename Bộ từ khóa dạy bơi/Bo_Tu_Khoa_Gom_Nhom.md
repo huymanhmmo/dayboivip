@@ -198,7 +198,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi online | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi hóc môn | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/hoc-mon/` |
 | học bơi hồ bơi hải quân | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
-| học bơi hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| học bơi hồ bơi lam sơn | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học bơi hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi khách sạn may | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi khách sạn victory | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -219,7 +219,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi mất bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi mặc đồ gì | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | học bơi mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
-| học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học bơi quận 4 | 10 | - | 0.70 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
 | học bơi quận 8 | 10 | - | 2.08 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-8/` |
 | học bơi quận 9 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q9` |
@@ -535,7 +535,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở k690 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-K690` |
 | học bơi ở khách sạn may | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh vinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| học bơi ở lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học bơi ở bể bơi quan thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
 | học bơi ở bể bơi thai hà hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở bể bơi tôn thất thuyết | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TTT` |
@@ -1244,7 +1244,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học phí học bơi quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí học bơi giá rẻ quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học phí học bơi có giá bao nhiêu | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
-| học phí dạy bơi chuyên nghiệp hồ bơi lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| học phí dạy bơi chuyên nghiệp hồ bơi lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học phí bể bơi văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
 | hồ bơi đệ nhất giá học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | khóa học bơi bao nhiêu tiền | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1276,10 +1276,10 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá học bơi aqua-tots | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | giá 1 khóa học bơi ở bể bơi ciputra | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-ciputra/` |
 | giá học bơi ở tttdtt bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
-| giá học bơi ở lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| giá học bơi ở lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | giá học bơi ở hồ bơi rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | giá học bơi đại thế giới | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DTG` |
-| giá học bơi tại hồ bơi lam sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
+| giá học bơi tại hồ bơi lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | giá học bơi tại hồ bơi hải quân | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | giá học bơi tại bể bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | giá học bơi tại bể bơi bốn mùa | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |

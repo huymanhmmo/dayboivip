@@ -1,0 +1,242 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Lam Sơn – CLB Thể thao Dưới nước Lam Sơn (Quận 5, TP.HCM)",
+  "description": "Tổ hợp hồ bơi 50m Olympic, hồ 25m phổ thông (0,4m–1,4m) và hồ trẻ em tại số 242 Trần Bình Trọng, Phường 4, Quận 5, TP.HCM.",
+  "telephone": "+84-28-3835-8016",
+  "image": [
+    "https://dayboi.vip/images/classes/hoc-vien-khoi-dong.jpg",
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 242 Trần Bình Trọng, Phường 4, Quận 5",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "18:30"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Giá vé vào Hồ bơi Lam Sơn (242 Trần Bình Trọng, Quận 5) và lịch nghỉ bảo trì ra sao?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Lam Sơn mở cửa từ Thứ Ba đến Chủ Nhật (nghỉ Thứ Hai hằng tuần để vệ sinh, thay nước). Giá vé tham khảo khoảng 25.000đ – 30.000đ/lượt với trẻ em (dưới 1,3m) và 30.000đ – 35.000đ/lượt với người lớn; riêng khung giờ trưa 10h00 – 13h00 có mức vé ưu đãi từ 15.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá học bơi ở Hồ bơi Lam Sơn và học phí dạy bơi chuyên nghiệp hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí tại CLB Hồ bơi Lam Sơn tham khảo khoảng 2.500.000đ – 3.000.000đ/khóa 12 buổi (chưa tính vé cổng). Nếu chọn chương trình kèm riêng tại Swim For Life, mức phí nhóm nhỏ 2–3 người là 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và kèm 1:1 từ 3.500.000đ – 4.500.000đ/khóa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Lam Sơn có chỗ đứng nông cho người mới bắt đầu chưa biết bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Ngoài hồ thi đấu 50m sâu khoảng 2m, Lam Sơn có riêng hồ phổ thông dài 25m với độ sâu từ 0,4m đến 1,4m rất dễ chạm chân khi tập thở nước, cùng hồ trẻ em sâu khoảng 0,5m an toàn cho các bé nhỏ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cuối tuần đi bơi ở Hồ bơi Lam Sơn chia các suất giờ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vào Thứ Bảy, Chủ Nhật và ngày lễ, Hồ bơi Lam Sơn thường bán vé theo 4 suất cố định để tránh quá tải: Sáng 06h00–08h30 & 08h40–11h30, Chiều 13h30–15h30 & 15h40–18h30."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-so-ho-boi-lam-son', text: '1. Địa chỉ, SĐT & Quy mô cụm 3 bể tại Hồ bơi Lam Sơn (Quận 5)' },
+  { id: 'gio-mo-cua-va-gia-ve-lam-son', text: '2. Lịch mở cửa, chia suất cuối tuần & Giá vé Hồ bơi Lam Sơn' },
+  { id: 'gia-hoc-boi-tai-lam-son', text: '3. Giá học bơi tại Hồ bơi Lam Sơn & Học phí dạy kèm chuyên nghiệp' },
+  { id: 'luu-y-gio-hoc-va-so-sanh-q5', text: '4. Lưu ý giờ phổ cập trường học & Các hồ lân cận tại Quận 5' },
+  { id: 'hoi-dap-lam-son', text: '5. Câu hỏi thường gặp khi đi học bơi tại Lam Sơn Quận 5' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động kỹ lưỡng trên thành bể trước buổi học bơi ở Hồ bơi Lam Sơn Quận 5"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc tới địa chỉ bơi lội quy mô lớn nhất khu Chợ Lớn – Quận 5, <strong>Hồ bơi Lam Sơn</strong> (CLB Thể thao Dưới nước Lam Sơn)
+    tại số 242 Trần Bình Trọng luôn nằm trong nhóm đầu danh sách nhờ hệ thống 3 hồ tách biệt từ trẻ em, người mới học cho tới chuẩn thi đấu 50m Olympic.
+    Bài viết dưới đây cập nhật chi tiết giờ chia suất, vé giờ trưa chỉ từ 15k, lịch nghỉ Thứ Hai và bảng <strong>giá học bơi ở Lam Sơn</strong> mới nhất.
+  </p>
+
+  <h2 id="thong-so-ho-boi-lam-son">1. Địa chỉ, SĐT &amp; Quy mô cụm 3 bể tại Hồ bơi Lam Sơn (Quận 5)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số vận hành</th>
+          <th>Chi tiết tại Hồ bơi Lam Sơn (Quận 5)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính thức</strong></td>
+          <td>Số 242 Trần Bình Trọng, Phường 4 (khu vực Chợ Quán), Quận 5, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại quầy vé</strong></td>
+          <td>028.3835.8016</td>
+        </tr>
+        <tr>
+          <td><strong>Cấu trúc 3 hồ bơi (~3.000m²)</strong></td>
+          <td>Hồ thi đấu 50m (sâu ~2m), Hồ trung gian 25m (sâu 0,4m–1,4m) &amp; Hồ trẻ em (~0,5m)</td>
+        </tr>
+        <tr>
+          <td><strong>Tiện ích đi kèm</strong></td>
+          <td>Khán đài có mái che, khu tắm tráng – tủ gửi đồ rộng rãi và đội cứu hộ thường trực</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gio-mo-cua-va-gia-ve-lam-son">2. Lịch mở cửa, chia suất cuối tuần &amp; Giá vé Hồ bơi Lam Sơn</h2>
+  <p>
+    <strong>Hồ bơi Lam Sơn</strong> hoạt động từ <strong>Thứ Ba đến Chủ Nhật</strong> và <strong>đóng cửa ngày Thứ Hai</strong> hằng tuần để xả nước, bảo trì bộ lọc:
+  </p>
+  <ul>
+    <li><strong>Ngày thường (Thứ Ba – Thứ Sáu):</strong> Sáng <strong>05h30 – 11h30</strong> (hoặc 12h00), chiều <strong>13h00 – 18h30</strong>.</li>
+    <li><strong>Cuối tuần (Thứ Bảy – Chủ Nhật &amp; Ngày lễ):</strong> Chia 4 suất bơi để kiểm soát độ thoáng mặt nước: <strong>06h00 – 08h30</strong>, <strong>08h40 – 11h30</strong>, <strong>13h30 – 15h30</strong> và <strong>15h40 – 18h30</strong>.</li>
+    <li><strong>Giá vé bơi lượt tham khảo:</strong> Người lớn (trên 1,3m) khoảng <strong>30.000đ – 35.000đ/lượt</strong>, trẻ em (dưới 1,3m) <strong>25.000đ – 30.000đ/lượt</strong>, vé tháng khoảng <strong>300.000đ – 400.000đ/tháng</strong>. Riêng khung giờ trưa ít nắng gắt hơn hoặc giữa trưa <strong>10h00 – 13h00</strong> có mức vé ưu đãi chỉ từ <strong>15.000đ/lượt</strong> (thuộc nhóm <a href="/hoc-boi-gia-re-tphcm/">hồ bơi giá rẻ TP.HCM</a>).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên trực tiếp chỉnh kỹ thuật tay chân khi học bơi tại Hồ bơi Lam Sơn Quận 5" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người mới chưa biết bơi nên tập ở hồ 25m (0,4m–1,4m) trước khi chuyển sang bể 50m Olympic để luyện đường dài.</figcaption>
+  </figure>
+
+  <h2 id="gia-hoc-boi-tai-lam-son">3. Giá học bơi tại Hồ bơi Lam Sơn &amp; Học phí dạy kèm chuyên nghiệp</h2>
+  <p>
+    Rất nhiều phụ huynh và người đi làm tra cứu <strong>học phí dạy bơi chuyên nghiệp Hồ bơi Lam Sơn</strong> cũng như <em>giá học bơi tại Hồ bơi Lam Sơn</em>. Dưới đây là bảng đối chiếu giúp bạn chọn đúng hình thức:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khóa học bơi tại Hồ bơi Lam Sơn</th>
+          <th>Học phí tham khảo (chưa gồm vé vào cổng)</th>
+          <th>Lợi thế từng hình thức</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Khóa học bơi CLB Lam Sơn (12 buổi)</strong></td>
+          <td>2.500.000đ – 3.000.000đ/khóa</td>
+          <td>Rèn bài bản kỹ thuật ếch, sải hoặc nâng cao theo khung lớp CLB tại hồ</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ Swim For Life (2–3 người)</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Phù hợp nhóm bạn hoặc anh chị em muốn học tiết kiệm chi phí mà vẫn có HLV chỉnh kỹ</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp trẻ em &amp; Kèm riêng 1:1 chuyên sâu</strong></td>
+          <td>2.500.000đ – 4.500.000đ/khóa</td>
+          <td>Cam kết biết bơi độc lập, bảo hành đầu ra, tự chọn giáo viên nam/nữ (xem <a href="/bang-gia/">bảng giá chi tiết</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Các em nhỏ rèn luyện nhịp chân ếch bài bản trong khóa học bơi thiếu nhi tại TP.HCM" loading="lazy" width="1920" height="1081" />
+    <figcaption>Hồ trẻ em sâu 0,5m ở Lam Sơn giúp bé nhỏ tự tin úp mặt thở nước ngay từ những buổi làm quen đầu tiên.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-gio-hoc-va-so-sanh-q5">4. Lưu ý giờ phổ cập trường học &amp; Các hồ lân cận tại Quận 5</h2>
+  <p>
+    Vào các buổi sáng trong tuần (nhất là giai đoạn học kỳ 2 và cao điểm hè), Hồ bơi Lam Sơn thường đón nhiều đoàn học sinh tiểu học Quận 5 đến thi phổ cập bơi.
+    Do đó, nếu đăng ký <strong>học bơi tại Hồ bơi Lam Sơn</strong> theo dạng kèm riêng 1:1 cần không gian yên tĩnh, bạn nên chọn khung <strong>16h00 – 18h15 chiều</strong> các ngày từ Thứ Ba đến Thứ Sáu.
+  </p>
+  <p>
+    Trong trường hợp trời mưa bất chợt hoặc cần hồ có mái che hoàn toàn, bạn có thể tham khảo ngay điểm gần kề trong <a href="/hoc-boi-tphcm/quan-5/">danh bạ Học bơi Quận 5</a> như
+    <a href="/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/">Hồ bơi Tản Đà</a> (69 Tản Đà) hay qua cầu sang <a href="/hoc-boi-tphcm/quan-8/">cụm hồ Quận 8</a> và trọn mạng lưới <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>.
+    Gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được xếp lịch học thử cùng giáo viên tại Lam Sơn.
+  </p>
+
+  <h2 id="hoi-dap-lam-son">5. Câu hỏi thường gặp khi đi học bơi tại Lam Sơn Quận 5</h2>
+
+  <h3>Hồ bơi Lam Sơn có mái che nắng cho toàn bộ bể 50m không?</h3>
+  <p>
+    Lam Sơn là cụm hồ ngoài trời diện tích rộng tới 3.000m², có bố trí khu vực mái che khán đài và hàng cây xung quanh chứ không lợp mái kín toàn bộ mặt bể lớn 50m. Bạn nên mang kính bơi chống chói nhẹ và kem chống nắng kháng nước nếu bơi vào buổi sáng sau 08h30.
+  </p>
+
+  <h3>Người lớn 30–40 tuổi sợ nước học bơi ở Lam Sơn mất mấy buổi mới bơi hết bể 25m?</h3>
+  <p>
+    Nhờ bể 25m có phần nông chỉ từ 0,4m–1,4m giúp bạn đứng vững bất cứ lúc nào, phần lớn học viên kèm 1:1 hoặc nhóm nhỏ hoàn thành cự ly 25m và đứng nước tự tin sau 8–12 buổi (tham khảo chi tiết bài <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>
