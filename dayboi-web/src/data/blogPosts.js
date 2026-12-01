@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở 115 Quán Thánh: Giá vé & Lớp học bơi Ba Đình',
+    slug: 'dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi',
+    excerpt: 'Review học bơi ở Bể bơi 115 Quán Thánh (Ba Đình): bể bốn mùa 50m nước ấm 29-31°C, giờ mở 06h-21h, vé từ 70k-120k, lớp kèm trẻ em và người lớn 1:1.',
+    image: '/images/locations/ha-noi/truong-10-10/quan-thanh-toan-canh-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Ba Đình'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'ba-dinh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Cách học bơi không bị đen da & Chăm sóc da sau khi bơi',
     slug: 'den-da',
     excerpt: 'Bí quyết làm sao để học bơi mà không bị đen da ngoài trời nắng: chọn giờ bơi ít tia UV, đồ bơi chống nắng UPF 50+, chống nắng kháng nước và phục hồi da sau clo.',

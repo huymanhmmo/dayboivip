@@ -522,7 +522,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ể bơi của trường thcs hiển nhân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HIENNHAN` |
 | học bơi ở | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở 10 10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
-| học bơi ở 115 quán thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
+| học bơi ở 115 quán thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
 | học bơi ở hoàng mai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
 | học bơi ở hương khê ha ti nh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở hạ long | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -536,7 +536,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở khách sạn may | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh vinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
-| học bơi ở bể bơi quan thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
+| học bơi ở bể bơi quan thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
 | học bơi ở bể bơi thai hà hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở bể bơi tôn thất thuyết | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TTT` |
 | học bơi ở tây ninh cana | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
@@ -1240,7 +1240,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học phí tín chỉ bơi tại bách khoa | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí hồ bơi đại thế giới | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-the-gioi/` |
 | học phí hồ bơi kỳ đồng học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
-| học phí học bơi đình 115 quan thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
+| học phí học bơi đình 115 quan thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
 | học phí học bơi quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí học bơi giá rẻ quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học phí học bơi có giá bao nhiêu | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
@@ -1393,7 +1393,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi 33 phạm ngũ lão | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi 10 người | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lịch học khóa 2 lớp bơi junior | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| lớp học bơi cho người lowna tại quán thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
+| lớp học bơi cho người lowna tại quán thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
 | lớp học bơi cho mọi đối tượng | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi bể hapulico vũ trọng phụng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | lớp học bơi mùa hè | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |

@@ -12,7 +12,8 @@
   "hoc-boi-ha-noi:be boi 115 quan thanh": {
     "slug": "be-boi-115-quan-thanh-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua khan quang do": {
     "slug": "be-boi-bon-mua-khan-quang-do-ha-noi",
