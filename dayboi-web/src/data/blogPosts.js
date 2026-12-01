@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Cảnh sát (Cổ Nhuế): Cổng vào, Giá vé & Lưu ý',
+    slug: 'be-boi-hoc-vien-canh-sat',
+    excerpt: 'Cập nhật thực tế Bể bơi Học viện Cảnh sát Nhân dân (Cổ Nhuế 2, Bắc Từ Liêm): quy định không đón khách ngoài, vị trí cổng vào & bể bơi mở tự do ngay gần trường.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Bắc Từ Liêm'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'bac-tu-liem'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi ở Ciputra (Nam Thăng Long): Quy định, Lịch hè & Giá vé',
     slug: 'hoc-boi-ciputra',
     excerpt: 'Review bể bơi Ciputra Hà Nội (KĐT Nam Thăng Long): điều kiện thẻ cư dân, lịch học bơi hè, giá vé tham khảo 40k & bể bơi sát Ciputra nhận dạy kèm cho khách ngoài.',

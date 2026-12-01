@@ -97,7 +97,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bách khoa | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi bao lâu thì biết bơi | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | chứng chỉ học bơi | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
-| bể bơi học viện cảnh sát | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
+| bể bơi học viện cảnh sát | 30 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | học bơi ở quận 10 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-10/` |
 | học bơi ở phú thọ | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi ở hồ bơi hòa bình | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOABINH` |
@@ -756,7 +756,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | tại sao chúng ta phải học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tầm quan trọng của học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tầm quan trọng của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| tắm bể bơi học viện cảnh sát | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
+| tắm bể bơi học viện cảnh sát | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | tuự học bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tài liệu học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | tác dụng phụ khi chuyển sang học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
@@ -934,7 +934,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cảm nhận khi học môn bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cần chuẩn bị gì khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
 | cẩm nang học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| cổng vào bể bơi học viện cảnh sát | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
+| cổng vào bể bơi học viện cảnh sát | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | dang ki học bơi linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | danh sách học sinh biết bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | daạy bơi quốc học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -1205,7 +1205,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi giá rẻ | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học phí học bơi ở đà nẵng | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | giá 1 khóa học bơi | 20 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
-| giá vé bể bơi học viện cảnh sát | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVCS` |
+| giá vé bể bơi học viện cảnh sát | 20 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | giá học bơi ở phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi đà nẵng gia rẻ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | giá học bơi ở kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |

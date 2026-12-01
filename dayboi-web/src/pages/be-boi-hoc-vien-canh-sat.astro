@@ -1,0 +1,220 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-canh-sat');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người dân bên ngoài có được vào tắm ở Bể bơi Học viện Cảnh sát Nhân dân không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Bể bơi nằm bên trong khuôn viên Học viện Cảnh sát Nhân dân (phường Cổ Nhuế 2, Bắc Từ Liêm) phục vụ chính cho nhiệm vụ giáo dục thể chất, huấn luyện bơi vũ trang và hội thao nội bộ của cán bộ, học viên nhà trường; không mở cửa kinh doanh bán vé lượt đại trà cho khách vãng lai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi Học viện Cảnh sát hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do là công trình huấn luyện nội bộ thuộc trường Công an nhân dân chứ không phải bể thương mại công cộng, Bể bơi Học viện Cảnh sát không niêm yết bảng giá vé lượt hay vé tháng công khai cho người dân bên ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần Học viện Cảnh sát (Cổ Nhuế 2, Bắc Từ Liêm) có bể bơi nào mở cho khách ngoài tắm và học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay sát Học viện Cảnh sát trên cùng khu vực Đức Thắng – Cổ Nhuế 2 có Bể bơi Học viện Tài chính (số 58 Lê Văn Hiến) mở bán vé cho sinh viên và người dân với giá vé bình dân vào mùa hè, hoặc bể bốn mùa Green Stars (234 Phạm Văn Đồng) mở quanh năm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người tìm nhầm bể bơi lực lượng vũ trang mở cho dân ở Hà Nội cần phân biệt các cơ sở nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học viên cần phân biệt rõ 3 nơi: Bể bơi Học viện Cảnh sát (Cổ Nhuế 2, Bắc Từ Liêm - phục vụ nội bộ), Bể bơi Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt, Cầu Giấy - mở dịch vụ mùa hè cho khách ngoài) và Bể bơi Học viện An ninh Nhân dân C500 (Hà Đông - bể bốn mùa nước ấm có đón học viên ngoài)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tinh-trang-be-boi-hoc-vien-canh-sat', text: '1. Cập nhật thực tế: Người ngoài có được tắm Bể bơi Học viện Cảnh sát không?' },
+  { id: 'cong-vao-va-gia-ve-tham-khao', text: '2. Thông tin vị trí cổng vào & thực hư giá vé Bể bơi Học viện Cảnh sát' },
+  { id: 'phan-biet-cac-be-boi-truong-vu-trang', text: '3. Phân biệt nhanh với các bể bơi trường quân đội – an ninh tại Hà Nội' },
+  { id: 'be-boi-co-nhue-bac-tu-liem-thay-the', text: '4. Gợi ý các bể bơi ngay sát Học viện Cảnh sát (Cổ Nhuế – Bắc Từ Liêm) mở cho dân' },
+  { id: 'hoi-dap-be-boi-hvcs', text: '5. Câu hỏi thường gặp khi tìm Bể bơi Học viện Cảnh sát' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life kiểm tra điều kiện an toàn trước buổi tập bơi cho học viên Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều cư dân khu vực Cổ Nhuế 2, Đức Thắng và sinh viên các trường lân cận quanh trục Lê Văn Hiến – Phạm Văn Đồng thường tra cứu
+    <strong>bể bơi Học viện Cảnh sát</strong> để hỏi về <em>cổng vào, giá vé lượt và dịch vụ tắm giải nhiệt mùa hè</em>.
+    Tuy nhiên, đặc thù an ninh của trường thuộc khối lực lượng vũ trang hoàn toàn khác với các bể bơi trường đại học dân sự.
+    Bài viết này cập nhật rõ quy định thực tế để bạn không mất công tới cổng rồi phải quay về.
+  </p>
+
+  <h2 id="tinh-trang-be-boi-hoc-vien-canh-sat">1. Cập nhật thực tế: Người ngoài có được tắm Bể bơi Học viện Cảnh sát không?</h2>
+  <p>
+    Câu trả lời trực diện: <strong>KHÔNG</strong>. Công trình bể bơi tại <strong>Học viện Cảnh sát Nhân dân</strong> (phường Cổ Nhuế 2, quận Bắc Từ Liêm, Hà Nội)
+    được xây dựng bên trong khuôn viên đào tạo của Bộ Công an nhằm phục vụ các nhiệm vụ nội bộ:
+  </p>
+  <ul>
+    <li>Huấn luyện bơi vũ trang, bơi ứng dụng nghiệp vụ và rèn thể lực bắt buộc cho học viên cảnh sát.</li>
+    <li>Tổ chức các giải thi đấu, hội thao thể chất nội bộ giữa các khóa, phòng ban của Học viện.</li>
+    <li><strong>Không vận hành mô hình kinh doanh bán vé tự do đại trà cho người dân bên ngoài:</strong> Chốt trực bảo vệ cổng trường kiểm soát chặt chẽ khách ra vào theo đúng nội quy cơ quan công an.</li>
+  </ul>
+
+  <h2 id="cong-vao-va-gia-ve-tham-khao">2. Thông tin vị trí cổng vào &amp; thực hư giá vé Bể bơi Học viện Cảnh sát</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục tra cứu</th>
+          <th>Thực tế ghi nhận tại Học viện Cảnh sát Nhân dân</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vị trí khuôn viên &amp; cổng vào</strong></td>
+          <td>Khuôn viên Học viện Cảnh sát Nhân dân, đường Lê Văn Hiến / khu vực Cổ Nhuế 2, quận Bắc Từ Liêm, Hà Nội (kiểm soát chốt trực nội bộ, không phải cổng bể bơi thương mại)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé bể bơi Học viện Cảnh sát</strong></td>
+          <td>Không áp dụng bán vé lượt hay vé tháng công khai cho cư dân bên ngoài</td>
+        </tr>
+        <tr>
+          <td><strong>Khả năng thuê HLV vào dạy khách ngoài</strong></td>
+          <td>Khách ngoài không vào tự do được; nếu có nhu cầu <a href="/hoc-boi-nguoi-lon-ha-noi/">học bơi người lớn</a> hoặc <a href="/hoc-boi-tre-em-ha-noi/">trẻ em Hà Nội</a> nên chuyển sang bể mở ngay sát cạnh trên đường Lê Văn Hiến</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/hoc-vien-tai-chinh/hvtc-toan-canh-01.jpg" alt="Bể bơi Học viện Tài chính tại 58 Lê Văn Hiến cách Học viện Cảnh sát chỉ vài trăm mét" loading="lazy" width="1280" height="958" />
+    <figcaption>Nếu đang ở khu Cổ Nhuế 2 – Đức Thắng, Bể bơi Học viện Tài chính (58 Lê Văn Hiến) ngay sát bên là điểm bơi có mái che mở đón khách ngoài ổn định.</figcaption>
+  </figure>
+
+  <h2 id="phan-biet-cac-be-boi-truong-vu-trang">3. Phân biệt nhanh với các bể bơi trường quân đội – an ninh tại Hà Nội</h2>
+  <p>
+    Nhiều người đi bơi tại Hà Nội thường nghe bạn bè nhắc tên các bể bơi trường quân đội/công an mở cho người ngoài nên dễ nhầm lẫn sang Học viện Cảnh sát. Hãy phân biệt chính xác:
+  </p>
+  <ul>
+    <li><strong>Bể bơi Học viện Cảnh sát Nhân dân (Cổ Nhuế 2, Bắc Từ Liêm):</strong> Chỉ phục vụ nội bộ, không bán vé đại trà cho dân.</li>
+    <li><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự</a> (236 Hoàng Quốc Việt, Cầu Giấy):</strong> Bể dài 50m có mái che lớn, bán vé lượt rộng rãi cho người dân vào mùa hè.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh Nhân dân C500</a> (Hà Đông):</strong> Bể nước ấm bốn mùa có mở đón học viên và khách ngoài.</li>
+  </ul>
+
+  <h2 id="be-boi-co-nhue-bac-tu-liem-thay-the">4. Gợi ý các bể bơi ngay sát Học viện Cảnh sát (Cổ Nhuế – Bắc Từ Liêm) mở cho dân</h2>
+  <p>
+    Nếu bạn ở khu vực Cổ Nhuế, Học viện Cảnh sát, Đại học Mỏ – Địa chất hay Đức Thắng và muốn tìm địa điểm tắm mát hoặc học bơi ngay gần nhà,
+    hãy tham khảo các bể đang mở cửa công khai trong <a href="/hoc-boi-ha-noi/bac-tu-liem/">danh bạ bể bơi Bắc Từ Liêm</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi thay thế ngay gần Học viện Cảnh sát</th>
+          <th>Địa chỉ &amp; Khoảng cách</th>
+          <th>Thế mạnh chính</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-tai-chinh/">Bể bơi Học viện Tài chính</a></strong></td>
+          <td>Số 58 Lê Văn Hiến, Đức Thắng (chỉ cách cổng Học viện Cảnh sát vài trăm mét)</td>
+          <td>Bể 50m mái che vòm thép thoáng, bán vé lượt mềm vào mùa hè (<a href="/hoc-boi-gia-re-ha-noi/">xem bảng giá tiết kiệm</a>)</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-green-stars-ha-noi/">Bể bơi bốn mùa Green Stars</a></strong></td>
+          <td>234 Phạm Văn Đồng, Cổ Nhuế 1, Bắc Từ Liêm</td>
+          <td>Bể bốn mùa trong nhà nước ấm quanh năm, rất tiện đi từ trục Cổ Nhuế – Phạm Văn Đồng</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/aqua-tots-tay-ho-ha-noi/">Aqua-Tots Tây Hồ (Starlake)</a></strong></td>
+          <td>KĐT Starlake Tây Hồ Tây, Xuân Tảo</td>
+          <td>Môi trường nước ấm chuẩn quốc tế dành cho trẻ em từ mầm non tới tiểu học</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên trực tiếp sửa kỹ thuật đạp chân và thở nước cho học viên khu vực Bắc Từ Liêm" loading="lazy" width="1920" height="1169" />
+    <figcaption>Học viên khu Cổ Nhuế – Đức Thắng có thể đặt lịch kèm riêng tại các bể mở lân cận theo giờ rảnh linh hoạt.</figcaption>
+  </figure>
+
+  <p>
+    Để tham khảo học phí khóa học nhóm nhỏ 2–3 người (2.000.000đ – 2.800.000đ) hay lớp kèm riêng 1:1 (3.500.000đ – 4.500.000đ),
+    bạn xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>, duyệt thêm các điểm trong <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a>
+    hoặc liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-hvcs">5. Câu hỏi thường gặp khi tìm Bể bơi Học viện Cảnh sát</h2>
+
+  <h3>Sinh viên Đại học Mỏ – Địa chất hay Học viện Tài chính gần đó đi bơi ở đâu tiện nhất?</h3>
+  <p>
+    Ngay trên đường Lê Văn Hiến kế bên Học viện Cảnh sát có <a href="/be-boi-hoc-vien-tai-chinh/">Bể bơi Học viện Tài chính</a> (vé mùa hè bình dân cho sinh viên) và khu đường Phạm Văn Đồng có <a href="/dia-diem-hoc-boi/be-boi-bon-mua-green-stars-ha-noi/">Bể bơi bốn mùa Green Stars</a> phục vụ suốt 4 mùa.
+  </p>
+
+  <h3>Nếu có người quen công tác tại Học viện Cảnh sát thì có dẫn vào bơi thử được không?</h3>
+  <p>
+    Quyền ra vào khu thể thao nội bộ phụ thuộc hoàn toàn vào quy định an ninh doanh trại và kế hoạch huấn luyện học viên của Học viện theo từng thời điểm. Nếu bạn cần lịch tập đều 8–12 buổi để biết bơi cơ bản (<a href="/hoc-boi-mat-bao-lau/">xem học bơi mất bao lâu</a>), nên đăng ký tại bể dịch vụ công khai để không bị gián đoạn giữa khóa.
+  </p>
+</BlogLayout>
