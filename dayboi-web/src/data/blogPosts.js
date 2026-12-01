@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Văn Thánh Bình Thạnh: Giá vé & Học phí',
+    slug: 'ho-boi-van-thanh',
+    excerpt: 'Review học bơi ở Hồ bơi Văn Thánh (48/10 Điện Biên Phủ, Bình Thạnh): mở 06h00–20h00 hằng ngày, giá vé trẻ em 30k–50k, người lớn 60k–70k và học phí kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Bình Thạnh'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'binh-thanh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi có giảm cân không? Lượng calo & lịch tập 4 tuần',
     slug: 'giam-can',
     excerpt: 'Giải đáp học bơi có giảm cân không với lượng calo tiêu thụ theo từng kiểu bơi, 3 lý do bơi hoài không xuống cân và lịch tập 3–4 buổi/tuần an toàn cho khớp.',

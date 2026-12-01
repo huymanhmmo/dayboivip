@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-van-thanh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Văn Thánh Bình Thạnh nằm ở đâu và hiện nay còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Văn Thánh nằm bên trong Khu Du lịch Văn Thánh tại số 48/10 Điện Biên Phủ, Phường 22, Quận Bình Thạnh, TP.HCM (ngay khu cầu Văn Thánh – Hàng Xanh). Hồ vẫn mở cửa hoạt động đều đặn hằng ngày từ Thứ Hai đến Chủ Nhật."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và giờ mở cửa ở Hồ bơi Văn Thánh là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa từ khoảng 06h00 sáng đến 19h00–20h00 tối hằng ngày và không chia suất gò bó. Giá vé tham khảo ngày thường khoảng 30.000đ–40.000đ (trẻ em) và 60.000đ (người lớn); cuối tuần và ngày lễ khoảng 40.000đ–50.000đ (trẻ em) và 70.000đ (người lớn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cho bé học bơi ở Hồ bơi Văn Thánh có phù hợp không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rất phù hợp. Không gian hồ bơi nằm giữa công viên xanh mát phong cách resort, ít bụi ồn, thuận tiện cho trẻ em làm quen nước và phụ huynh ngồi quan sát thư giãn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí bể bơi Văn Thánh theo khóa kèm riêng khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi học cùng HLV Swim For Life tại khu vực Bình Thạnh, khóa nhóm 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và khóa kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-cua-van-thanh', text: '1. Địa chỉ, giờ mở cửa & bảng giá vé Hồ bơi Văn Thánh' },
+  { id: 'uu-nhuoc-diem-ho-boi-van-thanh', text: '2. Không gian resort xanh mát & Lưu ý cho bé học bơi ở Văn Thánh' },
+  { id: 'hoc-phi-hoc-boi-van-thanh', text: '3. Học phí lớp học bơi khu Bình Thạnh & Các hồ lân cận Hàng Xanh' },
+  { id: 'hoi-dap-ho-van-thanh', text: '4. Câu hỏi thường gặp khi đi học bơi tại Hồ Văn Thánh' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi cho bé tại khu vực Bình Thạnh TP.HCM với giáo viên kèm trực tiếp"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm trong khuôn viên Khu Du lịch Văn Thánh ngay cửa ngõ Hàng Xanh – <a href="/hoc-boi-tphcm/binh-thanh/">Bình Thạnh</a>,
+    <strong>học bơi ở Văn Thánh</strong> là lựa chọn yêu thích của nhiều gia đình, dân văn phòng và phụ huynh muốn tìm một hồ bơi xanh mát, yên tĩnh ngay trung tâm.
+    Dưới đây là giá vé ngày thường/cuối tuần mới nhất, giờ mở cửa và chi phí khóa học kèm riêng 1:1 tại đây.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-cua-van-thanh">1. Địa chỉ, giờ mở cửa &amp; bảng giá vé Hồ bơi Văn Thánh</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Hồ bơi Văn Thánh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>48/10 Điện Biên Phủ</strong>, Phường 22, Quận Bình Thạnh, TP.HCM (bên trong KDL Văn Thánh)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td><strong>06h00 – 19h00 / 20h00</strong> tất cả các ngày (mở xuyên trưa, không giới hạn thời gian theo suất)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé ngày thường (T2 – T6)</strong></td>
+          <td>Trẻ em: khoảng <strong>30.000đ – 40.000đ/lượt</strong> · Người lớn: khoảng <strong>60.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé cuối tuần (T7, CN &amp; Lễ)</strong></td>
+          <td>Trẻ em: khoảng <strong>40.000đ – 50.000đ/lượt</strong> · Người lớn: khoảng <strong>70.000đ/lượt</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="uu-nhuoc-diem-ho-boi-van-thanh">2. Không gian resort xanh mát &amp; Lưu ý cho bé học bơi ở Văn Thánh</h2>
+  <ul>
+    <li><strong>Cảnh quan thoáng đẹp ít khói bụi:</strong> Khác với nhiều hồ bơi đô thị kẹt trong hẻm nhỏ, hồ Văn Thánh được bao quanh bởi cây xanh, thảm cỏ rộng rãi rất dễ chịu cho cả bé đi tập lẫn người thân ngồi đợi.</li>
+    <li><strong>Bơi không chia suất gò bó:</strong> Học viên thoải mái chọn lịch sáng sớm, trưa hoặc chiều tối sau giờ làm dọc trục Điện Biên Phủ – Nguyễn Hữu Cảnh – Vinhomes Central Park.</li>
+    <li><strong>Lưu ý giờ nắng trưa &amp; cuối tuần:</strong> Đây là hồ ngoài trời thoáng nắng, phụ huynh đưa bé 5–9 tuổi tập nên ưu tiên khung 06h30–08h30 hoặc 16h30–18h30 ngày thường để vắng khách hơn cuối tuần.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Giáo viên phổ biến kỹ năng giữ thăng bằng và an toàn nước trước khi thực hành" loading="lazy" width="1920" height="1081" />
+    <figcaption>Cho bé làm quen nước ở không gian thoáng mát với thầy kèm trực tiếp giúp trẻ hết sợ nước chỉ sau vài buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-van-thanh">3. Học phí lớp học bơi khu Bình Thạnh &amp; Các hồ lân cận Hàng Xanh</h2>
+  <p>
+    Nếu bạn thắc mắc <em>học phí bể bơi Văn Thánh</em> khi thuê giáo viên kèm riêng hoặc cần ghép nhóm cùng bạn bè qua Swim For Life:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi chuẩn kỹ thuật và biết đứng nước ở đầu sâu (chưa gồm vé cổng hồ — xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>).</li>
+    <li>Ngoài Văn Thánh, khu vực Bình Thạnh ngay kế bên còn có 3 điểm dễ di chuyển là <a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh)</a>, <a href="/ho-boi-lido-binh-thanh/">Hồ bơi Lido (290 Nơ Trang Long)</a> và <a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng (25A Nơ Trang Long)</a> (tham khảo trọn bộ <a href="/lop-hoc-boi/">lớp học bơi</a> và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-van-thanh">4. Câu hỏi thường gặp khi đi học bơi tại Hồ Văn Thánh</h2>
+
+  <h3>Cuối tuần đi bơi tại Hồ bơi Văn Thánh có đông không?</h3>
+  <p>
+    Sáng Thứ Bảy và Chủ Nhật lượng gia đình đưa trẻ đi thư giãn thường đông hơn ngày thường, kèm mức vé 40k–70k/lượt. Nếu bạn muốn tập trung học kỹ thuật bơi nhanh, nên ưu tiên các buổi chiều trong tuần từ Thứ Hai đến Thứ Sáu.
+  </p>
+
+  <h3>Liên hệ xếp lịch HLV dạy kèm gần khu Văn Thánh – Vinhomes Central Park bằng cách nào?</h3>
+  <p>
+    Phụ huynh và học viên chỉ cần gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được kiểm tra ca phù hợp và hẹn lịch học ngay trong tuần.
+  </p>
+</BlogLayout>

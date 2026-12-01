@@ -125,7 +125,7 @@
 
 | Mã Bài | Tiêu Đề Đề Xuất | Từ Khóa Liên Quan | URL Đề Xuất |
 | --- | --- | --- | --- |
-| `NEW-POOL-VANTHANH` | Học bơi ở Hồ bơi Văn Thánh (Bình Thạnh) | học bơi ở văn thánh, học bơi hồ bơi văn thánh, học bơi hồ văn thánh, học phí bể bơi văn thánh | `/dia-diem-hoc-boi/vanthanh/` |
+| ✅ `NEW-POOL-VANTHANH` | Học bơi ở Hồ bơi Văn Thánh (Bình Thạnh) | học bơi ở văn thánh, học bơi hồ bơi văn thánh, học bơi hồ văn thánh, học phí bể bơi văn thánh | `/ho-boi-van-thanh/` |
 | `NEW-TOPIC-DEN-DA` | Cách học bơi không bị đen da & Chăm sóc da sau khi bơi | học bơi ngoài trời nắng bị đen da, học bơi và da ngăm, học bơi đen da, làm sao để học bơi mà không bị đen da | `/den-da/` |
 | `NEW-POOL-QUANTH` | Học bơi ở Bể bơi Quán Thánh | học bơi ở 115 quán thánh, học bơi ở bể bơi quan thánh, học phí học bơi đình 115 quan thánh, lớp học bơi cho người lowna tại quán thánh | `/dia-diem-hoc-boi/quanth/` |
 | `NEW-POOL-IUH` | Hồ bơi gần Đại học Công nghiệp | hồ bơi gần đại học công nghiệp, giá bể bơi đại học công nghiệp hà nội, bể bơi đại học công nghiệp hà nội, bể bơi tại hà nội gần đại học công nghiệp | `/dia-diem-hoc-boi/iuh/` |

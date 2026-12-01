@@ -556,7 +556,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
 | học bơi ở hoa lư | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOALU` |
 | học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
-| học bơi ở văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
+| học bơi ở văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | học bơi ở xa la hà đông | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-XALA` |
 | học bơi ở đâu gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi ở đâu quận bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
@@ -975,7 +975,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hồ bơi làng hoa gò vấp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
 | học bơi hồ bơi phú thọ lý thường kiệt | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi hồ bơi vân đồn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
-| học bơi hồ bơi văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
+| học bơi hồ bơi văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | học bơi hồ bơi ánh viên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
 | 0962450909 học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | 40 tuổi có nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1001,7 +1001,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nam hùng vương quan bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học bơi nam từ liêm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
 | học bơi kiểu nào tự cứu hiệu quả nhất | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
-| học bơi hồ văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
+| học bơi hồ văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | học bơi hồ yết kiêu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 
 ### Kỹ thuật: Bơi Bướm (7 từ khóa)
@@ -1245,7 +1245,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học phí học bơi giá rẻ quan bình tan | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-gia-re/` |
 | học phí học bơi có giá bao nhiêu | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | học phí dạy bơi chuyên nghiệp hồ bơi lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
-| học phí bể bơi văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
+| học phí bể bơi văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | hồ bơi đệ nhất giá học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | khóa học bơi bao nhiêu tiền | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | kính bơi rẻ tiền cho người học lớp 3 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
@@ -1902,7 +1902,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho trẻ q.12 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho trẻ em ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi cho bé ở vũng tàu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/vung-tau/` |
-| học bơi cho bé ở văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
+| học bơi cho bé ở văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | học bơi cho bé ở thanh hóa | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-thanh-hoa/` |
 | học bơi cho bé ở sầm sơn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho bé ở gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
