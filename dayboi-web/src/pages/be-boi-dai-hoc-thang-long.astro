@@ -1,0 +1,182 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-dai-hoc-thang-long');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Có Bể bơi Olympia Đại học Thăng Long bán vé ở đường Nghiêm Xuân Yêm không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không có cơ sở thương mại nào mang tên Bể bơi Olympia Đại học Thăng Long mở bán vé tự do tại Nghiêm Xuân Yêm (Hoàng Mai). Đây là sự nhầm lẫn tên gọi giữa Trường Đại học Thăng Long và chuỗi bể bơi bốn mùa Olympia hoạt động ở Trương Định, Đền Lừ, Tăng Bạt Hổ hoặc Việt Hưng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên Đại học Thăng Long và cư dân Nghiêm Xuân Yêm nên đi bơi ở đâu gần nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay gần cổng Đại học Thăng Long theo trục Nghiêm Xuân Yêm – Nguyễn Xiển có Bể bơi bốn mùa Eco-Green (286 Nguyễn Xiển, vé ngày thường 80k–100k) và Bể bơi Khu thể thao Bộ Công An Thanh Liệt (vé 40k–70k)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Olympia ở Hoàng Mai nằm ở địa chỉ nào và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu bạn tìm hệ thống Olympia tại quận Hoàng Mai, có thể tham khảo Bể bơi Olympia Trương Định (khu vực 609 Trương Định) với giá vé lượt tham khảo khoảng 50.000đ – 60.000đ cho trẻ em và 80.000đ – 90.000đ cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí ghép nhóm sinh viên quanh khu Nguyễn Xiển – Đại Kim khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Hoàng Mai – Thanh Xuân, học phí nhóm 2–3 sinh viên từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dinh-chinh-be-boi-olympia-dai-hoc-thang-long', text: '1. Đính chính tên gọi: Có "Bể bơi Olympia Đại học Thăng Long" không?' },
+  { id: 'be-boi-gan-dai-hoc-thang-long-nghiem-xuan-yem', text: '2. Các bể bơi mở vé công cộng ngay sát Nghiêm Xuân Yêm – Đại Kim' },
+  { id: 'he-thong-be-boi-olympia-tai-hoang-mai', text: '3. Địa chỉ bể bơi Olympia thật tại quận Hoàng Mai & Giá vé' },
+  { id: 'kinh-nghiem-dang-ky-hoc-boi-khu-linh-dam-nguyen-xien', text: '4. Kinh nghiệm ghép lớp học bơi sinh viên khu Đại Kim – Linh Đàm' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi bốn mùa trong nhà phục vụ sinh viên và cư dân khu vực Đại Kim Hoàng Mai"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều sinh viên Trường Đại học Thăng Long và cư dân quanh khu Nghiêm Xuân Yêm – bán đảo Linh Đàm tìm kiếm cụm từ
+    <strong>bể bơi Olympia Đại học Thăng Long</strong> hoặc <strong>bể bơi Đại học Thăng Long</strong> để đi tập luyện hằng tuần.
+    Tuy nhiên, trước khi tìm đường tới quầy vé, bạn cần phân biệt rõ để tránh mất công di chuyển nhầm địa chỉ trên bản đồ tại <a href="/hoc-boi-ha-noi/hoang-mai/">quận Hoàng Mai</a>.
+  </p>
+
+  <h2 id="dinh-chinh-be-boi-olympia-dai-hoc-thang-long">1. Đính chính tên gọi: Có "Bể bơi Olympia Đại học Thăng Long" không?</h2>
+  <p>
+    Theo kiểm tra thực tế, <strong>không tồn tại bể bơi thương mại mang tên "Olympia Đại học Thăng Long"</strong> bán vé lượt đại trà cho người ngoài tại đường Nghiêm Xuân Yêm.
+    Sự nhầm lẫn này thường xuất phát từ hai lý do:
+  </p>
+  <ul>
+    <li><strong>Trường Đại học Thăng Long (Nghiêm Xuân Yêm, Đại Kim, Hoàng Mai):</strong> Có hạ tầng thể thao khang trang phục vụ sinh viên học tập và câu lạc bộ nội bộ, nhưng khu bơi không vận hành như mô hình bể thương mại mở bán vé tự do quanh năm cho khách vãng lai.</li>
+    <li><strong>Chuỗi Bể bơi bốn mùa Olympia:</strong> Là thương hiệu vận hành nhiều bể nước ấm riêng biệt tại Hà Nội (trên các trục Trương Định, Đền Lừ, Tăng Bạt Hổ, Phúc Tân, Việt Hưng), không đặt chi nhánh thương mại mang tên "Đại học Thăng Long".</li>
+  </ul>
+
+  <h2 id="be-boi-gan-dai-hoc-thang-long-nghiem-xuan-yem">2. Các bể bơi mở vé công cộng ngay sát Nghiêm Xuân Yêm – Đại Kim</h2>
+  <p>
+    Nếu bạn đang ở ký túc xá, khu trọ quanh cổng ĐH Thăng Long hoặc trục Nguyễn Xiển – Kim Giang, đây là những bể đang bán vé lượt rõ ràng gần trường nhất:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi lân cận</th>
+          <th>Địa chỉ cụ thể</th>
+          <th>Giá vé lượt tham khảo</th>
+          <th>Ghi chú thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bể bơi bốn mùa Eco-Green</strong></td>
+          <td>Tầng 2 tổ hợp Eco-Green City, <strong>286 Nguyễn Xiển</strong></td>
+          <td>Ngày thường: <strong>80k – 100k</strong> | Cuối tuần: <strong>90k – 120k</strong></td>
+          <td>Nước ấm bốn mùa trong nhà, bán gói 10 buổi (700k–900k) và vé tháng; rất gần ngã tư Khuất Duy Tiến – Nguyễn Xiển</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-bo-cong-an/">Bể bơi Khu thể thao Bộ Công An</a></strong></td>
+          <td>Khu vực Thanh Liệt / Tân Triều (sát trục Nguyễn Xiển)</td>
+          <td>Khoảng <strong>40.000đ – 70.000đ/lượt</strong></td>
+          <td>Bể thoáng rộng gần cụm sân bóng đá, gửi xe tiện và có cả bể bốn mùa</td>
+        </tr>
+        <tr>
+          <td><strong>Cụm bể khu đô thị Linh Đàm</strong></td>
+          <td>Bán đảo Linh Đàm &amp; Tây Nam Linh Đàm, Hoàng Mai</td>
+          <td>Khoảng <strong>40.000đ – 60.000đ/lượt</strong></td>
+          <td>Phù hợp sinh viên bơi giải nhiệt mùa hè và tập luyện tự do</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hướng dẫn chỉnh sửa nhịp thở và động tác bơi cho học viên dưới nước" loading="lazy" width="1920" height="1169" />
+    <figcaption>Sinh viên khu Nghiêm Xuân Yêm – Nguyễn Xiển nên chọn các bể nước ấm bốn mùa hoặc bể khu thể thao kế cận để học ổn định lịch.</figcaption>
+  </figure>
+
+  <h2 id="he-thong-be-boi-olympia-tai-hoang-mai">3. Địa chỉ bể bơi Olympia thật tại quận Hoàng Mai &amp; Giá vé</h2>
+  <p>
+    Trong trường hợp bạn thực sự muốn trải nghiệm dịch vụ của chuỗi <strong>Bể bơi Olympia</strong> ngay tại khu vực Hoàng Mai – Hai Bà Trưng, cơ sở thuận đường nhất là
+    <strong>Bể bơi Olympia Trương Định (khu vực 609 Trương Định)</strong> hoặc khu vực <strong>Đền Lừ</strong>:
+  </p>
+  <ul>
+    <li><strong>Giá vé lượt tham khảo:</strong> Trẻ em khoảng <strong>50.000đ – 60.000đ/lượt</strong>; Người lớn khoảng <strong>80.000đ – 90.000đ/lượt</strong>.</li>
+    <li><strong>Vé tháng:</strong> Khoảng <strong>1.400.000đ – 1.800.000đ/tháng</strong> tùy gói người lớn hay trẻ em.</li>
+    <li><strong>Đặc điểm:</strong> Hệ thống lọc tuần hoàn liên tục, mái che bốn mùa tiện cho cả người đi làm lẫn học sinh tránh nắng mưa.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-dang-ky-hoc-boi-khu-linh-dam-nguyen-xien">4. Kinh nghiệm ghép lớp học bơi sinh viên khu Đại Kim – Linh Đàm</h2>
+  <p>
+    Khi đăng ký lịch tập cùng đội ngũ Swim For Life trong danh bạ <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu vực Hoàng Mai – Thanh Xuân:
+  </p>
+  <ul>
+    <li><strong>Nhóm ghép 2–3 sinh viên:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> cho trọn khóa <a href="/huong-dan-hoc-boi/">bơi ếch cơ bản</a> 8–12 buổi, linh hoạt buổi tối sau giờ lên giảng đường (chưa gồm vé cổng).</li>
+    <li><strong>Lớp kèm riêng 1:1:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi chuẩn động tác và biết đứng nước vùng sâu không phụ thuộc phao.</li>
+    <li>Xem chi tiết chương trình tại <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn gói</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được chỉ đúng bể đang mở cửa gần ĐH Thăng Long nhất.</li>
+  </ul>
+</BlogLayout>

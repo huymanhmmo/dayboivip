@@ -373,7 +373,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện phát triển phụ nữ | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PTPN` |
 | bể bơi học viện quân sự học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | bể bơi lắp ghép trường học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
+| bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-thang-long/) | `NEW-POOL-DHTL-HN` |
 | bể bơi quan hoa học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANHOA` |
 | bể bơi hiện đại tại trường học tại anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viên ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
@@ -958,7 +958,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi trường trung học cơ sở nghĩa tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/nghia-do/` |
 | bể bơi trường đại học bách khoa | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | bể bơi đại học hàng hải gio mo cua | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
-| bể bơi đại học thăng long | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTL-HN` |
+| bể bơi đại học thăng long | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-thang-long/) | `NEW-POOL-DHTL-HN` |
 | bệnh viện miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
 | bể bơi thông minh nguyễn thái học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cho be học bơi ở hồ bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/) | `NEW-POOL-NBK` |

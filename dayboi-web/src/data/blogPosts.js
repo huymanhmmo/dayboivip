@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Review Bể bơi Olympia Đại học Thăng Long & Giá vé Hoàng Mai',
+    slug: 'be-boi-dai-hoc-thang-long',
+    excerpt: 'Giải đáp thực tế về Bể bơi Olympia Đại học Thăng Long (Nghiêm Xuân Yêm, Hoàng Mai): đính chính nhầm lẫn và gợi ý Eco-Green 286 Nguyễn Xiển, Olympia Trương Định.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hoàng Mai'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoang-mai'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Ánh Viên: Thủ Đức (HCM) & CLB Cần Thơ',
     slug: 'dia-diem-hoc-boi/anh-vien-swim-club-tphcm',
     excerpt: 'Review học bơi ở Hồ bơi Ánh Viên: Ánh Viên Swim Club (523A Đỗ Xuân Hợp, Thủ Đức, vé 40k–60k) và lịch học bơi CLB Ánh Viên Cần Thơ (Quân khu 9 cũ, vé 20k–35k).',
