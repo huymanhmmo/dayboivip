@@ -1,0 +1,199 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-dai-hoc-giao-thong-van-tai');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trường Đại học Giao thông Vận tải TP.HCM (UTH) có hồ bơi riêng không và người ngoài có vào bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo thông tin đào tạo của Trường ĐH Giao thông Vận tải TP.HCM (UTH, cơ sở Số 2 Võ Oanh / đường D3 cũ, P.25, Bình Thạnh), trường có tiện ích hồ bơi nội khu phục vụ cho sinh viên học phần Giáo dục thể chất (môn Bơi 1 - 50m và Bơi 2 - 200m). Tuy nhiên đây là khu tập học phần trường học nên lịch mở phụ thuộc từng học kỳ và không phải hồ thương mại đón khách ngoài đại trà suốt ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé hồ bơi Đại học Giao thông Vận tải TP.HCM bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Một số bài viết cũ trên mạng từng đề cập mức vé tham khảo khoảng 25.000đ/lượt quanh khu vực đường D3 (Võ Oanh), nhưng hiện nay hồ nội khu UTH ưu tiên lịch học phần sinh viên theo cổng đào tạo. Người dân ngoài trường nên chọn các hồ mở vé công khai sát bên như Hồ bơi Văn Thánh hoặc Hồ bơi Đại Đồng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Phân biệt Hồ bơi ĐH GTVT TP.HCM (Bình Thạnh, Q.12) với ĐH Giao thông Vận tải Hà Nội (Số 3 Cầu Giấy)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội, Trường ĐH Giao thông Vận tải (UTC) ở số 3 Cầu Giấy, Đống Đa không có bể bơi kinh doanh dịch vụ công cộng bên trong khuôn viên. Còn UTH tại TP.HCM gồm cơ sở Võ Oanh (Bình Thạnh) có hồ phục vụ môn bơi sinh viên, cơ sở Tô Ký (Quận 12) và cơ sở khu Thủ Đức."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên UTH cần ôn thi qua môn Bơi 1 (50m) hoặc Bơi 2 (200m) học ở đâu gần trường nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sinh viên ở khu Võ Oanh – Bình Thạnh có thể đăng ký lớp nhóm nhỏ 2–3 người tại các hồ lân cận như Hồ bơi Văn Thánh (48/10 Điện Biên Phủ), Hồ bơi Đại Đồng hoặc Hồ bơi Hải Quân (12 Nguyễn Hữu Cảnh) để được HLV chỉnh kỹ thuật đủ chuẩn thi hết môn 50m–200m trong 8–10 buổi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-trang-ho-boi-dh-gtvt-tphcm', text: '1. Thực tế hồ bơi Trường Đại học GTVT TP.HCM (UTH): Có mở cho người ngoài?' },
+  { id: 'phan-biet-cac-co-so-gtvt-hn-hcm', text: '2. Phân biệt nhanh cơ sở Bình Thạnh, Quận 12, Thủ Đức & Cầu Giấy (Hà Nội)' },
+  { id: 'ho-boi-lan-can-quan-binh-thanh', text: '3. Các hồ bơi mở vé tự do ngay gần ĐH GTVT TP.HCM (Võ Oanh – Văn Thánh)' },
+  { id: 'khoa-hoc-boi-thi-het-mon-sinh-vien', text: '4. Lộ trình luyện thi Bơi 50m – 200m & Học phí lớp kèm cho sinh viên' },
+  { id: 'hoi-dap-ho-boi-gtvt', text: '5. Câu hỏi thường gặp khi tìm Hồ bơi Đại học Giao thông Vận tải' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life chỉnh kỹ thuật bơi đường dài cho sinh viên ôn thi học phần thể chất tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều tân sinh viên và người dân quanh khu Văn Thánh Bắc tìm kiếm <strong>hồ bơi Trường Đại học GTVT TP.HCM</strong>
+    (còn gọi là <em>hồ bơi Đại học Giao thông Vận tải</em> hay <em>hồ bơi ĐH GTVT</em>) để tập bơi giải nhiệt hoặc ôn thi học phần giáo dục thể chất.
+    Tuy nhiên, vì trường có nhiều cơ sở tại TP.HCM và trùng tên với ĐH Giao thông Vận tải ở Hà Nội, người tìm dễ đi nhầm cổng hoặc nhầm lịch mở cửa.
+    Dưới đây là thông tin đối chiếu chính xác nhất.
+  </p>
+
+  <h2 id="thuc-trang-ho-boi-dh-gtvt-tphcm">1. Thực tế hồ bơi Trường Đại học GTVT TP.HCM (UTH): Có mở cho người ngoài?</h2>
+  <p>
+    Theo cổng thông tin đào tạo chính thức của <strong>Trường Đại học Giao thông Vận tải TP.HCM (UTH)</strong>, trường sở hữu khu vực hồ bơi nội khu trong khuôn viên cơ sở chính (số 2 Võ Oanh – đường D3 cũ, khu Văn Thánh Bắc, Phường 25, Quận Bình Thạnh) để:
+  </p>
+  <ul>
+    <li>Tổ chức giảng dạy học phần <strong>Giáo dục thể chất môn Bơi 1 (cự ly 50m)</strong> và <strong>Bơi 2 (cự ly 200m)</strong> cho sinh viên theo lịch đăng ký tín chỉ từng học kỳ.</li>
+    <li>Phục vụ hoạt động trải nghiệm thể thao nội bộ của sinh viên nhà trường.</li>
+    <li><strong>Lưu ý cho người ngoài trường:</strong> Dù một vài bài tổng hợp cũ từng ghi mức vé tham khảo 25.000đ/lượt, về bản chất hồ bơi trong trường đại học ưu tiên lịch thực hành học phần của sinh viên, thay đổi theo học kỳ và bảo trì định kỳ — không phải hồ thương mại bán vé mở cửa tự do cho dân quanh năm.</li>
+  </ul>
+
+  <h2 id="phan-biet-cac-co-so-gtvt-hn-hcm">2. Phân biệt nhanh cơ sở Bình Thạnh, Quận 12, Thủ Đức &amp; Cầu Giấy (Hà Nội)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cơ sở mang tên ĐH GTVT</th>
+          <th>Địa chỉ hành chính</th>
+          <th>Trạng thái hồ bơi thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ĐH GTVT TP.HCM (UTH) – Cơ sở 1</strong></td>
+          <td>Số 2 Võ Oanh (D3 cũ), P.25, Quận Bình Thạnh</td>
+          <td>Có hồ bơi nội khu phục vụ học phần thể chất sinh viên UTH theo lịch học kỳ</td>
+        </tr>
+        <tr>
+          <td><strong>ĐH GTVT TP.HCM (UTH) – Cơ sở Q.12</strong></td>
+          <td>70 Tô Ký, P. Tân Chánh Hiệp, Quận 12</td>
+          <td>Khu giảng đường – thực hành; sinh viên học bơi thường sang các hồ ngoài khu <a href="/hoc-boi-tphcm/quan-12/">Quận 12</a></td>
+        </tr>
+        <tr>
+          <td><strong>Phân hiệu ĐH GTVT tại TP.HCM (UTC2)</strong></td>
+          <td>450–451 Lê Văn Việt, Tăng Nhơn Phú A, TP. Thủ Đức</td>
+          <td>Cơ sở phía Đông TP.HCM; tham khảo hồ gần trường trong <a href="/hoc-boi-tphcm/thu-duc/">danh bạ Thủ Đức</a></td>
+        </tr>
+        <tr>
+          <td><strong>ĐH GTVT Hà Nội (UTC)</strong></td>
+          <td>Số 3 phố Cầu Giấy, Láng Thượng, Đống Đa, Hà Nội</td>
+          <td>Không kinh doanh bể bơi thương mại; sinh viên tìm bể lân cận tại <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a> hoặc <a href="/hoc-boi-ha-noi/dong-da/">Đống Đa</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg" alt="Không gian hồ bơi công cộng thông thoáng tại khu vực giáp ranh Bình Thạnh và Phú Nhuận TP.HCM" loading="lazy" width="850" height="638" />
+    <figcaption>Nếu bạn không phải sinh viên đang theo học học phần tại trường, các hồ bơi công cộng ngay cạnh khu Bình Thạnh cho phép chủ động mua vé tập hằng ngày.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-lan-can-quan-binh-thanh">3. Các hồ bơi mở vé tự do ngay gần ĐH GTVT TP.HCM (Võ Oanh – Văn Thánh)</h2>
+  <p>
+    Ngay sát cơ sở 2 Võ Oanh (D3 cũ) trong <a href="/hoc-boi-tphcm/binh-thanh/">danh bạ học bơi Bình Thạnh</a> có sẵn nhiều hồ bơi mở cửa đón cả sinh viên lẫn người dân bên ngoài suốt tuần với giá vé phải chăng:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi Khu du lịch Văn Thánh (48/10 Điện Biên Phủ, P.22, Bình Thạnh):</strong> Nằm ngay kế bên khu Văn Thánh Bắc – Võ Oanh, mở từ 06h00 đến 20h00 hằng ngày, nhiều cây xanh thoáng mát.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng</a> (25A Nơ Trang Long, P.7, Bình Thạnh):</strong> Hồ thể thao phong trào rất quen thuộc với sinh viên các trường khu Bình Thạnh, chi phí nằm trong nhóm <a href="/hoc-boi-gia-re-tphcm/">hồ bơi giá rẻ TP.HCM</a>.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/">Hồ bơi Hải Quân</a> (12 Nguyễn Hữu Cảnh, P.22, Bình Thạnh):</strong> Có mái che thoáng, mở cửa muộn tới 20h00 hằng ngày, tiện đi từ trục Ung Văn Khiêm – Điện Biên Phủ.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên Swim For Life chỉnh nhịp thở và góc tay cho học viên sinh viên luyện thi cự ly 200m" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sinh viên cần qua môn Bơi 1 (50m) hoặc Bơi 2 (200m) nên tập trung sửa nhịp thở ra bằng mũi dưới nước để tránh đuối sức giữa chừng.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-thi-het-mon-sinh-vien">4. Lộ trình luyện thi Bơi 50m – 200m &amp; Học phí lớp kèm cho sinh viên</h2>
+  <p>
+    Với nhiều bạn sinh viên chưa từng học bơi trước khi vào đại học, áp lực lớn nhất là kỳ kiểm tra <strong>Bơi 50m hoặc 200m không chạm đáy bể</strong>.
+    Thay vì tự tập sai cách dẫn đến hụt hơi ngay ở mét thứ 25, bạn có thể ghép nhóm cùng 1–2 bạn học qua hệ thống huấn luyện viên Swim For Life tại Bình Thạnh và <a href="/hoc-boi-tphcm/">TP.HCM</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> (phù hợp sinh viên rủ bạn cùng phòng chia sẻ chi phí học phí mà thầy vẫn chỉnh sát từng nhịp thở).</li>
+    <li><strong>Lớp kèm riêng 1:1 cấp tốc qua môn:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong>, hoàn thiện kỹ thuật trong khoảng 8–10 buổi (chi tiết các gói tại <a href="/bang-gia/">bảng giá Swim For Life</a>, chưa bao gồm vé vào cổng hồ bơi).</li>
+    <li>Cần kiểm tra trình độ hiện tại hoặc chọn hồ sát ký túc xá? Xem thêm <a href="/hoc-boi-mat-bao-lau/">lộ trình thời gian biết bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-boi-gtvt">5. Câu hỏi thường gặp khi tìm Hồ bơi Đại học Giao thông Vận tải</h2>
+
+  <h3>Sinh viên UTH đăng ký học phần bơi nội khu của trường qua đâu?</h3>
+  <p>
+    Sinh viên chính quy theo dõi thông báo mở lớp học phần Giáo dục thể chất (môn Bơi 1, Bơi 2) trực tiếp trên cổng đào tạo chính thức <code>daotao.ut.edu.vn</code> theo từng đợt đăng ký tín chỉ của nhà trường.
+  </p>
+
+  <h3>Cuối tuần người dân quanh đường D3 (Võ Oanh) ghé bơi tại hồ gần ĐH GTVT nhất là chỗ nào?</h3>
+  <p>
+    Điểm mở vé tự do gần nhất tính từ cổng đường Võ Oanh là Hồ bơi Khu du lịch Văn Thánh (48/10 Điện Biên Phủ), cách chỉ khoảng vài phút chạy xe, hoặc <a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng</a> trên trục Nơ Trang Long.
+  </p>
+</BlogLayout>

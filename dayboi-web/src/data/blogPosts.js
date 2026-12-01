@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Trường Đại học GTVT TP.HCM (UTH): Thực tế & Nơi lân cận',
+    slug: 'ho-boi-dai-hoc-giao-thong-van-tai',
+    excerpt: 'Giải đáp về hồ bơi Trường Đại học Giao thông Vận tải TP.HCM (UTH - Số 2 Võ Oanh Bình Thạnh, Tô Ký Quận 12) & cơ sở Cầu Giấy Hà Nội cùng điểm bơi mở ngoài.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Bình Thạnh'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'binh-thanh'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi buổi tối TP.HCM, Bình Thạnh & Đà Nẵng đến 21h00',
     slug: 'hoc-boi-buoi-toi',
     excerpt: 'Tổng hợp hồ bơi mở cửa muộn 20h–22h để học bơi buổi tối TP.HCM, Bình Thạnh, Đà Nẵng và Hà Nội: học phí lớp kèm 1:1 giá hợp lý, khung giờ sau giờ làm.',

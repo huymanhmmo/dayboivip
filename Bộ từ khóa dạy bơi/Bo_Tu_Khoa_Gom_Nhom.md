@@ -285,7 +285,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
 | học bơi ở thái bình | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hung-yen/thai-binh/` |
 | hồ bơi trường đại học tài chính marketing | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-UFM` |
-| hồ bơi đại học giao thông vận tải | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
+| hồ bơi đại học giao thông vận tải | 10 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | học bơi ở đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi ở đâu hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi ở đâu tốt | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
@@ -612,9 +612,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi học viện bóng đá juventus | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | hồ bơi nguyễn bỉnh khiêm học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | hồ bơi phú thọ học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| hồ bơi trường đại học giao thông vận tải | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
+| hồ bơi trường đại học giao thông vận tải | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
-| hồ bơi đại học gtvt | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
+| hồ bơi đại học gtvt | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | hồ bơi đại học ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
 | hồ bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | jav dạy bơi chơi luôn e học viên | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1553,7 +1553,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở đâu tại tphcm | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi miễn phí ở tphcm | 30 | - | 0.00 | - | ✅ Đã có bài | `/lop-hoc-boi-mien-phi/` |
 | học bơi ở tphcm | 30 | - | 1.19 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
-| hồ bơi trường đại học gtvt tphcm | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
+| hồ bơi trường đại học gtvt tphcm | 30 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | học bơi tphcm | 30 | - | 0.68 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi tại thủ đức | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | lớp học bơi cho người lớn tphcm | 20 | - | 0.52 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
@@ -1604,7 +1604,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở yết kiêu tp hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học nhảy cầu hồ bơi tại tphcm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hội khỏe phù đổng cấp tiểu học tphcm bơi | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| hồ bơi đại học giao thông vận tải tp hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-GTVT` |
+| hồ bơi đại học giao thông vận tải tp hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | hồ bơi làng đại học thủ đức | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | khóa học bơi cho thiếu nhi thủ đức | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/thu-duc/` |
 | lớp học bơi cho bé tphcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
