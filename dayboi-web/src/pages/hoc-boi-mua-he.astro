@@ -1,0 +1,201 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-mua-he');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mùa hè nên cho trẻ đi học bơi vào khung giờ nào để tránh nắng gắt và đông đúc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai khung giờ mát và sạch nước nhất trong mùa hè là sáng sớm từ 06h00 – 08h30 và chiều muộn từ 16h15 – 18h30. Phụ huynh nên tránh ca 10h00 – 15h00 tại bể ngoài trời để không bị say nắng, đồng thời ưu tiên các bể có mái che hoặc bể trong nhà nếu chỉ đi được giờ trưa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tìm chỗ học bơi mùa hè ở Vinh (Nghệ An) có những bể nào uy tín?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP. Vinh (Nghệ An), phụ huynh và học viên có thể tham khảo các điểm mở lớp hè quen thuộc như Bể bơi Quân khu 4, Bể bơi Nhà văn hóa Lao động Nghệ An hoặc hệ thống bể bốn mùa nước ấm như Pool Plus VRC Vinh trong danh bạ địa điểm học bơi Nghệ An."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi mùa hè cho bé và người lớn hiện nay khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life, mức học phí khóa hè giữ ổn định từ 2.000.000đ – 2.800.000đ/người đối với nhóm 2–3 học viên, 2.500.000đ – 3.800.000đ/khóa cho lớp trẻ em và 3.500.000đ – 4.500.000đ/khóa cho lớp kèm riêng 1:1 bảo hành biết bơi (chưa gồm vé cổng hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Một khóa học bơi mùa hè cho học sinh mất bao nhiêu tuần thì biết bơi độc lập?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với lịch tập đều 3 buổi/tuần trong kỳ nghỉ hè, đa số trẻ từ 6 tuổi trở lên biết bơi ếch căn bản và đứng nước an toàn sau khoảng 3 đến 4 tuần (tương đương 10–12 buổi tập)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'ly-do-chon-hoc-boi-mua-he', text: '1. Vì sao kỳ nghỉ hè là giai đoạn học bơi hiệu quả nhất cho trẻ em & sinh viên?' },
+  { id: 'khung-gio-hoc-boi-mua-he-ly-tuong', text: '2. Cách chọn khung giờ học bơi mùa hè tránh nắng gắt & quá tải mặt hồ' },
+  { id: 'dia-diem-hoc-boi-mua-he-hcm-vinh-hn', text: '3. Gợi ý lớp học bơi mùa hè tại TP.HCM, TP. Vinh (Nghệ An) & Hà Nội' },
+  { id: 'hoc-phi-va-luu-y-suc-khoe-he', text: '4. Bảng học phí lớp học bơi mùa hè & Lưu ý chống cảm nắng cho bé' },
+  { id: 'hoi-dap-hoc-boi-mua-he', text: '5. Câu hỏi thường gặp khi đăng ký học bơi dịp hè' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tuổi hào hứng tham gia lớp học bơi mùa hè dưới sự hướng dẫn của giáo viên tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Mỗi dịp tháng 5 đến tháng 8 hằng năm, nhu cầu tìm <strong>lớp học bơi mùa hè</strong> tăng vọt ở mọi tỉnh thành khi học sinh bước vào kỳ nghỉ hè
+    và các gia đình chuẩn bị cho chuyến du lịch biển. Tuy nhiên, nếu chọn sai khung giờ hoặc ghi danh vào lớp quá đông người, trẻ rất dễ bị say nắng, sợ clo hoặc học hết hè vẫn chưa tự tin dưới nước sâu.
+    Dưới đây là kinh nghiệm chọn giờ tập, gợi ý điểm <em>học bơi mùa hè HCM</em>, <em>chỗ học bơi mùa hè ở Vinh</em> lẫn Hà Nội và mức học phí minh bạch.
+  </p>
+
+  <h2 id="ly-do-chon-hoc-boi-mua-he">1. Vì sao kỳ nghỉ hè là giai đoạn học bơi hiệu quả nhất cho trẻ em &amp; sinh viên?</h2>
+  <ul>
+    <li><strong>Quỹ thời gian rảnh liên tục:</strong> Không vướng lịch học chính khóa hay ôn thi, học viên duy trì đều 3–4 buổi/tuần nên cơ thể ghi nhớ phản xạ thở nước và đạp chân nhanh gấp đôi so với học ngắt quãng 1 buổi cuối tuần.</li>
+    <li><strong>Nhiệt độ nước ấm tự nhiên dễ thích nghi:</strong> Trẻ em trong độ tuổi chuẩn bị làm quen nước (tham khảo <a href="/tre-may-tuoi-hoc-boi/">trẻ mấy tuổi học bơi là tốt nhất</a> và lộ trình <a href="/hoc-boi-tre-em/">học bơi trẻ em</a>) đỡ run lạnh và mạnh dạn úp mặt xuống nước ngay từ buổi 1–2.</li>
+    <li><strong>Trang bị kịp kỹ năng sinh tồn trước mùa mưa bão:</strong> Biết bơi sớm và đứng nước 30 giây giúp giảm đáng kể rủi ro tai nạn sông nước khi trẻ về quê nghỉ hè.</li>
+  </ul>
+
+  <h2 id="khung-gio-hoc-boi-mua-he-ly-tuong">2. Cách chọn khung giờ học bơi mùa hè tránh nắng gắt &amp; quá tải mặt hồ</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khung giờ trong ngày</th>
+          <th>Mức độ phù hợp vào mùa hè</th>
+          <th>Kinh nghiệm thực tế từ HLV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sáng sớm (06h00 – 08h30)</strong></td>
+          <td>Lý tưởng nhất</td>
+          <td>Nước vừa lọc qua đêm trong sạch, nắng nhẹ nhiều vitamin D, ít khách tắm tự do</td>
+        </tr>
+        <tr>
+          <td><strong>Giữa trưa – đầu chiều (10h00 – 15h00)</strong></td>
+          <td>Chỉ nên chọn bể trong nhà / mái che kín</td>
+          <td>Tránh tuyệt đối bể ngoài trời nắng gắt vì rất dễ cháy da, choáng nắng</td>
+        </tr>
+        <tr>
+          <td><strong>Chiều muộn (16h15 – 18h30)</strong></td>
+          <td>Rất tiện cho phụ huynh tan làm</td>
+          <td>Mặt bể mát dịu nhưng hơi đông cuối tuần; lớp kèm 1:1 giúp kiểm soát làn bơi tốt hơn</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Nhóm học sinh nhỏ luyện đạp chân trên thành bể trong khóa học bơi mùa hè" loading="lazy" width="1920" height="1081" />
+    <figcaption>Chọn khung giờ sáng sớm hoặc sau 16h giúp các bé duy trì thể lực tốt suốt buổi học mà không bị rát da.</figcaption>
+  </figure>
+
+  <h2 id="dia-diem-hoc-boi-mua-he-hcm-vinh-hn">3. Gợi ý lớp học bơi mùa hè tại TP.HCM, TP. Vinh (Nghệ An) &amp; Hà Nội</h2>
+  <p>
+    Tùy khu vực sinh sống, phụ huynh và người lớn có thể lựa chọn các cụm bể mùa hè có phân làn rõ ràng dưới đây:
+  </p>
+  <ul>
+    <li>
+      <strong>Học bơi mùa hè HCM (<a href="/hoc-boi-tre-em-tphcm/">chương trình thiếu nhi TP.HCM</a>):</strong>
+      Các hồ công lập rộng thoáng có mái che một phần và hồ trẻ em riêng biệt như <a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/">Hồ bơi Yết Kiêu</a> (Quận 1), <a href="/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/">Hồ bơi Kỳ Đồng</a> (Quận 3), <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a> (Quận 11) hoặc <a href="/dia-diem-hoc-boi/ho-boi-dai-dong-trung-tam-tdtt-quan-binh-thanh-tphcm/">Hồ bơi Đại Đồng</a> (Bình Thạnh) rất dễ tìm thầy kèm nhóm nhỏ.
+    </li>
+    <li>
+      <strong>Chỗ học bơi mùa hè ở Vinh (Nghệ An):</strong>
+      Người dân TP. Vinh thường tìm đến <a href="/dia-diem-hoc-boi/be-boi-quan-khu-4-nghe-an/">Bể bơi Quân khu 4</a>, <a href="/dia-diem-hoc-boi/be-boi-nha-van-hoa-lao-dong-nghe-an-nghe-an/">Bể bơi Nhà văn hóa Lao động Nghệ An</a> hoặc <a href="/dia-diem-hoc-boi/be-boi-bon-mua-pool-plus-vrc-vinh-nghe-an/">Bể bốn mùa Pool Plus VRC Vinh</a> — tra cứu đầy đủ giờ mở và liên hệ tại <a href="/hoc-boi-nghe-an/">danh bạ Học bơi Nghệ An</a>.
+    </li>
+    <li>
+      <strong>Học bơi mùa hè tại Hà Nội (<a href="/hoc-boi-tre-em-ha-noi/">học bơi trẻ em Hà Nội</a>):</strong>
+      Các bể mái vòm rộng rất hút học sinh dịp hè gồm <a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi ĐH Thủy Lợi</a> (175 Tây Sơn), <a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể Học viện KTQS</a> (236 Hoàng Quốc Việt) và <a href="/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/">Bể Bách Khoa Hà Nội</a>.
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên giám sát sát sao nhóm học viên dưới nước trong giờ cao điểm mùa hè" loading="lazy" width="1920" height="1081" />
+    <figcaption>Vào cao điểm tháng 6–7, phụ huynh nên ưu tiên lớp kèm tối đa 1–3 học viên thay vì lớp đại trà đông đúc để đảm bảo an toàn.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-va-luu-y-suc-khoe-he">4. Bảng học phí lớp học bơi mùa hè &amp; Lưu ý chống cảm nắng cho bé</h2>
+  <p>
+    Vào mùa hè, phụ huynh nên kiểm tra sĩ số lớp kỹ hơn: nếu cho bé học nhóm phong trào cộng đồng giá rẻ (10–20 bé/thầy), giáo viên khó quan sát hết từng nhịp thở sặc nước. Với mô hình dạy sát tại Swim For Life, mức học phí áp dụng rõ ràng theo từng nhu cầu:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> (rất tiết kiệm khi anh chị em hoặc nhóm bạn học chung).</li>
+    <li><strong>Lớp học bơi trẻ em chuyên biệt:</strong> <strong>2.500.000đ – 3.800.000đ/khóa</strong>.</li>
+    <li><strong>Lớp kèm riêng 1:1:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (cam kết biết bơi độc lập, không giới hạn buổi tập).</li>
+  </ul>
+  <p>
+    Đừng quên trang bị cho bé đồ bơi tay lửng chống nắng, kính bơi chống UV và chai nước bổ sung sau buổi tập (xem đầy đủ trong bài <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">những điều cần lưu ý khi đi học bơi</a>). Tham khảo thêm chi tiết các gói tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để giữ lịch khai giảng sớm đầu hè.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-mua-he">5. Câu hỏi thường gặp khi đăng ký học bơi dịp hè</h2>
+
+  <h3>Nên đăng ký lớp học bơi mùa hè cho bé vào tháng 5 hay đợi giữa tháng 6?</h3>
+  <p>
+    Nên đăng ký từ cuối tháng 5 hoặc tuần đầu tháng 6 khi nhiều bể vừa bắt đầu mùa nước sạch và lượng khách tắm tự do chưa quá tải; như vậy bé có trọn 2 tháng hè để vừa biết bơi ếch, vừa tập thêm kỹ năng đứng nước và bơi sải cơ bản.
+  </p>
+
+  <h3>Trẻ nhút nhát sợ nước đi học bơi mùa hè mất bao lâu thì dám tự bơi?</h3>
+  <p>
+    Nếu học kèm sát 1:1 hoặc nhóm nhỏ 2 bé cùng tiến độ, trẻ thường hết sợ nước sau 2–3 buổi đầu và biết bơi căn bản trong khoảng 10–12 buổi (xem chi tiết tại bài <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).
+  </p>
+</BlogLayout>

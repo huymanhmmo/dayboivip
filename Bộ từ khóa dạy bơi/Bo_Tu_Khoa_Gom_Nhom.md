@@ -107,7 +107,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch kiểm tra bơi đại học bách khoa | 30 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở bình dương | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi hà đông | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
-| học bơi mùa hè | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
+| học bơi mùa hè | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | học bơi quận 5 | 30 | - | 3.21 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
 | học bơi công viên lê thị riêng | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LTR` |
 | học chứng chỉ bơi lội | 30 | - | 0.00 | - | ✅ Đã có | `/chung-chi-hoc-boi/` |
@@ -920,7 +920,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dđăng ký học bơi ở tuyên quang | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tuyen-quang/` |
 | dđưa môn bơi là môn học chính | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | dạy bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| chỗ học bơi mùa hè ở vinh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
+| chỗ học bơi mùa hè ở vinh | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | giờ làm việc bể bơi quốc học huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | gò vấp học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | coó bầu học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -996,7 +996,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi lội ở bình dương | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi lợi và hại | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi mipec | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
-| học bơi mùa hè hcm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
+| học bơi mùa hè hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | học bơi mẹ bị chết đuối | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi nam hùng vương quan bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | học bơi nam từ liêm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
@@ -1396,7 +1396,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lớp học bơi cho người lowna tại quán thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANTH` |
 | lớp học bơi cho mọi đối tượng | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi bể hapulico vũ trọng phụng | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
-| lớp học bơi mùa hè | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-HE` |
+| lớp học bơi mùa hè | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mua-he/` |
 | lớp học bơi long biên | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | lớp học bơi khu vực khâm thiên | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi khu cầu giấy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |

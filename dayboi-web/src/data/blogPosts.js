@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi mùa hè cho trẻ em & người lớn: Lịch học & Học phí',
+    slug: 'hoc-boi-mua-he',
+    excerpt: 'Tổng hợp lớp học bơi mùa hè cho bé và người lớn tại TP.HCM, Hà Nội & TP. Vinh (Nghệ An): chọn khung giờ mát tránh nắng, học phí khóa hè & lưu ý phòng cảm nắng.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Bơi Lội Trẻ Em',
+    categorySlug: 'boi-loi-tre-em',
+    tags: ['Bơi lội trẻ em', 'Lớp học bơi', 'Học bơi trẻ em'],
+    tagSlugs: ['boi-loi-tre-em', 'lop-hoc-boi', 'hoc-boi-tre-em'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Nội quy bể bơi trường học & Nội quy lớp học bơi an toàn',
     slug: 'noi-quy-be-boi-truong-hoc',
     excerpt: 'Mẫu nội quy bể bơi trường học & nội quy lớp học bơi chuẩn Thông tư 03/2018/TT-BVHTTDL: quy định trang phục, tắm tráng, kỷ luật an toàn & nhân sự cứu hộ trực.',
