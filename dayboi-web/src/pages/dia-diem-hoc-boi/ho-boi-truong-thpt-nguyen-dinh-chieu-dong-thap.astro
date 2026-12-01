@@ -1,0 +1,171 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Trường THPT Nguyễn Đình Chiểu nằm ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Công trình Hồ bơi Trường THPT Nguyễn Đình Chiểu gắn liền với cơ sở giáo dục thể chất tại số 8 bis đường Hùng Vương, Phường 1, TP. Mỹ Tho (tỉnh Tiền Giang cũ / khu vực tỉnh Đồng Tháp sáp nhập). Lưu ý phân biệt với Trường THPT Nguyễn Đình Chiểu ở Bến Tre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trường THPT Nguyễn Đình Chiểu tại Bến Tre có hồ bơi trong trường không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP. Bến Tre, Trường THPT Nguyễn Đình Chiểu (đại lộ Đồng Khởi) chủ yếu có phòng học và nhà đa năng; các hoạt động phổ cập bơi lội của học sinh thường phối hợp tổ chức tại trung tâm thể thao và các hồ bơi dịch vụ trên địa bàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học sinh và người ngoài đăng ký học bơi tại Hồ bơi THPT Nguyễn Đình Chiểu Mỹ Tho vào dịp nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong năm học, hồ ưu tiên giờ Giáo dục Thể chất của học sinh trường; vào dịp nghỉ hè nhà trường và CLB thể chất thường phối hợp mở các lớp bơi phòng chống đuối nước cho thiếu nhi khu vực. Phụ huynh cần liên hệ văn phòng trường (0273.387.2568) để biết lịch tiếp nhận từng mùa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi phổ thông và lớp kèm theo chuẩn Swim For Life khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với các lớp nhóm nhỏ 2–3 học viên tại Swim For Life, chi phí dao động 2.000.000đ – 2.800.000đ/người; lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-thpt-nguyen-dinh-chieu', text: '1. Phân biệt THPT Nguyễn Đình Chiểu Mỹ Tho (có hồ bơi) & Bến Tre' },
+  { id: 'quy-mo-va-lich-hoat-dong-my-tho', text: '2. Chi tiết Hồ bơi THPT Nguyễn Đình Chiểu (Số 8 bis Hùng Vương, Mỹ Tho)' },
+  { id: 'thu-tuc-va-noi-quy-hoc-boi-truong-hoc', text: '3. Thủ tục đăng ký học bơi trường học & Định hướng lớp học' },
+  { id: 'hoi-dap-ho-nguyen-dinh-chieu', text: '4. Câu hỏi thường gặp khi tìm Hồ bơi THPT Nguyễn Đình Chiểu' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh tập kỹ năng bơi an toàn trên thành bể dưới sự hướng dẫn của giáo viên thể chất"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>hồ bơi Trường Trung học Phổ thông Nguyễn Đình Chiểu</strong>, phụ huynh ở miền Tây rất dễ bị nhầm giữa hai ngôi trường THPT danh tiếng cùng tên tại
+    <strong>TP. Mỹ Tho</strong> và <strong>TP. Bến Tre</strong>. Bài viết xác minh rõ vị trí công trình hồ bơi thực tế tại Mỹ Tho (thuộc hệ thống danh bạ <a href="/hoc-boi-dong-thap/">học bơi Đồng Tháp</a> mới) cũng như cách đăng ký cho học sinh.
+  </p>
+
+  <h2 id="phan-biet-thpt-nguyen-dinh-chieu">1. Phân biệt THPT Nguyễn Đình Chiểu Mỹ Tho (có hồ bơi) &amp; Bến Tre</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Ngôi trường cùng tên</th>
+          <th>Địa chỉ</th>
+          <th>Thực tế cơ sở vật chất bơi lội</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trường THPT Nguyễn Đình Chiểu (Mỹ Tho)</strong></td>
+          <td>Số <strong>8 bis Hùng Vương</strong>, Phường 1, TP. Mỹ Tho (Tiền Giang cũ / Đồng Tháp mới)</td>
+          <td><strong>Có khu hồ bơi trường học</strong> ngoài trời có mái che, phục vụ môn thể chất và phổ cập bơi hè</td>
+        </tr>
+        <tr>
+          <td><strong>Trường THPT Nguyễn Đình Chiểu (Bến Tre)</strong></td>
+          <td>Đại lộ Đồng Khởi, P. Phú Tân, TP. Bến Tre</td>
+          <td>Không có bể bơi dịch vụ thương mại riêng trong khuôn viên; học sinh tập tại trung tâm thể thao địa phương</td>
+        </tr>
+        <tr>
+          <td><strong>Trường Nguyễn Đình Chiểu (TP.HCM / Hà Nội)</strong></td>
+          <td>Cơ sở giáo dục chuyên biệt nội thành</td>
+          <td>Không mở bể bơi thương mại đón khách vãng lai</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="quy-mo-va-lich-hoat-dong-my-tho">2. Chi tiết Hồ bơi THPT Nguyễn Đình Chiểu (Số 8 bis Hùng Vương, Mỹ Tho)</h2>
+  <ul>
+    <li><strong>Thiết kế hồ học đường:</strong> Khu hồ bơi được trang bị mái che hạn chế nắng gắt vùng đồng bằng sông Cửu Long, phục vụ trực tiếp công tác giáo dục thể chất và rèn luyện kỹ năng phòng chống đuối nước cho học sinh.</li>
+    <li><strong>Lịch tiếp nhận học sinh:</strong> Trong năm học chính khóa, bể ưu tiên theo thời khóa biểu của học sinh trường; vào kỳ nghỉ hè nhà trường và CLB thể chất phối hợp mở các lớp phổ cập bơi cho thiếu nhi các trường lân cận quanh Phường 1 Mỹ Tho.</li>
+    <li><strong>Liên hệ kiểm tra lịch mở cửa:</strong> Phụ huynh nên hỏi trực tiếp văn phòng quản lý nhà trường (SĐT tham khảo 0273.387.2568) để cập nhật chính xác ca học hè từng năm vì hồ học đường không hoạt động tự do xuyên suốt như hồ kinh doanh tư nhân.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học sinh phổ thông trang bị phao và nghe hướng dẫn trước buổi học kỹ năng bơi an toàn" loading="lazy" width="1920" height="1081" />
+    <figcaption>Các lớp phổ cập bơi học đường giúp học sinh nắm kỹ năng nổi nước, thở nước và xử lý khi gặp vùng nước sâu.</figcaption>
+  </figure>
+
+  <h2 id="thu-tuc-va-noi-quy-hoc-boi-truong-hoc">3. Thủ tục đăng ký học bơi trường học &amp; Định hướng lớp học</h2>
+  <p>
+    Khi đăng ký cho con tham gia lớp bơi phổ cập ở trường học hoặc trung tâm thể thao địa phương, phụ huynh nên chuẩn bị sớm 2 việc sau:
+  </p>
+  <ul>
+    <li><strong>Hoàn tất thủ tục &amp; đọc kỹ quy định an toàn:</strong> Điền xác nhận sức khỏe theo <a href="/don-hoc-boi/">mẫu đơn xin học bơi chuẩn</a> và dặn trẻ tuân thủ <a href="/noi-quy-be-boi-truong-hoc/">nội quy bể bơi trường học</a> (khởi động kỹ, không chạy nhảy trên thành gạch ướt, chỉ xuống nước khi có giáo viên hoặc cứu hộ quan sát).</li>
+    <li><strong>Kết hợp lộ trình tự tập &amp; khóa kèm ngoài giờ:</strong> Tham khảo kỹ thuật cơ bản trong <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> hoặc đăng ký <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>) nếu phụ huynh ở các thành phố lớn cần thầy kèm 100% sát sao từng buổi.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-nguyen-dinh-chieu">4. Câu hỏi thường gặp khi tìm Hồ bơi THPT Nguyễn Đình Chiểu</h2>
+
+  <h3>Người dân ngoài trường ở TP. Mỹ Tho có vào bơi tự do buổi chiều tối được không?</h3>
+  <p>
+    Vì là hồ bơi nằm trong khuôn viên trường THPT công lập, việc đón người dân bên ngoài tùy thuộc lịch quản lý từng năm học và đợt phổ cập hè của nhà trường. Nếu cần bơi tự do hằng ngày, bạn có thể tham khảo thêm các hồ công cộng và hồ dịch vụ tại trung tâm Mỹ Tho trong danh bạ <a href="/hoc-boi-dong-thap/">học bơi Đồng Tháp</a>.
+  </p>
+
+  <h3>Học sinh phổ thông chưa biết bơi chuẩn bị thi học kỳ cần học trước bao lâu?</h3>
+  <p>
+    Chỉ cần dành khoảng 3–4 tuần với tần suất 3 buổi/tuần trước kỳ kiểm tra, kết hợp xem trước bài tập thở và lướt nước hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được hướng dẫn lộ trình ôn tập đúng kỹ thuật.
+  </p>
+</BlogLayout>

@@ -1782,7 +1782,8 @@
   "hoc-boi-dong-thap:ho boi truong thpt nguyen dinh chieu": {
     "slug": "ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-vinh-long:ho boi minh anh vinh long": {
     "slug": "ho-boi-minh-anh-vinh-long-vinh-long",

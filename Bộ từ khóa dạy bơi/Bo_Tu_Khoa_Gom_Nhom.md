@@ -305,7 +305,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi học viện hải quân nha trang | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hai-quan-truong-hai-quan-tphcm/` |
 | hồ bơi trường học nguyễn thượng hiền | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-nguyen-thuong-hien/) | `NEW-POOL-NTH` |
-| hồ bơi trường trung học phổ thông nguyễn đình chiểu | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NDC` |
+| hồ bơi trường trung học phổ thông nguyễn đình chiểu | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap/) | `NEW-POOL-NDC` |
 | kiểm tra bơi đại học bách khoa | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | kế hoạch tổ chức dạy bơi cho học sinh | 10 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi ở đại thế giới | 10 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-the-gioi/` |

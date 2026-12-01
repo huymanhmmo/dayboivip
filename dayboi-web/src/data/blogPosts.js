@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Trường THPT Nguyễn Đình Chiểu: Mỹ Tho & Bến Tre',
+    slug: 'dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap',
+    excerpt: 'Thông tin Hồ bơi Trường THPT Nguyễn Đình Chiểu tại TP. Mỹ Tho (8 bis Hùng Vương, Đồng Tháp/Tiền Giang) có bể mái che học đường, phân biệt trường ở Bến Tre và học phí.',
+    image: '/images/classes/hoc-sinh-tap-tren-thanh-be.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Đồng Tháp'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'dong-thap'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Mẫu đơn xin học bơi chuẩn cho học sinh & Thủ tục đăng ký',
     slug: 'don-hoc-boi',
     excerpt: 'Tổng hợp 2 mẫu đơn xin học bơi (bản phụ huynh đăng ký cho học sinh và bản sinh viên/CLB) dễ chép tay, kèm checklist giấy tờ sức khỏe và thủ tục vào bể.',
