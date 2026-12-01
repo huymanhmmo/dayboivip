@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi có phải học lặn không? 4 bước tập thở & lặn cơ bản',
+    slug: 'hoc-lan',
+    excerpt: 'Giải đáp học bơi phải học lặn trước không: sự khác biệt giữa tập úp mặt thở nước với lặn sâu đáy bể, và lộ trình 4 bước giúp người mới hết sợ nước chỉ sau 2 buổi.',
+    image: '/images/techniques/tap-tho-boi-ech-tren-can.jpg',
+    date: '01/12',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Hướng dẫn học bơi', 'An toàn bơi lội'],
+    tagSlugs: ['ky-thuat-boi', 'huong-dan-hoc-boi', 'an-toan-boi-loi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Olympia: Hệ thống cơ sở bốn mùa, Vé & Học phí',
     slug: 'be-boi-olympia',
     excerpt: 'Tổng hợp các cơ sở Bể bơi bốn mùa Olympia tại Hà Nội & Thái Nguyên (Tăng Bạt Hổ, Việt Hưng Long Biên, Trương Định 609): giá vé 60k–120k, giờ mở và lớp kèm 1:1.',

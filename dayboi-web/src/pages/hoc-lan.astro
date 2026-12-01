@@ -1,0 +1,172 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-lan');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi có bắt buộc phải học lặn chạm đáy bể trước không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Người mới hoàn toàn không cần biết lặn sâu chạm đáy bể 2m mới học bơi được. Điều bắt buộc ở 2 buổi đầu là tập úp mặt xuống nước, kiểm soát hơi thở ra bằng mũi để không sặc khi đầu chìm ngang mặt bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vì sao người chưa biết bơi hay bị sặc nước lúc mới chìm đầu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lỗi phổ biến nhất là cố hít vào hoặc nín cứng hơi thay vì thở bong bóng từ từ ra bằng mũi, khiến nước dễ xộc lên hốc mũi lúc ngoi dậy. Đeo kính bơi vừa vặn và tập thổi bong bóng nhịp đều ở mực nước ngang ngực giúp giải quyết lỗi này nhanh chóng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khi nào nên học lặn sâu hoặc bơi ngầm dưới mặt nước?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sau khi bạn đã biết thả nổi tự nhiên, bơi ếch liền mạch 25–50m và đứng nước tự tin ở đầu sâu, giáo viên mới hướng dẫn kỹ năng lặn nông lấy đồ hoặc lặn vượt qua sóng an toàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lặn lâu có gây ù tai không và xử lý thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi xuống sâu hơn 1,5m–2m, áp suất nước tăng nhẹ lên màng nhĩ gây cảm giác tức tai. Bạn chỉ cần nuốt nước bọt nhẹ hoặc ngưng xuống sâu ngay nếu đang nghẹt mũi, viêm xoang."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-boi-co-phai-hoc-lan-truoc-khong', text: '1. Giải đáp: Học bơi có bắt buộc phải học lặn trước không?' },
+  { id: 'phan-biet-up-mat-tho-nuoc-va-lan-sau', text: '2. Phân biệt "nhấn nước tập thở" với "lặn sâu dưới đáy"' },
+  { id: '4-buoc-tap-tho-va-lam-quen-lan-nong', text: '3. Lộ trình 4 bước tập thở & lặn nông cho người sợ nước' },
+  { id: 'luu-y-an-toan-khi-tap-lan-duoi-nuoc', text: '4. Lưu ý an toàn tai mũi họng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Giáo viên hướng dẫn học viên hít thở đúng kỹ thuật trên cạn trước khi xuống nước"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều người lớn và phụ huynh khi mới đăng ký lớp thường băn khoăn <strong>học bơi phải học lặn</strong> trước hay học nổi trước, bởi tâm lý sợ chìm đầu khiến họ chần chừ suốt nhiều năm.
+    Thực tế sư phạm trong bơi lội tách bạch rất rõ giữa <em>làm quen úp mặt thở nước</em> (bài học buổi 1) và <em>lặn sâu dưới đáy bể</em>. Dưới đây là hướng dẫn chi tiết giúp bạn tự tin xuống nước ngay từ buổi đầu tiên.
+  </p>
+
+  <h2 id="hoc-boi-co-phai-hoc-lan-truoc-khong">1. Giải đáp: Học bơi có bắt buộc phải học lặn trước không?</h2>
+  <p>
+    Câu trả lời thẳng thắn là <strong>KHÔNG bắt buộc phải biết lặn sâu mới học bơi được</strong>.
+    Hàng nghìn học viên biết bơi ếch và đứng nước thuần thục trong 8–12 buổi dù chưa từng lặn chạm đáy bể 2m.
+  </p>
+  <p>
+    Tuy nhiên, bạn cần làm chủ phản xạ <strong>nhấn người úp mặt xuống nước và thở ra nhẹ nhàng</strong>. Nếu cố giữ đầu ngóc hẳn lên trời trong mọi động tác, trọng tâm hông và hai chân lập tức chìm xuống đáy, khiến cơ thể mỏi nhừ và rất dễ sặc nước (<a href="/khong-biet-boi/">xem thêm hướng dẫn cho người hoàn toàn chưa biết bơi</a>).
+  </p>
+
+  <h2 id="phan-biet-up-mat-tho-nuoc-va-lan-sau">2. Phân biệt "nhấn nước tập thở" với "lặn sâu dưới đáy"</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí</th>
+          <th>Nhấn nước &amp; Úp mặt tập thở (Buổi 1–2)</th>
+          <th>Lặn sâu &amp; Bơi ngầm đáy bể (Sau khi biết bơi)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mục đích chính</strong></td>
+          <td>Quen áp lực nước lên mặt, chống phản xạ sặc mũi, thả lỏng gáy</td>
+          <td>Nín hơi chủ động, di chuyển dưới nước lấy đồ hoặc xuất phát thể thao</td>
+        </tr>
+        <tr>
+          <td><strong>Độ sâu thực hành</strong></td>
+          <td>Mực nước nông ngang ngực <strong>1,0m – 1,2m</strong>, hai chân đứng vững chạm sàn</td>
+          <td>Khu vực sâu hơn <strong>1,5m – 2,0m</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cần học trước khi bơi?</strong></td>
+          <td><strong>Bắt buộc làm quen</strong> để bơi ếch, bơi sải nhẹ nhàng không mỏi cổ</td>
+          <td>Không bắt buộc cho mục tiêu biết bơi sinh tồn cơ bản</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên kèm trực tiếp hỗ trợ học viên thả lỏng người và giữ thăng bằng dưới nước" loading="lazy" width="1920" height="1169" />
+    <figcaption>Sau bài tập thở bong bóng ở mực nước ngang ngực, học viên tự tin thả lỏng để nổi thẳng thân người dễ dàng.</figcaption>
+  </figure>
+
+  <h2 id="4-buoc-tap-tho-va-lam-quen-lan-nong">3. Lộ trình 4 bước tập thở &amp; lặn nông cho người sợ nước</h2>
+  <ol>
+    <li><strong>Bước 1 — Tập thở cạn trước khi xuống hồ:</strong> Đứng trên thành bể hít sâu bằng miệng, giữ 2 giây rồi thở ra đều qua đường mũi. Việc lặp lại 10 lần giúp não ghi nhớ phản xạ đúng.</li>
+    <li><strong>Bước 2 — Đeo kính bơi &amp; úp mặt thổi bong bóng ở mép nông:</strong> Vịn tay vào thành bể ngang ngực, hít miệng trên mặt nước rồi cúi mặt ngập qua tai, thở bong bóng đều bằng mũi 3–5 giây và đứng thẳng lên hít lại.</li>
+    <li><strong>Bước 3 — Lặn ngồi xổm nhẹ thu người:</strong> Khi đã hết sặc mũi, thả tay khỏi thành bể, ngồi chụm gối chìm qua đầu 3 giây rồi đạp nhẹ sàn bể đứng dậy để cảm nhận lực đẩy nâng thân từ tự nhiên.</li>
+    <li><strong>Bước 4 — Chuyển sang bài tập nổi sấp (lướt nước):</strong> Kết hợp lặn nông ngắn + duỗi thẳng người lướt tới trước theo hướng dẫn tại bài <a href="/hoc-noi/">cách học nổi người khi bơi không bị chìm</a> và <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch cơ bản</a>.</li>
+  </ol>
+
+  <h2 id="luu-y-an-toan-khi-tap-lan-duoi-nuoc">4. Lưu ý an toàn tai mũi họng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Không tập nín hơi quá sức thi gan dưới nước:</strong> Tập bơi dân dụng ưu tiên an toàn tuần hoàn hô hấp; không chơi trò nín thở thi lặn lâu vì dễ gây choáng thiếu oxy đột ngột.</li>
+    <li><strong>Tránh lặn sâu khi đang nghẹt mũi hoặc viêm xoang:</strong> Chênh lệch áp suất ở độ sâu lớn sẽ gây đau nhức xoang trán và ù tai.</li>
+    <li>Nếu bạn còn ám ảnh chìm đầu sau nhiều lần tự tập không thành, hãy tham khảo <a href="/lop-hoc-boi/">lớp học bơi kèm 1:1 Swim For Life</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h3>Nên chọn kính bơi như thế nào để mới tập úp mặt dưới nước không bị vào nước?</h3>
+  <p>
+    Hãy chọn kính có viền silicon mềm, thử ấn nhẹ vành kính lên hốc mắt trước khi đeo dây — nếu kính tự hút nhẹ trong 2–3 giây không rơi tức là vừa khuôn mặt và chống rò nước tốt khi cúi xuống tập thở.
+  </p>
+</BlogLayout>

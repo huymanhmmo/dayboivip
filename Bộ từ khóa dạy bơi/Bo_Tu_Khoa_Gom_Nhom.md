@@ -409,7 +409,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi otofun | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi otofun site www.otofun.net | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi pdf | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi phải học lặn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-LAN` |
+| học bơi phải học lặn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-lan/) | `NEW-TOPIC-HOC-LAN` |
 | học bơi phủ lý hà bam | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ninh-binh/phu-ly/` |
 | học bơi tây ninh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi tăng chiều cao | 0 | - | 0.00 | - | ✅ Đã xuất bản (/chieu-cao/) | `NEW-TOPIC-CHIEU-CAO` |
