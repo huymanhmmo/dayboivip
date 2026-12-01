@@ -1,0 +1,214 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-chung-chi-day-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học chứng chỉ dạy bơi hợp pháp cần đáp ứng quy định văn bản nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Theo Thông tư 03/2018/TT-BVHTTDL của Bộ Văn hóa, Thể thao và Du lịch, nhân viên chuyên môn trực tiếp hướng dẫn tập luyện và cứu hộ môn Bơi, Lặn phải có giấy chứng nhận tập huấn chuyên môn do Cục Thể dục thể thao, Liên đoàn Thể thao dưới nước hoặc Sở VHTT&DL tỉnh/thành phố tổ chức cấp sau khi đạt kiểm tra lý thuyết và thực hành."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bằng huấn luyện viên bơi ở đâu uy tín tại Hà Nội và TP.HCM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội, bạn theo dõi thông báo lớp tập huấn của Sở Văn hóa và Thể thao Hà Nội (47 Hàng Dầu) phối hợp tại Cung Thể thao dưới nước Mỹ Đình hoặc các trường Đại học TDTT. Tại TP.HCM, Liên đoàn Thể thao Dưới nước TP.HCM (HASA, 215A Lý Thường Kiệt, Q.11) thường xuyên chiêu sinh các lớp hướng dẫn viên dạy bơi và nhân viên cứu hộ theo đúng Thông tư 03."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới chỉ biết bơi 1 kiểu có thể đi học làm huấn luyện viên bơi ngay không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Để vượt qua vòng kiểm tra đầu vào và giảng dạy an toàn cho học viên, bạn nên luyện chuẩn tối thiểu các kiểu bơi cơ bản (bơi ếch, bơi sải và khả năng đứng nước, lặn cứu hộ), đồng thời nắm vững kỹ năng làm mẫu động tác trước khi đăng ký lớp tập huấn cấp chứng nhận."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chứng chỉ hoàn thành khóa học bơi của trung tâm tư nhân có dùng để đi dạy được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Giấy chứng nhận hoàn thành khóa học phổ thông chỉ xác nhận cá nhân bạn biết bơi, không có giá trị pháp lý thay thế Giấy chứng nhận tập huấn chuyên môn Hướng dẫn viên/Cứu hộ theo Thông tư 03/2018/TT-BVHTTDL khi hành nghề tại cơ sở thể thao."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-cac-loai-chung-chi-boi', text: '1. Phân biệt rõ chứng chỉ biết bơi, cứu hộ và chứng chỉ dạy bơi (HLV)' },
+  { id: 'hoc-bang-hlv-boi-o-dau-uy-tin', text: '2. Học bằng HLV bơi ở đâu đúng chuẩn Thông tư 03/2018 tại Hà Nội & TP.HCM?' },
+  { id: 'dieu-kien-va-noi-dung-dao-tao', text: '3. Điều kiện tham gia & nội dung sát hạch trong khóa học dạy bơi chuyên môn' },
+  { id: 'lo-trinh-hoc-lam-huan-luyen-vien-boi', text: '4. Lộ trình thực tế 4 bước cho người muốn học làm huấn luyện viên bơi' },
+  { id: 'canh-bao-tranh-chung-chi-gia', text: '5. Cảnh báo rủi ro pháp lý khi mua bán "chứng chỉ cấp tốc" không thi thực tế' },
+  { id: 'hoi-dap-chung-chi-hlv-boi', text: '6. Câu hỏi thường gặp khi tìm hiểu nghề hướng dẫn viên bơi lội' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Giám đốc đào tạo Nguyễn Huy Mạnh cùng định hướng huấn luyện viên bơi lội chuyên nghiệp tại Swim For Life Việt Nam"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Bơi lội là môn thể thao kỹ năng sinh tồn đặc thù có yêu cầu cao về an toàn nước và sư phạm thực hành.
+    Vì vậy, người muốn <strong>học chứng chỉ dạy bơi</strong> hay chuyển hướng nghề nghiệp để <strong>học làm huấn luyện viên bơi</strong>
+    cần hiểu đúng khung quy định của Bộ Văn hóa, Thể thao và Du lịch thay vì chỉ dựa vào kinh nghiệm bơi cá nhân hay tin vào lời chào mời
+    làm bằng nhanh trên mạng xã hội.
+  </p>
+
+  <h2 id="phan-biet-cac-loai-chung-chi-boi">1. Phân biệt rõ chứng chỉ biết bơi, cứu hộ và chứng chỉ dạy bơi (HLV)</h2>
+  <p>
+    Trước khi đăng ký bất kỳ <strong>khóa học dạy bơi</strong> hay kỳ sát hạch nào, bạn hãy tách bạch 3 loại giấy tờ hay bị gọi gộp là "bằng bơi":
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Loại giấy chứng nhận</th>
+          <th>Đối tượng cấp &amp; Mục đích</th>
+          <th>Có dùng để đứng lớp dạy bơi hợp pháp không?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Giấy chứng nhận biết bơi cơ bản</strong> (<a href="/chung-chi-hoc-boi/">xem chi tiết</a>)</td>
+          <td>Học sinh, sinh viên, người học xong khóa phổ cập để hoàn thiện hồ sơ học đường hoặc cá nhân</td>
+          <td><strong>Không.</strong> Chỉ xác nhận cá nhân đã biết bơi, không có giá trị pháp lý hành nghề</td>
+        </tr>
+        <tr>
+          <td><strong>2. Chứng nhận Nhân viên Cứu hộ Bể bơi</strong> (<a href="/chung-chi-cuu-ho-be-boi/">xem chi tiết</a>)</td>
+          <td>Nhân sự trực giám sát an toàn, sơ cứu và cứu đuối tại các cơ sở kinh doanh hồ bơi</td>
+          <td>Chức năng chính là cứu hộ bể bơi; cần có chứng nhận tập huấn hướng dẫn viên nếu kiêm giảng dạy chuyên môn</td>
+        </tr>
+        <tr>
+          <td><strong>3. Chứng nhận Tập huấn Chuyên môn Hướng dẫn viên / HLV Bơi lội</strong></td>
+          <td>Người hướng dẫn tập luyện, sửa kỹ thuật 4 kiểu bơi và giáo án cho học viên theo Thông tư 03/2018</td>
+          <td><strong>Có.</strong> Đây là văn bằng tập huấn nghiệp vụ bắt buộc cho nhân viên chuyên môn dạy bơi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="hoc-bang-hlv-boi-o-dau-uy-tin">2. Học bằng HLV bơi ở đâu đúng chuẩn Thông tư 03/2018 tại Hà Nội &amp; TP.HCM?</h2>
+  <p>
+    Theo <strong>Thông tư 03/2018/TT-BVHTTDL</strong> quy định về cơ sở vật chất, trang thiết bị và tập huấn nhân viên chuyên môn đối với môn Bơi, Lặn,
+    thẩm quyền tập huấn và cấp Giấy chứng nhận chuyên môn thuộc về cơ quan quản lý nhà nước ngành thể thao và liên đoàn quốc gia/địa phương:
+  </p>
+  <ul>
+    <li><strong>Cơ quan có thẩm quyền chung:</strong> Cục Thể dục thể thao Việt Nam, Hiệp hội Thể thao Dưới nước Việt Nam (VASA), hoặc Sở Văn hóa, Thể thao và Du lịch / Sở Văn hóa và Thể thao các tỉnh thành phối hợp các liên đoàn thành viên tổ chức.</li>
+    <li><strong>Tại Hà Nội &amp; Miền Bắc:</strong> Theo dõi lịch chiêu sinh chính thức từ <strong>Sở Văn hóa và Thể thao Hà Nội</strong> (47 Hàng Dầu, Hoàn Kiếm) phối hợp các địa điểm đạt chuẩn như <a href="/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/">Cung Thể thao Dưới nước Mỹ Đình</a>, hoặc các khóa đào tạo chính quy/bồi dưỡng nghiệp vụ tại Trường ĐH Sư phạm TDTT Hà Nội, ĐH TDTT Bắc Ninh (Từ Sơn).</li>
+    <li><strong>Tại TP.HCM &amp; Miền Nam:</strong> Đơn vị đầu mối uy tín là <strong>Liên đoàn Thể thao Dưới nước TP.HCM (HASA)</strong> (215A Lý Thường Kiệt, Quận 11 — cụm <a href="/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/">Hồ bơi Phú Thọ</a>) hoặc Trung tâm Huấn luyện &amp; Thi đấu TDTT TP.HCM phối hợp với Trung tâm Yết Kiêu, CLB Lam Sơn mở lớp định kỳ theo quý/năm.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giảng viên thực hành hướng dẫn và chỉnh sửa trực tiếp kỹ thuật cho học viên trong làn nước" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người học làm huấn luyện viên bơi không chỉ cần bơi đẹp mà phải thành thạo phương pháp sư phạm và chỉnh lỗi sai dưới nước.</figcaption>
+  </figure>
+
+  <h2 id="dieu-kien-va-noi-dung-dao-tao">3. Điều kiện tham gia &amp; nội dung sát hạch trong khóa học dạy bơi chuyên môn</h2>
+  <p>
+    Các khóa tập huấn nghiệp vụ chuyên môn bơi lội theo Thông tư 03/2018 thường tổ chức tập trung từ vài ngày đến hơn một tuần (hoặc theo tín chỉ nếu học trường TDTT), yêu cầu:
+  </p>
+  <ul>
+    <li><strong>Điều kiện đầu vào:</strong> Công dân Việt Nam từ <strong>đủ 18 tuổi trở lên</strong>, có giấy khám sức khỏe bảo đảm đủ điều kiện vận động dưới nước, hồ sơ căn cước/bằng tốt nghiệp theo thông báo từng đợt. Đặc biệt, học viên phải đạt bài kiểm tra kỹ năng bơi thực tế trước hội đồng chấm thi mới được xét cấp chứng nhận.</li>
+    <li><strong>Phần lý thuyết bắt buộc:</strong> Quy định pháp luật về kinh doanh hoạt động thể thao bơi lội, tiêu chuẩn trang bị cứu hộ tại bể, tâm lý lứa tuổi (trẻ nhỏ, người lớn sợ nước) và nguyên lý cơ học trong nước.</li>
+    <li><strong>Phần thực hành kỹ thuật &amp; sư phạm:</strong> Thực hành thị phạm chuẩn động tác Bơi Ếch, Bơi Sải, Bơi Ngửa và Bơi Bướm; bài tập đứng nước bền; quy trình tổ chức 1 tiết học an toàn (khởi động trên bờ – tập thở – thị phạm – sửa lỗi trong nước).</li>
+    <li><strong>Phần sơ cấp cứu &amp; cứu đuối:</strong> Kỹ thuật dìu người bị nạn tiếp cận bờ an toàn, hồi sinh tim phổi cơ bản (CPR), thổi ngạt và ép tim ngoài lồng ngực trước khi bàn giao nhân viên y tế.</li>
+  </ul>
+
+  <h2 id="lo-trinh-hoc-lam-huan-luyen-vien-boi">4. Lộ trình thực tế 4 bước cho người muốn học làm huấn luyện viên bơi</h2>
+  <p>
+    Nếu bạn chưa từng tốt nghiệp khoa Bơi lội các trường TDTT nhưng đam mê giảng dạy và muốn bắt đầu bài bản để gia nhập <a href="/doi-ngu-hlv/">đội ngũ huấn luyện viên bơi chuyên nghiệp</a>, hãy đi theo 4 bước chắc chắn sau:
+  </p>
+  <ol>
+    <li><strong>Bước 1 – Chuẩn hóa kỹ thuật 4 kiểu bơi &amp; thể lực nước:</strong> Trước khi thi chứng nhận HLV, kỹ thuật cá nhân của bạn cần đẹp và đúng chuẩn cơ bản (ít nhất là Bơi Ếch và Bơi Sải sắc nét, biết Bơi Ngửa – Bơi Bướm và đứng nước tốt). Nếu còn thiếu kiểu bơi hoặc muốn nâng trình độ động tác chuẩn mực, bạn có thể tham khảo các gói kỹ thuật nâng cao trong <a href="/bang-gia/">bảng giá khóa học bơi Swim For Life</a>.</li>
+    <li><strong>Bước 2 – Nắm vững giáo trình dạy cho người mới:</strong> Đọc và thực hành các bước sư phạm phổ thông từ <a href="/giao-trinh-hoc-boi/">giáo trình học bơi bài bản</a> và rèn kỹ năng nhận diện lỗi sai ngay từ khâu <a href="/hoc-boi-tren-can/">tập trên cạn</a>.</li>
+    <li><strong>Bước 3 – Theo dõi thông báo và dự thi lớp tập huấn chính thống:</strong> Chuẩn bị hồ sơ nộp tại Sở VHTT hoặc Liên đoàn Thể thao Dưới nước địa phương khi có lịch mở lớp chính thức trong năm.</li>
+    <li><strong>Bước 4 – Trợ giảng kèm thực tế trước khi nhận lớp độc lập:</strong> Đi trợ giảng ít nhất 20–30 ca cùng HLV kinh nghiệm để xử lý thuần thục tâm lý trẻ nhát nước và các tình huống bất ngờ tại thành bể.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ thuật an toàn và giữ thăng bằng mặt nước cho học viên mới" loading="lazy" width="1920" height="1081" />
+    <figcaption>Năng lực quan sát, phòng ngừa rủi ro và giữ bình tĩnh giúp HLV xử lý an toàn cho mọi nhóm tuổi từ trẻ em tới người lớn.</figcaption>
+  </figure>
+
+  <h2 id="canh-bao-tranh-chung-chi-gia">5. Cảnh báo rủi ro pháp lý khi mua bán "chứng chỉ cấp tốc" không thi thực tế</h2>
+  <p>
+    Hiện nay trên mạng xuất hiện nhiều quảng cáo <em>"cấp bằng HLV bơi nhanh trong 2 ngày không cần xuống nước"</em> hoặc nhận làm phôi chứng chỉ không qua Sở VHTT / Liên đoàn.
+    Đây là rủi ro rất lớn vì hai lý do:
+  </p>
+  <ul>
+    <li><strong>Không hợp lệ khi thanh tra cơ sở thể thao:</strong> Khi đoàn kiểm tra văn hóa – thể thao rà soát hồ sơ kinh doanh bể bơi hoặc lớp dạy bơi, giấy tờ không đúng mẫu hoặc không do đơn vị được cấp phép ban hành theo Thông tư 03/2018 sẽ bị xử phạt hành chính và đình chỉ hoạt động giảng dạy.</li>
+    <li><strong>Rủi ro an toàn tính mạng cho học viên:</strong> Người cầm bằng không qua sát hạch cứu hộ và thực hành CPR khó có thể ứng cứu kịp thời nếu học viên bị chuột rút hoặc sặc nước nặng ở vùng nước sâu.</li>
+  </ul>
+  <p>
+    Nếu bạn cần nâng cao tay nghề kỹ thuật bơi chuẩn trước khi tự tin dự thi chứng nhận tập huấn nghiệp vụ tại Hà Nội hoặc TP.HCM,
+    bạn có thể liên hệ trao đổi trực tiếp qua Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> hoặc xem mạng lưới bể tập tại <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a> và <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>.
+  </p>
+
+  <h2 id="hoi-dap-chung-chi-hlv-boi">6. Câu hỏi thường gặp khi tìm hiểu nghề hướng dẫn viên bơi lội</h2>
+
+  <h3>Sinh viên không học trường Thể dục Thể thao có thi chứng chỉ dạy bơi được không?</h3>
+  <p>
+    Được. Các lớp tập huấn chuyên môn Hướng dẫn viên và Cứu hộ môn Bơi, Lặn của Sở VHTT hoặc Liên đoàn Thể thao Dưới nước mở cho mọi công dân đủ 18 tuổi đáp ứng điều kiện sức khỏe và vượt qua bài kiểm tra kỹ năng bơi đầu vào, không bắt buộc phải tốt nghiệp đại học chuyên ngành TDTT (tuy nhiên bằng ĐH/CĐ TDTT là lợi thế rất lớn nếu dạy chính quy trong hệ thống giáo dục).
+  </p>
+
+  <h3>Học phí khóa tập huấn chứng chỉ HLV bơi và thời gian cấp bằng thường mất bao lâu?</h3>
+  <p>
+    Mức lệ phí và lịch khai giảng thay đổi theo từng đợt thông báo của từng Sở VHTT địa phương hoặc Liên đoàn HASA (TP.HCM). Bạn nên kiểm tra trực tiếp trên website hoặc văn phòng tiếp nhận hồ sơ của đơn vị tổ chức chính thống để cập nhật chính xác biểu phí từng kỳ.
+  </p>
+</BlogLayout>

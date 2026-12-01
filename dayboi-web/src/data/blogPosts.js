@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học chứng chỉ dạy bơi: Nơi cấp, Điều kiện & Lộ trình HLV bơi',
+    slug: 'hoc-chung-chi-day-boi',
+    excerpt: 'Hướng dẫn học chứng chỉ dạy bơi và làm huấn luyện viên bơi lội chuẩn Thông tư 03/2018 tại Hà Nội, TP.HCM: điều kiện thi, nơi cấp hợp pháp và lưu ý tránh bằng giả.',
+    image: '/images/coaches/giam-doc-nguyen-huy-manh.jpg',
+    date: '01/12',
+    category: 'Góc Tư Vấn',
+    categorySlug: 'goc-tu-van',
+    tags: ['Huấn luyện viên bơi', 'An toàn bơi lội', 'Kiến thức bơi lội'],
+    tagSlugs: ['huan-luyen-vien-boi', 'an-toan-boi-loi', 'kien-thuc-boi-loi'],
+    readTime: '10 phút đọc',
+  },
+  {
     title: 'Học bơi ở Linh Đàm (Hoàng Mai): Review bể bơi, Giá vé & Lớp học',
     slug: 'hoc-boi-linh-dam',
     excerpt: 'Tổng hợp địa điểm học bơi tại Linh Đàm (Green Pool 5 Linh Đường, Rainbow 56 Linh Đường), giá vé 60k-100k, học phí kèm 1:1 và hướng dẫn thi chứng chỉ bơi khu Linh Đàm.',

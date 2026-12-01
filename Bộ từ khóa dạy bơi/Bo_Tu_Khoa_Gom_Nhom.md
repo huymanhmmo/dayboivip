@@ -90,7 +90,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | video học bơi | 40 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
 | học bơi ở trường 10 10 | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | bể bơi học viện quân y | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
-| học chứng chỉ dạy bơi | 40 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
+| học chứng chỉ dạy bơi | 40 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học bơi ở tôn đức thắng | 40 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | bể bơi học viện chính trị quốc gia | 40 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | mới học bơi nên học kiểu bơi nào | 30 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
@@ -293,7 +293,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở nhà văn hóa quận thanh xuân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi ở phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận 11 | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-HCM-Q11` |
-| học làm huấn luyện viên bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
+| học làm huấn luyện viên bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học nổi khi bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-NOI` |
 | học bơi ở quận hai bà trưng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
 | học bơi ở quận phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
@@ -573,14 +573,14 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở tây ninh 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi ở đại học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bằng hlv bơi ở đâu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
+| học bằng hlv bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học bổng bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bổng bơi lội của các trường đại học mỹ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học chứng chỉ bơi khu linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học chứng chỉ cứu hộ bể bơi tại huế | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học cách xủ lý nước bể bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học cứu hộ hồ bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
-| học dạy bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
+| học dạy bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học em bơi an toàn ở đâu tại đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học mãi mà không biết bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
 | học mấy buổi thì biết bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
@@ -1350,7 +1350,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học bơi cơ bản | 20 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
 | huấn luyện viên và lớp học bơi lội dâm đãng | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trung tâm sun swimming | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| khóa học dạy bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HLV-BOI` |
+| khóa học dạy bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | lớp học bơi mùa đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
 | lớp học bơi hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | lớp học bơi tại hà đông | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
