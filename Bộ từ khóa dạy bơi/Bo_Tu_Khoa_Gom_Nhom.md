@@ -264,7 +264,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hà đông | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi ở hóc môn | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/hoc-mon/` |
 | học bơi ở hải phòng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
-| học bơi ở hồ bơi kỳ hòa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
+| học bơi ở hồ bơi kỳ hòa | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi tại hồ bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi tại linh đàm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |
 | học bơi ở hồ bơi lido | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LIDO` |
@@ -349,7 +349,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | các bước học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | bể bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | đăng ký học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| học bơi hồ bơi kỳ hoa sư vạn hạnh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
+| học bơi hồ bơi kỳ hoa sư vạn hạnh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | bài học kinh nghiemj dạy môn bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bà bầu học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BA-BAU` |
 | biển học là vô cùng ai không bơi sẽ chìm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -530,7 +530,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi làng hoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
 | học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
 | học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
-| học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
+| học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi ở hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở k690 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-K690` |
 | học bơi ở khách sạn may | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1431,7 +1431,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | trung tâm dạy học bơi hùng anh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | tờ rơi quảng cáo chiêu sinh lớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | địa chỉ lớp học bơi vui vẻ | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi clb kỳ hòa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-KYHOA` |
+| học bơi clb kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi clb bơi phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |
 | file ảnh lớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | dịch vụ lớp học bơi bơi tại resort | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |

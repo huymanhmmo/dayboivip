@@ -1,0 +1,178 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-ky-hoa');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Kỳ Hòa ở địa chỉ nào tại Quận 10?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Kỳ Hòa 2 (CLB Thể thao Kỳ Hòa 2) nằm tại số 796 Sư Vạn Hạnh, Phường 12, Quận 10, TP.HCM. Lưu ý không nhầm với khu Khách sạn Kỳ Hòa nằm bên đường 3/2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Kỳ Hòa 2 có mái che và mở cửa đến mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Hồ bơi Kỳ Hòa 2 được thiết kế có khu mái che cố định giúp tránh nắng gắt hoặc mưa bất chợt, mở cửa tham khảo từ 06h00 đến 20h00 hằng ngày (bao gồm cuối tuần và ngày lễ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và thẻ hội viên tại CLB Kỳ Hòa bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tại quầy tham khảo khoảng 40.000đ – 50.000đ/lượt (trẻ em dưới 15 tuổi khoảng 45.000đ/lượt, người lớn khoảng 50.000đ/lượt). Thẻ hội viên tham khảo khoảng 4.500.000đ/6 tháng hoặc 7.200.000đ/năm; gửi đồ khoảng 5.000đ và thuê khăn khoảng 10.000đ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ở Hồ bơi Kỳ Hòa cho bé hoặc người lớn chi phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi học cùng HLV Swim For Life tại Quận 10, lớp nhóm 2–3 học viên có học phí 2.000.000đ – 2.800.000đ/người, còn lớp kèm riêng 1:1 cho người lớn sợ nước hoặc trẻ em từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-cua-ky-hoa', text: '1. Địa chỉ, giờ mở cửa & giá vé Hồ bơi Kỳ Hòa 2 (Sư Vạn Hạnh)' },
+  { id: 'uu-nhuoc-diem-khong-gian-ho-ky-hoa', text: '2. Đánh giá hồ có mái che Sư Vạn Hạnh: Phù hợp ai khi đi học bơi?' },
+  { id: 'khoa-hoc-boi-clb-ky-hoa-quan-10', text: '3. Khóa học bơi CLB Kỳ Hòa Quận 10 & Mức học phí Swim For Life' },
+  { id: 'hoi-dap-ho-ky-hoa', text: '4. Câu hỏi thường gặp khi đi bơi & học bơi ở Hồ Kỳ Hòa' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Đảm bảo an toàn và hướng dẫn học viên khởi động tại hồ bơi có mái che ở TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhờ nằm ngay trục Sư Vạn Hạnh sầm uất giữa <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a> lại có mái che nắng mưa tiện lợi,
+    <strong>học bơi ở Hồ bơi Kỳ Hòa</strong> là lựa chọn quen thuộc của nhiều phụ huynh, sinh viên và nhân viên văn phòng quanh Quận 10 – Quận 3 – Quận 5.
+    Bài viết cập nhật đúng vị trí <strong>CLB Kỳ Hòa 2 (796 Sư Vạn Hạnh)</strong>, giá vé và lưu ý khi đặt lịch học bơi kèm riêng.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-cua-ky-hoa">1. Địa chỉ, giờ mở cửa &amp; giá vé Hồ bơi Kỳ Hòa 2 (Sư Vạn Hạnh)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin cơ sở</th>
+          <th>Chi tiết tham khảo tại CLB Kỳ Hòa 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>796 Sư Vạn Hạnh</strong>, Phường 12, Quận 10, TP.HCM <em>(tránh nhầm sang Khách sạn Kỳ Hòa số 238 đường 3/2)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa</strong></td>
+          <td><strong>06h00 – 20h00</strong> tất cả các ngày trong tuần (mở xuyên trưa và cả cuối tuần, ngày lễ)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé bơi lượt</strong></td>
+          <td>Trẻ em (&lt; 15 tuổi): khoảng <strong>45.000đ/lượt</strong> · Người lớn: khoảng <strong>40.000đ – 50.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Vé hội viên &amp; dịch vụ phụ</strong></td>
+          <td>Thẻ 6 tháng ~<strong>4.500.000đ</strong> · Thẻ 1 năm ~<strong>7.200.000đ</strong> · Gửi đồ (~5.000đ), thuê khăn (~10.000đ)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="uu-nhuoc-diem-khong-gian-ho-ky-hoa">2. Đánh giá hồ có mái che Sư Vạn Hạnh: Phù hợp ai khi đi học bơi?</h2>
+  <ul>
+    <li><strong>Có mái che chống nắng mưa ổn định:</strong> Điểm cộng lớn nhất của Hồ bơi Kỳ Hòa Sư Vạn Hạnh là không sợ nắng gắt giữa trưa hay mưa rào chiều Sài Gòn làm gián đoạn buổi học của trẻ nhỏ.</li>
+    <li><strong>Dễ tiếp cận từ các trường đại học Quận 10:</strong> Sinh viên khu vực Sư Vạn Hạnh, Thành Thái, Tô Hiến Thành hay các gia đình quanh phường 12 di chuyển chỉ mất 5–10 phút.</li>
+    <li><strong>Lưu ý giờ cao điểm:</strong> Chiều muộn từ 17h00 – 19h00 và cuối tuần lượng khách tới bơi khá đông. Nếu bạn mới tập nổi hoặc sợ bị va chạm khi tập thở nước, hãy ưu tiên khung sáng sớm hoặc đầu giờ chiều.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên khởi động kỹ các khớp trước khi xuống hồ bơi tại TP.HCM" loading="lazy" width="1920" height="1280" />
+    <figcaption>Khởi động 5–10 phút trên thành hồ giúp cơ vai và cổ chân linh hoạt, hạn chế chuột rút khi tập bơi buổi tối.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-clb-ky-hoa-quan-10">3. Khóa học bơi CLB Kỳ Hòa Quận 10 &amp; Mức học phí Swim For Life</h2>
+  <p>
+    Khi đăng ký lịch học cùng đội ngũ HLV Swim For Life tại Quận 10 (hoặc hồ lân cận theo mong muốn học viên), học phí được niêm yết rõ ràng ngay từ đầu:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm nhỏ 2–3 người (bạn bè hoặc gia đình):</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi cơ bản.</li>
+    <li><strong>Khóa kèm riêng 1:1 cho trẻ em từ 5 tuổi hoặc người lớn sợ nước:</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> (giáo viên xuống nước trực tiếp chỉnh từng nhịp thở – đạp chân ếch).</li>
+    <li>Xem chi tiết mọi gói kèm cơ bản đến nâng cao tại <a href="/bang-gia/">bảng giá học bơi</a> hoặc chọn thêm hồ khác trong hệ thống <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>.</li>
+  </ul>
+  <p>
+    Ngoài Hồ Kỳ Hòa 2 ở Sư Vạn Hạnh, nếu muốn hồ thoáng rộng ngoài trời nhiều cây xanh ngay trong Quận 10, bạn có thể tham khảo thêm
+    <a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Công viên Lê Thị Riêng (875 Cách Mạng Tháng 8)</a>
+    với giá vé chỉ từ 22k–40k/lượt.
+  </p>
+
+  <h2 id="hoi-dap-ho-ky-hoa">4. Câu hỏi thường gặp khi đi bơi &amp; học bơi ở Hồ Kỳ Hòa</h2>
+
+  <h3>Hồ bơi Kỳ Hòa Sư Vạn Hạnh và Hồ Kỳ Hòa đường 3/2 khác nhau thế nào?</h3>
+  <p>
+    Điểm bơi công cộng phổ biến mà mọi người thường tìm để <em>học bơi CLB Kỳ Hòa</em> là <strong>Hồ bơi Kỳ Hòa 2 tại 796 Sư Vạn Hạnh</strong> (P.12, Q.10). Trong khi đó khu vực đường 3/2 (số 238) là cụm Khách sạn Kỳ Hòa, không phải hồ CLB Sư Vạn Hạnh.
+  </p>
+
+  <h3>Làm sao để đặt lịch giáo viên dạy kèm riêng tại Quận 10 nhanh nhất?</h3>
+  <p>
+    Bạn chỉ cần gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để chọn khung giờ rảnh trong ngày và nhận lịch hẹn trực tiếp với HLV khu vực Quận 10.
+  </p>
+</BlogLayout>

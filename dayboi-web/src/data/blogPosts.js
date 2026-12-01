@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Kỳ Hòa (796 Sư Vạn Hạnh Q.10): Vé & Học phí',
+    slug: 'ho-boi-ky-hoa',
+    excerpt: 'Review học bơi ở Hồ bơi Kỳ Hòa 2 (796 Sư Vạn Hạnh, Quận 10): hồ có mái che mở 06h00–20h00, giá vé 40k–50k/lượt, tiện ích gửi đồ và học phí kèm riêng 1:1.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 10'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-10'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Nguyễn Bỉnh Khiêm Quận 1: Giá vé & Lịch',
     slug: 'dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm',
     excerpt: 'Hướng dẫn học bơi ở Hồ bơi CLB Thể thao Nguyễn Bỉnh Khiêm (25 Nguyễn Bỉnh Khiêm, Quận 1): cập nhật giờ mở cửa, giá vé trẻ em – người lớn và học phí kèm 1:1.',
