@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi tại Resort Thuận Thảo (Phú Yên) & Bể bơi Tuy Hòa',
+    slug: 'ho-boi-resort-thuan-thao-phu-yen',
+    excerpt: 'Cập nhật tình trạng hồ bơi Resort Thuận Thảo (đường Độc Lập, Tuy Hòa, Phú Yên) hiện nay và gợi ý địa điểm học bơi mở cửa ổn định như Sala, Yết Kiêu, TTN Phú Yên.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Địa điểm học bơi', 'Học bơi Phú Yên', 'Tuy Hòa'],
+    tagSlugs: ['dia-diem-hoc-boi', 'hoc-boi-quang-ngai', 'tuy-hoa'],
+    readTime: '5 phút đọc',
+  },
+  {
     title: 'Học bơi tại Ecopark: Giá vé Rừng Cọ, Aquabay & Bể bốn mùa',
     slug: 'dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen',
     excerpt: 'Review học bơi trong Ecopark (Văn Giang, Hưng Yên): giá vé cư dân 25k–50k, khách ngoài ~100k tại Rừng Cọ, Thủy Nguyên, Aquabay & bể bốn mùa nước ấm Solforest.',

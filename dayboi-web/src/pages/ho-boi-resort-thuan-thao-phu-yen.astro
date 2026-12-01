@@ -1,0 +1,167 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-resort-thuan-thao-phu-yen');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Resort Thuận Thảo Tuy Hòa Phú Yên hiện nay còn mở cửa bán vé không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tổ hợp nghỉ dưỡng – giải trí Thuận Thảo trước đây dọc đường Độc Lập (Phường 7, Tuy Hòa, Phú Yên) đã trải qua nhiều thay đổi vận hành và không duy trì lịch mở bán vé bơi lẻ đều đặn quanh năm như trước. Người dân nên gọi kiểm tra trực tiếp trước khi qua hoặc chọn các bể đang hoạt động ổn định ngay trong thành phố."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lịch học bơi cho trẻ em và người lớn ở Tuy Hòa nên chuyển sang hồ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phụ huynh tại Tuy Hòa có thể đăng ký cho bé học tại Hồ bơi Trung tâm Hoạt động Thanh Thiếu Nhi Phú Yên Cơ sở 2 (góc Trường Chinh & Nguyễn Văn Huyên, P.9), CLB Yết Kiêu Tuy Hòa (đường Trần Bình Trọng, P.3) hoặc học bơi dịch vụ tại Hồ bơi Khách sạn Sala Tuy Hòa Beach (51 Độc Lập, P.7)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Điểm đặc biệt trước đây của hồ bơi Thuận Thảo Golden Beach là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trước đây, hồ bơi thuộc khu Thuận Thảo Golden Beach Resort & Spa trên đường Độc Lập nổi tiếng nhờ thiết kế sát biển, từng sử dụng nguồn nước biển lọc sạch và là nơi tổ chức nhiều khóa học bơi hè cho học sinh địa phương."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em ở Tuy Hòa học bơi từ mấy tuổi và cần kỹ năng gì trước khi tắm biển?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trẻ từ 5 tuổi có thể bắt đầu lớp làm quen nước, học thở nhịp và bơi ếch chuẩn kỹ thuật tại hồ trước khi xuống biển Tuy Hòa nhằm phòng tránh hoảng loạn khi gặp sóng lớn hay dòng chảy xa bờ."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tinh-trang-hien-tai-ho-boi-thuan-thao', text: '1. Cập nhật thực tế tình trạng Hồ bơi Resort Thuận Thảo (Phú Yên)' },
+  { id: 'thong-tin-vi-tri-lich-hoc-boi-cu', text: '2. Thông tin vị trí đường Độc Lập & Lịch sử tổ chức lớp bơi hè' },
+  { id: 'goi-y-ho-boi-thay-the-tai-tuy-hoa', text: '3. 3 địa điểm học bơi mở cửa ổn định tại Tuy Hòa (Phú Yên)' },
+  { id: 'kinh-nghiem-hoc-boi-vung-bien-tuy-hoa', text: '4. Kinh nghiệm học bơi cho người dân vùng biển & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên làm quen nước an toàn trước khi học kỹ thuật bơi tại khu vực Tuy Hòa"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều phụ huynh sinh sống tại Tuy Hòa vẫn nhớ tới tổ hợp giải trí biển của Thuận Thảo và tìm kiếm cụm từ
+    <strong>học bơi tại Resort Thuận Thảo</strong> hay <strong>lịch học bơi tại Hồ bơi Thuận Thảo Phú Yên</strong> mỗi dịp hè về.
+    Tuy nhiên, trước khi đưa con tới trục đường Độc Lập, bạn cần kiểm tra rõ tình trạng vận hành thực tế của khu vực này và nắm sẵn các địa điểm học bơi thay thế trong danh bạ <a href="/hoc-boi-quang-ngai/">bơi lội duyên hải khu vực Tuy Hòa</a>.
+  </p>
+
+  <h2 id="tinh-trang-hien-tai-ho-boi-thuan-thao">1. Cập nhật thực tế tình trạng Hồ bơi Resort Thuận Thảo (Phú Yên)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin địa điểm</th>
+          <th>Trạng thái thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vị trí khu vực</strong></td>
+          <td>Trục đường <strong>Độc Lập</strong>, Phường 7, TP. Tuy Hòa, tỉnh Phú Yên (sát bờ biển, gần khu vực Công viên 1/4)</td>
+        </tr>
+        <tr>
+          <td><strong>Tình trạng vận hành</strong></td>
+          <td>Hệ thống giải trí – nghỉ dưỡng cũ của Thuận Thảo đã trải qua nhiều thay đổi; không còn niêm yết giá vé lượt và lịch lớp bơi công cộng cố định như giai đoạn trước</td>
+        </tr>
+        <tr>
+          <td><strong>Khuyến nghị trước khi tới</strong></td>
+          <td>Nên gọi hỏi xác nhận lại ban quản lý mặt bằng hiện tại (hoặc chọn ngay các hồ đang mở cửa đều đặn trên cùng tuyến Độc Lập / Trường Chinh)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="thong-tin-vi-tri-lich-hoc-boi-cu">2. Thông tin vị trí đường Độc Lập &amp; Lịch sử tổ chức lớp bơi hè</h2>
+  <p>
+    Trước đây, khu hồ bơi gắn với <strong>Thuận Thảo Golden Beach Resort &amp; Spa</strong> nằm sát biển Tuy Hòa, sử dụng hệ thống nước lọc sát bờ biển và từng hợp tác mở nhiều đợt phổ cập bơi cho học sinh trên địa bàn thành phố.
+    Vì khu giải trí cũ đã thu hẹp và chuyển đổi hoạt động qua nhiều năm, phần lớn câu lạc bộ dạy bơi và phụ huynh Tuy Hòa hiện đã chuyển sang các trung tâm công lập hoặc khách sạn vận hành ổn định ngay lân cận.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Trẻ em được hướng dẫn quy tắc an toàn và kỹ năng nổi nước trong lớp học bơi hè" loading="lazy" width="1920" height="1081" />
+    <figcaption>Phụ huynh ở Tuy Hòa nên ưu tiên các bể có cứu hộ túc trực và lịch mở cửa công khai rõ ràng.</figcaption>
+  </figure>
+
+  <h2 id="goi-y-ho-boi-thay-the-tai-tuy-hoa">3. 3 địa điểm học bơi mở cửa ổn định tại Tuy Hòa (Phú Yên)</h2>
+  <p>
+    Để tránh mất thời gian di chuyển mà không có lớp, gia đình có thể tham khảo 3 điểm bơi tiêu chuẩn ngay tại TP. Tuy Hòa:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-khach-san-sala-tuy-hoa-beach-quang-ngai/">Hồ bơi Khách sạn Sala Tuy Hòa Beach</a> (51 Độc Lập, P.7):</strong> Nằm trên chính tuyến đường biển Độc Lập rất gần khu vực Thuận Thảo cũ, mặt nước sạch trong và thoáng gió biển.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-tuy-hoa-quang-ngai/">Hồ bơi Yết Kiêu Tuy Hòa</a> (Sân sau THCS Nguyễn Văn Trỗi, đường Trần Bình Trọng, P.3):</strong> Câu lạc bộ bơi phong trào nhiều năm tại trung tâm thành phố, tổ chức đều đặn các khóa bơi ếch và nâng cao.</li>
+    <li><strong>Hồ bơi Trung tâm Hoạt động Thanh Thiếu Nhi Phú Yên (Cơ sở 2 – góc Trường Chinh &amp; Nguyễn Văn Huyên, P.9):</strong> Khuôn viên rộng tới 1.250m², có khán đài và đội ngũ cứu hộ thể thao bài bản cho thiếu nhi.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-hoc-boi-vung-bien-tuy-hoa">4. Kinh nghiệm học bơi cho người dân vùng biển &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Học bơi hồ chuẩn rồi mới tập thích nghi sóng biển:</strong> Dù biển Tuy Hòa rất gần nhà, người chưa biết <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch cơ bản</a> và kỹ năng đứng nước không nên tự tập ngoài bãi vì sóng ngầm dễ gây hụt chân, sặc nước.</li>
+    <li><strong>Tham khảo giáo trình &amp; hỗ trợ toàn quốc:</strong> Bạn có thể xem cấu trúc đào tạo của Swim For Life tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá tham khảo</a> hoặc gửi câu hỏi tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h3>Hồ bơi đường Độc Lập ở Tuy Hòa có đón khách ngoài không ở khách sạn không?</h3>
+  <p>
+    Một số khách sạn biển tại Tuy Hòa như Sala Tuy Hòa Beach có chính sách bán vé bơi ngày hoặc combo trải nghiệm dịch vụ cho khách ngoài theo khung giờ quy định; bạn nên gọi trước lễ tân khách sạn để hỏi khung giờ mở cho khách không lưu trú.
+  </p>
+</BlogLayout>

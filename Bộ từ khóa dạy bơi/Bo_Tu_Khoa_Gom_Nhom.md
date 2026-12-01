@@ -448,7 +448,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại phú thọ | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi tại quận 5 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-5/` |
 | học bơi tại quận phú nhuận | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
-| học bơi tại resort thuận thảo | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THUANTHAO` |
+| học bơi tại resort thuận thảo | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-resort-thuan-thao-phu-yen/) | `NEW-POOL-THUANTHAO` |
 | học bơi tại sakura | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại sun swimming được không | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại sài gòn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
@@ -657,7 +657,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | may áo bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | maấy tuổi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | lịch học bơi nhà vh thiếu nhi q6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
-| lịch học bơi tại hồ bơi thuận thảo phú yên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THUANTHAO` |
+| lịch học bơi tại hồ bơi thuận thảo phú yên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-resort-thuan-thao-phu-yen/) | `NEW-POOL-THUANTHAO` |
 | lịch học bơi ở rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | lịch kiểm tra bơi đại học bách khoa k64 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lịch trình học bơi trong 1 tháng | 0 | - | 0.00 | - | ✅ Đã có | `/lo-trinh-hoc-boi/` |
