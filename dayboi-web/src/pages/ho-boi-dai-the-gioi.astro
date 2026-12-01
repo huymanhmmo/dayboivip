@@ -1,0 +1,216 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-dai-the-gioi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Công viên nước Đại Thế Giới (1106 Võ Văn Kiệt, Quận 5) hiện còn mở cửa cho vào học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Công viên nước Đại Thế Giới tại số 1106 Võ Văn Kiệt (Phường 6, Quận 5) đã chính thức đóng cửa ngừng hoạt động từ tháng 1/2020 sau khi hết hợp đồng thuê mặt bằng kinh doanh. Hiện tại địa điểm này không còn vận hành khu hồ bơi hay tổ chức lớp dạy bơi nào."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Thực hư giá học bơi và vé vào Hồ bơi Đại Thế Giới đang rao trên một số web cũ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bài viết vẫn hiển thị giá vé hay bảng học phí hồ bơi Đại Thế Giới (1,5–2,5 triệu) trên mạng đều là dữ liệu cũ trước năm 2020 chưa được cập nhật lại. Bạn không nên di chuyển tới 1106 Võ Văn Kiệt để tránh mất công."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người dân Quận 5 muốn học bơi thay thế Công viên nước Đại Thế Giới thì đi hồ nào gần nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay trong Quận 5 cách đó chỉ vài phút chạy xe có 2 hồ công lập mở cửa đều đặn từ Thứ Ba đến Chủ Nhật: Hồ bơi Tản Đà (69 Tản Đà, có mái che) và Hồ bơi Lam Sơn (242 Trần Bình Trọng, cụm hồ 50m – 25m – trẻ em). Hoặc ngay bên kia cầu Chánh Hưng có Hồ bơi Hòa Bình (9 Phạm Hùng, Quận 8)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm riêng tại Quận 5 hiện nay bao nhiêu tiền?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại các hồ thay thế ở Quận 5, học phí lớp kèm Swim For Life hiện từ 2.000.000đ – 2.800.000đ/người đối với nhóm 2–3 học viên, 2.500.000đ – 3.800.000đ/khóa trẻ em và 3.500.000đ – 4.500.000đ/khóa kèm riêng 1:1 (chưa bao gồm vé vào cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tinh-trang-cong-vien-nuoc-dai-the-gioi', text: '1. Cập nhật mới nhất: Công viên nước Đại Thế Giới (1106 Võ Văn Kiệt) đã đóng cửa' },
+  { id: 'thuc-hu-gia-hoc-boi-dai-the-gioi', text: '2. Thực hư bảng giá vé & học phí Hồ bơi Đại Thế Giới cũ trên mạng' },
+  { id: 'ho-boi-quan-5-thay-the-dai-the-gioi', text: '3. Gợi ý 3 hồ bơi mở cửa thật tại Quận 5 & Chợ Lớn thay thế Đại Thế Giới' },
+  { id: 'bang-hoc-phi-hoc-boi-quan-5', text: '4. Học phí học bơi kèm riêng khu vực Quận 5 mới nhất' },
+  { id: 'hoi-dap-dai-the-gioi', text: '5. Câu hỏi thường gặp khi tìm học bơi Công viên nước Đại Thế Giới' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tuổi luyện tập bơi lội an toàn tại hồ bơi Quận 5 thay thế cho Công viên nước Đại Thế Giới đã ngừng hoạt động"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều gia đình sinh sống tại khu Chợ Lớn trước đây từng quen đưa trẻ đến <strong>học bơi tại Đại Thế Giới</strong> (1106 Võ Văn Kiệt, Quận 5),
+    nên hiện vẫn tìm kiếm cụm từ <em>học bơi ở Công viên nước Đại Thế Giới</em> hay <em>học phí hồ bơi Đại Thế Giới</em>.
+    Tuy nhiên, tình trạng thực tế tại khu đất này đã thay đổi hoàn toàn suốt nhiều năm qua — hãy kiểm tra thông tin cập nhật dưới đây trước khi lên đường.
+  </p>
+
+  <h2 id="tinh-trang-cong-vien-nuoc-dai-the-gioi">1. Cập nhật mới nhất: Công viên nước Đại Thế Giới (1106 Võ Văn Kiệt) đã đóng cửa</h2>
+  <p>
+    Theo xác nhận từ các cơ quan báo chí và chính quyền địa phương Quận 5, <strong>Công viên nước Đại Thế Giới</strong>
+    tại số <strong>1106 đại lộ Võ Văn Kiệt, Phường 6, Quận 5, TP.HCM</strong> đã chính thức <strong>ngừng hoạt động từ tháng 1/2020</strong>.
+  </p>
+  <ul>
+    <li><strong>Nguyên nhân dừng kinh doanh:</strong> Đơn vị doanh nghiệp khai thác hết hạn hợp đồng thuê đất với Trung tâm Văn hóa Quận 5 và không tiếp tục gia hạn, khu đất bước vào quá trình thu hồi, quản lý tài sản công.</li>
+    <li><strong>Hiện trạng khu hồ bơi:</strong> Toàn bộ máng trượt và bể bơi bên trong không còn vận hành, khô cạn nước và không mở bán vé hay tổ chức bất kỳ lớp học bơi nào nữa.</li>
+  </ul>
+
+  <h2 id="thuc-hu-gia-hoc-boi-dai-the-gioi">2. Thực hư bảng giá vé &amp; học phí Hồ bơi Đại Thế Giới cũ trên mạng</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Nội dung thường gặp trên các bài rao vặt cũ</th>
+          <th>Thực tế hiện nay tại Quận 5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tin rao “giờ mở cửa Công viên nước Đại Thế Giới 08h–20h”</strong></td>
+          <td>Thông tin cũ từ trước năm 2020; cổng khu vui chơi đã đóng hoàn toàn</td>
+        </tr>
+        <tr>
+          <td><strong>“Học phí hồ bơi Đại Thế Giới / giá học bơi Đại Thế Giới 1,5tr–2,5tr”</strong></td>
+          <td>Là bài tổng hợp cũ sao chép từ giai đoạn công viên còn hoạt động; không còn giá trị đăng ký</td>
+        </tr>
+        <tr>
+          <td><strong>Khu vực dạy bơi thực tế của các HLV khu Chợ Lớn</strong></td>
+          <td>Toàn bộ giáo viên kèm riêng đã chuyển điểm dạy sang Hồ bơi Tản Đà và Hồ bơi Lam Sơn sát cạnh</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên kèm riêng hướng dẫn kỹ thuật bơi tại hồ mở công khai ở Quận 5 TP.HCM" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học viên khu Võ Văn Kiệt – Quận 5 có thể chuyển ngay sang Hồ bơi Tản Đà hoặc Lam Sơn chỉ cách khu Đại Thế Giới cũ vài phút đi xe.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-quan-5-thay-the-dai-the-gioi">3. Gợi ý 3 hồ bơi mở cửa thật tại Quận 5 &amp; Chợ Lớn thay thế Đại Thế Giới</h2>
+  <p>
+    Nếu bạn đang ở quanh tuyến Võ Văn Kiệt – Hải Thượng Lãn Ông – Châu Văn Liêm trong <a href="/hoc-boi-tphcm/quan-5/">danh bạ Học bơi Quận 5</a>,
+    dưới đây là 3 hồ bơi hoạt động ổn định nhất thay thế hoàn hảo cho khu Đại Thế Giới cũ:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hồ bơi mở cửa thay thế</th>
+          <th>Địa chỉ &amp; Đặc điểm chính</th>
+          <th>Giá vé bơi tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/">Hồ bơi Tản Đà</a></strong></td>
+          <td>69 Tản Đà, P.11, Quận 5 — cách ngã tư Võ Văn Kiệt – Tản Đà chỉ vài trăm mét, <strong>có mái che toàn bộ</strong></td>
+          <td>Khoảng 25.000đ – 30.000đ/suất</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/">Hồ bơi Lam Sơn</a></strong></td>
+          <td>242 Trần Bình Trọng, P.4, Quận 5 — cụm 3 hồ chuẩn (50m, 25m, hồ trẻ em), nghỉ Thứ Hai</td>
+          <td>25.000đ – 35.000đ/lượt (trưa từ 15k)</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm/">Hồ bơi Hòa Bình</a></strong></td>
+          <td>Số 9 Phạm Hùng, Quận 8 (qua cầu Chánh Hưng sang <a href="/hoc-boi-tphcm/quan-8/">Quận 8</a>) — hồ 25m có mái che, nghỉ Thứ Hai</td>
+          <td>25.000đ – 35.000đ/lượt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-trang-bi-phao.jpg" alt="Học viên nhí mặc đồ bơi và kính chuẩn bị xuống bể an toàn trong lớp học kèm" loading="lazy" width="1920" height="1081" />
+    <figcaption>Với trẻ em từ 5–10 tuổi ở Quận 5, Hồ bơi Tản Đà có mái che là lựa chọn thay thế mát mẻ và an toàn nhất quanh năm.</figcaption>
+  </figure>
+
+  <h2 id="bang-hoc-phi-hoc-boi-quan-5">4. Học phí học bơi kèm riêng khu vực Quận 5 mới nhất</h2>
+  <p>
+    Tại các hồ mở trong <a href="/hoc-boi-tphcm/">mạng lưới Học bơi TP.HCM</a> (đặc biệt là Tản Đà và Lam Sơn ở Quận 5), Swim For Life áp dụng học phí công khai (chưa tính vé vào cổng hồ):
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong>.</li>
+    <li><strong>Lớp học bơi trẻ em:</strong> <strong>2.500.000đ – 3.800.000đ/khóa</strong>.</li>
+    <li><strong>Lớp kèm riêng 1:1 (người lớn sợ nước / bơi nâng cao):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong>.</li>
+  </ul>
+  <p>
+    Bạn có thể đối chiếu chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>, xem hồ công lập tiết kiệm tại <a href="/hoc-boi-gia-re-tphcm/">học bơi giá rẻ TP.HCM</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được xếp lịch giáo viên đến dạy tận hồ gần nhà nhất.
+  </p>
+
+  <h2 id="hoi-dap-dai-the-gioi">5. Câu hỏi thường gặp khi tìm học bơi Công viên nước Đại Thế Giới</h2>
+
+  <h3>Tới năm 2026 Công viên nước Đại Thế Giới có kế hoạch mở cửa hoạt động trở lại chưa?</h3>
+  <p>
+    Tính đến thời điểm cập nhật gần nhất, chưa có thông báo mở cửa bán vé trở lại nào đối với khu bể bơi tại 1106 Võ Văn Kiệt. Nếu muốn đi bơi ngay hôm nay ở Quận 5, bạn nên ghé thẳng <a href="/dia-diem-hoc-boi/ho-boi-tan-da-tphcm/">Hồ bơi Tản Đà</a> hoặc <a href="/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/">Hồ bơi Lam Sơn</a>.
+  </p>
+
+  <h3>Học bơi cho trẻ em Quận 5 tại hồ thay thế Đại Thế Giới mất mấy tuần biết bơi?</h3>
+  <p>
+    Thông thường với lịch tập 2–3 buổi/tuần, các bé từ 6 tuổi trở lên biết bơi ếch và đứng nước cơ bản sau khoảng 3–4 tuần (khoảng 10–12 buổi theo <a href="/hoc-boi-mat-bao-lau/">lộ trình trung bình</a>).
+  </p>
+</BlogLayout>

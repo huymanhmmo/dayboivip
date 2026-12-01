@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Hồ bơi Công viên nước Đại Thế Giới Quận 5: Đã đóng cửa',
+    slug: 'ho-boi-dai-the-gioi',
+    excerpt: 'Thông tin thực tế về học bơi Công viên nước Đại Thế Giới (1106 Võ Văn Kiệt, Quận 5): đã ngừng hoạt động từ tháng 1/2020 và gợi ý hồ bơi Quận 5 thay thế ngay.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 5'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-5'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Lam Sơn Quận 5: Giá vé, Lịch bơi & Học phí',
     slug: 'dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm',
     excerpt: 'Review học bơi tại Hồ bơi Lam Sơn (242 Trần Bình Trọng, Quận 5): cụm hồ 50m–25m, vé 15k–35k, lịch nghỉ Thứ Hai & học phí dạy kèm chuyên nghiệp 2026.',
