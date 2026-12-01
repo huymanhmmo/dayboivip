@@ -186,7 +186,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dạy học bơi quận 7 100 biết bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | dạy học bơi đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi chuyên nghiệp | 10 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi chó | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BOI-CHO` |
+| học bơi chó | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-cho/` |
 | học bơi cần chuẩn bị gì | 10 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | học bơi cầu giấy | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | học bơi nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
@@ -1145,7 +1145,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cách học bơi tự cứu | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách học bơi sai nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-sai/` |
 | cách học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| cách học bơi chó | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BOI-CHO` |
+| cách học bơi chó | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-cho/` |
 | cách học bơi cho người mới bắt đầu | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách bơi cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách bơi cho người mới học | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |

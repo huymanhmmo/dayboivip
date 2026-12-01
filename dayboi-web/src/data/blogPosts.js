@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Cách học bơi chó đơn giản & Khi nào nên chuyển sang bơi ếch',
+    slug: 'hoc-boi-cho',
+    excerpt: 'Hướng dẫn cách học bơi chó (bơi chèo tay giữ đầu trên mặt nước) đúng kỹ thuật dễ tập nhất, lỗi làm nhanh mất sức và thời điểm nên chuyển sang bơi ếch cơ bản.',
+    image: '/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg',
+    date: '01/12',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Hướng dẫn học bơi', 'Lớp học bơi'],
+    tagSlugs: ['ky-thuat-boi', 'huong-dan-hoc-boi', 'lop-hoc-boi'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Kỹ thuật Mật mã: Thực tế & Điểm bơi lân cận',
     slug: 'be-boi-hoc-vien-ky-thuat-mat-ma',
     excerpt: 'Thực tế về bể bơi Học viện Kỹ thuật Mật mã (141 Chiến Thắng, Tân Triều – Hà Đông): khuôn viên trường không mở bể thương mại và gợi ý 4 bể bơi sát cạnh trường.',

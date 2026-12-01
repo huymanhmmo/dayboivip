@@ -1,0 +1,196 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-cho');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cách học bơi chó có dễ nhất cho người sợ úp mặt xuống nước không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi chó dễ hình dung cho người ngại úp mặt xuống nước vì đầu luôn giữ trên mặt nước. Tuy nhiên để bơi tiến được mà không chìm chân và mỏi gáy, bạn vẫn cần giữ cằm hơi cúi sát mặt nước và đạp chân đều nhịp dưới nước."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quạt tay khi học bơi chó để trên mặt nước hay ngập hoàn toàn dưới nước?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phải giữ hai tay ngập hoàn toàn dưới nước theo vòng quạt ngắn từ dưới cằm ép xuống trước ngực. Tuyệt đối không vung tay lên trên mặt nước như vỗ nước vì làm mất lực nâng và kéo chìm phần vai nhanh hơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khi nào người đã biết bơi chó nên chuyển sang học bơi ếch bài bản?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay khi bạn giữ thăng bằng được 10–15m không chạm đáy bể. Kiểu bơi chó tốn rất nhiều sức ở cổ và đùi nên khó bơi xa hơn 25m–50m; chuyển sang bơi ếch có nhịp lướt nghỉ sẽ giúp bạn bơi đường dài nhẹ nhàng hơn nhiều."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bơi chó có dùng thay thế kỹ năng đứng nước sinh tồn ở bể sâu được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi chó giữ được thân nổi tạm thời trong cự ly ngắn 5–10m nhưng dễ kiệt sức nếu gặp dòng nước sâu hoặc hoảng loạn lâu. Để đảm bảo an toàn thực sự, bạn nên học thêm bài đứng nước ếch kết hợp nhịp thở ra dưới nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-boi-cho-la-gi', text: '1. Bơi chó là gì & Vì sao người mới hay chọn học bơi chó trước?' },
+  { id: 'cach-hoc-boi-cho-4-buoc', text: '2. Hướng dẫn cách học bơi chó chuẩn 4 bước không mỏi cổ, không chìm mông' },
+  { id: 'han-che-va-khi-nao-chuyen-boi-ech', text: '3. Hạn chế của bơi chó & Khi nào nên chuyển sang bơi ếch bài bản?' },
+  { id: 'huong-dan-nang-cap-ky-thuat', text: '4. Lộ trình nâng cấp từ bơi chó sang bơi ếch nhẹ nhàng trong 6–8 buổi' },
+  { id: 'hoi-dap-hoc-boi-cho', text: '5. Câu hỏi thường gặp khi tập bơi chó' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn học viên chuyển từ bơi tự phát sang kỹ thuật bơi ếch chuẩn tiết kiệm sức"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với những ai từng ngại cảm giác úp mặt xuống nước hoặc chưa có dịp tham gia lớp học bài bản, kiểu bơi bản năng giúp đầu luôn ngẩng lên hít thở
+    chính là <strong>bơi chó</strong> (dog paddle). Tuy nhiên, nếu vung tay loạn xạ hoặc ngửa gáy quá cứng, bạn sẽ mỏi nhừ chỉ sau vài mét bơi.
+    Bài viết dưới đây hướng dẫn <strong>cách học bơi chó</strong> đúng nguyên lý lực nâng nước và chỉ rõ thời điểm vàng để chuyển sang kiểu bơi ếch nhàn sức hơn.
+  </p>
+
+  <h2 id="hoc-boi-cho-la-gi">1. Bơi chó là gì &amp; Vì sao người mới hay chọn học bơi chó trước?</h2>
+  <p>
+    <strong>Học bơi chó</strong> là cách di chuyển trên mặt nước mà phần mặt luôn hướng phía trên để hít thở liên tục bằng miệng, trong khi hai tay chèo luân phiên dưới ngực và hai chân đạp nhẹ phía sau.
+  </p>
+  <ul>
+    <li><strong>Ưu điểm tâm lý cho người mới:</strong> Không bắt buộc học kỹ thuật thở ra bằng mũi dưới nước ngay lập tức nên giảm bớt nỗi sợ ban đầu (đọc thêm phân tích trong <a href="/hoc-boi-co-kho-khong/">bài học bơi có khó không</a>).</li>
+    <li><strong>Ứng dụng thực tế:</strong> Hữu ích trong tình huống di chuyển ngắn 5–10m để tìm bám thành bể hoặc kết hợp với kỹ năng cứu hộ giữ tầm nhìn quan sát xung quanh.</li>
+  </ul>
+
+  <h2 id="cach-hoc-boi-cho-4-buoc">2. Hướng dẫn cách học bơi chó chuẩn 4 bước không mỏi cổ, không chìm mông</h2>
+  <p>
+    Để thực hiện đúng <strong>cách học bơi chó</strong> hiệu quả tại hồ có độ sâu an toàn (1m1–1m3 ngang ngực), hãy tập chậm theo 4 bước tuần tự sau:
+  </p>
+  <ol>
+    <li><strong>Bước 1 – Giữ thân người ngang, cằm sát mặt nước:</strong> Đừng rụt vai hay ngửa gáy vuông góc lên trời (ngửa cổ càng cao thì mông và chân càng chìm thẳng đứng xuống đáy bể). Hãy giữ cằm vừa chạm nhẹ mặt nước và thả lỏng vai.</li>
+    <li><strong>Bước 2 – Đạp chân liên tục giữ thăng bằng thân sau:</strong> Hai chân duỗi tương đối thẳng từ khớp hông, vẫy nhẹ nhịp nhàng lên xuống giống chân bơi sải (không co gập đầu gối quá sát bụng).</li>
+    <li><strong>Bước 3 – Chèo tay khép kín hoàn toàn dưới mặt nước:</strong> Bàn tay hơi khum hình thìa, tay phải vươn nhẹ ra trước dưới mặt nước rồi ấn quạt vòng xuống dưới ngực trong khi tay trái vươn tới — giữ nhịp trơn tru và <strong>tuyệt đối không nhấc khuỷu tay hay vỗ tung nước lên khỏi mặt bể</strong>.</li>
+    <li><strong>Bước 4 – Thở đều kết hợp lướt người nhẹ về trước:</strong> Giữ hơi thở tự nhiên, không nín cứng ngực khi chân tay đang phối hợp nhịp nhàng.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hỗ trợ học viên giữ thăng bằng hông và vai ngang mặt nước trong buổi tập làm quen" loading="lazy" width="1920" height="1169" />
+    <figcaption>Giữ vai thả lỏng và cằm lướt sát mặt nước giúp phần hông và chân tự nổi dễ dàng hơn rất nhiều.</figcaption>
+  </figure>
+
+  <h2 id="han-che-va-khi-nao-chuyen-boi-ech">3. Hạn chế của bơi chó &amp; Khi nào nên chuyển sang bơi ếch bài bản?</h2>
+  <p>
+    Dù dễ bắt đầu, hầu hết người chỉ biết <strong>bơi chó</strong> sớm nhận ra mình không thể bơi hết chiều dài bể 25m–50m. Bảng đối chiếu dưới đây giúp bạn thấy rõ giới hạn đó:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>Bơi chó (tự phát / sinh tồn ngắn)</th>
+          <th>Bơi ếch (chuẩn kỹ thuật)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mức độ tiêu hao sức</strong></td>
+          <td>Rất cao (tay chân hoạt động liên tục không có nhịp nghỉ, đầu gồng giữ trên nước)</td>
+          <td>Nhẹ nhàng (có nhịp trượt nước 1–2 giây nghỉ cơ sau mỗi cú đạp chân)</td>
+        </tr>
+        <tr>
+          <td><strong>Áp lực lên cột sống cổ</strong></td>
+          <td>Dễ mỏi đau cổ gáy nếu cố giữ mặt cao suốt 5–10 phút</td>
+          <td>Thả lỏng thẳng cổ tự nhiên khi úp mặt thở nước (<a href="/boi-ech-hay-boi-sai/">so sánh bơi ếch &amp; sải</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Cự ly bơi an toàn</strong></td>
+          <td>Thường chỉ hiệu quả ở đoạn ngắn 5–15m</td>
+          <td>Dễ dàng bơi liên tục 100m–500m mà không hụt hơi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Huấn luyện viên Swim For Life hướng dẫn học viên chuyển sang động tác bơi ếch đúng nhịp thở" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sau khi vượt qua tâm lý sợ nước, học thêm kỹ thuật thở dưới nước và chân ếch giúp bạn bơi dài gấp 10 lần mà ít tốn sức.</figcaption>
+  </figure>
+
+  <h2 id="huong-dan-nang-cap-ky-thuat">4. Lộ trình nâng cấp từ bơi chó sang bơi ếch nhẹ nhàng trong 6–8 buổi</h2>
+  <p>
+    Nếu bạn đã quen đứng nước nông và bơi được vài mét kiểu bơi chó, việc nâng cấp sang kỹ thuật chuẩn trong chuyên mục <a href="/ky-thuat-boi/">kỹ thuật bơi lội</a> và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> diễn ra rất nhanh:
+    chỉ cần dành 1 buổi tập thở ra bằng mũi dưới nước và 5–7 buổi ghép chân – tay bơi ếch (<a href="/hoc-boi-mat-bao-lau/">xem thống kê số buổi biết bơi</a>).
+  </p>
+  <p>
+    Tại <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a>, học viên cần chuẩn hóa kỹ thuật từ bơi tự phát sang bơi ếch hoặc bơi sải có thể chọn nhóm nhỏ 2–3 người (<strong>2.000.000đ – 2.800.000đ/người</strong>)
+    hoặc kèm riêng 1:1 (<strong>3.500.000đ – 4.500.000đ/khóa</strong>). Xem chi tiết tại <a href="/bang-gia/">bảng giá Swim For Life</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được xếp lịch chỉnh kỹ thuật gần nhà.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-cho">5. Câu hỏi thường gặp khi tập bơi chó</h2>
+
+  <h3>Tập bơi chó mà chân cứ bị chìm thẳng xuống đáy bể là do lỗi nào?</h3>
+  <p>
+    Lỗi phổ biến nhất là bạn ngửa đầu lên quá cao nhìn về phía bờ bên kia và co đầu gối lên gần bụng khi đạp. Hãy cúi cằm sát mặt nước hơn và duỗi tương đối thẳng chân ra sau rồi vẫy nhịp nhẹ nhàng.
+  </p>
+
+  <h3>Trẻ em có nên dạy kiểu bơi chó trước khi học bơi ếch không?</h3>
+  <p>
+    Với trẻ từ 5 tuổi trở lên, các huấn luyện viên chuyên nghiệp thường khuyên tập thở nước và lướt chân ếch ngay từ đầu (xem <a href="/hoc-boi-tre-em/">học bơi trẻ em</a>) để bé có phản xạ nổi ngang đúng chuẩn thay vì quen tật ngửa gáy co chân của bơi chó tự phát.
+  </p>
+</BlogLayout>
