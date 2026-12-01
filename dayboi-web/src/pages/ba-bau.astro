@@ -1,0 +1,174 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ba-bau');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bà bầu chưa biết bơi có học bơi trong thai kỳ được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thai phụ có thai kỳ khỏe mạnh và được bác sĩ sản khoa cho phép vận động nhẹ vẫn có thể tập làm quen nước hoặc học bơi nhẹ nhàng từ tam cá nguyệt thứ 2 (tuần 13–27) với giáo viên kèm sát 1:1 ở khu vực nước nông đứng chạm đáy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mẹ bầu nên tập kiểu bơi nào an toàn cho vùng lưng và bụng?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi ếch tốc độ chậm, đi bộ dưới nước hoặc đạp chân nhẹ bám phao ở bể nông là lựa chọn êm ái giúp nâng đỡ trọng lượng thai và giảm đau mỏi thắt lưng. Cần tránh bơi bướm vặn hông mạnh, không nhảy chúi đầu và không nín thở kéo dài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trường hợp nào bà bầu không nên đi bơi hoặc học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không nên xuống bể bơi nếu mẹ bầu có dấu hiệu ra máu âm đạo, rỉ ối, nhau tiền đạo, dọa sinh non, tiền sản giật, đang viêm nhiễm phụ khoa hoặc xuất hiện cơn gò tử cung bất thường."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nhiệt độ nước và thời lượng mỗi buổi tập cho mẹ bầu bao nhiêu là hợp lý?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nên chọn bể có nước ấm vừa khoảng 28–31°C (tránh hồ quá lạnh hoặc bồn ngâm sục nóng trên 37°C). Mỗi buổi tập chỉ nên duy trì 20–30 phút vận động vừa sức kèm nghỉ giải lao uống đủ nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'ba-bau-hoc-boi-co-tot-khong', text: '1. Bà bầu học bơi có an toàn không & Lợi ích nâng đỡ thai kỳ' },
+  { id: 'luu-y-theo-3-tam-ca-nguyet', text: '2. Lưu ý tập bơi theo từng tam cá nguyệt & Chống chỉ định' },
+  { id: 'kieu-boi-va-bai-tap-nuoc-an-toan', text: '3. Kiểu bơi phù hợp cho mẹ bầu & Nguyên tắc 5 không dưới nước' },
+  { id: 'chon-be-boi-va-hinh-thuc-hoc-1-1', text: '4. Tiêu chí chọn bể bơi sạch & Hình thức học kèm 1:1 cho thai phụ' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên thực hành khởi động nhẹ nhàng trước khi tập bơi an toàn dưới sự hướng dẫn của HLV"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Đau lưng, phù nề cổ chân và mất ngủ ở giữa thai kỳ khiến nhiều chị em tìm hiểu <strong>bà bầu học bơi</strong> như một hình thức vận động nhẹ dưới nước.
+    Nếu bạn đang băn khoăn mẹ bầu chưa biết bơi có tập được không, nên bơi vào tháng thứ mấy và kiểu bơi nào êm cho vùng chậu, hướng dẫn chi tiết dưới đây tóm tắt các nguyên tắc an toàn quan trọng trước khi xuống bể.
+  </p>
+
+  <h2 id="ba-bau-hoc-boi-co-tot-khong">1. Bà bầu học bơi có an toàn không &amp; Lợi ích nâng đỡ thai kỳ</h2>
+  <p>
+    Với thai kỳ bình thường không có chỉ định hạn chế vận động từ bác sĩ sản khoa, bơi lội và vận động dưới nước là bộ môn rất ít tác động chấn thương lên khớp:
+  </p>
+  <ul>
+    <li><strong>Giảm áp lực cột sống &amp; khớp háng:</strong> Lực đẩy của nước nâng đỡ phần lớn trọng lượng cơ thể và bụng bầu, giúp giảm đau thắt lưng rõ rệt.</li>
+    <li><strong>Hỗ trợ tuần hoàn &amp; giảm phù chân:</strong> Vận động nhịp nhàng hai chân dưới áp suất nước giúp máu lưu thông nhẹ nhàng hơn.</li>
+    <li><strong>Điều hòa hô hấp &amp; ngủ sâu hơn:</strong> Tập hít thở đều đặn theo nhịp giúp thai phụ thư giãn tinh thần và cải thiện giấc ngủ ban đêm.</li>
+  </ul>
+
+  <h2 id="luu-y-theo-3-tam-ca-nguyet">2. Lưu ý tập bơi theo từng tam cá nguyệt &amp; Chống chỉ định</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Giai đoạn thai kỳ</th>
+          <th>Khuyến nghị thực tế</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tam cá nguyệt 1 (Tuần 1–12)</strong></td>
+          <td>Nếu chưa từng biết bơi, thường nên ưu tiên nghỉ ngơi hoặc chỉ đi bộ nhẹ nếu sức khỏe ổn định và không nghén nặng; tránh gắng sức nín thở</td>
+        </tr>
+        <tr>
+          <td><strong>Tam cá nguyệt 2 (Tuần 13–27)</strong></td>
+          <td><strong>Giai đoạn thuận lợi nhất:</strong> Thai nhi bám ổn định hơn, bụng chưa quá nặng — hợp học làm quen nước, đi bộ dưới bể nông và tập <a href="/huong-dan-hoc-boi/">bơi ếch nhẹ</a></td>
+        </tr>
+        <tr>
+          <td><strong>Tam cá nguyệt 3 (Từ tuần 28)</strong></td>
+          <td>Giảm tốc độ và thời lượng xuống 15–25 phút/buổi ở khu nước đứng chạm đáy, hạn chế nằm ngửa quá lâu gây chèn ép tĩnh mạch chủ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Các trường hợp KHÔNG xuống bể bơi:</strong> Thai phụ có tiền sử dọa sảy thai, nhau tiền đạo, cổ tử cung ngắn, rỉ ối, ra máu âm đạo, tiền sản giật, huyết áp thai kỳ chưa kiểm soát hoặc đang viêm nhiễm phụ khoa cần tham vấn bác sĩ và dừng tập ngay.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên hướng dẫn học viên giữ thăng bằng và nhịp thở an toàn ở khu nước nông" loading="lazy" width="1920" height="1081" />
+    <figcaption>Mẹ bầu mới tập luôn cần thực hành ở khu vực đứng chạm đáy, đi giày dép chống trượt trên thành bể và có người kèm sát.</figcaption>
+  </figure>
+
+  <h2 id="kieu-boi-va-bai-tap-nuoc-an-toan">3. Kiểu bơi phù hợp cho mẹ bầu &amp; Nguyên tắc 5 không dưới nước</h2>
+  <ul>
+    <li><strong>Bơi ếch nhịp chậm &amp; đi bộ dưới nước:</strong> Giữ phần thân cân bằng ngang mặt nước, không ưỡn võng lưng sâu quá mức và thở ra từ từ thay vì nín hơi lâu.</li>
+    <li><strong>Tập đạp chân nhẹ bám phao:</strong> Rất an toàn cho người chưa biết bơi muốn vận động chân tay giảm mỏi khớp mà không bị áp lực phải bơi xa.</li>
+    <li><strong>Nguyên tắc cần tránh:</strong> (1) Không nhảy chúi đầu hay trượt ống nước; (2) Không tập bơi bướm gập bụng mạnh; (3) Không ngâm bồn sục nóng hay phòng xông hơi trên 37°C; (4) Không tập tới mức thở dốc hụt hơi; (5) Dừng ngay nếu chóng mặt, đau bụng hoặc co thắt tử cung.</li>
+  </ul>
+
+  <h2 id="chon-be-boi-va-hinh-thuc-hoc-1-1">4. Tiêu chí chọn bể bơi sạch &amp; Hình thức học kèm 1:1 cho thai phụ</h2>
+  <p>
+    Khi chọn nơi tập ở hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> hay <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a> cho mẹ bầu:
+  </p>
+  <ul>
+    <li><strong>Ưu tiên bể lọc ozone hoặc điện phân muối có gia nhiệt:</strong> Nước ấm ổn định khoảng 28–31°C, ít mùi clo gắt và có bậc thang tay vịn lên xuống dễ đi.</li>
+    <li><strong>Chọn giờ vắng người &amp; HLV kèm 1:1:</strong> Tránh khung giờ chiều quá đông dễ bị va chạm vùng bụng; học kèm riêng 1:1 (<a href="/lop-hoc-boi/">xem chương trình lớp học bơi</a>) giúp điều chỉnh tốc độ linh hoạt theo thể trạng từng tuần thai.</li>
+    <li>Xem <a href="/hoc-boi-nguoi-lon/">lớp bơi người lớn nhẹ nhàng</a>, <a href="/bang-gia/">bảng giá tham khảo</a> hoặc nhắn qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để trao đổi thêm với HLV nữ khi có nhu cầu kèm riêng.</li>
+  </ul>
+
+  <h3>Bà bầu nên mang phụ kiện gì để chống trơn trượt ở hồ bơi?</h3>
+  <p>
+    Ngoài đồ bơi co giãn chuyên dụng cho bụng bầu và kính bơi vừa khít, mẹ bầu nên chuẩn bị một đôi dép nhựa đế bám chống trơn trượt khi di chuyển quanh thành bể và phòng tắm tráng.
+  </p>
+</BlogLayout>

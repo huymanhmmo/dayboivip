@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bà bầu học bơi được không? Lưu ý tam cá nguyệt & Kiểu bơi',
+    slug: 'ba-bau',
+    excerpt: 'Giải đáp bà bầu học bơi có an toàn không: mốc tam cá nguyệt thứ 2 nên tập, kiểu bơi ếch và đi bộ dưới nước giảm đau lưng, cùng các dấu hiệu cần dừng bơi ngay.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'An Toàn Bơi Lội',
+    categorySlug: 'an-toan-boi-loi',
+    tags: ['An toàn bơi lội', 'Bơi lội người lớn', 'Góc tư vấn'],
+    tagSlugs: ['an-toan-boi-loi', 'hoc-boi-nguoi-lon', 'goc-tu-van'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi 02 Lê Quý Đôn Huế: Lịch ca bơi & Giá vé Kình Ngư',
     slug: 'dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue',
     excerpt: 'Cập nhật lịch học bơi bể 02 Lê Quý Đôn Huế (Trung tâm Thể thao Dưới nước – CLB Kình Ngư): bể 50m chuẩn thi đấu, ca sáng 06h–08h, chiều 16h30–18h30, vé 15k–30k.',

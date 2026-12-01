@@ -351,7 +351,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đăng ký học bơi tại đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi hồ bơi kỳ hoa sư vạn hạnh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | bài học kinh nghiemj dạy môn bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bà bầu học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BA-BAU` |
+| bà bầu học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ba-bau/) | `NEW-TOPIC-BA-BAU` |
 | biển học là vô cùng ai không bơi sẽ chìm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | beể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
 | beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |

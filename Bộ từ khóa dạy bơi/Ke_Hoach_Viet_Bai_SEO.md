@@ -145,7 +145,7 @@
 | ✅ `NEW-POOL-LANGHOA` | Học bơi ở Hồ bơi Làng Hoa (Gò Vấp) | học bơi ở hồ bơi làng hoa, học bơi hồ bơi làng hoa gò vấp | `/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/` |
 | ✅ `NEW-POOL-THIENTHAI` | Học bơi ở Hồ bơi Thiên Thai | học bơi ở hồ bơi thiên thai, dđăng ký học bơi ở hồ bơi thiên thai | `/ho-boi-thien-thai/` |
 | ✅ `NEW-POOL-LQDH` | Học bơi Trường Lê Quý Đôn (Huế) | học bơi ở lê quý đôn huế, lịch học bơi lê quý đôn huế | `/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/` |
-| `NEW-TOPIC-BA-BAU` | Bà bầu có nên học bơi không? Lưu ý an toàn & Kiểu bơi phù hợp | bà bầu học bơi | `/ba-bau/` |
+| ✅ `NEW-TOPIC-BA-BAU` | Bà bầu có nên học bơi không? Lưu ý an toàn & Kiểu bơi phù hợp | bà bầu học bơi | `/ba-bau/` |
 | `NEW-POOL-NEU` | Bể bơi Đại học Kinh tế Quốc dân | beể bơi đại học kinh tế quốc dân | `/dia-diem-hoc-boi/neu/` |
 | `NEW-POOL-PTPN` | Bể bơi Học viện Phát triển Phụ nữ | bể bơi học viện phát triển phụ nữ | `/dia-diem-hoc-boi/ptpn/` |
 | `NEW-POOL-QUANHOA` | Học bơi ở Bể bơi Quan Hoa (Cầu Giấy) | bể bơi quan hoa học bơi | `/dia-diem-hoc-boi/quanhoa/` |
