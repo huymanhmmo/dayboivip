@@ -1270,7 +1270,8 @@
   "hoc-boi-hung-yen:he thong be boi resort ecopark westbay rung co vuon tung": {
     "slug": "he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen",
     "detailHref": "/dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-hung-yen:be boi minh hoang yen my": {
     "slug": "be-boi-minh-hoang-yen-my-hung-yen",

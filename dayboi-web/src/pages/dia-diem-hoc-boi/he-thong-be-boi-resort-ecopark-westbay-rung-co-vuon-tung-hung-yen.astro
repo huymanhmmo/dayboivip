@@ -1,0 +1,197 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hệ thống Bể bơi Ecopark",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "KĐT Ecopark, Văn Giang",
+    "addressLocality": "Văn Giang",
+    "addressRegion": "Hưng Yên",
+    "addressCountry": "VN"
+  },
+  "telephone": "024.6262.7788",
+  "openingHours": "Mo-Su 06:00-20:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người ngoài (khách vãng lai) có vào bơi và học bơi tại Ecopark được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể bơi nội khu tại Ecopark (Rừng Cọ, WestBay, Thủy Nguyên, Aquabay, Solforest) ưu tiên cư dân có thẻ hoặc khách đi cùng cư dân đăng ký với Ban quản lý. Mức vé khách ngoài tham khảo khoảng 100.000đ/lượt (tùy chính sách từng phân khu và mùa)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi cư dân Ecopark khu Rừng Cọ, Thủy Nguyên, Aquabay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé cư dân rất ưu đãi: tại khu Rừng Cọ khoảng 25.000đ (trẻ em) – 50.000đ (người lớn); tại clubhouse Thủy Nguyên và Sky 2–3 Aquabay khoảng 40.000đ/lượt; tại bể tràn Park 1–2 Aquabay khoảng 50.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa thu đông học bơi ở Ecopark nên chọn bể nào có nước ấm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi trời chuyển lạnh, cư dân nên chuyển từ các bể resort ngoài trời sang Bể bơi bốn mùa nước ấm Solforest Ecopark (nhiệt độ ổn định khoảng 28–30°C, SĐT quầy 024.6262.7799) để trẻ em không bị nhiễm lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí thuê giáo viên Swim For Life dạy bơi 1 kèm 1 tại Ecopark bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Swim For Life nhận kèm riêng tại các cụm bể Ecopark với mức học phí tham khảo 3.500.000đ – 4.500.000đ/khóa 1:1 (nhóm 2–3 bạn từ 2.000.000đ – 2.800.000đ/người) bảo hành biết bơi chuẩn kỹ thuật và đứng nước sâu."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'bang-gia-be-boi-ecopark-theo-phan-khu', text: '1. Tổng hợp các bể bơi tại Ecopark, giờ mở cửa & bảng giá vé' },
+  { id: 'quy-dinh-the-cu-dan-va-khach-ngoai', text: '2. Quy định thẻ cư dân, khách ngoài & Liên hệ EcoPM' },
+  { id: 'be-bon-mua-solforest-va-lop-hoc-boi-ecopark', text: '3. Lựa chọn mùa đông (Solforest) & Lớp học bơi tại Ecopark' },
+  { id: 'kinh-nghiem-chon-khung-gio-boi-ecopark', text: '4. Kinh nghiệm chọn giờ bơi thoáng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên nhỏ tuổi làm quen nước và khởi động trước khi tập bơi tại khu vực Ecopark"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Sở hữu hệ sinh thái cây xanh rộng lớn ngay cửa ngõ phía Đông Nam Hà Nội, đại đô thị Ecopark (Văn Giang, thuộc vùng <a href="/hoc-boi-hung-yen/">học bơi Hưng Yên</a>) quy tụ nhiều bể bơi phong cách resort và bể nước ấm hiện đại.
+    Nếu bạn là cư dân mới chuyển về hoặc gia đình đang tìm <strong>học bơi trong Ecopark</strong>, bài viết dưới đây cập nhật chi tiết giá vé từng phân khu Rừng Cọ, Thủy Nguyên, Aquabay, Solforest cùng lộ trình học kèm 1:1.
+  </p>
+
+  <h2 id="bang-gia-be-boi-ecopark-theo-phan-khu">1. Tổng hợp các bể bơi tại Ecopark, giờ mở cửa &amp; bảng giá vé</h2>
+  <p>
+    Các bể bơi ngoài trời tại Ecopark thường mở 2 khung giờ chính hằng ngày vào mùa nắng nóng: <strong>ca sáng 06h00 – 11h00</strong> và <strong>ca chiều 14h00 – 20h00</strong> (có thể thay đổi nhẹ theo bảo trì từng phân khu):
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Phân khu / Tên bể bơi</th>
+          <th>Mô hình &amp; Đối tượng</th>
+          <th>Giá vé cư dân tham khảo</th>
+          <th>Giá khách đi cùng / ngoài</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bể bơi Rừng Cọ (Palm Springs)</strong></td>
+          <td>Ngoài trời, tách riêng bể trẻ em &amp; người lớn, nhiều cây xanh</td>
+          <td>Trẻ em ~<strong>25.000đ</strong> | Người lớn ~<strong>50.000đ</strong></td>
+          <td>Khoảng <strong>100.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Clubhouse Thủy Nguyên &amp; Sky 2–3</strong></td>
+          <td>Ngoài trời hiện đại, phù hợp gia đình có trẻ nhỏ</td>
+          <td>Khoảng <strong>40.000đ/lượt</strong></td>
+          <td>Khoảng <strong>100.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi Park 1–2 (Aquabay)</strong></td>
+          <td>Bể tràn thiết kế cao cấp giữa cụm Park River – Aquabay</td>
+          <td>Khoảng <strong>50.000đ/lượt</strong></td>
+          <td>Khoảng <strong>100.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-solforest-ecopark-hung-yen/">Bể bốn mùa Solforest Ecopark</a></strong></td>
+          <td>Trong nhà, gia nhiệt nước ấm <strong>28–30°C</strong>, lọc ozone</td>
+          <td>Theo chính sách thẻ cư dân / hội viên tòa Solforest</td>
+          <td>Hỏi quầy lễ tân Solforest (<code>024.6262.7799</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="quy-dinh-the-cu-dan-va-khach-ngoai">2. Quy định thẻ cư dân, khách ngoài &amp; Liên hệ EcoPM</h2>
+  <ul>
+    <li><strong>Bắt buộc mang thẻ cư dân / xác nhận chủ hộ:</strong> Để mua vé mức giá 25k–50k, bạn cần quẹt thẻ cư dân hoặc đi cùng chủ căn hộ tại phân khu tương ứng. Khách vãng lai bên ngoài chỉ được mua vé khi đi kèm cư dân bảo lãnh theo đúng nội quy Ban quản lý dịch vụ đô thị EcoPM.</li>
+    <li><strong>Đầu mối kiểm tra giờ mở &amp; vệ sinh nước:</strong> Liên hệ Ban quản lý tiện ích WestBay &amp; Rừng Cọ <code>024.6262.7788</code> hoặc lễ tân Solforest <code>024.6262.7799</code> trước khi đặt lịch xuống bể, tránh khung giờ vệ sinh hồ định kỳ đầu tuần.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên Swim For Life theo sát kỹ thuật thở và an toàn nước cho học viên nhí tại Ecopark" loading="lazy" width="1920" height="1081" />
+    <figcaption>Cư dân nhí từ 4–5 tuổi học bơi tại Ecopark được hướng dẫn chuẩn kỹ thuật nổi nước và xử lý an toàn trước khi bơi đường dài.</figcaption>
+  </figure>
+
+  <h2 id="be-bon-mua-solforest-va-lop-hoc-boi-ecopark">3. Lựa chọn mùa đông (Solforest) &amp; Lớp học bơi tại Ecopark</h2>
+  <p>
+    Khi đăng ký <strong>học bơi tại Ecopark</strong> cùng đội ngũ huấn luyện viên Swim For Life:
+  </p>
+  <ul>
+    <li><strong>Học bơi hè cho trẻ em &amp; người lớn (Rừng Cọ, WestBay, Aquabay):</strong> Khai thác các bể ngoài trời nhiều cây xanh vào buổi sáng (06h30–08h30) hoặc sau 16h30 chiều để tránh nắng gắt mà vẫn đủ ấm nước.</li>
+    <li><strong>Duy trì tập luyện mùa thu đông:</strong> Chuyển sang <a href="/dia-diem-hoc-boi/be-boi-bon-mua-solforest-ecopark-hung-yen/">bể bơi bốn mùa nước ấm Solforest</a> (28–30°C) giúp bé tiếp nối mạch tập xuyên suốt không gián đoạn vì thời tiết lạnh.</li>
+    <li><strong>Mức học phí tham khảo:</strong> Lớp nhóm nhỏ cư dân 2–3 người từ <strong>2.000.000đ – 2.800.000đ/người</strong> và lớp kèm riêng 1:1 từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, đứng nước an toàn (chưa gồm vé cổng). Tham khảo thêm tại <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc nhắn trực tiếp tại <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-chon-khung-gio-boi-ecopark">4. Kinh nghiệm chọn giờ bơi thoáng &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Vào cuối tuần, các hồ ngoài trời như Thủy Nguyên, Sky 2–3 và Rừng Cọ thường khá đông gia đình và trẻ nhỏ vui chơi lúc 16h30–18h30. Nếu bạn muốn học kỹ thuật tập trung, hãy đặt lịch khung <strong>06h30 – 08h30 sáng</strong> hoặc <strong>14h30 – 16h00 ngày thường</strong>.
+  </p>
+
+  <h3>Nếu không phải cư dân Ecopark ở gần khu vực Long Biên – Gia Lâm có bể nào khác không?</h3>
+  <p>
+    Học viên sống ngoài KĐT Ecopark có thể sang các bể bơi công cộng bán vé tự do quanh Long Biên hoặc cụm Bát Tràng / Ocean Park trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> và <a href="/hoc-boi-hung-yen/">danh bạ Hưng Yên</a> để không vướng điều kiện thẻ cư dân.
+  </p>
+</BlogLayout>

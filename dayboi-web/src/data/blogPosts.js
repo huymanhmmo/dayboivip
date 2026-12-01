@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi tại Ecopark: Giá vé Rừng Cọ, Aquabay & Bể bốn mùa',
+    slug: 'dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen',
+    excerpt: 'Review học bơi trong Ecopark (Văn Giang, Hưng Yên): giá vé cư dân 25k–50k, khách ngoài ~100k tại Rừng Cọ, Thủy Nguyên, Aquabay & bể bốn mùa nước ấm Solforest.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hưng Yên'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-hung-yen'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi theo buổi: Giá 1 buổi & Nên đóng lẻ hay trọn gói?',
     slug: 'theo-buoi',
     excerpt: 'Phân tích ưu nhược điểm học bơi theo buổi (giá thuê HLV kèm 1 buổi ở Hà Nội, TP.HCM & Gò Vấp) so với khóa trọn gói, giúp chọn hình thức học tiết kiệm và hiệu quả.',

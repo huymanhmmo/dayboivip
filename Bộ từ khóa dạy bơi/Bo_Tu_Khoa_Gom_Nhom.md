@@ -417,7 +417,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại biên hòa | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
 | học bơi tại bình dương | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi tại bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
-| học bơi trong ecopark | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ECOPARK` |
+| học bơi trong ecopark | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen/) | `NEW-POOL-ECOPARK` |
 | học bơi trong một tháng | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi trong quan doi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trong tiếng anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -431,7 +431,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại công viên nguyên công hoan | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại công viên phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |
 | học bơi tại dĩ an | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
-| học bơi tại ecopark | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ECOPARK` |
+| học bơi tại ecopark | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen/) | `NEW-POOL-ECOPARK` |
 | học bơi tại fosco | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại hai bà trưng và hoàng mai | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
 | học bơi tại hồ bơi lý thánh tông | 0 | - | 0.00 | - | ✅ Đã có | `/` |
