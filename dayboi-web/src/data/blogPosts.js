@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Đại học Kinh tế Quốc dân (NEU): Địa điểm & Giá vé',
+    slug: 'be-boi-dai-hoc-kinh-te-quoc-dan',
+    excerpt: 'Giải đáp về bể bơi Đại học Kinh tế Quốc dân (NEU, 207 Giải Phóng): địa điểm học môn bơi lội liên kết và review Bể bơi Bách Khoa 40 Tạ Quang Bửu, Tăng Bạt Hổ gần trường.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hai Bà Trưng'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hai-ba-trung'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bà bầu học bơi được không? Lưu ý tam cá nguyệt & Kiểu bơi',
     slug: 'ba-bau',
     excerpt: 'Giải đáp bà bầu học bơi có an toàn không: mốc tam cá nguyệt thứ 2 nên tập, kiểu bơi ếch và đi bộ dưới nước giảm đau lưng, cùng các dấu hiệu cần dừng bơi ngay.',

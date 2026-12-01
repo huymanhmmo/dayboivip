@@ -1,0 +1,179 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-dai-hoc-kinh-te-quoc-dan');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Trường Đại học Kinh tế Quốc dân (NEU) có bể bơi riêng trong khuôn viên không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khuôn viên Đại học Kinh tế Quốc dân (207 Giải Phóng – Trần Đại Nghĩa, Hai Bà Trưng, Hà Nội) không kinh doanh bể bơi thương mại đại trà. Sinh viên đăng ký tín chỉ môn Bơi lội tự chọn sẽ được giảng viên thông báo bể liên kết thực hành ngay từ buổi lý thuyết đầu tiên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi nào nằm sát Đại học Kinh tế Quốc dân nhất cho sinh viên tập luyện?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay cạnh khu Trần Đại Nghĩa – Tạ Quang Bửu có Bể bơi Đại học Bách Khoa (ngõ 40 Tạ Quang Bửu), cách cổng NEU chỉ vài phút đi bộ. Ngoài ra trong bán kính 1–3km có Bể bơi bốn mùa Tăng Bạt Hổ (số 3 Tăng Bạt Hổ) và bể Times City."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé Bể bơi Bách Khoa 40 Tạ Quang Bửu gần NEU hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại Bể bơi Bách Khoa là khoảng 30.000đ – 50.000đ cho sinh viên có thẻ/vé ưu đãi, 40.000đ – 60.000đ cho trẻ em và 80.000đ – 90.000đ cho khách ngoài người lớn (mở cửa ca sáng 05h30–09h30 và chiều 15h00–20h00)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên NEU sợ nước nên tự tập hay đăng ký học bơi nhóm trước khi vào học phần?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tín chỉ thể chất thường đông học viên trong 1 ca nên sinh viên sợ nước dễ bị tâm lý khi xuống bể sâu 1,8m. Nếu chưa biết nổi hoặc chưa kiểm soát nhịp thở, bạn nên ghép nhóm 2–3 người học 8–12 buổi trước để qua môn thoải mái."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-be-boi-dai-hoc-kinh-te-quoc-dan', text: '1. Thực tế Bể bơi Đại học Kinh tế Quốc dân (207 Giải Phóng – NEU)' },
+  { id: 'danh-sach-be-boi-gan-neu-va-gia-ve', text: '2. Các bể bơi sát cổng NEU & Giá vé cho sinh viên (Bách Khoa, Tăng Bạt Hổ)' },
+  { id: 'kinh-nghiem-thi-mon-boi-noi-trung-chi', text: '3. Kinh nghiệm luyện tập chuẩn bị thi chứng chỉ / tín chỉ thể chất' },
+  { id: 'hoc-phi-ghep-nhom-sinh-vien-hai-ba-trung', text: '4. Chi phí ghép lớp sinh viên Swim For Life & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi 50m ngoài trời khu vực Tạ Quang Bửu Bách Khoa sát Đại học Kinh tế Quốc dân"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Mỗi kỳ đăng ký tín chỉ Giáo dục thể chất hoặc vào đợt nắng nóng, rất nhiều sinh viên tìm kiếm từ khóa
+    <strong>bể bơi Đại học Kinh tế Quốc dân (NEU)</strong> để xem trường có hồ bơi trong khuôn viên 207 Giải Phóng không và khu <a href="/hoc-boi-ha-noi/hai-ba-trung/">quận Hai Bà Trưng</a> có bể nào gần cổng Trần Đại Nghĩa – Tạ Quang Bửu nhất.
+    Dưới đây là thông tin xác thực về môn Bơi lội tại NEU và bảng giá các bể kế cận.
+  </p>
+
+  <h2 id="thuc-te-be-boi-dai-hoc-kinh-te-quoc-dan">1. Thực tế Bể bơi Đại học Kinh tế Quốc dân (207 Giải Phóng – NEU)</h2>
+  <p>
+    Trường <strong>Đại học Kinh tế Quốc dân</strong> sở hữu cơ sở vật chất hiện đại cho giảng đường, thư viện và nhà thi đấu đa năng, đồng thời có đưa <strong>môn Bơi lội</strong> vào chương trình Giáo dục thể chất tự chọn theo nhu cầu.
+    Tuy nhiên, ngay trong khuôn viên chính <strong>207 Giải Phóng / Trần Đại Nghĩa</strong> hiện <strong>không mở bể bơi thương mại công cộng</strong>; địa điểm xuống nước thực hành của học phần được giảng viên bộ môn thông báo cụ thể theo từng đợt liên kết vào buổi lý thuyết đầu tiên.
+  </p>
+
+  <h2 id="danh-sach-be-boi-gan-neu-va-gia-ve">2. Các bể bơi sát cổng NEU &amp; Giá vé cho sinh viên (Bách Khoa, Tăng Bạt Hổ)</h2>
+  <p>
+    Sinh viên NEU ở ký túc xá Giải Phóng – Trần Đại Nghĩa hoặc trọ khu Bách Khoa – Minh Khai có thể đi bộ hoặc chạy xe vài phút tới các bể đang hoạt động ổn định:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi gần NEU</th>
+          <th>Địa chỉ &amp; Khoảng cách</th>
+          <th>Giờ mở &amp; Giá vé tham khảo</th>
+          <th>Điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/">Bể bơi Đại học Bách Khoa</a></strong></td>
+          <td>Số 1 ngõ <strong>40 Tạ Quang Bửu</strong> (sát vách NEU)</td>
+          <td>05h30–09h30 &amp; 15h00–20h00 | Sinh viên 30k–50k, Khách ngoài 80k–90k</td>
+          <td>Bể ngoài trời 400m² (dài chuẩn 50m, sâu 1,2m–1,8m), rất gần khu KTX NEU</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/hoc-boi-tang-bat-ho/">Bể bơi bốn mùa Tăng Bạt Hổ</a></strong></td>
+          <td>Số 3 Tăng Bạt Hổ, Hai Bà Trưng (~2km)</td>
+          <td>05h00–20h30 | Trẻ em ~90k, Người lớn ~120k</td>
+          <td>Bể nước ấm trong nhà có mái che, tập được cả mùa thu đông lạnh</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-vinhomes-times-city-ha-noi/">Cụm bể khu Times City / Bạch Mai</a></strong></td>
+          <td>458 Minh Khai / trục Lê Thanh Nghị</td>
+          <td>Theo khung giờ ban quản lý &amp; thẻ cư dân</td>
+          <td>Tiện kết nối cho nhóm sinh viên ở khu Minh Khai – Trương Định</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên hướng dẫn sinh viên tập nhịp thở và kỹ thuật chân ếch chuẩn trước kỳ thi thể chất" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sinh viên nên nắm vững nhịp thở dưới nước và đứng nước sâu trước khi thi kiểm tra cự ly ở bể 50m.</figcaption>
+  </figure>
+
+  <h2 id="kinh-nghiem-thi-mon-boi-noi-trung-chi">3. Kinh nghiệm luyện tập chuẩn bị thi chứng chỉ / tín chỉ thể chất</h2>
+  <ul>
+    <li><strong>Luyện hơi thở đúng cách trước khi chạy cự ly:</strong> Đa số sinh viên hụt hơi sau 15m vì cố nín thở gồng cổ thay vì thổi bong bóng đều trong nước rồi ngoi lên hít bằng miệng.</li>
+    <li><strong>Đạp chân ếch chuẩn góc bàn chân:</strong> Với <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, bẻ bàn chân gạt ngang ra sau sẽ tạo lực đẩy mạnh gấp đôi so với đạp mũi chân duỗi thẳng, giúp qua cự ly 25m–50m nhẹ nhàng.</li>
+    <li><strong>Làm quen độ sâu 1,8m từ từ:</strong> Các bể tiêu chuẩn trường đại học thường sâu 1,2m ở đầu nông và sâu dần về 1,8m; hãy tập đứng nước ở chỗ ngực trước rồi mới bơi hết chiều dài bể.</li>
+  </ul>
+
+  <h2 id="hoc-phi-ghep-nhom-sinh-vien-hai-ba-trung">4. Chi phí ghép lớp sinh viên Swim For Life &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Nếu bạn cần thầy cô hướng dẫn trực tiếp quanh cụm <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu Hai Bà Trưng – Đống Đa:
+  </p>
+  <ul>
+    <li><strong>Lớp ghép nhóm 2–3 sinh viên:</strong> Học phí tham khảo <strong>2.000.000đ – 2.800.000đ/người</strong> cho khóa 8–12 buổi biết bơi chuẩn động tác và đứng nước tự tin (chưa gồm vé cổng).</li>
+    <li><strong>Lớp kèm riêng 1:1 (cho người sợ nước hoặc cần kịp lịch thi):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> linh động ca sáng sớm hoặc tối sau giờ học.</li>
+    <li>Xem thêm chi tiết tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn gói</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h3>Nên chờ vào lớp thể chất ở trường hay tự học bơi trước?</h3>
+  <p>
+    Nếu bạn đã dạn nước và muốn tiết kiệm tối đa, hoàn toàn có thể theo lịch học phần của trường. Ngược lại, nếu bạn sợ nước hoặc từng bị sặc nặng, chủ động học 1 khóa kèm nhóm nhỏ trước giúp tiếp thu nhẹ nhàng hơn nhiều so với lớp đông 30–40 sinh viên cùng một thầy.
+  </p>
+</BlogLayout>

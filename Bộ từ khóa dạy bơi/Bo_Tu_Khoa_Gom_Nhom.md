@@ -354,7 +354,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bà bầu học bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ba-bau/) | `NEW-TOPIC-BA-BAU` |
 | biển học là vô cùng ai không bơi sẽ chìm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | beể bơi đại học thủy lợi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-thuy-loi/` |
-| beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NEU` |
+| beể bơi đại học kinh tế quốc dân | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-kinh-te-quoc-dan/) | `NEW-POOL-NEU` |
 | beể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | beẻ bơi học viện quân sự | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quan-su/) | `NEW-POOL-HVQS` |
 | be bơi học viện chính trị quốc gia | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
