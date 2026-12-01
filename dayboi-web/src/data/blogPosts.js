@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi bể bốn mùa & Lớp học bơi trong nhà mùa đông',
+    slug: 'hoc-boi-be-bon-mua',
+    excerpt: 'Review học bơi bể bốn mùa và lớp học bơi mùa đông trong nhà nước ấm 28–30°C: lợi ích vắng người dễ tập, bảng giá vé và các bể bốn mùa chuẩn tại Hà Nội, Đà Nẵng.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Học bơi hà nội'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Hồ bơi Trường Đại học GTVT TP.HCM (UTH): Thực tế & Nơi lân cận',
     slug: 'ho-boi-dai-hoc-giao-thong-van-tai',
     excerpt: 'Giải đáp về hồ bơi Trường Đại học Giao thông Vận tải TP.HCM (UTH - Số 2 Võ Oanh Bình Thạnh, Tô Ký Quận 12) & cơ sở Cầu Giấy Hà Nội cùng điểm bơi mở ngoài.',

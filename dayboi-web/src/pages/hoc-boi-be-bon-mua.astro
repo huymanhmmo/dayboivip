@@ -1,0 +1,207 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-boi-be-bon-mua');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Nhiệt độ nước ở bể bơi bốn mùa trong nhà vào mùa đông là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể bơi bốn mùa tiêu chuẩn tại Hà Nội và Đà Nẵng thường gia nhiệt liên tục giữ nhiệt độ nước ổn định quanh mức 28°C – 30°C (kết hợp mái che kín gió và hệ thống cấp khí ấm nhẹ quanh thành bể), giúp cả trẻ em lẫn người lớn tập luyện thoải mái dù nhiệt độ ngoài trời xuống 12°C – 16°C."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nên đăng ký lớp học bơi mùa đông hay chờ đến mùa hè mới học?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học bơi mùa đông ở bể trong nhà có nhiều lợi thế vượt trội: bể vắng và sạch hơn hẳn cao điểm mùa hè, giáo viên dễ xếp lịch 1:1 khung giờ đẹp, không bị nắng gắt đen da, và bạn đã bơi vững ngay từ đầu mùa xuân để sẵn sàng đi du lịch biển."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bể bơi bốn mùa và học phí lớp học bơi mùa đông khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vé lượt vào bể bơi bốn mùa thường dao động từ 70.000đ – 150.000đ/lượt (tùy bể bình dân hay bể nước mặn khách sạn). Học phí tại Swim For Life giữ nguyên quanh năm không tăng mùa đông: nhóm nhỏ 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và kèm 1:1 từ 3.500.000đ – 4.500.000đ/khóa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Làm sao để không bị cảm lạnh khi học bơi mùa đông ở trong nhà?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bạn cần khởi động kỹ 10 phút trên cạn làm nóng khớp cơ, chuẩn bị sẵn khăn choàng bông đặt ngay sát thành bể để quấn lập tức khi bước lên khỏi nước, tắm tráng nước ấm, sấy khô hoàn toàn tóc và tai rồi mới ra ngoài đường."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'loi-ich-hoc-boi-be-bon-mua', text: '1. 4 lợi ích ít người ngờ khi đăng ký lớp học bơi mùa đông trong nhà' },
+  { id: 'tieu-chuan-be-bon-mua-nuoc-am', text: '2. Cách phân biệt bể bốn mùa nước ấm chuẩn với bể chỉ có mái che' },
+  { id: 'danh-sach-be-boi-trong-nha-tieu-bieu', text: '3. Gợi ý các bể bơi trong nhà nước ấm đáng học vào mùa đông' },
+  { id: 'quy-tac-giu-am-va-hoc-phi', text: '4. Quy tắc giữ ấm tránh cảm lạnh & Chi phí học bơi bể bốn mùa' },
+  { id: 'hoi-dap-hoc-boi-mua-dong', text: '5. Câu hỏi thường gặp khi đi học bơi mùa đông' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi bốn mùa nước ấm trong nhà kín gió phục vụ lớp học bơi mùa đông tại Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều người có thói quen đợi sang tháng 5–6 nắng nóng mới bắt đầu đi tìm lớp bơi, rồi phải chen chúc trong những hồ ngoài trời đông nghẹt người.
+    Thực tế, chọn <strong>học bơi bể bốn mùa</strong> vào mùa thu – đông lại là giai đoạn lý tưởng nhất để tập luyện bài bản.
+    Bài viết này chia sẻ kinh nghiệm thực tế khi tham gia <em>lớp học bơi mùa đông</em>, cách kiểm tra tiêu chuẩn nước ấm
+    và danh sách các bể <em>học bơi trong nhà</em> vận hành ổn định quanh năm.
+  </p>
+
+  <h2 id="loi-ich-hoc-boi-be-bon-mua">1. 4 lợi ích ít người ngờ khi đăng ký lớp học bơi mùa đông trong nhà</h2>
+  <ul>
+    <li><strong>Bể vắng thoáng, làn bơi rộng rãi:</strong> Không còn cảnh va chạm khi quạt tay hay xếp hàng lấy vé; người mới sợ nước hoàn toàn dễ tập trung vào nhịp thở và giữ thăng bằng.</li>
+    <li><strong>Nước sạch và ổn định nhiệt độ 28°C – 30°C:</strong> Bể bốn mùa trong nhà tránh được bụi bẩn, lá cây ngoài trời và hạn chế tối đa tảo rêu mùa nắng nóng.</li>
+    <li><strong>Không lo đen da, say nắng hay gián đoạn vì mưa dông:</strong> Toàn bộ <a href="/lop-hoc-boi/">lớp học bơi</a> diễn ra dưới mái kín gió, giúp duy trì đều đặn 2–3 buổi/tuần không đứt quãng lịch tập.</li>
+    <li><strong>Rèn sức đề kháng và chuẩn bị sẵn sàng cho mùa hè:</strong> Tập vận động toàn thân trong môi trường nước ấm giúp tuần hoàn máu tốt và giúp bạn tự tin du lịch biển ngay kỳ nghỉ lễ đầu năm.</li>
+  </ul>
+
+  <h2 id="tieu-chuan-be-bon-mua-nuoc-am">2. Cách phân biệt bể bốn mùa nước ấm chuẩn với bể chỉ có mái che</h2>
+  <p>
+    Trước khi đóng vé tháng hoặc đặt lớp <strong>học bơi mùa đông</strong>, bạn cần kiểm tra kỹ để không nhầm giữa <strong>bể có mái che mùa hè</strong> với <strong>bể bơi bốn mùa đúng nghĩa</strong>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí kiểm tra</th>
+          <th>Bể bốn mùa trong nhà chuẩn</th>
+          <th>Bể mái che thông thường</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hệ thống gia nhiệt</strong></td>
+          <td>Có máy heat pump/lò hơi giữ nước 28°C – 30°C xuyên suốt mùa đông</td>
+          <td>Không gia nhiệt nước; mùa đông lạnh buốt hoặc đóng cửa nghỉ đông</td>
+        </tr>
+        <tr>
+          <td><strong>Che chắn xung quanh</strong></td>
+          <td>Tường kính hoặc vách bạt kín gió 4 phía, có sưởi hành lang</td>
+          <td>Chỉ có mái tôn bên trên, hở gió lùa hai bên thành bể</td>
+        </tr>
+        <tr>
+          <td><strong>Phòng tắm tráng mùa lạnh</strong></td>
+          <td>Bình nóng lạnh đủ công suất, phòng thay đồ kín và máy sấy tóc</td>
+          <td>Thường chỉ thiết kế vòi tắm mát cho mùa hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-lan-boi-01.jpg" alt="Không gian bể bơi trong nhà có làn bơi phân chia rõ ràng và ánh sáng ấm vào mùa đông" loading="lazy" width="1920" height="1080" />
+    <figcaption>Bể bơi bốn mùa trong nhà giữ nước ấm đều và tách riêng làn học bơi, giúp người mới không bị tâm lý rụt rè vì nước lạnh.</figcaption>
+  </figure>
+
+  <h2 id="danh-sach-be-boi-trong-nha-tieu-bieu">3. Gợi ý các bể bơi trong nhà nước ấm đáng học vào mùa đông</h2>
+  <p>
+    Dưới đây là những điểm <strong>học bơi bể bốn mùa</strong> uy tín có hệ thống gia nhiệt và phòng tắm nước nóng được nhiều gia đình lựa chọn:
+  </p>
+  <ul>
+    <li>
+      <strong>Khu vực Hà Nội (<a href="/hoc-boi-ha-noi/">danh bạ Học bơi Hà Nội</a>):</strong>
+      <a href="/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/">Bể nước mặn Hapulico</a> (83 Vũ Trọng Phụng, Thanh Xuân),
+      <a href="/dia-diem-hoc-boi/green-pool-thuy-khue-ha-noi/">Green Pool 20 Thụy Khuê</a> (Tây Hồ),
+      <a href="/dia-diem-hoc-boi/be-boi-bon-mua-khach-san-bao-son-ha-noi/">Bể bốn mùa Khách sạn Bảo Sơn</a> (50 Nguyễn Chí Thanh, Đống Đa),
+      <a href="/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/">Bể bốn mùa 73 Vạn Bảo</a> (Ba Đình),
+      <a href="/dia-diem-hoc-boi/green-pool-24-nguyen-co-thach-ha-noi/">Green Pool 24 Nguyễn Cơ Thạch</a> &amp; <a href="/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/">Cung Thể thao Mỹ Đình (bể trong nhà)</a> (Nam Từ Liêm),
+      <a href="/dia-diem-hoc-boi/be-boi-bon-mua-vinhomes-times-city-ha-noi/">Vinhomes Times City</a> (Hai Bà Trưng) và <a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể Học viện An ninh C500</a> (Hà Đông).
+    </li>
+    <li>
+      <strong>Khu vực miền Trung &amp; miền Bắc khác:</strong>
+      Tại Đà Nẵng có <a href="/dia-diem-hoc-boi/be-boi-bon-mua-30-4-da-nang/">Bể bơi Bốn Mùa 30/4</a> (39 đường 30/4, Hải Châu); tại Hải Phòng có <a href="/dia-diem-hoc-boi/be-boi-bon-mua-aqua-dreams-vinhomes-imperia-hai-phong/">Bể bốn mùa Aqua Dreams Vinhomes Imperia</a> giữ nước ấm phục vụ suốt mùa đông.
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Huấn luyện viên trực tiếp chỉnh kỹ thuật nổi và thở nước cho học viên trong lớp học bơi mùa đông" loading="lazy" width="1920" height="1169" />
+    <figcaption>Bể bốn mùa ít đông vào mùa lạnh là điều kiện thuận lợi để HLV sửa kỹ từng nhịp thở cho người mới và trẻ nhỏ.</figcaption>
+  </figure>
+
+  <h2 id="quy-tac-giu-am-va-hoc-phi">4. Quy tắc giữ ấm tránh cảm lạnh &amp; Chi phí học bơi bể bốn mùa</h2>
+  <p>
+    Khi đi <strong>học bơi trong nhà</strong> vào mùa lạnh, chỉ cần tuân thủ đúng 3 nguyên tắc nhỏ là bạn hoàn toàn yên tâm về sức khỏe:
+    khởi động kỹ 10 phút trên bờ trước khi xuống nước, mang thêm áo choàng/khăn bông cỡ lớn đặt ngay cạnh thành bể (xem trọn <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">danh sách đồ cần chuẩn bị đi học bơi</a>),
+    và luôn sấy thật khô tóc cùng lau ráo ống tai trước khi bước ra cửa bể.
+  </p>
+  <p>
+    Về chi phí, vé vào cổng bể bơi bốn mùa thường từ 70.000đ – 150.000đ/lượt (tùy hạng bể). Riêng học phí giảng dạy tại Swim For Life luôn giữ ổn định quanh năm:
+    lớp nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ/khóa</strong> và lớp kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong>.
+    Bạn có thể xem trọn gói tại <a href="/bang-gia/">bảng giá khóa học bơi</a>, tham khảo thêm <a href="/huong-dan-hoc-boi/">tài liệu hướng dẫn học bơi</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được gợi ý bể nước ấm gần nhà nhất.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-mua-dong">5. Câu hỏi thường gặp khi đi học bơi mùa đông</h2>
+
+  <h3>Trẻ nhỏ từ 4–6 tuổi đi học bơi bể bốn mùa vào mùa đông có bị ho hay cảm không?</h3>
+  <p>
+    Với điều kiện nước ấm 28–30°C kín gió và phụ huynh cho bé mặc đồ bơi dài tay (hoặc giữ ấm nhẹ) cộng thêm lau khô quấn khăn ngay lúc vừa bước lên khỏi bể, tắm nước ấm và sấy khô tóc kỹ thì trẻ tập bơi mùa đông vẫn khỏe mạnh và rất ít khi bị lạnh.
+  </p>
+
+  <h3>Nếu đăng ký học bơi mùa đông 1:1 thì trung bình mất bao lâu biết bơi?</h3>
+  <p>
+    Nhờ bể bốn mùa vắng thoáng, thầy và trò tập trung 100% buổi học nên người lớn thường chỉ mất khoảng 7–10 buổi, trẻ em khoảng 10–14 buổi là tự bơi cơ bản thành thạo (tham khảo thêm <a href="/hoc-boi-mat-bao-lau/">bài phân tích thời gian biết bơi</a>).
+  </p>
+</BlogLayout>

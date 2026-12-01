@@ -182,7 +182,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hiệu quả | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
 | học bơi hoàng mai | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hoang-mai/` |
 | học bơi bể bơi thái hà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THAIHA` |
-| học bơi bể bốn mùa | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
+| học bơi bể bốn mùa | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-be-bon-mua/` |
 | dạy học bơi quận 7 100 biết bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
 | dạy học bơi đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi chuyên nghiệp | 10 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -215,7 +215,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi quận đống đa | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dong-da/` |
 | học bơi rạch miễu | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi mùa đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
+| học bơi mùa đông | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-be-bon-mua/` |
 | học bơi mất bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi mặc đồ gì | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | học bơi mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
@@ -231,7 +231,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi sinh tồn | 10 | - | 0.00 | - | ✅ Đã có | `/phong-chong-duoi-nuoc-tre-em/` |
 | học bơi thanh xuân | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/thanh-xuan/` |
 | học bơi thầy quang anh | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi trong nhà | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
+| học bơi trong nhà | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-be-bon-mua/` |
 | học bơi trên cạn | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tren-can/` |
 | học bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi qua youtube | 10 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
@@ -1351,7 +1351,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | huấn luyện viên và lớp học bơi lội dâm đãng | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trung tâm sun swimming | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khóa học dạy bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
-| lớp học bơi mùa đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
+| lớp học bơi mùa đông | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-be-bon-mua/` |
 | lớp học bơi hcm | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | lớp học bơi tại hà đông | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | lớp học bơi quận 7 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-7/` |
