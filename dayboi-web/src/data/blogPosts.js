@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Mua đồ học bơi ở đâu? Địa chỉ shop Hà Nội, TP.HCM & Lưu ý',
+    slug: 'mua-do-boi',
+    excerpt: 'Giải đáp mua đồ học bơi ở đâu tại Hà Nội & TP.HCM: gợi ý Decathlon, KinhBoi.com, SOBIE kèm checklist chọn kính bơi, mũ bơi, quần áo kháng clo và chi phí chuẩn.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '01/12',
+    category: 'Tư Vấn Khóa Học',
+    categorySlug: 'goc-tu-van',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'An toàn bơi lội'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'an-toan-boi-loi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Lớp học bơi cuối tuần (T7 & CN): Lộ trình & Mẹo đỡ đông',
     slug: 'cuoi-tuan',
     excerpt: 'Hướng dẫn đăng ký lớp học bơi cuối tuần (Thứ 7 và Chủ nhật) cho người đi làm & học sinh: lộ trình 4–6 tuần biết bơi, mẹo chọn ca ít người & học phí tham khảo.',

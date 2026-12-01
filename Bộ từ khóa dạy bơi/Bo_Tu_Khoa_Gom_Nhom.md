@@ -676,7 +676,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | miễn bơi đại học tôn đức thắng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | monster school tiết học tại hồ bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | mua lại thẻ học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| mua đồ học bơi ở đâu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DO-BOI` |
+| mua đồ học bơi ở đâu | 0 | - | 0.00 | - | ✅ Đã xuất bản (/mua-do-boi/) | `NEW-TOPIC-MUA-DO-BOI` |
 | mái che bể bơi học viện | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | môn bơi lội đại học tôn đức thắng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | môn bơi trong trương học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |

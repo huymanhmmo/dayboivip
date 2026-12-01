@@ -1,0 +1,210 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'mua-do-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người mới bắt đầu học bơi ở Hà Nội có thể mua đủ bộ đồ bơi tại đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Hà Nội, bạn có thể ghé hệ thống Decathlon (Royal City 72A Nguyễn Trãi, Times City 458 Minh Khai, Aeon Mall Hà Đông, Tasco Mall Long Biên) để thử kính và đồ bơi trực tiếp, hoặc ghé KinhBoi.com (16 ngõ 28 Đê La Thành Nhỏ / 116D ngõ 2F Quang Trung, SĐT 0937.316.789) nếu cần kính cận và phụ kiện chuyên dụng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mua đồ học bơi ở đâu tại TP.HCM để có sẵn nhiều size cho trẻ em và người lớn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, hệ thống Decathlon đặt tại Vạn Hạnh Mall (Q.10), Aeon Mall Tân Phú, Vincom Thảo Điền, Vincom Grand Park và Parc Mall (Q.8) có đủ quần áo bơi, kính cận, mũ bơi. Ngoài ra, SOBIE (457A Lê Văn Sỹ và 140 Nguyễn Thị Thập, SĐT 0937.246.898) chuyên về đồ bơi dài tay chống nắng UPF 50+."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tổng chi phí sắm bộ đồ học bơi cơ bản ban đầu khoảng bao nhiêu tiền?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Một bộ đồ học bơi cơ bản gồm quần/áo bơi, kính bơi (không độ) và mũ bơi có tổng chi phí phổ biến từ khoảng 450.000đ đến 1.100.000đ tùy chất liệu kháng clo và thương hiệu. Nếu dùng kính bơi cận, cộng thêm khoảng 150.000đ – 300.000đ cho kính."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đi học bơi có nên mua đồ rộng rãi một chút hay mặc quần short cotton thường ngày?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không nên mặc quần áo cotton hay đồ quá rộng đi bơi vì vải thấm nước nặng nề gây cản lực khi đạp chân và dễ làm tuột đồ lúc lướt nước. Nhiều bể bơi công cộng cũng quy định bắt buộc mặc đúng đồ bơi chuyên dụng chất liệu co giãn kháng clo."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'mua-do-boi-o-dau-ha-noi-tphcm', text: '1. Gợi ý địa chỉ mua đồ học bơi tại Hà Nội & TP.HCM' },
+  { id: 'checklist-mon-can-mua-va-ngan-sach', text: '2. Checklist 4 món cần sắm & mức chi phí tham khảo' },
+  { id: 'tieu-chi-chon-kinh-ao-mu-boi', text: '3. Tiêu chí chọn kích cỡ kính, mũ & đồ bơi bền lâu' },
+  { id: 'sai-lam-can-tranh-va-faq-mua-do-boi', text: '4. Lỗi hay gặp khi mua online & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học sinh trang bị đầy đủ kính bơi, mũ bơi và phao hỗ trợ trước giờ xuống bể"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Chuẩn bị đúng đồ dùng ngay trước buổi đầu của <a href="/lop-hoc-boi/">lớp học bơi</a> giúp bạn không bị nước vào mắt, giữ ấm cơ thể và tiết kiệm chi phí thay mới do mua nhầm kích cỡ hay chất liệu nhanh giãn. Dưới đây là tổng hợp câu trả lời thực tế cho thắc mắc <strong>mua đồ học bơi ở đâu</strong> tại Hà Nội, TP.HCM cùng tiêu chí chọn từng món cho trẻ nhỏ lẫn người lớn.
+  </p>
+
+  <h2 id="mua-do-boi-o-dau-ha-noi-tphcm">1. Gợi ý địa chỉ mua đồ học bơi tại Hà Nội &amp; TP.HCM</h2>
+  <p>
+    Với kính bơi và quần áo bơi ôm người, ưu tiên hàng đầu cho người mới là <strong>tới cửa hàng thử trực tiếp</strong> trước khi mua đặt online (tránh gọng kính không hợp sống mũi gây rò nước). Một số hệ thống cửa hàng thể thao lớn và shop chuyên phụ kiện bơi bạn có thể tham khảo:
+  </p>
+
+  <h3>Tại Hà Nội</h3>
+  <ul>
+    <li><strong>Hệ thống Decathlon Hà Nội:</strong> Có khu thử trực tiếp đa dạng kính bơi (gồm cả kính cận), mũ bơi, quần áo bơi người lớn – trẻ em với mức giá rõ ràng:
+      <ul>
+        <li>Vincom Mega Mall Royal City (Tầng B1, 72A Nguyễn Trãi, Thanh Xuân)</li>
+        <li>Vincom Mega Mall Times City (Tầng B1, 458 Minh Khai, Hai Bà Trưng)</li>
+        <li>Aeon Mall Hà Đông (Tầng 1, Dương Nội, Hà Đông)</li>
+        <li>Tasco Mall / Aeon Long Biên (Tầng 1, số 9 Nguyễn Văn Linh, Long Biên)</li>
+      </ul>
+    </li>
+    <li><strong>KinhBoi.com:</strong> Chuyên các dòng kính bơi, kính bơi cận, chân vịt và phụ kiện bơi lặn — địa chỉ tại Hà Nội ở số <code>16 ngõ 28 Đê La Thành Nhỏ</code> (ngõ 242 Xã Đàn) và <code>116D ngõ 2F Quang Trung</code> (SĐT: <code>0937.316.789</code> — nên gọi trước khi qua cơ sở Quang Trung).</li>
+  </ul>
+
+  <h3>Tại TP. Hồ Chí Minh &amp; khu vực lân cận</h3>
+  <ul>
+    <li><strong>Hệ thống Decathlon TP.HCM:</strong> Có mặt tại <code>Vạn Hạnh Mall</code> (11 Sư Vạn Hạnh, Q.10), <code>Aeon Mall Tân Phú</code> (30 Bờ Bao Tân Thắng), <code>Vincom Mega Mall Thảo Điền</code> (161 Xa lộ Hà Nội, Thủ Đức), <code>Vincom Mega Mall Grand Park</code> (Nguyễn Xiển, Thủ Đức), <code>Parc Mall</code> (Tạ Quang Bửu, Q.8) và <code>GO! Dĩ An</code>.</li>
+    <li><strong>Hệ thống SOBIE:</strong> Chuyên đồ bơi dài tay, đồ chống nắng UPF 50+ phù hợp bơi hồ ngoài trời và biển — cửa hàng tại <code>457A Lê Văn Sỹ</code> (Tân Bình cũ) và <code>140 Nguyễn Thị Thập</code> (Q.7 cũ), SĐT: <code>0937.246.898</code>.</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Nếu ở các tỉnh thành khác:</strong> Bạn có thể mua tại các quầy phụ kiện ngay cổng bể bơi công cộng (để thử độ hút kính trực tiếp) hoặc đặt chính hãng trên gian hàng Mall của Decathlon, Arena, Speedo, View, Phoenix sau khi đã đo kỹ vòng đầu và cân nặng theo bảng size hãng.
+  </div>
+
+  <h2 id="checklist-mon-can-mua-va-ngan-sach">2. Checklist 4 món cần sắm &amp; mức chi phí tham khảo</h2>
+  <p>
+    Người mới chỉ cần mua đúng 4 món cốt lõi dưới đây trước khi đọc thêm danh mục <a href="/dung-cu-hoc-boi/">dụng cụ học bơi</a> nâng cao (vì phao lưng, phao tay tập luyện phần lớn giáo viên hoặc bể bơi sẽ có sẵn cho mượn):
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Món đồ cần chuẩn bị</th>
+        <th>Mức giá phổ thông</th>
+        <th>Ghi chú chọn mua</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Quần / Bộ đồ bơi co giãn kháng clo</td>
+        <td>200.000đ – 550.000đ</td>
+        <td>Ưu tiên sợi Polyester/PBT hoặc Nylon pha Spandex ôm vừa người</td>
+      </tr>
+      <tr>
+        <td>Kính bơi (thường hoặc <a href="/kinh-can/">kính bơi cận</a>)</td>
+        <td>150.000đ – 450.000đ</td>
+        <td>Chọn gioăng silicone mềm, có 3 cỡ cầu mũi đi kèm nếu mũi thấp</td>
+      </tr>
+      <tr>
+        <td>Mũ bơi (Silicone hoặc vải tráng PU)</td>
+        <td>70.000đ – 180.000đ</td>
+        <td>Bắt buộc tại hầu hết bể bốn mùa để bảo vệ tóc và máy lọc</td>
+      </tr>
+      <tr>
+        <td>Dép đi bể &amp; khăn tắm nhanh khô</td>
+        <td>100.000đ – 250.000đ</td>
+        <td>Đế có rãnh chống trơn trượt trên gạch ướt thành bể</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-vien-khoi-dong.jpg"
+      alt="Học viên mặc trang phục đồ bơi ôm vừa gọn gàng khởi động trên thành bể"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Quần áo bơi vừa vặn giúp vận động khớp vai và hông thoải mái khi tập thở nước lẫn đạp chân.
+    </figcaption>
+  </figure>
+
+  <h2 id="tieu-chi-chon-kinh-ao-mu-boi">3. Tiêu chí chọn kích cỡ kính, mũ &amp; đồ bơi bền lâu</h2>
+  <ul>
+    <li><strong>Thử độ hút của kính ngay tại shop:</strong> Đặt hai tròng kính nhẹ lên hốc mắt mà <em>chưa vòng dây ra sau đầu</em>; kính đạt chuẩn sẽ tự hít nhẹ khoảng 1–2 giây trước khi rơi ra.</li>
+    <li><strong>Tránh chọn sai chất liệu vải:</strong> Không mặc đồ cotton (áo phông thường, quần short vải thô) vì vải ngậm nước rất nặng và nhanh mất dáng dưới clo. Nếu hay tập bể ngoài trời, chọn áo bơi tay lửng/dài chống nắng như gợi ý trong bài <a href="/den-da/">cách học bơi không bị đen da</a>.</li>
+    <li><strong>Chọn cỡ mũ theo độ dài tóc:</strong> Người tóc ngắn có thể chọn mũ vải phủ PU thoáng đầu; người tóc dài nên chọn mũ silicone ôm gọn hoặc mũ dáng phồng đựng búi tóc để không tuột giữa buổi.</li>
+  </ul>
+  <p>
+    Khi đã sắm đủ trang phục cá nhân, bạn có thể xem tiếp <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi từng bước</a> hoặc tham khảo lịch <a href="/cuoi-tuan/">lớp học bơi cuối tuần</a> cho người đi làm bận rộn.
+  </p>
+
+  <h2 id="sai-lam-can-tranh-va-faq-mua-do-boi">4. Lỗi hay gặp khi mua online &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Mua kính quá rẻ không có lớp chống sương (Anti-fog):</strong> Mới xuống nước vài phút kính đã mờ hơi thở, làm người mới học bị mất bình tĩnh khi úp mặt thở dưới nước.</li>
+    <li><strong>Chọn đồ bơi "dư ra một size cho rộng":</strong> Dưới nước đồ bơi chùng vải sẽ tạo lực cản lớn và dễ bị tuột khi bạn đạp chân sải hay lướt nước mạnh.</li>
+  </ul>
+
+  <h3>Người bị cận thị có mua sẵn kính bơi cận ở cửa hàng được không?</h3>
+  <p>Được. Hầu hết cửa hàng như Decathlon hay KinhBoi đều có sẵn kính bơi cận theo nấc 0.5 diop (từ -1.5 đến -7.0). Bạn nên chọn giảm 0.5 độ so với kính đeo hàng ngày; xem chi tiết tại bài <a href="/kinh-can/">học bơi với kính cận</a>.</p>
+
+  <h3>Đi học bơi ở bể bốn mùa trong nhà có cần mua áo bơi dài tay không?</h3>
+  <p>Không bắt buộc phải chống nắng trong nhà, nhưng với trẻ nhỏ hoặc người gầy dễ lạnh khi lên bờ, áo bơi giữ nhiệt tay lửng hoặc dài tay mỏng vẫn giúp giữ thân nhiệt tốt hơn.</p>
+
+  <h3>Có nên mua chung phao tập bơi cá nhân trước buổi học đầu tiên?</h3>
+  <p>Nếu đăng ký lớp cùng giáo viên, bạn nên hỏi trước giáo viên xem bể đã có sẵn phao lưng, phao ván hay chưa để tránh mua thừa kích thước không phù hợp.</p>
+</BlogLayout>
