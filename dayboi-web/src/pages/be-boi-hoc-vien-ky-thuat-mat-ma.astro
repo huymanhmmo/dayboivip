@@ -1,0 +1,191 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-ky-thuat-mat-ma');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bên trong Học viện Kỹ thuật Mật mã (141 Chiến Thắng) có bể bơi mở bán vé cho người ngoài không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Học viện Kỹ thuật Mật mã tại 141 Chiến Thắng (giáp ranh Tân Triều, Thanh Trì và Văn Quán, Hà Đông) là cơ sở đào tạo đặc thù thuộc Ban Cơ yếu Chính phủ, không vận hành bể bơi thương mại mở bán vé lượt đại trà cho người dân bên ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi gần Học viện Kỹ thuật Mật mã (đường Chiến Thắng) nào mở cửa cho sinh viên và người dân?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay trên cùng trục đường Chiến Thắng cách cổng trường chỉ vài trăm mét có Bể bơi Victory Văn Quán (196 Chiến Thắng, Hà Đông). Ngoài ra trong bán kính 1–2km còn có Bể bốn mùa Học viện An ninh Nhân dân C500, Bể bốn mùa Housinco Tân Triều và Bể bơi Hồ Gươm Plaza đều mở đón khách."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và giờ mở cửa ở các bể quanh đường Chiến Thắng – Văn Quán khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể dịch vụ khu vực Chiến Thắng – Văn Quán thường mở cửa sáng từ 05h30–11h30 và chiều tối từ 14h30–19h30/20h00 (riêng bể bốn mùa mở quanh năm). Giá vé lượt tham khảo khoảng 30.000đ – 40.000đ/lượt với trẻ em và 50.000đ – 70.000đ/lượt với người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên Học viện Mật mã muốn học bơi kèm riêng học ở bể nào thuận tiện và tiết kiệm nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sinh viên có thể ghép nhóm 2–3 bạn cùng lớp qua Swim For Life để tập tại Bể C500 Học viện An ninh hoặc cụm bể Văn Quán – Tân Triều với học phí nhóm nhỏ chỉ 2.000.000đ – 2.800.000đ/người trọn khóa bảo hành biết bơi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-be-boi-hoc-vien-mat-ma', text: '1. Xác nhận thực tế: Bên trong Học viện Kỹ thuật Mật mã có bể bơi thương mại không?' },
+  { id: 'be-boi-gan-141-chien-thang-thay-the', text: '2. 4 bể bơi mở cửa thật ngay sát đường Chiến Thắng – Văn Quán – Tân Triều' },
+  { id: 'gia-ve-va-gio-mo-cua-tham-khao', text: '3. Giờ mở cửa, giá vé tham khảo & Khóa học bơi kèm cho sinh viên Mật mã' },
+  { id: 'hoi-dap-be-boi-mat-ma', text: '4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Kỹ thuật Mật mã' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra an toàn trước khi bắt đầu buổi học bơi tại khu vực gần Học viện Kỹ thuật Mật mã Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều sinh viên và cư dân sống quanh trục Chiến Thắng – Yên Xá – Văn Quán tìm kiếm cụm từ
+    <strong>bể bơi Học viện Mật mã</strong> hay <em>bể bơi Học viện Kỹ thuật Mật mã</em> trên bản đồ để đi bơi mùa hè.
+    Tuy nhiên, do thói quen định vị gần cổng trường (141 Chiến Thắng), nhiều người dễ đi nhầm vào cổng trường công lập kiểm soát ra vào.
+    Bài viết cập nhật thực tế vị trí và chỉ thẳng các bể bơi dịch vụ gần nhất quanh đường Chiến Thắng.
+  </p>
+
+  <h2 id="thuc-te-be-boi-hoc-vien-mat-ma">1. Xác nhận thực tế: Bên trong Học viện Kỹ thuật Mật mã có bể bơi thương mại không?</h2>
+  <p>
+    Theo ghi nhận thực tế tại số <strong>141 đường Chiến Thắng</strong> (xã Tân Triều, huyện Thanh Trì giáp ranh phường Văn Quán, quận Hà Đông, Hà Nội):
+  </p>
+  <ul>
+    <li><strong>Học viện Kỹ thuật Mật mã là cơ sở đào tạo đặc thù thuộc Ban Cơ yếu Chính phủ:</strong> Khuôn viên trường kiểm soát người ra vào theo quy định cơ quan nhà nước và <strong>không có bể bơi thương mại mở cửa bán vé công khai cho khách vãng lai bên ngoài</strong>.</li>
+    <li><strong>Lý do từ khóa hay xuất hiện trên ứng dụng chỉ đường:</strong> Người dân quanh khu Yên Xá – Tân Triều – Văn Quán thường dùng mốc "gần Học viện Mật mã" để tìm các bể bơi dịch vụ nằm kế bên trên cùng đường Chiến Thắng (như số 196 Chiến Thắng) hoặc trong khu Học viện An ninh Nhân dân lân cận.</li>
+  </ul>
+
+  <h2 id="be-boi-gan-141-chien-thang-thay-the">2. 4 bể bơi mở cửa thật ngay sát đường Chiến Thắng – Văn Quán – Tân Triều</h2>
+  <p>
+    Nếu bạn đang ở gần cổng trường 141 Chiến Thắng, hãy di chuyển ngay sang 1 trong 4 địa điểm đang vận hành thực tế dưới đây trong <a href="/hoc-boi-ha-noi/ha-dong/">danh bạ Hà Đông</a> và <a href="/hoc-boi-ha-noi/thanh-tri/">danh bạ Thanh Trì</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi mở đón khách</th>
+          <th>Địa chỉ &amp; Khoảng cách từ 141 Chiến Thắng</th>
+          <th>Điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bể bơi Victory Văn Quán</strong></td>
+          <td>Số 196 Chiến Thắng, Văn Quán, Hà Đông (nằm ngay cùng tuyến phố, cách vài trăm mét)</td>
+          <td>Tiện đi bộ hoặc chạy xe 2 phút, phù hợp sinh viên và người dân tập mùa hè</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh C500</a></strong></td>
+          <td>Khu vực Trần Phú – Văn Quán, Hà Đông (cách khoảng 1km)</td>
+          <td><strong>Bể bốn mùa nước ấm quanh năm</strong>, có nhận dạy kèm học viên ngoài trường</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-housinco-tan-trieu-ha-noi/">Bể bốn mùa Housinco Tân Triều</a></strong></td>
+          <td>Mặt đường Nguyễn Xiển – Tân Triều, Thanh Trì</td>
+          <td>Bể bốn mùa trong nhà sạch đẹp, vắng thoáng dễ luyện kỹ thuật 1:1</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-ho-guom-plaza-ha-noi/">Bể bơi Hồ Gươm Plaza</a></strong></td>
+          <td>Số 102 Trần Phú, Mộ Lao, Hà Đông</td>
+          <td>Bể trong tòa nhà trung tâm tiện lợi cho người đi làm tuyến Nguyễn Trãi – Trần Phú</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên khởi động xoay khớp đúng bài trước khi xuống bể bơi tại khu vực Hà Đông Thanh Trì" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sinh viên và cư dân khu 141 Chiến Thắng chỉ mất 3–5 phút di chuyển là tới các bể mở bán vé quanh Văn Quán – Tân Triều.</figcaption>
+  </figure>
+
+  <h2 id="gia-ve-va-gio-mo-cua-tham-khao">3. Giờ mở cửa, giá vé tham khảo &amp; Khóa học bơi kèm cho sinh viên Mật mã</h2>
+  <ul>
+    <li><strong>Giờ mở cửa khu Chiến Thắng – Văn Quán:</strong> Các bể ngoài trời thường mở 2 ca (Sáng <strong>05h30 – 11h30</strong>, Chiều tối <strong>14h30 – 19h30/20h00</strong>); riêng bể bốn mùa như C500 hoặc Housinco hoạt động liên tục từ sáng tới tối xuyên cả mùa đông.</li>
+    <li><strong>Giá vé bơi tham khảo:</strong> Khoảng <strong>30.000đ – 40.000đ/lượt</strong> (trẻ em) và <strong>50.000đ – 70.000đ/lượt</strong> (người lớn); bể bốn mùa cao cấp hơn dao động từ 70k–120k/lượt.</li>
+    <li><strong>Học phí khóa học bơi tại khu vực gần trường:</strong> Sinh viên hoặc người đi làm đăng ký với Swim For Life chỉ từ <strong>2.000.000đ – 2.800.000đ/người</strong> (nhóm nhỏ 2–3 bạn) hoặc <strong>3.500.000đ – 4.500.000đ/khóa</strong> kèm riêng 1:1 (xem chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Huấn luyện viên trực tiếp chỉnh động tác thở và nổi nước cho học viên Hà Nội" loading="lazy" width="1920" height="1169" />
+    <figcaption>Ghép nhóm 2–3 bạn cùng phòng ký túc xá Học viện Mật mã giúp vừa tiết kiệm chi phí vừa biết bơi chắc chắn trong 8–12 buổi.</figcaption>
+  </figure>
+
+  <p>
+    Bạn cũng có thể tham khảo thêm hệ thống bể khác quanh <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a>, chọn điểm bình dân tại <a href="/hoc-boi-gia-re-ha-noi/">bể bơi giá rẻ Hà Nội</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được xếp lịch giáo viên đến dạy gần trục đường Chiến Thắng nhất.
+  </p>
+
+  <h2 id="hoi-dap-be-boi-mat-ma">4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Kỹ thuật Mật mã</h2>
+
+  <h3>Sinh viên ở ký túc xá 141 Chiến Thắng đi bộ tới bể nào gần nhất?</h3>
+  <p>
+    Bể bơi Victory Văn Quán ở số 196 Chiến Thắng nằm ngay trên cùng trục đường cách cổng Học viện chỉ vài trăm mét, rất thuận tiện đi bộ hoặc đi xe đạp tới tập mùa hè.
+  </p>
+
+  <h3>Mùa đông quanh khu Chiến Thắng có bể bơi nước ấm nào đang mở không?</h3>
+  <p>
+    Có. Bạn chỉ cần đi khoảng 1km ra mặt đường Trần Phú hoặc đường Nguyễn Xiển là có <a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bốn mùa C500</a> và <a href="/dia-diem-hoc-boi/be-boi-bon-mua-housinco-tan-trieu-ha-noi/">Bể bốn mùa Housinco Tân Triều</a> giữ nước ấm 28–30°C xuyên suốt mùa lạnh.
+  </p>
+</BlogLayout>

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Kỹ thuật Mật mã: Thực tế & Điểm bơi lân cận',
+    slug: 'be-boi-hoc-vien-ky-thuat-mat-ma',
+    excerpt: 'Thực tế về bể bơi Học viện Kỹ thuật Mật mã (141 Chiến Thắng, Tân Triều – Hà Đông): khuôn viên trường không mở bể thương mại và gợi ý 4 bể bơi sát cạnh trường.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Hà Đông'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'ha-dong'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi có khó không? 5 khó khăn thường gặp & Cách vượt qua',
     slug: 'hoc-boi-co-kho-khong',
     excerpt: 'Giải đáp học bơi có khó không với người lớn & trẻ nhỏ: phân tích 5 rào cản tâm lý sợ nước, hụt hơi, sặc nước và cách khắc phục dễ nhất chỉ sau 8–12 buổi.',

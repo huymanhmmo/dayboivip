@@ -90,7 +90,7 @@
 | 18 | ✅ `NEW-HCM-Q11` | Học bơi Quận 11 (bể bơi, lớp học) | **học bơi quận 11** (10) | học bơi ở quận 11 (10), khóa học bơi quận 11 (0) | 20 | `/hoc-boi-tphcm/quan-11/` | `/hoc-boi-tphcm/` & `/bang-gia/` |
 | 19 | ✅ `NEW-HCM-Q9` | Học bơi Quận 9 (TP. Thủ Đức - khu vực Q9 cũ) | **học bơi quận 9** (10) | học bơi ở quận 9 (10), học bơi ở the duc the thao quan 9 (0) | 20 | `/hoc-boi-tphcm/quan-9/` | `/hoc-boi-tphcm/` & `/bang-gia/` |
 | 20 | ✅ `NEW-TOPIC-CO-KHO` | Học bơi có khó không? Những khó khăn thường gặp & Cách vượt qua | **học bơi có khó không** (20) | những khó khăn khi học bơi (0) | 20 | `/hoc-boi-co-kho-khong/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
-| 21 | `NEW-POOL-HVMM` | Review Bể bơi Học viện Kỹ thuật Mật mã | **bể bơi học viện mật mã** (10) | bể bơi học viện kỹ thuật mật mã (10) | 20 | `/dia-diem-hoc-boi/hvmm/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
+| 21 | ✅ `NEW-POOL-HVMM` | Review Bể bơi Học viện Kỹ thuật Mật mã | **bể bơi học viện mật mã** (10) | bể bơi học viện kỹ thuật mật mã (10) | 20 | `/be-boi-hoc-vien-ky-thuat-mat-ma/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 22 | `NEW-TOPIC-BOI-CHO` | Cách học bơi chó đơn giản & Khi nào nên chuyển sang bơi ếch | **học bơi chó** (10) | cách học bơi chó (10) | 20 | `/boi-cho/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 23 | `NEW-POOL-BARIA` | Học bơi ở Bà Rịa | **học bơi ở bà rịa** (20) | *(Bài đơn từ khóa)* | 20 | `/dia-diem-hoc-boi/baria/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 24 | `NEW-POOL-DHTDTT` | Hồ bơi Đại học Thể dục Thể thao (TDTT) | **hồ bơi đại học thể dục thể thao** (20) | *(Bài đơn từ khóa)* | 20 | `/dia-diem-hoc-boi/dhtdtt/` | `/hoc-boi-tphcm/` & `/bang-gia/` |

@@ -169,7 +169,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đồ học bơi nữ | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
 | voucher học bơi | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bể bơi học viện quân sự | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQS` |
-| bể bơi học viện mật mã | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVMM` |
+| bể bơi học viện mật mã | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-mat-ma/` |
 | có 30 học sinh đang tập bơi trong đó | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi kỳ đồng | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-ky-dong-tphcm/` |
 | học bơi long biên | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
@@ -1150,7 +1150,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | cách bơi cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách bơi cho người mới học | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | bể bơi học viện kỹ thuật quân sự mở cửa | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
-| bể bơi học viện kỹ thuật mật mã | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVMM` |
+| bể bơi học viện kỹ thuật mật mã | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-mat-ma/` |
 | cách học bơi đơn giản nhất | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | giá vé bể bơi học viện kỹ thuật quân sự | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-ky-thuat-quan-su/` |
 | video dạy cách học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/video-hoc-boi/` |
