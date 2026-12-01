@@ -294,7 +294,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận 11 | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-11/` |
 | học làm huấn luyện viên bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
-| học nổi khi bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-NOI` |
+| học nổi khi bơi | 10 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-noi/) | `NEW-TOPIC-HOC-NOI` |
 | học bơi ở quận hai bà trưng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
 | học bơi ở quận phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
@@ -601,7 +601,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi gần đại học công nghiệp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
 | học như bơi thuyền ngược nước không tiến sẽ lùi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học nhảy cầu tại hồ bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học nổi người khi bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-NOI` |
+| học nổi người khi bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-noi/) | `NEW-TOPIC-HOC-NOI` |
 | học phần bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khuyến mại học bơi hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | khám bệnh xin giấy miễn học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |

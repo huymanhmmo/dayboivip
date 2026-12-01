@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Kỹ thuật học nổi khi bơi không bị chìm cho người sợ nước',
+    slug: 'hoc-noi',
+    excerpt: 'Hướng dẫn kỹ thuật học nổi khi bơi cho người mới sợ nước: cách thả lỏng gáy, nổi sấp chữ X, nổi ngửa thư giãn và mẹo thu gối đứng lại an toàn chỉ sau 1 buổi.',
+    image: '/images/techniques/tap-tho-boi-ech-tren-can.jpg',
+    date: '01/12',
+    category: 'Kỹ Thuật Bơi',
+    categorySlug: 'ky-thuat-boi',
+    tags: ['Kỹ thuật bơi', 'Hướng dẫn học bơi', 'Lớp học bơi'],
+    tagSlugs: ['ky-thuat-boi', 'huong-dan-hoc-boi', 'lop-hoc-boi'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi Bể bơi Thái Hà (Đống Đa): Địa chỉ, Giá vé & Bể ấm',
     slug: 'be-boi-thai-ha',
     excerpt: 'Thông tin học bơi Bể bơi Thái Hà (Số 5 phố Thái Hà, Đống Đa): giờ mở cửa 05h30–21h00, giá vé 50k–80k và gợi ý bể bốn mùa 14 Đặng Tiến Đông ngay cạnh.',

@@ -1,0 +1,179 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'hoc-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Tại sao tập học nổi khi bơi mà chân cứ bị chìm xuống đáy bể?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hai nguyên nhân phổ biến nhất là ngẩng đầu lên nhìn về phía trước (làm phần thân dưới bị đè chìm theo nguyên lý đòn bẩy) và gồng cứng cơ đùi, cơ bụng khiến tỷ trọng cơ thể tăng lên. Chỉ cần thả lỏng cổ nhìn thẳng xuống đáy bể và hít nhẹ giữ hơi trong phổi, hông và chân sẽ tự nâng lên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người hoàn toàn không biết bơi nên tập nổi sấp hay nổi ngửa trước?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Đa số người sợ nước dễ làm quen với nổi sấp tại khu nước nông 1,0m–1,2m trước vì hai tay bám được thành bể ngay trước mặt và chỉ cần xoay đầu đứng dậy. Sau khi quen cảm giác nước nâng cơ thể, chuyển sang tập nổi ngửa thư giãn sẽ rất nhẹ nhàng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đang nổi sấp hoặc nổi ngửa làm sao để đứng dậy an toàn không bị sặc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thay vì giãy chân liên tục trong hoảng loạn, bạn chỉ cần co đồng thời hai đầu gối về phía ngực, ấn nhẹ hai lòng bàn tay xuống nước để nâng thân trên thẳng lên rồi thả hai chân chạm đáy bể mới thở ra qua mũi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tập kỹ năng nổi mất khoảng bao lâu để chuyển sang học bơi ếch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nếu tập đúng trình tự với giáo viên kèm tại bể nông, phần lớn người lớn và trẻ em chỉ mất 1–2 buổi đầu để nắm chắc nổi sấp, nổi ngửa và lướt nước rồi bước thẳng sang học chân bơi ếch."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'nguyen-ly-noi-tren-mat-nuoc', text: '1. Vì sao cơ thể nổi tự nhiên nhưng người mới lại bị chìm?' },
+  { id: 'bon-buoc-hoc-noi-cho-nguoi-moi', text: '2. 4 bước học nổi người trên mặt nước tại bể nông (an toàn 100%)' },
+  { id: 'ba-loi-sai-khi-tap-noi', text: '3. 3 lỗi sai khiến tập nổi mãi không được & Cách sửa ngay' },
+  { id: 'hoi-dap-ky-thuat-noi', text: '4. Câu hỏi thường gặp khi học nổi và tập thở dưới nước' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên thực hành động tác thở và giữ thăng bằng cơ thể trước khi tập nổi trên mặt nước"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều học viên thắc mắc <strong>học bơi có khó nhất ở khâu nổi không</strong> — câu trả lời là chỉ cần vượt qua 1–2 buổi đầu tập
+    <strong>học nổi khi bơi</strong> đúng nguyên lý, toàn bộ phần ghép tay chân bơi ếch hay bơi sải phía sau sẽ trở nên cực kỳ nhẹ nhàng.
+    Bài viết hướng dẫn chi tiết từng bước tập nổi sấp, nổi ngửa và cách thu chân đứng dậy cho người sợ nước.
+  </p>
+
+  <h2 id="nguyen-ly-noi-tren-mat-nuoc">1. Vì sao cơ thể nổi tự nhiên nhưng người mới lại bị chìm?</h2>
+  <ul>
+    <li><strong>Phổi đóng vai trò như một chiếc phao tự nhiên:</strong> Khi bạn hít vào một hơi nhẹ bằng miệng và giữ khoảng 70% lượng khí trong lồng ngực, phần thân trên tự động nổi sát mặt nước.</li>
+    <li><strong>Hiệu ứng bập bênh ở đầu và cổ:</strong> Đầu người nặng khoảng 4–5kg. Khi tập nổi sấp mà bạn ngẩng đầu nhìn thẳng về phía trước, toàn bộ phần hông và hai chân sẽ lập tức chúi xuống đáy bể.</li>
+    <li><strong>Tâm lý gồng cứng làm mất lực nâng:</strong> Càng siết vai, gồng đùi hay quẫy tay gấp gáp khi chưa quen nước, cơ thể càng nhanh tụt xuống sâu.</li>
+  </ul>
+
+  <h2 id="bon-buoc-hoc-noi-cho-nguoi-moi">2. 4 bước học nổi người trên mặt nước tại bể nông (an toàn 100%)</h2>
+  <p>
+    Hãy chọn mực nước ngang ngực (khoảng 1,0m – 1,2m) để luôn chủ động đứng dậy bất cứ lúc nào:
+  </p>
+  <ol>
+    <li><strong>Bước 1 – Thổi hơi và thả lỏng gáy trước thành bể:</strong> Hai tay bám nhẹ thành bể, hít hơi bằng miệng trên mặt nước rồi úp mặt xuống nhìn thẳng đáy bể, hai tai ngập trong nước để cảm nhận cổ vai thật mềm.</li>
+    <li><strong>Bước 2 – Nổi sấp chữ X (hay sứa nước):</strong> Hít nhẹ, buông tay khỏi thành bể, hai tay mở tự nhiên hình chữ V thoải mái, đầu cúi nhìn đáy bể. Giữ nguyên 3–5 giây cho hông và gót chân tự dâng lên gần mặt nước.</li>
+    <li><strong>Bước 3 – Học cách thu gối đứng dậy an toàn (bắt buộc tập thành thạo):</strong> Trước khi hết hơi, co hai đầu gối sát về ngực, đồng thời ấn nhẹ hai lòng bàn tay hướng xuống đáy bể để dựng thân người thẳng đứng rồi mới đặt hai chân chạm sàn.</li>
+    <li><strong>Bước 4 – Chuyển sang nổi ngửa thư giãn:</strong> Tựa nhẹ gáy ra sau để tai ngập nước, mắt nhìn thẳng lên trần hoặc bầu trời, ngực hơi mở nhẹ, tay thả lỏng sang hai bên để làm quen cảm giác giữ mặt trên nước.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hỗ trợ chỉnh tư thế thăng bằng giúp học viên học nổi an toàn trong nước" loading="lazy" width="1920" height="1169" />
+    <figcaption>Chỉ cần thả lỏng cổ nhìn xuống đáy bể và nắm chắc động tác co gối đứng dậy, người sợ nước sẽ vượt rào cản tâm lý ngay buổi đầu.</figcaption>
+  </figure>
+
+  <h2 id="ba-loi-sai-khi-tap-noi">3. 3 lỗi sai khiến tập nổi mãi không được &amp; Cách sửa ngay</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Lỗi hay gặp khi học nổi</th>
+          <th>Hệ quả ngay lập tức</th>
+          <th>Cách điều chỉnh đúng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ngẩng mặt nhìn phía trước</strong></td>
+          <td>Căng cổ gáy, chân lập tức chìm kéo cả người tụt xuống</td>
+          <td>Thu nhẹ cằm, mắt nhìn thẳng góc 90 độ xuống đáy bể (nổi sấp) hoặc thẳng lên trời (nổi ngửa)</td>
+        </tr>
+        <tr>
+          <td><strong>Co chân duỗi gập khi đang nổi ngửa</strong></td>
+          <td>Đùi chúi xuống nước vì không giữ thăng bằng trọng tâm</td>
+          <td>Đẩy nhẹ hông sát mặt nước, để hai gối chìm nhẹ tự nhiên thay vì gồng nhấc bàn chân lên</td>
+        </tr>
+        <tr>
+          <td><strong>Hoảng loạn đạp tay chân khi muốn đứng</strong></td>
+          <td>Dễ uống nước, mất nhịp thở vì quên bước thu gối</td>
+          <td>Luôn ghi nhớ: Co gối về ngực + ép hai tay xuống nước trước khi chống chân chạm đáy</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Sau khi làm chủ kỹ năng nổi sấp – nổi ngửa, bạn hãy xem tiếp lộ trình <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cơ bản</a> và tập thêm <a href="/ky-thuat-boi/ky-nang-dung-nuoc/">kỹ năng đứng nước an toàn</a> để không còn sợ khu nước sâu.
+    Nếu bạn muốn đọc giải đáp tâm lý cho người mới bắt đầu, xem thêm bài <a href="/hoc-boi-co-kho-khong/">học bơi có khó không</a>, hoặc đặt lịch tham gia <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>).
+  </p>
+
+  <h2 id="hoi-dap-ky-thuat-noi">4. Câu hỏi thường gặp khi học nổi và tập thở dưới nước</h2>
+
+  <h3>Người hơi thừa cân hay người gầy khó học nổi hơn?</h3>
+  <p>
+    Về vật lý, lớp mô mỡ nhẹ hơn nước nên người đầy đặn thường dễ nổi hơn một chút, trong khi người quá gầy hoặc cơ bắp đặc dễ bị chìm chân khi đứng yên. Tuy nhiên, nếu giữ đúng kỹ thuật lướt nhẹ và thả lỏng vai cổ, cả hai tạng người đều nổi tốt.
+  </p>
+
+  <h3>Không biết bơi tự tập nổi một mình ở bể có nguy hiểm không?</h3>
+  <p>
+    Chỉ tập ở làn nước nông từ ngực trở xuống và luôn có người đi cùng hoặc nhân viên cứu hộ quan sát trên bờ. Nếu từng bị sặc nước hay ám ảnh tâm lý, bạn nên liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để giáo viên xuống nước hỗ trợ trực tiếp ngay 2 buổi đầu.
+  </p>
+</BlogLayout>
