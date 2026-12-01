@@ -80,7 +80,8 @@
   "hoc-boi-ha-noi:cung the thao duoi nuoc my dinh": {
     "slug": "cung-the-thao-duoi-nuoc-my-dinh-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi khach san thang loi": {
     "slug": "be-boi-khach-san-thang-loi-ha-noi",

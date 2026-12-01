@@ -150,7 +150,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi quận long biên | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | bể bơi học viện quân y 103 | 20 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | hình ảnh học bơi | 20 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở cung thể thao dưới nước mỹ đình | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi ở cung thể thao dưới nước mỹ đình | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi căn bản | 20 | - | 0.00 | - | ✅ Đã có | `/` |
 | anime học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bài học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
@@ -218,7 +218,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi mùa đông | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-MUA-DONG` |
 | học bơi mất bao lâu | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi mặc đồ gì | 10 | - | 0.00 | - | ✅ Đã có | `/do-boi-hoc-sinh/` |
-| học bơi mỹ đình | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi tại hồ bơi lam sơn | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LAMSON` |
 | học bơi quận 4 | 10 | - | 0.70 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-4/` |
 | học bơi quận 8 | 10 | - | 2.08 | - | 🟡 Cần viết mới | `NEW-HCM-Q8` |
@@ -279,7 +279,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở khách sạn mường thanh | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh đà lạt | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở mipec | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MIPEC` |
-| học bơi ở mỹ đình | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi ở mỹ đình | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi ở nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | học bơi ở bình thạnh | 10 | - | 0.55 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi ở bể bơi bách khoa | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/be-boi-dai-hoc-bach-khoa-ha-noi-ha-noi/` |
@@ -390,7 +390,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi nguyễn bỉnh khiêm | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NBK` |
 | học bơi nguyễn thu trang | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ngữa | 0 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ngua/` |
-| học bơi nhanh nhất bể bơi mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi nhanh nhất bể bơi mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi nhanh nhất voz | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi nhà thi đấu hà đông | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/ha-dong/` |
 | học bơi nhà thi đấu phú thọ hcm | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
@@ -555,7 +555,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở sân bóng bộ công an | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BCA` |
 | học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
 | học bơi ở hoa lư | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOALU` |
-| học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi ở văn thánh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANTHANH` |
 | học bơi ở xa la hà đông | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-XALA` |
 | học bơi ở đâu gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
@@ -650,7 +650,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | loeps học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lop học bơi cho tre ở quận bình tân | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-tan/` |
 | loớp học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
-| loớp học bơi mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| loớp học bơi mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | lợi ích từ việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | mau don xin mien học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | may hotel học bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -819,7 +819,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi giúp phòng chống tai nạn dưới nước | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | địa điểm học bơi ở định công | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dinh-cong/` |
 | địa điệm học bơi tại hải phòng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
-| địa chỉ học bơi mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| địa chỉ học bơi mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | địa chỉ học bơi tại hải phòng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-hai-phong/` |
 | địa chỉ học bơi tịa đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | địa chỉ học bơi uy tín | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
@@ -843,7 +843,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hồ bơi 1 6 | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đồ chơi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đồng phục bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| học bơi chất lượng cao bể bơi mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi chất lượng cao bể bơi mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi chợ hòa khánh đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi cá nhân | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi có cao lên không | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1798,7 +1798,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | nên cho bé học bơi khi nào | 0 | - | 0.00 | - | ✅ Đã có | `/tre-may-tuoi-hoc-boi/` |
 | học bơi cho trẻ tự kỷ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho trẻ em mỹ đình hè 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi cho trẻ em mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| học bơi cho trẻ em mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi cho trẻ em 1 tuổi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | học bơi cho trẻ 5 tuổi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-4-5-tuoi/` |
 | học bơi cho trẻ 3 tuổi | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-2-3-tuoi/` |
@@ -1887,7 +1887,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | viì sao trẻ nên đi học lớp bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | vì sao phải cho trẻ học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | vì sao khoa học lại gấp con mực bơi nhanh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| đăng ký học bơi cho trẻ khu mỹ đình | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-MYDINH` |
+| đăng ký học bơi cho trẻ khu mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | đăng ký học bơi cho trẻ | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tre-em/` |
 | đang mong con đi học bơi được không | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | đưa con học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |

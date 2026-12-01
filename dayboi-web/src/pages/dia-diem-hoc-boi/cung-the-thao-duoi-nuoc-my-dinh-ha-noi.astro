@@ -1,0 +1,252 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Cung Thể thao Dưới nước Mỹ Đình",
+  "description": "Tổ hợp bể bơi 50m chuẩn Olympic trong nhà bốn mùa và ngoài trời trên đường Lê Đức Thọ, phường Mỹ Đình 1, quận Nam Từ Liêm, Hà Nội.",
+  "telephone": "+84-24-3785-0166",
+  "image": [
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg",
+    "https://dayboi.vip/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Đường Lê Đức Thọ, Phường Mỹ Đình 1, Quận Nam Từ Liêm",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "06:00",
+      "closes": "21:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Giá vé vào Cung Thể thao dưới nước Mỹ Đình là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé bơi lượt tham khảo tại Cung Thể thao dưới nước Mỹ Đình (Lê Đức Thọ, Nam Từ Liêm) khoảng 50.000đ – 60.000đ/lượt cho bể ngoài trời mùa hè và khoảng 80.000đ – 100.000đ/lượt cho bể bốn mùa trong nhà; quầy vé có bán thêm thẻ nhiều buổi giúp tiết kiệm chi phí khi tập lâu dài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi ở Mỹ Đình nhanh nhất mất bao nhiêu buổi và học phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với lộ trình kèm riêng 1:1 tại Swim For Life ở khu vực Mỹ Đình, người lớn có thể biết bơi cơ bản trong khoảng 7–10 buổi tập đều. Học phí nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và khóa kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ (chưa bao gồm vé vào bể)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người ngoài không phải cư dân có vào học bơi ở Vinhomes Mỹ Đình được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể bơi nội khu tại Vinhomes Gardenia (Hàm Nghi) và Vinhomes Skylake (Phạm Hùng) là tiện ích dành cho cư dân có thẻ từ, không bán vé lẻ vãng lai công khai. Nếu bạn không sống trong khu đô thị hoặc muốn linh hoạt giờ giấc hơn, Cung Thể thao dưới nước Mỹ Đình hay Green Pool 24 Nguyễn Cơ Thạch là lựa chọn mở cửa thuận tiện nhất."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Đăng ký học bơi cho trẻ em khu Mỹ Đình cần lưu ý giờ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các khung giờ dạy bơi cho trẻ em và người lớn tại Cung Thể thao Mỹ Đình thường linh hoạt từ 06h00–11h00 sáng và 14h00–21h00 chiều tối. Riêng bơi tự do theo ca công cộng thường tập trung vào sáng 06h00–07h30 và chiều 16h30–19h30; bạn nên hỏi trước quầy vé vào các ngày có giải đấu thể thao."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-so-cung-ttdn-my-dinh', text: '1. Địa chỉ & Quy mô Cung Thể thao Dưới nước Mỹ Đình' },
+  { id: 'gio-mo-cua-va-gia-ve-my-dinh', text: '2. Giờ mở cửa theo ca & Giá vé bể bơi Mỹ Đình mới nhất' },
+  { id: 'khoa-hoc-boi-nhanh-va-tre-em', text: '3. Lớp học bơi Mỹ Đình cho trẻ em & người lớn kèm 1:1' },
+  { id: 'so-sanh-vinhomes-va-be-lan-can', text: '4. Học bơi ở Vinhomes Mỹ Đình & các bể chất lượng cao lân cận' },
+  { id: 'hoi-dap-hoc-boi-my-dinh', text: '5. Câu hỏi thường gặp khi đăng ký học bơi khu Mỹ Đình' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên Swim For Life hướng dẫn kỹ thuật bơi lội chuyên sâu cho học viên khu Mỹ Đình Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Đối diện Sân vận động Quốc gia, <strong>Cung Thể thao dưới nước Mỹ Đình</strong> trên trục đường Lê Đức Thọ là tổ hợp bể bơi
+    chuẩn thi đấu quốc tế quy mô lớn bậc nhất phía Tây Hà Nội. Dù bạn muốn tìm <em>địa chỉ học bơi Mỹ Đình</em> cho bé vào mùa hè,
+    tìm <em>lớp học bơi nhanh nhất bể bơi Mỹ Đình</em> cho người lớn bận rộn, hay cân nhắc giữa Cung Mỹ Đình với bể cư dân
+    <em>Vinhomes Mỹ Đình</em>, bài review dưới đây tổng hợp đầy đủ thông số thực tế nhất.
+  </p>
+
+  <h2 id="thong-so-cung-ttdn-my-dinh">1. Địa chỉ &amp; Quy mô Cung Thể thao Dưới nước Mỹ Đình</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số vận hành</th>
+          <th>Thông tin tại Cung Thể thao Dưới nước Mỹ Đình</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Đường Lê Đức Thọ, phường Mỹ Đình 1, quận Nam Từ Liêm, Hà Nội (đối diện SVĐ Quốc gia Mỹ Đình)</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại liên hệ</strong></td>
+          <td>024.3785.0166</td>
+        </tr>
+        <tr>
+          <td><strong>Hệ thống bể</strong></td>
+          <td>Khu bể trong nhà bốn mùa gia nhiệt (bể 50m Olympic + bể 25m tập luyện) &amp; khu bể ngoài trời 50m mùa hè</td>
+        </tr>
+        <tr>
+          <td><strong>Chất lượng nước &amp; Tiện ích</strong></td>
+          <td>Hệ thống lọc tuần hoàn công suất lớn, mái vòm che cao thoáng, khu tắm tráng và gửi xe ô tô/xe máy rộng rãi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gio-mo-cua-va-gia-ve-my-dinh">2. Giờ mở cửa theo ca &amp; Giá vé bể bơi Mỹ Đình mới nhất</h2>
+  <p>
+    Vì là nơi tập luyện của vận động viên đội tuyển quốc gia và đôi khi đăng cai giải bơi lội, Cung Thể thao dưới nước Mỹ Đình phân tách khung giờ bơi tự do và khung giờ dạy học bơi khá rõ ràng:
+  </p>
+  <ul>
+    <li><strong>Khung giờ bơi tự do công cộng:</strong> Sáng từ <strong>06h00 – 07h30</strong> (hoặc tới 08h00 tùy mùa), chiều hai ca <strong>16h30 – 17h50</strong> và <strong>18h00 – 19h30</strong> hằng ngày từ Thứ Hai đến Chủ Nhật.</li>
+    <li><strong>Khung giờ dành cho lớp học bơi có HLV:</strong> Sáng <strong>06h00 – 11h00</strong> và chiều tối <strong>14h00 – 21h00</strong> (linh hoạt sắp xếp làn tập theo lịch của học viên).</li>
+    <li><strong>Giá vé lượt tham khảo:</strong> Bể ngoài trời mùa hè khoảng <strong>50.000đ – 60.000đ/lượt</strong>; bể trong nhà bốn mùa nước ấm khoảng <strong>80.000đ – 100.000đ/lượt</strong> (trẻ em thấp hơn người lớn khoảng 10k–20k/lượt; có gói thẻ 15 buổi và 30 buổi mua tại quầy để tiết kiệm nếu bơi dài ngày).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg" alt="Học viên nhỏ tuổi khởi động chân trên thành bể trong lớp học bơi cho trẻ em khu Mỹ Đình" loading="lazy" width="1920" height="1081" />
+    <figcaption>Trẻ em khu vực Mỹ Đình 1 – Mỹ Đình 2 được làm quen nhịp đạp chân ếch bài bản trước khi xuống độ sâu tiêu chuẩn.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-nhanh-va-tre-em">3. Lớp học bơi Mỹ Đình cho trẻ em &amp; người lớn kèm 1:1</h2>
+  <p>
+    Nhu cầu tìm <strong>lớp học bơi chất lượng cao bể bơi Mỹ Đình</strong> thường chia thành ba nhóm học viên chính, với bảng học phí tiêu chuẩn của Swim For Life:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khóa học bơi khu Mỹ Đình</th>
+          <th>Học phí tham khảo (chưa gồm vé bể)</th>
+          <th>Lộ trình &amp; Đầu ra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nhóm nhỏ 2–3 người</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Phù hợp bạn bè/người thân học cùng, chia sẻ chi phí nhưng vẫn được HLV theo sát</td>
+        </tr>
+        <tr>
+          <td><strong>Học bơi cho trẻ em Mỹ Đình</strong></td>
+          <td>2.500.000đ – 3.800.000đ/khóa</td>
+          <td>Rèn thở nước, nổi sấp, đứng nước an toàn và bơi ếch chuẩn từ độ tuổi tiểu học (xem <a href="/hoc-boi-tre-em-ha-noi/">chương trình trẻ em</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>Kèm riêng 1:1 / Học bơi nhanh nhất</strong></td>
+          <td>3.500.000đ – 4.500.000đ/khóa</td>
+          <td>Linh hoạt giờ tối hoặc cuối tuần cho người đi làm bận rộn, người sợ nước cần biết bơi độc lập trong 7–10 buổi (chi tiết <a href="/bang-gia/">bảng giá</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên kèm riêng 1:1 chỉnh sửa tư thế lướt nước cho học viên trưởng thành tại Hà Nội" loading="lazy" width="1920" height="1169" />
+    <figcaption>Lộ trình kèm riêng giúp học viên sửa triệt để lỗi gồng cứng cổ và nhịp nín thở, rút ngắn thời gian biết bơi xuống còn 7–10 buổi.</figcaption>
+  </figure>
+
+  <h2 id="so-sanh-vinhomes-va-be-lan-can">4. Học bơi ở Vinhomes Mỹ Đình &amp; các bể chất lượng cao lân cận</h2>
+  <p>
+    Nhiều phụ huynh và nhân viên văn phòng sống gần Hàm Nghi – Phạm Hùng cũng tìm từ khóa <strong>học bơi ở Vinhomes Mỹ Đình</strong>
+    (gồm <em>Vinhomes Gardenia Hàm Nghi</em> và <em>Vinhomes Skylake Phạm Hùng</em>). Cần lưu ý rằng bể bơi ngoài trời và bốn mùa tại các khu đô thị Vinhomes
+    là tiện ích <strong>chỉ mở cho cư dân</strong> (kiểm soát vân tay/thẻ cư dân), không bán vé lượt vãng lai cho khách ngoài tự do vào tắm.
+    Khách ngoài chỉ có thể vào theo suất khách đi kèm có cư dân bảo lãnh (nếu dự án cho phép) hoặc học cùng HLV nội khu được BQL cấp phép.
+  </p>
+  <p>
+    Do đó, nếu bạn muốn chủ động mua vé linh hoạt và tìm thầy dạy kèm thuận tiện nhất ở khu vực phía Tây, hãy ưu tiên các điểm mở công khai trong <a href="/hoc-boi-ha-noi/nam-tu-liem/">danh bạ học bơi Nam Từ Liêm</a>:
+  </p>
+  <ul>
+    <li><strong>Cung Thể thao Dưới nước Mỹ Đình (Lê Đức Thọ):</strong> Làn bơi dài 50m thoáng nhất khu vực, bơi cả 4 mùa ở bể trong nhà.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/green-pool-24-nguyen-co-thach-ha-noi/">Bể bơi bốn mùa Green Pool 24 Nguyễn Cơ Thạch</a>:</strong> Nằm ngay khu Mỹ Đình 2 (tòa Golden Field), nước ấm xử lý dịu nhẹ phù hợp cho trẻ nhỏ học buổi tối.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-tu-liem-duc-dien-ha-noi/">Bể bơi bốn mùa Từ Liêm (Đức Diễn)</a>:</strong> Giải pháp bốn mùa chi phí dễ tiếp cận hơn cho cư dân khu Cầu Diễn – Xuân Phương.</li>
+  </ul>
+  <p>
+    Bạn có thể xem thêm cụm bể lân cận bên <a href="/hoc-boi-ha-noi/cau-giay/">quận Cầu Giấy</a>, tổng quan <a href="/hoc-boi-ha-noi/">Học bơi Hà Nội</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được xếp lịch học thử cùng HLV ngay tại Cung Mỹ Đình.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-my-dinh">5. Câu hỏi thường gặp khi đăng ký học bơi khu Mỹ Đình</h2>
+
+  <h3>Mùa đông Cung Thể thao dưới nước Mỹ Đình có mở cửa đón khách ngoài không?</h3>
+  <p>
+    Có. Khu bể bơi trong nhà 50m của Cung Thể thao Mỹ Đình trang bị hệ thống mái che kín gió và gia nhiệt giữ ấm nước xuyên suốt mùa thu – đông, nên học viên vẫn tập đều được quanh năm mà không lo lạnh.
+  </p>
+
+  <h3>Đăng ký học bơi cho trẻ khu Mỹ Đình nên chọn độ tuổi nào và mấy buổi/tuần?</h3>
+  <p>
+    Trẻ từ 5–6 tuổi trở lên là độ tuổi tiếp thu tốt nhất với bể tiêu chuẩn Mỹ Đình; lịch tập lý tưởng là 2–3 buổi/tuần (mỗi buổi 60 phút, tổng khoảng 8–12 buổi theo <a href="/hoc-boi-mat-bao-lau/">lộ trình biết bơi tiêu chuẩn</a>) để giữ nhịp cơ bắp và phản xạ thở nước liên tục.
+  </p>
+</BlogLayout>

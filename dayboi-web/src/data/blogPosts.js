@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Cung Thể thao dưới nước Mỹ Đình: Giá vé & Lịch học',
+    slug: 'dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi',
+    excerpt: 'Review học bơi ở Cung Thể thao dưới nước Mỹ Đình (Lê Đức Thọ): giá vé trong nhà/ngoài trời, giờ mở cửa theo ca, lớp trẻ em & so sánh bể Vinhomes Mỹ Đình.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi hà nội', 'Địa điểm học bơi', 'Nam Từ Liêm'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'nam-tu-liem'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Học bơi Hồ bơi Yết Kiêu Quận 1: Học phí, Lịch mở & Giá vé',
     slug: 'dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm',
     excerpt: 'Học bơi Hồ bơi Yết Kiêu (1 Nguyễn Thị Minh Khai, Quận 1): lịch bơi theo suất, giá vé 25k–35k/lượt, học phí lớp CLB & kèm 1:1 Swim For Life kèm SĐT quầy vé.',
