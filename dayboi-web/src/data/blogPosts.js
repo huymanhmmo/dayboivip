@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Quốc phòng: Thực tế 93 Hoàng Quốc Việt',
+    slug: 'be-boi-hoc-vien-quoc-phong',
+    excerpt: 'Giải đáp thực tế về bể bơi Học viện Quốc phòng (93 Hoàng Quốc Việt): cổng trường không bán vé công khai, tránh nhầm sang bể Học viện KTQS 236 Hoàng Quốc Việt.',
+    image: '/images/locations/ha-noi/hoc-vien-ktqs/ktqs-toan-canh-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Cầu Giấy'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'cau-giay'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi có cao không? Kiểu bơi & lịch tập theo độ tuổi',
     slug: 'chieu-cao',
     excerpt: 'Giải đáp học bơi có cao không theo độ tuổi: cơ chế giãn cột sống khi còn tuổi dậy thì, kiểu bơi sải – ếch – ngửa phù hợp và lịch tập an toàn cho trẻ em.',

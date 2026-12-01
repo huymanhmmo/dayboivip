@@ -155,7 +155,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | anime học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | bài học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | bể bơi học viện quân y hà đông | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
-| bể bơi học viện quốc phòng | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVQP` |
+| bể bơi học viện quốc phòng | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-quoc-phong/) | `NEW-POOL-HVQP` |
 | bể bơi thông minh học viện tài chính | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-tai-chinh/` |
 | bể bơi đại học hàng hải | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |

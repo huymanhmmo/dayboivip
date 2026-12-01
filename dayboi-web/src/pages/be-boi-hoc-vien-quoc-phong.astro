@@ -1,0 +1,170 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-quoc-phong');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện Quốc phòng (93 Hoàng Quốc Việt) có bán vé cho người ngoài không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Học viện Quốc phòng tại số 93 Hoàng Quốc Việt (Cầu Giấy, Hà Nội) là cơ sở đào tạo cán bộ quân sự cấp cao trực thuộc Bộ Quốc phòng, kiểm soát ra vào chặt chẽ và không mở bể bơi dịch vụ thương mại cho người dân bên ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi mở bán vé trên đường Hoàng Quốc Việt thực chất là bể nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi quân đội có bán vé lượt cho người dân ngay trên cùng trục đường Hoàng Quốc Việt là Bể bơi Học viện Kỹ thuật Quân sự tại số 236 Hoàng Quốc Việt (bể ngoài trời tiêu chuẩn 50x25m, hoạt động vào mùa hè)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanh khu Hoàng Quốc Việt vào mùa đông có bể bốn mùa nào mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cư dân quanh Hoàng Quốc Việt – Nghĩa Đô có thể di chuyển khoảng 5–10 phút sang Bể bốn mùa số 7 Tôn Thất Thuyết hoặc cụm bể bốn mùa khu Cầu Giấy – Tây Hồ để bơi nước ấm quanh năm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm riêng quanh trục Hoàng Quốc Việt – Cầu Giấy là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí tại Swim For Life khu vực Cầu Giấy là 2.000.000đ – 2.800.000đ/người cho nhóm 2–3 học viên hoặc 3.500.000đ – 4.500.000đ/khóa kèm riêng 1:1 bảo hành biết bơi (chưa gồm vé vào cổng bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-hoc-vien-quoc-phong', text: '1. Xác nhận thực tế: Bên trong Học viện Quốc phòng có bể mở vé không?' },
+  { id: 'phan-biet-voi-236-hoang-quoc-viet', text: '2. Tránh nhầm giữa 93 Hoàng Quốc Việt và Bể Học viện KTQS (số 236)' },
+  { id: 'cac-be-boi-mo-cua-quanh-cau-giay', text: '3. Các bể bơi mở cửa thật quanh Hoàng Quốc Việt & Học phí Swim For Life' },
+  { id: 'hoi-dap-be-boi-quoc-phong', text: '4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Quốc phòng' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh bể bơi 50m ngoài trời phục vụ người dân trên trục đường Hoàng Quốc Việt Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Dọc tuyến đường Hoàng Quốc Việt thuộc <a href="/hoc-boi-ha-noi/cau-giay/">quận Cầu Giấy</a> tập trung khá nhiều học viện và trường lớn nên người dân thường tìm
+    <strong>bể bơi Học viện Quốc phòng</strong> trên bản đồ. Tuy nhiên, nếu không nắm rõ quy định quản lý cổng, bạn rất dễ đi nhầm sang khu doanh trại không bán vé công khai.
+  </p>
+
+  <h2 id="thuc-te-hoc-vien-quoc-phong">1. Xác nhận thực tế: Bên trong Học viện Quốc phòng có bể mở vé không?</h2>
+  <ul>
+    <li><strong>Học viện Quốc phòng (Số 93 Hoàng Quốc Việt, phường Nghĩa Đô, Cầu Giấy):</strong> Đây là cơ sở đào tạo cán bộ cao cấp trực thuộc Bộ Quốc phòng với chế độ bảo vệ nghiêm ngặt. Cổng 93 Hoàng Quốc Việt <strong>không vận hành bể bơi thương mại bán vé cho khách vãng lai hay nhận học sinh bên ngoài</strong>.</li>
+    <li><strong>Nếu có nhu cầu bơi thể thao trên cùng trục phố:</strong> Bạn cần đi thẳng xuống đoạn phía Tây Hoàng Quốc Việt (số 236) thay vì rẽ vào cổng Học viện Quốc phòng.</li>
+  </ul>
+
+  <h2 id="phan-biet-voi-236-hoang-quoc-viet">2. Tránh nhầm giữa 93 Hoàng Quốc Việt và Bể Học viện KTQS (số 236)</h2>
+  <p>
+    Lý do cụm từ <em>bể bơi Học viện Quốc phòng</em> được tìm nhiều bắt nguồn từ việc nhiều người quen gọi gộp hai trường quân đội nằm cùng mặt đường Hoàng Quốc Việt:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Địa điểm trên đường Hoàng Quốc Việt</th>
+          <th>Trạng thái mở cửa dân sinh</th>
+          <th>Thông tin cần lưu ý</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Học viện Quốc phòng (Số 93)</strong></td>
+          <td><strong>Không bán vé công khai</strong></td>
+          <td>Cơ quan đào tạo quân sự cấp cao, không phải điểm bơi dịch vụ đại trà</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-hoc-vien-ky-thuat-quan-su/">Bể bơi Học viện Kỹ thuật Quân sự (Số 236)</a></strong></td>
+          <td><strong>Có mở cửa mùa hè</strong></td>
+          <td>Bể 50×25m ngoài trời, làn bơi rộng; vé lượt tham khảo 50k–90k, vé tháng ~1,2–1,5 triệu/tháng</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra an toàn khu vực bể bơi trước khi đón học viên khu vực Cầu Giấy" loading="lazy" width="1920" height="1081" />
+    <figcaption>Người dân quanh 93 Hoàng Quốc Việt có thể đi thẳng sang số 236 Hoàng Quốc Việt (mùa hè) hoặc các bể bốn mùa Cầu Giấy (mùa đông).</figcaption>
+  </figure>
+
+  <h2 id="cac-be-boi-mo-cua-quanh-cau-giay">3. Các bể bơi mở cửa thật quanh Hoàng Quốc Việt &amp; Học phí Swim For Life</h2>
+  <p>
+    Ngoài bể 50m tại 236 Hoàng Quốc Việt vào mùa nóng, cư dân quanh Nghĩa Đô – Nghĩa Tân – Bưởi có thêm nhiều lựa chọn tiện lợi trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/be-boi-hoc-vien-chinh-tri-quoc-gia/">Bể bơi Học viện Chính trị Quốc gia (135 Nguyễn Phong Sắc)</a>:</strong> Nằm ngay góc nối Hoàng Quốc Việt – Trần Quốc Hoàn, thuận tiện cho sinh viên và gia đình khu vực Nghĩa Tân.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa số 7 Tôn Thất Thuyết</a>:</strong> Mở nước ấm xuyên mùa đông, phù hợp trẻ nhỏ và người lớn học kỹ thuật quanh năm.</li>
+    <li><strong>Học phí kèm Swim For Life khu vực Hoàng Quốc Việt – Cầu Giấy:</strong> Nhóm nhỏ 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>; kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (chưa gồm vé vào cổng bể — xem chi tiết tại <a href="/bang-gia/">bảng giá</a>).</li>
+    <li>Liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được điều phối HLV đến bể thuận tiện gần nhà bạn nhất.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-quoc-phong">4. Câu hỏi thường gặp khi tìm Bể bơi Học viện Quốc phòng</h2>
+
+  <h3>Sinh viên quanh Nghĩa Đô – Hoàng Quốc Việt muốn học bơi vào mùa đông nên chọn bể nào?</h3>
+  <p>
+    Vì Bể 236 Hoàng Quốc Việt chỉ mở vào mùa hè nóng, sang mùa thu – đông bạn nên chọn Bể bốn mùa số 7 Tôn Thất Thuyết hoặc các bể trong nhà tại Cầu Giấy – Tây Hồ để đảm bảo nhiệt độ nước ấm ổn định.
+  </p>
+
+  <h3>Đi bơi ở 236 Hoàng Quốc Việt có khu vực nông cho trẻ nhỏ không?</h3>
+  <p>
+    Bể 236 Hoàng Quốc Việt có quy mô chuẩn thi đấu 50×25m khá sâu, chủ yếu hợp với người lớn hoặc trẻ đã có người kèm sát. Nếu cho bé 5–7 tuổi mới học bơi lần đầu, bạn nên học kèm 1:1 hoặc ưu tiên bể bốn mùa có khu nông riêng biệt.
+  </p>
+</BlogLayout>
