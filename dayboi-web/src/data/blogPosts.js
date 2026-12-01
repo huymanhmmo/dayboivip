@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Bể bơi Tôn Thất Thuyết (Số 7 Cầu Giấy): Vé & Giờ mở',
+    slug: 'dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi',
+    excerpt: 'Review Bể bơi bốn mùa số 7 Tôn Thất Thuyết (Dịch Vọng Hậu, Cầu Giấy): mở 05h30–21h30 quanh năm, giá vé 50k–100k, SĐT 0978.046.890 và lớp kèm riêng 1:1.',
+    image: '/images/classes/giang-vien-huong-dan-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Hồ bơi K690 (Gò Vấp): Vé 40k–50k, 3 hồ & Giờ mở',
     slug: 'ho-boi-k690-go-vap',
     excerpt: 'Review Hồ bơi K690 Gò Vấp (1265/312/60A Phan Văn Trị): mở 06h00–19h30 hằng ngày, giá vé trẻ em 40k, người lớn 50k, 3 khu bể tới 50m & lớp học kèm 1:1.',

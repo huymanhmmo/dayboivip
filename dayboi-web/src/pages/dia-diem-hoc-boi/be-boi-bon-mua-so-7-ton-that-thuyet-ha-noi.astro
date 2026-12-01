@@ -1,0 +1,212 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi bốn mùa số 7 Tôn Thất Thuyết",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 7 Tôn Thất Thuyết, phường Dịch Vọng Hậu (khu Hội LHPN Hà Nội)",
+    "addressLocality": "Quận Cầu Giấy",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "telephone": "0978.046.890",
+  "openingHours": "Mo-Su 05:30-21:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Tôn Thất Thuyết nằm ở địa chỉ nào và mở cửa giờ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi bốn mùa Tôn Thất Thuyết nằm tại số 7 Tôn Thất Thuyết (khu vực Hội Liên hiệp Phụ nữ Hà Nội, gần phố Duy Tân – bến xe Mỹ Đình), quận Cầu Giấy, Hà Nội. Bể mở cửa từ khoảng 05h30–06h00 đến 21h00–22h00 hằng ngày."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt vào Bể bơi số 7 Tôn Thất Thuyết hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo khoảng 50.000đ – 80.000đ/lượt đối với trẻ em và 80.000đ – 100.000đ/lượt đối với người lớn, thay đổi nhẹ theo khung giờ hoặc vé tháng mua tại quầy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Tôn Thất Thuyết có nước ấm để học bơi vào mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Đây là bể bơi bốn mùa trong nhà có mái che và hệ thống gia nhiệt ổn định, giúp người lớn và trẻ em duy trì buổi tập suốt mùa thu – đông không lo gió lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi tại Bể bơi số 7 Tôn Thất Thuyết khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp kèm riêng 1:1 hoặc nhóm nhỏ tại khu vực Cầu Giấy thường dao động khoảng 2.500.000đ – 4.000.000đ/khóa tùy đối tượng và kiểu bơi, tách riêng với chi phí vé cổng bể."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-be-boi-7-ton-that-thuyet', text: '1. Địa chỉ, SĐT, giờ mở cửa & giá vé Bể bơi 7 Tôn Thất Thuyết' },
+  { id: 'review-khong-gian-nuoc-am-cau-giay', text: '2. Đánh giá bể bốn mùa trong nhà, khu trẻ em & tiện ích' },
+  { id: 'lop-hoc-boi-ton-that-thuyet', text: '3. Khóa học bơi dân văn phòng & trẻ em tại Tôn Thất Thuyết' },
+  { id: 'kinh-nghiem-chon-gio-va-faq-ttt', text: '4. Lưu ý giờ vắng, gửi xe & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn học viên thực hành kỹ thuật bơi trong bể bốn mùa Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay trục giao thông sôi động kết nối cụm văn phòng phố Duy Tân, khu <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a> và cửa ngõ <a href="/hoc-boi-ha-noi/tu-liem/">Từ Liêm</a>, <strong>Bể bơi bốn mùa số 7 Tôn Thất Thuyết</strong> là điểm tập bơi thuận tiện cho dân văn phòng lẫn các gia đình gần khu vực Dịch Vọng Hậu. Bài viết tổng hợp chi tiết giờ mở, bảng giá vé tham khảo, đầu mối liên hệ và lịch xếp lớp học bơi thực tế tại bể.
+  </p>
+
+  <h2 id="thong-tin-be-boi-7-ton-that-thuyet">1. Địa chỉ, SĐT, giờ mở cửa &amp; giá vé Bể bơi 7 Tôn Thất Thuyết</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Số <code>7 Tôn Thất Thuyết</code> (khuôn viên Trung tâm Phát triển / Hội Liên hiệp Phụ nữ Hà Nội, gần ngã tư Duy Tân – Tôn Thất Thuyết), quận Cầu Giấy, Hà Nội.</li>
+    <li><strong>Đầu mối liên hệ tham khảo:</strong> <code>0978.046.890</code> / <code>0327.451.764</code> (điện thoại thông tin bể &amp; lớp học; bạn nên kiểm tra lại trực tiếp với quầy vé tại cổng nếu đặt vé tháng dài hạn).</li>
+    <li><strong>Giờ mở cửa (Thứ 2 – Chủ nhật):</strong> Khoảng <code>05h30 / 06h00 – 21h00 / 21h30</code> hằng ngày, giữ nhiệt quanh năm cả mùa đông lẫn mùa hè.</li>
+    <li><strong>Giá vé lượt tham khảo:</strong>
+      <ul>
+        <li>Trẻ em: khoảng <code>50.000đ – 80.000đ/lượt</code>.</li>
+        <li>Người lớn: khoảng <code>80.000đ – 100.000đ/lượt</code> (có chính sách gói nhiều lượt / vé tháng tại quầy).</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Ghi chú khung giờ bơi buổi tối:</strong> Sau <code>17h30</code>, lượng nhân viên văn phòng khu Duy Tân – Phạm Hùng ghé bơi khá đông; nếu bạn là người mới cần khoảng nước thoáng để tập nổi và thở, hãy ưu tiên ca sáng <code>06h00–08h00</code> hoặc trưa <code>12h00–13h30</code>.
+  </div>
+
+  <h2 id="review-khong-gian-nuoc-am-cau-giay">2. Đánh giá bể bốn mùa trong nhà, khu trẻ em &amp; tiện ích</h2>
+  <p>
+    Với lợi thế thiết kế trong nhà khép kín, bể bơi số 7 Tôn Thất Thuyết khắc phục hoàn toàn bất tiện gió rét miền Bắc vào mùa thu – đông:
+  </p>
+  <ul>
+    <li><strong>Nước ấm bốn mùa ổn định:</strong> Hệ thống gia nhiệt duy trì nước ấm dễ chịu, phù hợp cả trẻ nhỏ 5–10 tuổi lẫn người lớn tuổi rèn sức khỏe xương khớp.</li>
+    <li><strong>Phân khu hợp lý:</strong> Bể có phần nông dành cho trẻ em hoặc người mới làm quen nước đứng vững và phần làn sâu cho người đã bơi thành thạo tập sải, bơi ếch dài hơi.</li>
+    <li><strong>Vệ sinh &amp; phòng thay đồ:</strong> Trang bị phòng tắm nước nóng sau khi lên bể, khu thay đồ nam/nữ riêng, tủ gửi đồ và cứu hộ quan sát trực tiếp tại khu vực bể.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Giáo viên chỉnh sửa kỹ thuật tay và tư thế lướt nước cho học viên ngay trong bể"
+      width="1920"
+      height="1169"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới được hướng dẫn điều chỉnh nhịp thở và thăng bằng ngay trong nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-ton-that-thuyet">3. Khóa học bơi dân văn phòng &amp; trẻ em tại Tôn Thất Thuyết</h2>
+  <p>
+    Nhờ mở cửa sớm từ trước 6h sáng và đóng muộn sau 21h, đây là một trong những địa điểm dễ sắp xếp lịch cho <a href="/lop-hoc-boi/">lớp học bơi</a> ngoài giờ hành chính. Mức học phí tham khảo tại khu vực Cầu Giấy – Tôn Thất Thuyết:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức học</th>
+        <th>Đối tượng phù hợp</th>
+        <th>Mức học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm 2 – 4 người</td>
+        <td>Nhóm đồng nghiệp, gia đình hoặc học sinh</td>
+        <td>2.000.000đ – 2.800.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Kèm riêng 1:1 linh hoạt</td>
+        <td>Người lớn sợ nước, trẻ nhỏ cần kèm sát</td>
+        <td>2.800.000đ – 4.000.000đ/khóa</td>
+      </tr>
+      <tr>
+        <td>Khóa nâng cao kỹ thuật</td>
+        <td>Chỉnh dáng bơi Sải / Ngửa / Bướm</td>
+        <td>2.500.000đ – 4.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Mức phí trên tách riêng với tiền vé vào cổng của học viên. Trước buổi xuống nước đầu tiên, bạn có thể xem thêm <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> và <a href="/bang-gia/">bảng giá học bơi</a> chi tiết. Nếu muốn đối chiếu thêm các bể nước ấm cùng khu vực Tây Hà Nội, hãy tham khảo <a href="/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/">Bể bơi bốn mùa Trường Nghĩa Tân</a>, <a href="/be-boi-quan-hoa-cau-giay/">Bể bơi Quan Hoa Cầu Giấy</a> hoặc <a href="/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/">Cung Thể thao dưới nước Mỹ Đình</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-chon-gio-va-faq-ttt">4. Lưu ý giờ vắng, gửi xe &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Bãi gửi xe tại số 7 Tôn Thất Thuyết:</strong> Khuôn viên phía trong cổng có chỗ gửi xe máy gọn gàng gần khu bể bơi; người đi ô tô nên hỏi bảo vệ vị trí đỗ trước khi vào cổng.</li>
+    <li><strong>Trang bị cá nhân:</strong> Luôn mang theo kính bơi, mũ bơi, nút bịt tai (nếu tai nhạy cảm) và khăn tắm lớn để giữ ấm khi bước từ khu nước lên phòng thay đồ.</li>
+  </ul>
+
+  <h3>Gần khu bến xe Mỹ Đình hoặc phố Duy Tân đi bộ sang Bể số 7 Tôn Thất Thuyết mất bao lâu?</h3>
+  <p>Từ các tòa văn phòng phố Duy Tân hoặc công viên Cầu Giấy di chuyển sang số 7 Tôn Thất Thuyết chỉ mất khoảng 3–5 phút chạy xe máy hoặc vài phút đi bộ.</p>
+
+  <h3>Người lớn chưa biết bơi học 1 kèm 1 ở Bể Tôn Thất Thuyết khoảng mấy tuần?</h3>
+  <p>Nếu duy trì 3 buổi/tuần, đa số người lớn nắm vững kỹ thuật thở nước và hoàn thành cự ly bơi ếch cơ bản sau khoảng 3–4 tuần (8–12 buổi).</p>
+
+  <h3>Bể bơi số 7 Tôn Thất Thuyết có bắt buộc đội mũ bơi khi xuống nước không?</h3>
+  <p>Hầu hết các bể bốn mùa trong nhà tại Hà Nội đều yêu cầu đội mũ bơi (đặc biệt với người tóc dài) nhằm giữ sạch hệ thống lọc tuần hoàn và tránh vướng mặt khi tập thở.</p>
+</BlogLayout>

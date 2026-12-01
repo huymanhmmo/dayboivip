@@ -538,7 +538,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |
 | học bơi ở bể bơi quan thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/) | `NEW-POOL-QUANTH` |
 | học bơi ở bể bơi thai hà hè 2018 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi ở bể bơi tôn thất thuyết | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TTT` |
+| học bơi ở bể bơi tôn thất thuyết | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/) | `NEW-POOL-TTT` |
 | học bơi ở tây ninh cana | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi ở lái thiêu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/lai-thieu/` |
 | học bơi ở lê quý đôn huế | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-kinh-ngu-trung-tam-the-thao-duoi-nuoc-hue/) | `NEW-POOL-LQDH` |

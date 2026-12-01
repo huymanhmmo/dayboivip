@@ -73,7 +73,8 @@
   "hoc-boi-ha-noi:be boi bon mua so 7 ton that thuyet": {
     "slug": "be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:green pool 24 nguyen co thach": {
     "slug": "green-pool-24-nguyen-co-thach-ha-noi",
