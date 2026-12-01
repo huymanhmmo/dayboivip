@@ -457,7 +457,8 @@
   "hoc-boi-tphcm:ho boi hoa binh": {
     "slug": "ho-boi-hoa-binh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi khu du lich ben xua": {
     "slug": "ho-boi-khu-du-lich-ben-xua-tphcm",

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Hòa Bình Quận 8: Giá vé, Lịch mở & Học phí',
+    slug: 'dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm',
+    excerpt: 'Review học bơi ở Hồ bơi Hòa Bình (Số 9 Phạm Hùng, Quận 8): có mái che thoáng mát, giá vé 25k–35k/lượt, lịch nghỉ Thứ Hai & học phí lớp kèm 1:1 Swim For Life.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 8'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-8'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi mùa hè cho trẻ em & người lớn: Lịch học & Học phí',
     slug: 'hoc-boi-mua-he',
     excerpt: 'Tổng hợp lớp học bơi mùa hè cho bé và người lớn tại TP.HCM, Hà Nội & TP. Vinh (Nghệ An): chọn khung giờ mát tránh nắng, học phí khóa hè & lưu ý phòng cảm nắng.',

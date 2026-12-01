@@ -1,0 +1,242 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Hòa Bình – Quận 8, TP.HCM",
+  "description": "Hồ bơi có mái che dài 25m và hồ trẻ em an toàn tại Số 9 Phạm Hùng, Quận 8, TP.HCM.",
+  "telephone": "+84-28-3850-5978",
+  "image": [
+    "https://dayboi.vip/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg",
+    "https://dayboi.vip/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 9 Phạm Hùng, Phường 9, Quận 8",
+    "addressLocality": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "05:30",
+      "closes": "19:00"
+    }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Địa chỉ chính xác và số điện thoại của Hồ bơi Hòa Bình Quận 8 là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Hòa Bình tọa lạc tại Số 9 đường Phạm Hùng, Phường 9 (nay thuộc khu vực Chánh Hưng), Quận 8, TP.HCM, rất gần cầu Chánh Hưng giáp ranh Quận 5 và Bình Chánh. Số điện thoại quầy vé/CLB là 028.3850.5978."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Hòa Bình có mở cửa ngày Thứ Hai và có mái che không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Hòa Bình có thiết kế mái che rộng giúp tránh nắng gắt và mưa nhỏ rất tốt. Hồ hoạt động từ 05h30 đến 19h00 các ngày Thứ Ba đến Chủ Nhật, và nghỉ trọn ngày Thứ Hai hằng tuần để vệ sinh, thay nước bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé vào cổng và học phí học bơi ở Hồ bơi Hòa Bình hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé bơi lẻ tham khảo tại Hồ bơi Hòa Bình khoảng 25.000đ/lượt cho trẻ em và 30.000đ – 35.000đ/lượt cho người lớn. Học phí khóa học bơi tại Swim For Life gồm nhóm nhỏ 2–3 người từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa (chưa bao gồm vé vào hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Độ sâu hồ bơi Hòa Bình có phù hợp cho người lớn sợ nước và trẻ em tập bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rất phù hợp vì mặt bằng chia rõ hai khu: hồ lớn 25m có độ sâu tăng dần từ 1,4m đến 2m phục vụ người lớn và người bơi đường dài, cùng hồ trẻ em riêng biệt sâu 0,6m – 0,8m an toàn cho các bé mới xuống nước."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-ho-boi-hoa-binh', text: '1. Địa chỉ, SĐT & Đặc điểm thiết kế Hồ bơi Hòa Bình (Quận 8)' },
+  { id: 'gio-mo-cua-va-gia-ve-hoa-binh', text: '2. Giờ mở cửa, lịch vệ sinh Thứ Hai & Giá vé Hồ bơi Hòa Bình' },
+  { id: 'lop-hoc-boi-o-hoa-binh', text: '3. Khóa học bơi ở Hồ bơi Hòa Bình cho người lớn & thiếu nhi' },
+  { id: 'meo-chon-gio-va-ho-lan-can-q8', text: '4. Kinh nghiệm chọn giờ bơi ít đông & Điểm bơi lân cận khu Phạm Hùng' },
+  { id: 'hoi-dap-ho-boi-hoa-binh', text: '5. Câu hỏi thường gặp khi đi học bơi tại Hồ Hòa Bình Quận 8' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên hướng dẫn kỹ thuật thở nước và đạp chân cho học viên học bơi ở Hồ bơi Hòa Bình Quận 8"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhắc tới địa điểm tập bơi lâu đời và dễ tiếp cận nhất phía Nam cầu Chánh Hưng, nhiều gia đình khu vực Quận 8, Quận 5 và Bình Chánh
+    đều ưu tiên tìm <strong>học bơi ở Hồ bơi Hòa Bình</strong> (Số 9 Phạm Hùng).
+    Với lợi thế hiếm hoi là có <em>mái che thoáng</em>, phân khu độ sâu an toàn cho trẻ nhỏ và giá vé bình dân,
+    đây là điểm đến phù hợp quanh năm. Bài viết cập nhật chi tiết giá vé, lịch vệ sinh Thứ Hai và học phí các lớp kèm mới nhất.
+  </p>
+
+  <h2 id="tong-quan-ho-boi-hoa-binh">1. Địa chỉ, SĐT &amp; Đặc điểm thiết kế Hồ bơi Hòa Bình (Quận 8)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông số hồ bơi</th>
+          <th>Chi tiết tại Hồ bơi Hòa Bình Quận 8</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số 9 đường Phạm Hùng, Phường 9 (khu vực Chánh Hưng), Quận 8, TP.HCM</td>
+        </tr>
+        <tr>
+          <td><strong>Số điện thoại</strong></td>
+          <td>028.3850.5978</td>
+        </tr>
+        <tr>
+          <td><strong>Kết cấu mặt hồ</strong></td>
+          <td>Bể lớn dài 25m phân làn (độ sâu 1,4m – 2,0m) &amp; Hồ trẻ em riêng biệt (0,6m – 0,8m)</td>
+        </tr>
+        <tr>
+          <td><strong>Tiện ích nổi bật</strong></td>
+          <td>Có mái che rộng hạn chế nắng trưa và mưa bất chợt, đội cứu hộ trực liên tục bên thành hồ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gio-mo-cua-va-gia-ve-hoa-binh">2. Giờ mở cửa, lịch vệ sinh Thứ Hai &amp; Giá vé Hồ bơi Hòa Bình</h2>
+  <p>
+    Trước khi di chuyển từ khu Chánh Hưng hay trung tâm sang <strong>Hồ bơi Hòa Bình</strong>, bạn cần lưu ý lịch bảo trì định kỳ mỗi đầu tuần:
+  </p>
+  <ul>
+    <li><strong>Khung giờ phục vụ:</strong> Mở cửa <strong>05h30 – 19h00</strong> các ngày từ <strong>Thứ Ba đến Chủ Nhật</strong>.</li>
+    <li><strong>Ngày đóng cửa:</strong> Nghỉ cố định ngày <strong>Thứ Hai hằng tuần</strong> để súc xả, cọ rửa thành bể và xử lý lọc nước sạch.</li>
+    <li><strong>Giá vé vào cổng tham khảo:</strong> Trẻ em khoảng <strong>25.000đ/lượt</strong>, người lớn <strong>30.000đ – 35.000đ/lượt</strong> (thuộc nhóm <a href="/hoc-boi-gia-re-tphcm/">hồ bơi vé bình dân ở TP.HCM</a>).</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên Swim For Life thị phạm động tác quạt tay bơi ếch và bơi sải cho học viên tại TP.HCM" loading="lazy" width="1920" height="1280" />
+    <figcaption>Không gian có mái che ở Hồ bơi Hòa Bình giúp người học duy trì tiến độ đều ngay cả trong những ngày nắng gắt hoặc mưa nhẹ Sài Gòn.</figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-o-hoa-binh">3. Khóa học bơi ở Hồ bơi Hòa Bình cho người lớn &amp; thiếu nhi</h2>
+  <p>
+    Đội ngũ giáo viên nam/nữ của Swim For Life liên tục nhận dạy kèm từ buổi sáng đến chiều tối tại <strong>Hồ bơi Hòa Bình</strong> theo ba gói học phí niêm yết rõ ràng:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khóa học bơi ở Hồ bơi Hòa Bình</th>
+          <th>Học phí tham khảo (chưa gồm vé cổng)</th>
+          <th>Cam kết đầu ra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lớp nhóm nhỏ 2–3 người</strong></td>
+          <td>2.000.000đ – 2.800.000đ/người</td>
+          <td>Phù hợp bạn bè hoặc anh chị em học chung tiết kiệm, thầy vẫn theo sát từng động tác</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp học bơi trẻ em (từ 5 tuổi)</strong></td>
+          <td>2.500.000đ – 3.800.000đ/khóa</td>
+          <td>Tập thở nước, nổi sấp, đứng nước an toàn và bơi ếch chuẩn trên hồ trẻ em lẫn hồ lớn</td>
+        </tr>
+        <tr>
+          <td><strong>Lớp kèm riêng 1:1 người lớn / bơi sải</strong></td>
+          <td>3.500.000đ – 4.500.000đ/khóa</td>
+          <td>Linh động lịch hẹn, kèm người sợ nước nặng biết bơi độc lập trong 8–12 buổi (xem <a href="/bang-gia/">bảng giá</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Các bé thực hành làm quen nước an toàn trong khóa học bơi thiếu nhi tại TP.HCM" loading="lazy" width="1920" height="1081" />
+    <figcaption>Học viên nhỏ tuổi được tập làm quen độ sâu 0,6m–0,8m trước khi sang bể lớn rèn sức bền đường dài.</figcaption>
+  </figure>
+
+  <h2 id="meo-chon-gio-va-ho-lan-can-q8">4. Kinh nghiệm chọn giờ bơi ít đông &amp; Điểm bơi lân cận khu Phạm Hùng</h2>
+  <p>
+    Do lượng học sinh quanh khu Phạm Hùng – Quận 8 khá đông vào cuối chiều (17h00–18h30) và cuối tuần, nếu đăng ký <strong>học bơi ở Hồ bơi Hòa Bình</strong> theo lớp 1:1 bạn nên ưu tiên khung sáng sớm 06h00–08h00 hoặc đầu giờ chiều 14h30–16h00 để mặt nước thoáng nhất.
+  </p>
+  <p>
+    Nếu muốn đi bơi vào <strong>ngày Thứ Hai</strong> (khi Hòa Bình đóng cửa vệ sinh) hoặc tan sở sau 19h00, bạn có thể tham khảo ngay điểm gần kề trong <a href="/hoc-boi-tphcm/quan-8/">danh bạ Học bơi Quận 8</a> như
+    <a href="/dia-diem-hoc-boi/ho-boi-samland-giai-viet-tphcm/">Hồ bơi Samland Giai Việt</a> (854 Tạ Quang Bửu, mở đến 20h00), hoặc qua cầu Chánh Hưng sang <a href="/hoc-boi-tphcm/quan-5/">cụm hồ Quận 5</a> và toàn hệ thống <a href="/hoc-boi-tphcm/">Học bơi TP.HCM</a>.
+    Gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được tư vấn chọn ca học phù hợp nhất.
+  </p>
+
+  <h2 id="hoi-dap-ho-boi-hoa-binh">5. Câu hỏi thường gặp khi đi học bơi tại Hồ Hòa Bình Quận 8</h2>
+
+  <h3>Vé vào Hồ bơi Hòa Bình có giới hạn theo suất 50 phút không?</h3>
+  <p>
+    Vào các ngày bình thường trong tuần, giờ bơi khá thoải mái trong khung mở cửa, còn những ngày đông cao điểm cuối tuần quầy vé có thể điều phối lượt hợp lý; nên mang đủ kính bơi và mũ bơi gọn gàng trước khi xuống nước.
+  </p>
+
+  <h3>Người lớn học bơi sải hoặc bơi ếch tại Hồ bơi Hòa Bình cần khoảng bao nhiêu buổi?</h3>
+  <p>
+    Với người mới bắt đầu kèm 1:1 hoặc nhóm nhỏ 2–3 người, phần lớn học viên biết bơi ếch chuẩn kỹ thuật và đứng nước vững sau 8–12 buổi tập đều (tham khảo chi tiết tại <a href="/hoc-boi-mat-bao-lau/">bài phân tích thời gian biết bơi</a>).
+  </p>
+</BlogLayout>

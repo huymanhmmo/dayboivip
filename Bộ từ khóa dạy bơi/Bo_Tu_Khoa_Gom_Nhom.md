@@ -100,7 +100,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viện cảnh sát | 30 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | học bơi ở quận 10 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-10/` |
 | học bơi ở phú thọ | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| học bơi ở hồ bơi hòa bình | 30 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOABINH` |
+| học bơi ở hồ bơi hòa bình | 30 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-hoa-binh-tphcm/` |
 | học bơi buổi tối hcm | 30 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-buoi-toi/` |
 | có 30 em học sinh đang tập bơi | 30 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở quận 12 | 30 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
