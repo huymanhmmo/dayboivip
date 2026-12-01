@@ -1,0 +1,180 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ở Bến Cát, Bình Dương có những hồ bơi nào nhận dạy học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu vực Bến Cát – Mỹ Phước có các điểm bơi phổ biến gồm Hồ bơi Mỹ Phước (Khu phố 3, Bến Cát, vé khoảng 25.000đ/lượt), cụm hồ Trung tâm TDTT khu vực Bến Cát, hồ bơi KĐT sinh thái EcoLakes Mỹ Phước và Hồ bơi Cá Heo (Mỹ Phước 3)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Phân biệt Hồ bơi Bến Cát (Bình Dương) và Hồ bơi Bến Cát (Gò Vấp, TP.HCM) thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi tìm cụm từ hồ bơi Bến Cát, nhiều người ở nội thành TP.HCM thực chất tìm Hồ bơi Bến Cát tại số 173 Dương Quảng Hàm, Phường 5, Quận Gò Vấp (mở 06h00–19h00, vé 17.000đ–30.000đ/lượt), khác hoàn toàn với các hồ bơi tại TP. Bến Cát, Bình Dương (khu Mỹ Phước)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé Hồ bơi Mỹ Phước – Bến Cát khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Mỹ Phước tại Khu phố 3, Bến Cát thường mở cửa buổi sáng 05h30 – 11h30 và buổi chiều 13h30 – 17h30 với mức vé tham khảo khoảng 25.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm riêng tại Bến Cát hoặc Gò Vấp hết khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại khu vực Bến Cát – Gò Vấp, học phí ghép nhóm 2–3 người dao động 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng vào hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-ben-cat-binh-duong-va-go-vap', text: '1. Phân biệt khu Bến Cát (Bình Dương) & Hồ bơi Bến Cát (Gò Vấp)' },
+  { id: 'danh-sach-ho-boi-tai-ben-cat-my-phuoc', text: '2. Các địa điểm học bơi tại Bến Cát – Mỹ Phước, Bình Dương' },
+  { id: 'review-ho-boi-ben-cat-173-duong-quang-ham', text: '3. Thông tin Hồ bơi Bến Cát 173 Dương Quảng Hàm (Q. Gò Vấp)' },
+  { id: 'kinh-nghiem-va-hoc-phi-hoc-boi-ben-cat', text: '4. Học phí lớp bơi phòng chống đuối nước & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi kỹ năng sinh tồn và chống đuối nước cho trẻ em tại Bến Cát"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm <strong>học bơi ở Bến Cát Bình Dương</strong> hoặc <strong>học bơi ở hồ bơi Bến Cát</strong>, người học dễ gặp tình trạng trùng tên giữa khu vực đô thị – công nghiệp
+    <strong>Bến Cát / Mỹ Phước</strong> (nay liên kết trong danh bạ <a href="/hoc-boi-tphcm/ben-cat/">khu vực Bến Cát mở rộng</a>) và <strong>Hồ bơi Bến Cát tại Quận Gò Vấp</strong>.
+    Dưới đây là thông tin phân tách rõ ràng địa chỉ, giờ mở cửa và mức vé từng nơi để bạn chọn đúng hồ gần nhà nhất.
+  </p>
+
+  <h2 id="phan-biet-ben-cat-binh-duong-va-go-vap">1. Phân biệt khu Bến Cát (Bình Dương) &amp; Hồ bơi Bến Cát (Gò Vấp)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Khu vực</th>
+          <th>Tên hồ &amp; Địa chỉ chính xác</th>
+          <th>Giờ mở cửa tham khảo</th>
+          <th>Giá vé lượt tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bến Cát (Bình Dương cũ)</strong></td>
+          <td><strong>Hồ bơi Mỹ Phước</strong> (Khu phố 3, Bến Cát) &amp; cụm Trung tâm TDTT Bến Cát</td>
+          <td>Sáng <strong>05h30–11h30</strong> | Chiều <strong>13h30–17h30</strong></td>
+          <td>Khoảng <strong>25.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Mỹ Phước / EcoLakes (Bến Cát)</strong></td>
+          <td>Hồ bơi KĐT <strong>EcoLakes Mỹ Phước</strong> &amp; <strong>Hồ bơi Cá Heo</strong> (Mỹ Phước 3)</td>
+          <td>Theo khung giờ ban quản lý KĐT &amp; CLB</td>
+          <td>Theo suất nội khu / vé dịch vụ KĐT</td>
+        </tr>
+        <tr>
+          <td><strong>Gò Vấp (TP.HCM)</strong></td>
+          <td><strong>Hồ bơi Bến Cát</strong> – Số <strong>173 Dương Quảng Hàm</strong>, P.5, Q. Gò Vấp</td>
+          <td>Hằng ngày <strong>06h00 – 19h00</strong></td>
+          <td>Khoảng <strong>17.000đ – 30.000đ/lượt</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="danh-sach-ho-boi-tai-ben-cat-my-phuoc">2. Các địa điểm học bơi tại Bến Cát – Mỹ Phước, Bình Dương</h2>
+  <p>
+    Với phụ huynh và người lao động đang sống quanh các phường Mỹ Phước, Thới Hòa, Chánh Phú Hòa hay Bến Cát (cũng thuận đường kết nối sang Thủ Dầu Một và <a href="/hoc-boi-tphcm/di-an/">khu vực Dĩ An</a>):
+  </p>
+  <ul>
+    <li><strong>Hồ bơi Mỹ Phước (Khu phố 3, Bến Cát):</strong> Có quy mô vừa vặn cho học sinh và người dân rèn luyện bơi lội hằng ngày, chia làn rõ giữa khu nông và khu sâu, vé bình dân khoảng 25.000đ/người.</li>
+    <li><strong>Hồ bơi khu Trung tâm TDTT Bến Cát:</strong> Không gian thoáng rộng ngoài trời chuẩn 25m thường tổ chức các lớp phổ cập bơi phòng chống đuối nước hè cho thanh thiếu niên địa phương.</li>
+    <li><strong>Hồ bơi EcoLakes Mỹ Phước &amp; Hồ bơi Cá Heo (Mỹ Phước 3):</strong> Phù hợp gia đình có trẻ nhỏ nhờ cảnh quan nhiều cây xanh, sạch sẽ, yên tĩnh hơn vào ngày thường.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Giáo viên trực tiếp hướng dẫn nhóm thiếu nhi tập kỹ thuật bơi ếch và nổi nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Phụ huynh tại Bến Cát nên ưu tiên cho trẻ hoàn thiện kỹ năng đứng nước sâu và tự nổi ngửa trước dịp nghỉ hè.</figcaption>
+  </figure>
+
+  <h2 id="review-ho-boi-ben-cat-173-duong-quang-ham">3. Thông tin Hồ bơi Bến Cát 173 Dương Quảng Hàm (Q. Gò Vấp)</h2>
+  <p>
+    Nếu bạn đang ở nội thành <a href="/hoc-boi-tphcm/go-vap/">quận Gò Vấp</a> gần trục Dương Quảng Hàm – Phan Văn Trị – Lê Đức Thọ thì điểm cần đến chính là
+    <strong>Hồ bơi Bến Cát số 173 Dương Quảng Hàm, Phường 5</strong>:
+  </p>
+  <ul>
+    <li><strong>Ưu điểm nổi bật:</strong> Giá vé rất tiết kiệm (17.000đ – 30.000đ/lượt tùy thời điểm và đối tượng), mở liên tục từ 06h00 đến 19h00 hằng ngày.</li>
+    <li><strong>Hồ lân cận cùng quận Gò Vấp:</strong> Nếu hồ Dương Quảng Hàm đông vào chiều cuối tuần, bạn có thể tham khảo thêm <a href="/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/">Hồ bơi Làng Hoa (57/1 Lê Văn Thọ)</a> trong danh bạ <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a>.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-va-hoc-phi-hoc-boi-ben-cat">4. Học phí lớp bơi phòng chống đuối nước &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; Người lớn sợ nước):</strong> Học phí tham khảo từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết tự bơi <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a> và đứng nước sâu an toàn (chưa gồm vé cổng).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> cho bạn bè hoặc anh chị em trong gia đình cùng học.</li>
+    <li>Xem chi tiết chương trình tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn trực tiếp trên <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để kiểm tra giáo viên gần nhà bạn.</li>
+  </ul>
+
+  <h3>Nên cho trẻ học bơi ngoài trời ở Bến Cát vào khung giờ nào?</h3>
+  <p>
+    Do phần lớn hồ bơi tại Bến Cát – Mỹ Phước và 173 Dương Quảng Hàm thiết kế thoáng ngoài trời, phụ huynh nên chọn ca sáng <strong>06h30 – 08h30</strong> hoặc sau <strong>16h30 chiều</strong> để tránh nắng gắt giờ trưa và giúp bé giữ sức tốt suốt buổi tập.
+  </p>
+</BlogLayout>

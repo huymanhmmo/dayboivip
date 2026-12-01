@@ -575,7 +575,8 @@
   "hoc-boi-tphcm:ho boi trung tam tdtt thi xa ben cat": {
     "slug": "ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi masteri an phu": {
     "slug": "ho-boi-masteri-an-phu-tphcm",

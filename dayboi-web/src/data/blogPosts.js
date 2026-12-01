@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bến Cát (Bình Dương) & Hồ bơi Bến Cát Gò Vấp',
+    slug: 'dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm',
+    excerpt: 'Tổng hợp địa điểm học bơi ở Bến Cát Bình Dương (Hồ bơi Mỹ Phước vé ~25k, Ecolakes, TDTT Bến Cát) và Hồ bơi Bến Cát Gò Vấp (173 Dương Quảng Hàm, vé 17k–30k).',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Bến Cát'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'ben-cat'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi bể 73 Vạn Bảo (Ba Đình): Giá vé & Lớp học 1:1',
     slug: 'dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi',
     excerpt: 'Review học bơi ở Bể bơi bốn mùa 73 Vạn Bảo (Kim Mã, Ba Đình): mở 06h00–21h00, vé trẻ em ~100k, người lớn 110k–120k, bể nước ấm 25m lọc ozone và lớp kèm 1:1.',
