@@ -1,0 +1,184 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/anh-vien-swim-club-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Ánh Viên Swim Club",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "523A Đỗ Xuân Hợp, KDC Gia Hòa, P. Phước Long B",
+    "addressLocality": "TP. Thủ Đức",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "telephone": "0908.825.268",
+  "openingHours": "Tu-Fr 07:00-20:00, Sa-Su 07:00-18:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Ánh Viên ở TP.HCM nằm tại địa chỉ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cơ sở Ánh Viên Swim Club tại TP.HCM nằm ở số 523A Đỗ Xuân Hợp, Khu dân cư Gia Hòa, phường Phước Long B, TP. Thủ Đức (Quận 9 cũ). Liên hệ hotline 0908.825.268 hoặc 0566.787.899 để kiểm tra lịch lớp mới."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và giờ mở cửa Hồ bơi Ánh Viên (Đỗ Xuân Hợp) bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Ánh Viên Swim Club mở cửa khoảng 07h00–20h00 từ Thứ 3 đến Thứ 6 (thường nghỉ sáng Thứ 2 bảo trì/vệ sinh hồ) và 07h00–18h00 Thứ 7 – Chủ nhật. Vé lượt tham khảo khoảng 40.000đ cho trẻ em và 50.000đ – 60.000đ cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CLB Bơi lội Ánh Viên Cần Thơ ở đâu và giờ học bơi thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Cần Thơ, tên gọi CLB Ánh Viên thường gắn liền với Hồ bơi Trung tâm TDTT Quốc phòng 4 (Quân khu 9) tại số 9 Nguyễn Đệ, Bình Thủy, Cần Thơ — nơi kình ngư Ánh Viên trưởng thành. Hồ mở cửa khoảng 07h00–11h00 và 13h30–18h00, vé tham khảo từ 20.000đ – 35.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ mấy tuổi có thể học bơi tại Hồ bơi Ánh Viên?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các lớp làm quen nước và bơi sinh tồn tiếp nhận bé từ 4 tuổi trở lên theo giáo trình bài bản từ vận động cơ bản tới kỹ thuật bơi ếch, bơi sải chuẩn xác."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'phan-biet-anh-vien-tphcm-va-can-tho', text: '1. Phân biệt Hồ bơi Ánh Viên (Thủ Đức, TP.HCM) & CLB tại Cần Thơ' },
+  { id: 'review-anh-vien-swim-club-thu-duc', text: '2. Chi tiết Ánh Viên Swim Club 523A Đỗ Xuân Hợp (Thủ Đức)' },
+  { id: 'lich-hoc-boi-clb-anh-vien-can-tho', text: '3. Thông tin Hồ bơi Quân khu 9 / CLB Ánh Viên Cần Thơ' },
+  { id: 'kinh-nghiem-dang-ky-hoc-boi-anh-vien', text: '4. Chi phí khóa học & Lưu ý khi đăng ký học bơi cho bé' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên nhỏ tuổi luyện tập kỹ thuật bơi chuẩn mực tại Hồ bơi Ánh Viên Swim Club Thủ Đức"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tên gọi <strong>Hồ bơi Ánh Viên</strong> gắn liền với cựu kình ngư Nguyễn Thị Ánh Viên nên được tìm kiếm ở cả TP.HCM lẫn Cần Thơ.
+    Nếu bạn đang cần tìm đúng địa chỉ <strong>học bơi ở Hồ bơi Ánh Viên</strong> tại Thủ Đức (KDC Gia Hòa, Đỗ Xuân Hợp) hay tra cứu <strong>lịch học bơi CLB Ánh Viên Cần Thơ</strong> tại khu Bình Thủy, hướng dẫn dưới đây tổng hợp đầy đủ giờ mở cửa, giá vé và thông tin liên hệ.
+  </p>
+
+  <h2 id="phan-biet-anh-vien-tphcm-va-can-tho">1. Phân biệt Hồ bơi Ánh Viên (Thủ Đức, TP.HCM) &amp; CLB tại Cần Thơ</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Địa điểm</th>
+          <th>Địa chỉ chính xác</th>
+          <th>Giờ mở cửa tham khảo</th>
+          <th>Giá vé lượt tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ánh Viên Swim Club (TP.HCM)</strong></td>
+          <td>Số <strong>523A Đỗ Xuân Hợp</strong>, KDC Gia Hòa, P. Phước Long B, TP. Thủ Đức (Q.9 cũ)</td>
+          <td>07h00–20h00 (T3–T6, nghỉ sáng T2) | 07h00–18h00 (T7–CN)</td>
+          <td>Trẻ em ~<strong>40.000đ</strong> | Người lớn ~<strong>50.000đ – 60.000đ</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Hồ bơi Quân khu 9 / CLB Cần Thơ</strong></td>
+          <td>Số <strong>9 Nguyễn Đệ</strong> (khu Quân khu 9 – Vành Đai Phi Trường), Bình Thủy, Cần Thơ</td>
+          <td>Sáng 07h00–11h00 | Chiều 13h30–18h00</td>
+          <td>Khoảng <strong>20.000đ – 35.000đ/lượt</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-anh-vien-swim-club-thu-duc">2. Chi tiết Ánh Viên Swim Club 523A Đỗ Xuân Hợp (Thủ Đức)</h2>
+  <p>
+    Đây là trung tâm đào tạo bơi lội chính thức do Ánh Viên trực tiếp định hướng chuyên môn tại khu Đông <a href="/hoc-boi-tphcm/">hệ thống hồ bơi TP.HCM</a> (khu vực Quận 9 cũ – Thủ Đức):
+  </p>
+  <ul>
+    <li><strong>Cơ sở vật chất 50m giữa khu xanh KDC Gia Hòa:</strong> Bể bơi ngoài trời chiều dài chuẩn 50m phân làn thoáng rộng, xung quanh rợp bóng cây mát mẻ giúp giảm nắng gắt giờ trưa – chiều.</li>
+    <li><strong>Chất lượng nước và phụ trợ:</strong> Hệ thống lọc tuần hoàn duy trì nước trong xanh, có khu thay đồ, tắm tráng sạch sẽ và quầy tiếp đón tư vấn riêng.</li>
+    <li><strong>Hotline đăng ký &amp; check lịch trống:</strong> <code>0908.825.268</code> / <code>0902.999.345</code> / <code>0566.787.899</code> (nên gọi trước buổi sáng Thứ 2 để kiểm tra giờ vệ sinh hồ).</li>
+    <li><strong>Khả năng tiếp cận:</strong> Phụ huynh từ <a href="/hoc-boi-tphcm/thu-duc/">khu vực TP. Thủ Đức</a> hay quận 2 cũ di chuyển theo Đỗ Xuân Hợp – cao tốc rất thuận tiện; nếu cần thêm bể dự phòng gần khu Thảo Điền hoặc Trung tâm Q.9 (343 Lê Văn Việt) đều có lựa chọn thay thế dễ dàng.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Giáo viên trực tiếp hướng dẫn nhóm học sinh thực hành dưới nước tại TP.HCM" loading="lazy" width="1920" height="1081" />
+    <figcaption>Trẻ từ 4 tuổi được làm quen nước theo lộ trình từng bước từ thở bóng nước đến bơi ếch và tự nổi an toàn.</figcaption>
+  </figure>
+
+  <h2 id="lich-hoc-boi-clb-anh-vien-can-tho">3. Thông tin Hồ bơi Quân khu 9 / CLB Ánh Viên Cần Thơ</h2>
+  <p>
+    Tại khu vực <a href="/hoc-boi-can-tho/">học bơi Cần Thơ</a>, nhiều phụ huynh quen gọi <strong>CLB Ánh Viên Cần Thơ</strong> khi nhắc tới
+    <strong>Hồ bơi Trung tâm TDTT Quốc phòng 4 (Quân khu 9)</strong> ở đường Nguyễn Đệ, Bình Thủy — cái nôi đào tạo nhiều tuyển thủ bơi miền Tây.
+  </p>
+  <ul>
+    <li><strong>Lịch sinh hoạt &amp; giờ bơi phổ biến:</strong> Ca sáng <strong>07h00 – 11h00</strong> và ca chiều <strong>13h30 – 18h00</strong>. Khung giờ 16h30–17h30 buổi chiều thường dành nhiều làn cho đội tuyển năng khiếu và lớp hè thiếu nhi.</li>
+    <li><strong>Chi phí vé bình dân:</strong> Mức vé khoảng 20.000đ – 35.000đ/lượt rất phù hợp học sinh, sinh viên khu Bình Thủy – Ninh Kiều tới luyện tập thể lực hằng ngày.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-dang-ky-hoc-boi-anh-vien">4. Chi phí khóa học &amp; Lưu ý khi đăng ký học bơi cho bé</h2>
+  <ul>
+    <li><strong>Chọn đúng giáo trình theo độ tuổi:</strong> Trẻ 4–6 tuổi nhát nước nên ưu tiên lớp sĩ số nhỏ hoặc kèm riêng 1:1 (khoảng 3.500.000đ – 4.500.000đ/khóa tại TP.HCM) để bé vượt qua tâm lý sợ sặc nước mà không bị ngợp giữa nhóm đông.</li>
+    <li><strong>Kiểm tra khung giờ ít nắng:</strong> Do cả hồ 523A Đỗ Xuân Hợp lẫn hồ Quân khu 9 đều là mô hình bể thoáng ngoài trời, phụ huynh nên chọn ca <strong>07h00 – 09h00 sáng</strong> hoặc <strong>sau 16h30 chiều</strong>, kết hợp thoa kem chống nắng cho trẻ nhỏ.</li>
+    <li>Xem thêm chi tiết về giáo trình các kiểu bơi tại <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a>, danh mục <a href="/lop-hoc-boi/">các lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc gửi câu hỏi tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+</BlogLayout>

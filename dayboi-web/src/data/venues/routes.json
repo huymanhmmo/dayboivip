@@ -426,7 +426,8 @@
   "hoc-boi-tphcm:anh vien swim club": {
     "slug": "anh-vien-swim-club-tphcm",
     "detailHref": "/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:baby fish swim academy thao dien": {
     "slug": "baby-fish-swim-academy-thao-dien-tphcm",

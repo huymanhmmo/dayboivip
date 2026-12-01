@@ -131,7 +131,7 @@
 | ✅ `NEW-POOL-IUH` | Hồ bơi gần Đại học Công nghiệp | hồ bơi gần đại học công nghiệp, giá bể bơi đại học công nghiệp hà nội, bể bơi đại học công nghiệp hà nội, bể bơi tại hà nội gần đại học công nghiệp | `/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/` |
 | ✅ `NEW-POOL-SQTT` | Học bơi Trường Sĩ quan Thông tin (Nha Trang) | học bơi tại trường sĩ quan thông tin, học bơi tại trường sĩ quan thông tin khánh hòa, học bơi tại trường sĩ quan thông tin nha trang | `/ho-boi-truong-si-quan-thong-tin-nha-trang/` |
 | ✅ `NEW-POOL-BCA` | Học bơi ở Bể bơi Bộ Công an | học bơi ở bể bơi bộ công an, học bơi ở sân bóng bộ công an, đăng ký học bơi tại bể bơi bộ công an | `/be-boi-bo-cong-an/` |
-| `NEW-POOL-ANHVIEN` | Học bơi ở Hồ bơi Ánh Viên | học bơi ở hồ bơi ánh viên, học bơi hồ bơi ánh viên, lịch học bơi clb ánh viên cân tho | `/dia-diem-hoc-boi/anhvien/` |
+| ✅ `NEW-POOL-ANHVIEN` | Học bơi ở Hồ bơi Ánh Viên | học bơi ở hồ bơi ánh viên, học bơi hồ bơi ánh viên, lịch học bơi clb ánh viên cân tho | `/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/` |
 | `NEW-POOL-DHTL-HN` | Review Bể bơi Olympia Đại học Thăng Long | bể bơi olympia đại học thăng long, bể bơi đại học thăng long | `/dia-diem-hoc-boi/dhtl-hn/` |
 | `NEW-POOL-HVNH` | Review Bể bơi Học viện Ngân hàng | bể bơi học viên ngân hàng, hồ bơi đại học ngân hàng | `/dia-diem-hoc-boi/hvnh/` |
 | `NEW-POOL-TVO` | Hồ bơi Trường Trần Văn Ơn (Quận 1) | học bơi trường trần văn ơn, học bơi trường trần văn ơn nguyễn văn thủ | `/dia-diem-hoc-boi/tvo/` |

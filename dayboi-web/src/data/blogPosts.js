@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Ánh Viên: Thủ Đức (HCM) & CLB Cần Thơ',
+    slug: 'dia-diem-hoc-boi/anh-vien-swim-club-tphcm',
+    excerpt: 'Review học bơi ở Hồ bơi Ánh Viên: Ánh Viên Swim Club (523A Đỗ Xuân Hợp, Thủ Đức, vé 40k–60k) và lịch học bơi CLB Ánh Viên Cần Thơ (Quân khu 9 cũ, vé 20k–35k).',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Thủ Đức'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'thu-duc'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Bể bơi Bộ Công an: Nguyễn Xiển & Nguyễn Huy Tưởng',
     slug: 'be-boi-bo-cong-an',
     excerpt: 'Review Bể bơi Bộ Công An tại khu sân bóng Thanh Liệt – Nguyễn Xiển (vé 40k–70k) và chung cư 282 Nguyễn Huy Tưởng (70k–100k): giờ mở cửa, đăng ký học bơi 1:1.',

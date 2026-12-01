@@ -529,7 +529,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi bến cát | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BENCAT` |
 | học bơi ở hồ bơi làng hoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
 | học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
-| học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
+| học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi ở hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
 | học bơi ở k690 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-K690` |
@@ -976,7 +976,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi hồ bơi phú thọ lý thường kiệt | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi hồ bơi vân đồn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | học bơi hồ bơi văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
-| học bơi hồ bơi ánh viên | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
+| học bơi hồ bơi ánh viên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | 0962450909 học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | 40 tuổi có nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | be 3 tuổi có nên học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1385,7 +1385,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | khóa học về sơ cấp cứu cho bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/` |
 | khóa học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
 | kế hoạch mở lớp học học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| lịch học bơi clb ánh viên cân tho | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-ANHVIEN` |
+| lịch học bơi clb ánh viên cân tho | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | lớp học bơi bể hapulico | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/hapu-swimming-pool-be-boi-nuoc-man-hapulico-ha-noi/` |
 | lớp học bơi bể bơi times city | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
 | lớp học bơi bể bơi khăn quàng đỏ | 0 | - | 0.00 | - | ✅ Đã có | `/lop-hoc-boi/` |
