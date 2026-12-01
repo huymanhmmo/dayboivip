@@ -1,0 +1,192 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-hoa-lu-quan-1');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Sân vận động Hoa Lư (Quận 1, TP.HCM) có hồ bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Sân vận động / Trung tâm TDTT Hoa Lư tại số 2 Đinh Tiên Hoàng, Quận 1, TP.HCM chỉ tổ chức các môn trên cạn như bóng đá, điền kinh, bóng rổ, bóng chuyền, bóng bàn, võ thuật và thể hình; không có hồ bơi bên trong sân."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi nào nằm ngay cạnh Sân vận động Hoa Lư để đi học bơi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay góc ngã tư Đinh Tiên Hoàng – Nguyễn Thị Minh Khai, cách SVĐ Hoa Lư chỉ khoảng 100–200m đi bộ, là Hồ bơi Yết Kiêu (Số 1 Nguyễn Thị Minh Khai, Quận 1). Đây là trung tâm thể thao dưới nước lớn chuyên dạy bơi từ trẻ em tới vận động viên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ngoài Hồ bơi Yết Kiêu, khu Quận 1 gần Hoa Lư còn bể nào khác?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong bán kính khoảng 1–1,5 km quanh SVĐ Hoa Lư còn có Hồ bơi CLB Nguyễn Bỉnh Khiêm (đường Nguyễn Bỉnh Khiêm) và Hồ bơi Cung Văn hóa Lao động TP.HCM (số 6 Huyền Trân Công Chúa)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi cho người lớn và trẻ em khu vực Hoa Lư – Yết Kiêu khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lớp nhóm phổ cập tại trung tâm Yết Kiêu hoặc CLB Quận 1 thường khoảng 1.500.000đ – 2.200.000đ/người; còn khóa kèm riêng 1:1 cho người sợ nước hoặc người bận rộn dao động khoảng 3.500.000đ – 4.500.000đ/khóa (chưa gồm vé vào hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'svd-hoa-lu-co-ho-boi-khong', text: '1. Xác nhận thực tế: Sân vận động Hoa Lư có hồ bơi không?' },
+  { id: 'ba-ho-boi-ngay-canh-hoa-lu', text: '2. 3 hồ bơi ngay sát Hoa Lư trên trục Đinh Tiên Hoàng – NTMK' },
+  { id: 'lop-hoc-boi-quan-1-gan-hoa-lu', text: '3. Lựa chọn lớp học bơi & học phí quanh khu Hoa Lư (Q.1)' },
+  { id: 'luu-y-di-chuyen-va-faq-hoa-lu', text: '4. Kinh nghiệm gửi xe tại góc Đinh Tiên Hoàng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên theo sát hướng dẫn an toàn bơi cho học viên tại hồ bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều học viên làm việc quanh khu vực ngã tư Đinh Tiên Hoàng – Nguyễn Thị Minh Khai thuộc phường <a href="/hoc-boi-tphcm/sai-gon/">Sài Gòn</a> và <a href="/hoc-boi-tphcm/tan-dinh/">Tân Định</a> (khu vực Đa Kao, Quận 1 cũ) hay tìm kiếm thông tin "<strong>học bơi ở Hoa Lư</strong>" vì quen thuộc khuôn viên Sân vận động Hoa Lư nằm ngay mặt tiền đường lớn. Bài viết làm rõ thực tế cơ sở vật chất tại SVĐ Hoa Lư và chỉ dẫn sang 3 hồ bơi thực sự hoạt động ngay sát góc đường này.
+  </p>
+
+  <h2 id="svd-hoa-lu-co-ho-boi-khong">1. Xác nhận thực tế: Sân vận động Hoa Lư có hồ bơi không?</h2>
+  <p>
+    Theo cơ cấu hạng mục của Trung tâm Thể dục Thể thao Hoa Lư, <strong>bên trong Sân vận động Hoa Lư (Số 2 Đinh Tiên Hoàng) KHÔNG có hồ bơi</strong>.
+  </p>
+  <ul>
+    <li><strong>Các môn hiện có tại SVĐ Hoa Lư:</strong> Sân bóng đá, đường chạy điền kinh ngoài trời, sân bóng rổ, bóng chuyền, khu bóng bàn, phòng võ thuật và phòng tập thể hình.</li>
+    <li><strong>Vì sao nhiều người tưởng SVĐ Hoa Lư có bể bơi?</strong> Ngay sát bên kia góc đường Đinh Tiên Hoàng giao Nguyễn Thị Minh Khai là khuôn viên <em>Trung tâm Thể thao Dưới nước Yết Kiêu</em> — hai địa danh thể thao lâu đời nằm kề nhau chỉ cách một con đường nên nhiều người quen miệng gọi chung khu Hoa Lư.</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Chỉ đường nhanh tại chỗ:</strong> Nếu bạn đang đứng trước cổng Sân vận động Hoa Lư (<code>2 Đinh Tiên Hoàng</code>), chỉ cần di chuyển xuống giao lộ Nguyễn Thị Minh Khai, rẽ sang góc <code>Số 1 Nguyễn Thị Minh Khai</code> là tới thẳng cổng <strong>Hồ bơi Yết Kiêu</strong> (khoảng 2 phút đi bộ).
+  </div>
+
+  <h2 id="ba-ho-boi-ngay-canh-hoa-lu">2. 3 hồ bơi ngay sát Hoa Lư trên trục Đinh Tiên Hoàng – NTMK</h2>
+  <p>
+    Trong bán kính chưa tới 1,5km quanh SVĐ Hoa Lư, cư dân và nhân viên văn phòng <a href="/hoc-boi-tphcm/">TP.HCM</a> có 3 điểm bơi quy chuẩn để chọn lựa:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hồ bơi</th>
+        <th>Địa chỉ &amp; Khoảng cách từ Hoa Lư</th>
+        <th>Đặc điểm chính</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/">Hồ bơi Yết Kiêu</a></td>
+        <td>Số 1 Nguyễn Thị Minh Khai (ngay sát ~150m)</td>
+        <td>Trung tâm bơi lặn lâu đời Q.1, 3 khu hồ (25m, 50m chuẩn Olympic, hồ nhỏ trẻ em)</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/ho-boi-clb-the-thao-nguyen-binh-khiem-tphcm/">Hồ bơi CLB Nguyễn Bỉnh Khiêm</a></td>
+        <td>Số 25B Nguyễn Bỉnh Khiêm (cách ~500m)</td>
+        <td>Không gian thoáng, nước sạch, phù hợp trẻ em &amp; nhóm người mới tập</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm/">Hồ bơi Cung VHLĐ TP.HCM</a></td>
+        <td>Số 6 Huyền Trân Công Chúa (cách ~1,8km)</td>
+        <td>6 suất bơi từ 06h–19h, vé 30k–40k/suất, 3 hồ 50m – 25m – trẻ em</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-vien-khoi-dong.jpg"
+      alt="Học viên khởi động khớp cổ tay, vai và chân trước khi xuống hồ học bơi"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Khởi động kỹ trên bờ trước khi xuống hồ giúp hạn chế chuột rút và quen nhịp thở nhanh hơn.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-quan-1-gan-hoa-lu">3. Lựa chọn lớp học bơi &amp; học phí quanh khu Hoa Lư (Q.1)</h2>
+  <p>
+    Từ khung giờ sáng sớm trước giờ làm đến buổi chiều tối tan ca, người học quanh khu Hoa Lư – Yết Kiêu có thể đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> theo nhóm tại trung tâm hoặc học kèm riêng 1:1 linh động thời gian:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm tại trung tâm công lập (Yết Kiêu):</strong> Học theo lịch cố định, chi phí tham khảo khoảng <code>1.500.000đ – 2.200.000đ/khóa</code>.</li>
+    <li><strong>Lớp kèm riêng 1:1 hoặc nhóm gia đình 2–3 người:</strong> Dao động khoảng <code>3.500.000đ – 4.500.000đ/khóa</code> (chưa gồm vé vào cổng hồ bơi), giáo viên xuống nước chỉnh từng động tác cho người sợ nước hoặc trẻ nhỏ.</li>
+  </ul>
+  <p>
+    Bạn nên xem trước <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> và <a href="/bang-gia/">bảng giá học bơi</a> tổng quát để lựa chọn khung giờ lẫn hình thức phù hợp trước khi tới quầy đăng ký.
+  </p>
+
+  <h2 id="luu-y-di-chuyen-va-faq-hoa-lu">4. Kinh nghiệm gửi xe tại góc Đinh Tiên Hoàng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Chú ý đường một chiều quanh Quận 1:</strong> Trục Nguyễn Thị Minh Khai, Đinh Tiên Hoàng và Nguyễn Bỉnh Khiêm có mật độ xe đông vào khung 17h00–18h30; bạn nên chạy thẳng vào cổng giữ xe của chính hồ bơi thay vì gửi ở SVĐ Hoa Lư.</li>
+    <li><strong>Kiểm tra ngày nghỉ vệ sinh:</strong> Một số hồ trung tâm TP.HCM thường bảo trì lọc nước định kỳ vào sáng Thứ Hai, hãy xem lịch cụ thể ở bài chi tiết từng hồ trước khi đi.</li>
+  </ul>
+
+  <h3>Ở Hoa Lư hay quận Bình Thạnh sang Hồ bơi Yết Kiêu đi cầu nào gần nhất?</h3>
+  <p>Từ khu Thị Nghè / cầu Thị Nghè (Bình Thạnh), bạn chỉ cần chạy thẳng qua cầu là gặp ngay ngã tư Nguyễn Bỉnh Khiêm – Nguyễn Thị Minh Khai và góc SVĐ Hoa Lư – Hồ bơi Yết Kiêu.</p>
+
+  <h3>Người lớn chưa biết bơi học tại Yết Kiêu có bị ngại vì hồ thi đấu sâu không?</h3>
+  <p>Không cần lo lắng. Ngoài hồ thi đấu 50m có mực nước sâu, Hồ bơi Yết Kiêu có khu hồ 25m và phần nông thích hợp để người mới đứng vững khi tập thở nước và nổi người.</p>
+
+  <h3>Giá vé bơi lượt tham khảo ở khu trung tâm Quận 1 khoảng bao nhiêu?</h3>
+  <p>Các hồ công lập trung tâm Quận 1 như Yết Kiêu hay Cung Văn hóa Lao động duy trì mức vé lượt phổ thông dao động khoảng <code>25.000đ – 40.000đ/suất</code> tùy đối tượng trẻ em hay người lớn.</p>
+</BlogLayout>

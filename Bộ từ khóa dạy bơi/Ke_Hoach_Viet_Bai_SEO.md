@@ -163,7 +163,7 @@
 | ✅ `NEW-LOC-CUALO` | Học bơi ở Cửa Lò (Nghệ An) | học bơi ở cửa lò | `/hoc-boi-cua-lo/` |
 | ✅ `NEW-POOL-K690` | Học bơi ở Hồ bơi K690 | học bơi ở k690 | `/ho-boi-k690-go-vap/` |
 | ✅ `NEW-POOL-TTT` | Học bơi ở Bể bơi Tôn Thất Thuyết | học bơi ở bể bơi tôn thất thuyết | `/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/` |
-| `NEW-POOL-HOALU` | Học bơi ở Hồ bơi Hoa Lư (Quận 1) | học bơi ở hoa lư | `/dia-diem-hoc-boi/hoalu/` |
+| ✅ `NEW-POOL-HOALU` | Học bơi ở Hồ bơi Hoa Lư (Quận 1) | học bơi ở hoa lư | `/ho-boi-hoa-lu-quan-1/` |
 | `NEW-POOL-XALA` | Học bơi ở Xa La Hà Đông | học bơi ở xa la hà đông | `/dia-diem-hoc-boi/xala/` |
 | `NEW-POOL-TOKY` | Học bơi ở Tô Ký (Quận 12) | học bơi ở tô ký | `/dia-diem-hoc-boi/toky/` |
 | `NEW-TOPIC-CUOI-TUAN` | Lớp học bơi cuối tuần (Thứ 7 & Chủ nhật) cho người bận rộn | lơp học bơi cuối tuần | `/cuoi-tuan/` |

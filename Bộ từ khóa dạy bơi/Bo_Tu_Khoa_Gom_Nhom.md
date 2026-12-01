@@ -554,7 +554,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở sun swimming | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở sân bóng bộ công an | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-bo-cong-an/) | `NEW-POOL-BCA` |
 | học bơi ở thanh nhàn | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bach-mai/` |
-| học bơi ở hoa lư | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HOALU` |
+| học bơi ở hoa lư | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-hoa-lu-quan-1/) | `NEW-POOL-HOALU` |
 | học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi ở văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
 | học bơi ở xa la hà đông | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-XALA` |

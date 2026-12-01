@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hoa Lư Quận 1: Sự thật & 3 hồ bơi ngay kế bên',
+    slug: 'ho-boi-hoa-lu-quan-1',
+    excerpt: 'Giải đáp Sân vận động Hoa Lư (Số 2 Đinh Tiên Hoàng, Q.1) có hồ bơi không: thực tế không có bể trong sân; chỉ dẫn sang Hồ bơi Yết Kiêu & 2 bể Q.1 kế bên.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'TP.HCM'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tphcm'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Bể bơi Tôn Thất Thuyết (Số 7 Cầu Giấy): Vé & Giờ mở',
     slug: 'dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi',
     excerpt: 'Review Bể bơi bốn mùa số 7 Tôn Thất Thuyết (Dịch Vọng Hậu, Cầu Giấy): mở 05h30–21h30 quanh năm, giá vé 50k–100k, SĐT 0978.046.890 và lớp kèm riêng 1:1.',
