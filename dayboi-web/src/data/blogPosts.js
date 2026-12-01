@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Bà Rịa: Hồ bơi Biên phòng, TDTT Bà Rịa & Học phí',
+    slug: 'dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm',
+    excerpt: 'Review học bơi ở Bà Rịa (TP.HCM mới): Hồ bơi Biên phòng 491A Điện Biên Phủ, khu TDTT Bà Rịa, hồ khu Thái Văn Lung – Long Tâm kèm giá vé & học phí kèm 1:1.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Bà Rịa'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'ba-ria'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Cách học bơi chó đơn giản & Khi nào nên chuyển sang bơi ếch',
     slug: 'hoc-boi-cho',
     excerpt: 'Hướng dẫn cách học bơi chó (bơi chèo tay giữ đầu trên mặt nước) đúng kỹ thuật dễ tập nhất, lỗi làm nhanh mất sức và thời điểm nên chuyển sang bơi ếch cơ bản.',

@@ -1,0 +1,194 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi ở Bà Rịa hiện nay nên chọn hồ bơi nào uy tín và dễ đi nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại trung tâm khu vực Bà Rịa, địa điểm lớn và ổn định nhất là Hồ bơi Biên phòng Bà Rịa (491A Điện Biên Phủ, gần Quảng trường công viên Bà Rịa). Ngoài ra cư dân có thể tham khảo khu tiện ích TDTT Bà Rịa hoặc các hồ dịch vụ quanh đường Thái Văn Lung và phường Long Tâm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và giờ mở cửa ở Bà Rịa là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Biên phòng Bà Rịa thường mở khoảng 05h00 – 18h00 với mức vé tham khảo 30.000đ – 50.000đ/lượt. Một số hồ bơi dịch vụ nhỏ hơn quanh đường Thái Văn Lung hoặc Long Tâm mở tới 19h00 – 20h00 với giá vé khoảng 15.000đ – 25.000đ (trẻ em) và 20.000đ – 35.000đ (người lớn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Bà Rịa cho trẻ em và người lớn khoảng bao nhiêu một khóa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các lớp học bơi kèm riêng tại khu vực Bà Rịa thường dao động từ 1.500.000đ – 3.500.000đ/khóa tùy độ tuổi và sĩ số; theo chuẩn kèm Swim For Life, lớp nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và kèm 1:1 từ 3.500.000đ – 4.500.000đ (chưa bao gồm vé cổng hồ)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Từ Bà Rịa di chuyển xuống Vũng Tàu có hồ bơi nào khác cho cuối tuần không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chỉ mất 25–30 phút di chuyển xuống TP. Vũng Tàu cũ, bạn có thể tham khảo Hồ bơi Maxim (khu vực P.7) hoặc hồ khách sạn Imperial — lưu ý khu Công viên nước Vũng Tàu cũ 36 Nguyễn Thái Học đã đóng cửa lâu năm."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'diem-hoc-boi-o-ba-ria', text: '1. Cập nhật thực tế các hồ bơi đang mở cho người học bơi ở Bà Rịa' },
+  { id: 'review-ho-boi-bien-phong-va-tdtt', text: '2. Chi tiết Hồ bơi Biên phòng (491A Điện Biên Phủ) & cụm TDTT – Thái Văn Lung' },
+  { id: 'hoc-phi-hoc-boi-o-ba-ria', text: '3. Học phí lớp học bơi ở Bà Rịa & Kinh nghiệm đăng ký giáo viên kèm' },
+  { id: 'luu-y-vung-tau-lan-can', text: '4. Gợi ý cụm hồ lân cận khu Vũng Tàu & Kết nối hệ thống TP.HCM' },
+  { id: 'hoi-dap-hoc-boi-ba-ria', text: '5. Câu hỏi thường gặp khi tìm lớp học bơi ở Bà Rịa' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Các học viên nhỏ tham gia buổi học bơi căn bản khu vực Bà Rịa - TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều phụ huynh và người đi làm tìm kiếm thông tin <strong>học bơi ở Bà Rịa</strong> thường hay gõ tên
+    <em>Hồ bơi Trung tâm TDTT Bà Rịa</em> hoặc tìm quanh khu quảng trường trung tâm, nhưng thông tin địa chỉ và giá vé thực tế trên mạng lại khá rời rạc.
+    Lưu ý rằng từ 2025 địa bàn Bà Rịa – Vũng Tàu đã được sáp nhập mở rộng vào <a href="/hoc-boi-tphcm/">TP.HCM mới</a>;
+    dưới đây là tổng hợp thực tế những hồ bơi đang hoạt động ổn định nhất tại khu vực Bà Rịa cùng bảng học phí mới nhất.
+  </p>
+
+  <h2 id="diem-hoc-boi-o-ba-ria">1. Cập nhật thực tế các hồ bơi đang mở cho người học bơi ở Bà Rịa</h2>
+  <p>
+    Thay vì phụ thuộc vào tên gọi cũ trên các bài rao vặt tổng hợp, người dân muốn đi bơi tự do hoặc tìm thầy dạy bơi tại khu trung tâm Bà Rịa nên đối chiếu trực tiếp 3 nhóm điểm sau:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Điểm bơi tại Bà Rịa</th>
+          <th>Khu vực / Địa chỉ ghi nhận</th>
+          <th>Giờ mở &amp; Giá vé tham khảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hồ bơi Biên phòng Bà Rịa (Trung cấp Biên phòng 2)</strong></td>
+          <td>Số 491A Điện Biên Phủ, P. Phước Nguyên (gần Quảng trường Bà Rịa)</td>
+          <td>05h00 – 18h00; vé tham khảo khoảng <strong>30.000đ – 50.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cụm tiện ích TDTT Bà Rịa</strong></td>
+          <td>Khu trung tâm hành chính – thể thao Bà Rịa</td>
+          <td>Phục vụ rèn luyện phong trào &amp; bơi học sinh theo lịch ban quản lý địa phương</td>
+        </tr>
+        <tr>
+          <td><strong>Các hồ dịch vụ tư nhân</strong></td>
+          <td>Khu đường Thái Văn Lung, khu Long Tâm</td>
+          <td>06h00 – 19h30/20h00; trẻ em ~15k–25k/lượt, người lớn ~20k–35k/lượt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-ho-boi-bien-phong-va-tdtt">2. Chi tiết Hồ bơi Biên phòng (491A Điện Biên Phủ) &amp; cụm TDTT – Thái Văn Lung</h2>
+  <p>
+    Trong số các điểm hiện hữu, <strong>Hồ bơi Biên phòng Bà Rịa (491A Điện Biên Phủ)</strong> là hồ quy mô rộng, thoáng và hoạt động ổn định bậc nhất ngay trung tâm:
+  </p>
+  <ul>
+    <li><strong>Phân khu hợp lý cho gia đình:</strong> Có tách riêng khu hồ nông cho trẻ nhỏ làm quen nước và làn bơi dài cho người lớn rèn sức bền.</li>
+    <li><strong>Kỷ luật vận hành và cứu hộ:</strong> Khuôn viên được vệ sinh định kỳ, nước tương đối sạch và luôn có đội ngũ hướng dẫn kiểm soát an toàn bên thành hồ.</li>
+    <li><strong>Đa dạng lớp dạy bơi:</strong> Liên tục mở lớp bơi ếch, bơi sải, bơi bướm và kỹ năng phòng chống đuối nước cho học sinh quanh khu Phước Nguyên – Long Toàn – Long Tâm.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Giáo viên phổ biến kỹ năng an toàn nước và chống đuối nước trước khi học viên xuống hồ tại Bà Rịa" loading="lazy" width="1920" height="1081" />
+    <figcaption>Học bơi bài bản từ kỹ năng thở nước, nổi sấp và đứng nước giúp trẻ em lẫn người lớn tự tin ở mọi độ sâu.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-o-ba-ria">3. Học phí lớp học bơi ở Bà Rịa &amp; Kinh nghiệm đăng ký giáo viên kèm</h2>
+  <p>
+    Mức <strong>học phí học bơi ở Bà Rịa</strong> dao động tùy theo sĩ số lớp và hình thức thuê HLV tại hồ công lập hoặc hồ dịch vụ địa phương:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm tại hồ địa phương:</strong> Khoảng <strong>1.500.000đ – 2.500.000đ/khóa</strong> (thường chưa gồm vé cổng hằng buổi; phù hợp thiếu nhi đi học theo mùa hè).</li>
+    <li><strong>Chương trình chuẩn Swim For Life (nhóm nhỏ &amp; kèm 1:1):</strong> Lớp nhóm nhỏ 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ/khóa</strong> và kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> (chi tiết tại <a href="/bang-gia/">bảng giá Swim For Life</a>).</li>
+    <li><strong>Lưu ý trước khi đóng tiền tại chỗ:</strong> Cần thỏa thuận rõ số buổi tối thiểu (thông thường 8–12 buổi theo <a href="/hoc-boi-mat-bao-lau/">lộ trình biết bơi tiêu chuẩn</a>), vé vào hồ của học viên &amp; HLV do ai thanh toán, cũng như chính sách học bù khi trời mưa dông.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Huấn luyện viên trực tiếp chỉnh kỹ thuật quạt tay và đạp chân cho học viên tại Bà Rịa" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người lớn bận rộn ở Bà Rịa nên chọn lớp 1:1 khung sáng sớm 05h30–07h00 hoặc cuối chiều mát mẻ.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-vung-tau-lan-can">4. Gợi ý cụm hồ lân cận khu Vũng Tàu &amp; Kết nối hệ thống TP.HCM</h2>
+  <p>
+    Nếu làm việc trên trục Quốc lộ 51 nối Bà Rịa – Vũng Tàu, bạn có thể tham khảo thêm các điểm bơi thật khu Vũng Tàu như
+    <a href="/dia-diem-hoc-boi/ho-boi-maxim-vung-tau-tphcm/">Hồ bơi Maxim Vũng Tàu</a> hoặc cập nhật tình trạng thực tế trong bài <a href="/hoc-boi-cong-vien-nuoc-vung-tau/">Công viên nước Vũng Tàu</a>.
+    Đọc thêm tài liệu nền tảng tại <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> qua <a href="/lien-he/">trang liên hệ Swim For Life</a> để được tư vấn lịch phù hợp.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-ba-ria">5. Câu hỏi thường gặp khi tìm lớp học bơi ở Bà Rịa</h2>
+
+  <h3>Người lớn chưa biết bơi ở Bà Rịa mất bao lâu để bơi ếch qua bể 25m?</h3>
+  <p>
+    Khi tập đều 3 buổi/tuần cùng giáo viên hướng dẫn nhịp thở và góc đạp chân, đa số người trưởng thành hoàn thành kỹ thuật bơi ếch và đứng nước cơ bản trong 8–12 buổi (khoảng 3–4 tuần).
+  </p>
+
+  <h3>Đi bơi ở khu vực Bà Rịa mùa mưa nên chọn khung giờ nào?</h3>
+  <p>
+    Do phần lớn bể ở Bà Rịa là bể ngoài trời, bạn nên ưu tiên khung sáng sớm 06h00–08h30 vốn ít mưa dông và nước mới lọc sạch nhất trong ngày.
+  </p>
+</BlogLayout>

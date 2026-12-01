@@ -596,7 +596,8 @@
   "hoc-boi-tphcm:ho boi trung tam the duc the thao ba ria": {
     "slug": "ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:ho boi trung tam the thao thi xa phu my": {
     "slug": "ho-boi-trung-tam-the-thao-thi-xa-phu-my-tphcm",

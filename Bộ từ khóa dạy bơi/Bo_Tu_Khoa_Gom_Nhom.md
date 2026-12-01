@@ -137,7 +137,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi trong bao lâu | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học bơi yết kiêu | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm/` |
 | học bơi cần thơ | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-can-tho/` |
-| học bơi ở bà rịa | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BARIA` |
+| học bơi ở bà rịa | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-ba-ria-tphcm/` |
 | hồ bơi làng đại học | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
 | hồ bơi đại học thể dục thể thao | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHTDTT` |
 | học bơi ở sài gòn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
