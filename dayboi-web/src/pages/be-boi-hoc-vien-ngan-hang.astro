@@ -1,0 +1,176 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-hoc-vien-ngan-hang');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học viện Ngân hàng (12 Chùa Bộc, Hà Nội) có bể bơi riêng cho người ngoài vào bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khuôn viên Học viện Ngân hàng tại số 12 Chùa Bộc, Đống Đa không có bể bơi thương mại mở bán vé tự do cho công chúng. Sinh viên trường và cư dân khu Chùa Bộc thường đi bộ vài trăm mét sang Bể bơi Đại học Thủy Lợi (ngõ 95 Chùa Bộc) hoặc Bể bơi khách sạn Asean (số 8 Chùa Bộc)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Đại học Ngân hàng TP.HCM nằm ở đâu và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại TP.HCM, Hồ bơi Trường Đại học Ngân hàng nằm tại khu vực hẻm 1060 Kha Vạn Cân, phường Linh Chiểu, TP. Thủ Đức. Hồ dài 25m rộng 10m (sâu 1–2m), mở cửa 06h00–20h00 hằng ngày với giá vé bình dân khoảng 15.000đ – 25.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé Bể bơi Thủy Lợi và Asean ngay sát Học viện Ngân hàng Hà Nội là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Đại học Thủy Lợi (ngõ 95 Chùa Bộc) có giá vé lượt tham khảo khoảng 30.000đ – 50.000đ cho người lớn và 15.000đ – 20.000đ cho trẻ em/sinh viên trường; còn Bể bơi khách sạn Asean (số 8 Chùa Bộc) có mức vé khoảng 70.000đ – 100.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sinh viên quanh Chùa Bộc hay Thủ Đức đăng ký học bơi nhóm mất bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life ở cả Đống Đa (Hà Nội) và Thủ Đức (TP.HCM), học phí nhóm ghép 2–3 sinh viên dao động 2.000.000đ – 2.800.000đ/người, còn lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa cam kết biết bơi chuẩn kỹ thuật (chưa gồm vé cổng)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'hoc-vien-ngan-hang-12-chua-boc', text: '1. Thực tế Bể bơi Học viện Ngân hàng (12 Chùa Bộc, Hà Nội)' },
+  { id: 'be-boi-chua-boc-gan-hvnh', text: '2. Các bể bơi sát cổng 12 Chùa Bộc (Thủy Lợi, Asean & Đặng Tiến Đông)' },
+  { id: 'ho-boi-dai-hoc-ngan-hang-thu-duc', text: '3. Phân biệt: Hồ bơi Đại học Ngân hàng TP.HCM (1060 Kha Vạn Cân, Thủ Đức)' },
+  { id: 'hoc-phi-va-kinh-nghiem-sinh-vien', text: '4. Chi phí học bơi & Kinh nghiệm qua môn thể chất cho sinh viên' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Cụm bể bơi tiêu chuẩn dài 50m tại khu vực phố Chùa Bộc quận Đống Đa gần Học viện Ngân hàng"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Từ khóa <strong>bể bơi Học viện Ngân hàng</strong> và <strong>hồ bơi Đại học Ngân hàng</strong> đại diện cho hai trường khối kinh tế – tài chính ở hai đầu đất nước:
+    <strong>Học viện Ngân hàng (12 Chùa Bộc, Đống Đa, Hà Nội)</strong> và <strong>Trường Đại học Ngân hàng TP.HCM (Kha Vạn Cân, Thủ Đức)</strong>.
+    Nếu bạn đang cần biết trường có bể bơi mở cửa cho khách ngoài hay không, mức giá vé và giờ hoạt động cụ thể, bảng tổng hợp thực tế dưới đây sẽ giúp bạn đi đúng chỗ ngay từ lần đầu.
+  </p>
+
+  <h2 id="hoc-vien-ngan-hang-12-chua-boc">1. Thực tế Bể bơi Học viện Ngân hàng (12 Chùa Bộc, Hà Nội)</h2>
+  <p>
+    Trụ sở chính của <strong>Học viện Ngân hàng</strong> tọa lạc tại <strong>số 12 phố Chùa Bộc, quận Đống Đa, Hà Nội</strong>.
+    Trong khuôn viên trường hiện <strong>không có bể bơi thương mại mở cửa bán vé công cộng</strong>.
+    Vì vậy, khi sinh viên HVNH hoặc người dân quanh khu Chùa Bộc – Tây Sơn – Thái Hà tìm chỗ bơi gần trường, hầu hết sẽ rẽ sang ngay các bể sát cạnh trên cùng tuyến phố.
+  </p>
+
+  <h2 id="be-boi-chua-boc-gan-hvnh">2. Các bể bơi sát cổng 12 Chùa Bộc (Thủy Lợi, Asean &amp; Đặng Tiến Đông)</h2>
+  <p>
+    Ngay trên địa bàn <a href="/hoc-boi-ha-noi/dong-da/">quận Đống Đa</a> quanh bán kính 300m–1,2km tính từ cổng 12 Chùa Bộc, có 3 điểm bơi dễ đi lại và rõ ràng về giá vé:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi quanh Chùa Bộc</th>
+          <th>Khoảng cách từ 12 Chùa Bộc</th>
+          <th>Giờ mở &amp; Giá vé tham khảo</th>
+          <th>Điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/be-boi-dai-hoc-thuy-loi/">Bể bơi Đại học Thủy Lợi</a></strong></td>
+          <td>~350m (Ngõ 95 Chùa Bộc)</td>
+          <td>05h30–08h15 &amp; 15h30–19h15 | ~<strong>30k – 50k/lượt</strong> (người lớn)</td>
+          <td>Bể 50m ngoài trời rộng rãi, vé sinh viên rẻ, ngay cạnh HVNH</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi khách sạn Asean</strong></td>
+          <td>~150m (Số 8 Chùa Bộc)</td>
+          <td>06h00–21h00 | ~<strong>70k – 100k/lượt</strong></td>
+          <td>Trên tầng thượng yên tĩnh hơn, ít bị chen chúc giờ cao điểm</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi bốn mùa Đặng Tiến Đông</strong></td>
+          <td>~1km (14 Đặng Tiến Đông)</td>
+          <td>Mở quanh năm | ~<strong>70k – 90k/lượt</strong></td>
+          <td>Nước ấm có mái che kín gió, bơi được cả mùa thu đông</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Giáo viên hướng dẫn kỹ thuật bơi đúng tư thế cho học viên khu vực Đống Đa và Thủ Đức" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sinh viên chưa biết bơi có thể chọn lớp nhóm 2–3 bạn hoặc kèm 1:1 tại bể gần trường để tiết kiệm thời gian di chuyển.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-dai-hoc-ngan-hang-thu-duc">3. Phân biệt: Hồ bơi Đại học Ngân hàng TP.HCM (1060 Kha Vạn Cân, Thủ Đức)</h2>
+  <p>
+    Trái ngược với đầu Hà Nội, nếu bạn đang tìm <strong>hồ bơi Đại học Ngân hàng</strong> tại <a href="/hoc-boi-tphcm/thu-duc/">TP. Thủ Đức (TP.HCM)</a> thì khu vực gần cơ sở Hoàng Diệu 2 thực sự có một hồ bơi dịch vụ bình dân lâu năm:
+  </p>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Hẻm <strong>1060/30 (hoặc 1060/16) đường Kha Vạn Cân</strong>, phường Linh Chiểu, TP. Thủ Đức, TP.HCM.</li>
+    <li><strong>Kích thước &amp; cơ sở vật chất:</strong> Hồ có kích thước khoảng <strong>10m x 25m</strong>, độ sâu từ <strong>1,0m đến 2,0m</strong>, trang bị đèn chiếu sáng ban đêm, khu tắm tráng và gửi xe gọn gàng.</li>
+    <li><strong>Giờ mở cửa:</strong> Mở tất cả các ngày trong tuần, ca sáng <strong>06h00 – 13h00</strong> và ca chiều tối <strong>13h00 – 20h00</strong>.</li>
+    <li><strong>Giá vé tham khảo:</strong> Rất tiết kiệm cho sinh viên chỉ khoảng <strong>15.000đ – 25.000đ/lượt</strong> (không giới hạn giờ bơi trong ca), có vé tháng cho người bơi đều đặn.</li>
+  </ul>
+
+  <h2 id="hoc-phi-va-kinh-nghiem-sinh-vien">4. Chi phí học bơi &amp; Kinh nghiệm qua môn thể chất cho sinh viên</h2>
+  <ul>
+    <li><strong>Lớp ghép nhóm sinh viên 2–3 người:</strong> Mức phí từ <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a> (chưa gồm vé cổng vào bể).</li>
+    <li><strong>Lớp kèm riêng 1:1 cho người nhát nước hoặc cần thi chứng chỉ gấp:</strong> Từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết tự bơi cự ly 25–50m và đứng nước sâu an toàn.</li>
+    <li>Xem chi tiết mọi chương trình tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn trực tiếp qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để kiểm tra bể trống ở Hà Nội lẫn TP. Thủ Đức.</li>
+  </ul>
+</BlogLayout>

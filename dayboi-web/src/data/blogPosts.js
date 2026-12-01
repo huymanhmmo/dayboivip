@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Bể bơi Học viện Ngân hàng & Hồ bơi ĐH Ngân hàng Thủ Đức',
+    slug: 'be-boi-hoc-vien-ngan-hang',
+    excerpt: 'Review Bể bơi Học viện Ngân hàng (12 Chùa Bộc, Hà Nội) kèm bể Thủy Lợi – Asean lân cận và Hồ bơi ĐH Ngân hàng TP.HCM (1060 Kha Vạn Cân, Thủ Đức, vé 15k–25k).',
+    image: '/images/locations/ha-noi/dai-hoc-thuy-loi/tlu-nang-cap-01.webp',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Đống Đa'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'dong-da'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Review Bể bơi Olympia Đại học Thăng Long & Giá vé Hoàng Mai',
     slug: 'be-boi-dai-hoc-thang-long',
     excerpt: 'Giải đáp thực tế về Bể bơi Olympia Đại học Thăng Long (Nghiêm Xuân Yêm, Hoàng Mai): đính chính nhầm lẫn và gợi ý Eco-Green 286 Nguyễn Xiển, Olympia Trương Định.',

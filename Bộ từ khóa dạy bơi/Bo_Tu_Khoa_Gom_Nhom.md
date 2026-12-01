@@ -376,7 +376,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi olympia đại học thăng long | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-dai-hoc-thang-long/) | `NEW-POOL-DHTL-HN` |
 | bể bơi quan hoa học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-QUANHOA` |
 | bể bơi hiện đại tại trường học tại anh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| bể bơi học viên ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
+| bể bơi học viên ngân hàng | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-ngan-hang/) | `NEW-POOL-HVNH` |
 | bể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | bể bơi học viên quân y 103 | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | học bơi pride | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PRIDE` |
@@ -615,7 +615,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | hồ bơi trường đại học giao thông vận tải | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
 | hồ bơi trường đại học tôn đức thắng | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-ton-duc-thang/` |
 | hồ bơi đại học gtvt | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-hoc-giao-thong-van-tai/` |
-| hồ bơi đại học ngân hàng | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVNH` |
+| hồ bơi đại học ngân hàng | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-ngan-hang/) | `NEW-POOL-HVNH` |
 | hồ bơi ở trường học | 0 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | jav dạy bơi chơi luôn e học viên | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học sinh bơi lội an giang | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
