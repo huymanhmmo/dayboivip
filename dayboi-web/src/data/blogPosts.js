@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi cấp tốc 5–7 buổi ở Hà Nội & TP.HCM: Lộ trình & Học phí',
+    slug: 'khoa-hoc-boi-cap-toc',
+    excerpt: 'Lộ trình học bơi ếch cấp tốc 5–7 buổi cho người đi làm, đi du lịch tại Hà Nội & TP.HCM: bảng học phí kèm riêng 1:1, lưu ý an toàn và tiêu chí chọn HLV uy tín.',
+    image: '/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Bơi ếch'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'boi-ech'],
+    readTime: '8 phút đọc',
+  },
+  {
     title: 'Những điều cần lưu ý khi học bơi & Đồ dùng cần chuẩn bị',
     slug: 'nhung-dieu-can-luu-y-khi-hoc-boi',
     excerpt: 'Đi học bơi cần chuẩn bị gì? Tổng hợp checklist đồ dùng bắt buộc, quy tắc khởi động, ăn uống trước buổi tập và những lưu ý an toàn dành cho người mới bắt đầu.',

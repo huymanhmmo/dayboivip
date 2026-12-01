@@ -1,0 +1,214 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'khoa-hoc-boi-cap-toc');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi cấp tốc mất bao nhiêu buổi mới tự bơi được ngoài bể sâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Với khóa học bơi ếch cấp tốc kèm riêng 1:1 hoặc 1:2 kết hợp tập đều 4–5 buổi/tuần, người lớn khỏe mạnh và không quá sợ nước thường biết bơi cơ bản, lướt nước và đứng nước an toàn sau khoảng 5 đến 7 buổi (mỗi buổi 60–75 phút). Riêng người lớn tuổi hoặc người từng bị sặc nước nặng cần khoảng 8–10 buổi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kiểu bơi nào học cấp tốc nhanh biết nhất cho người mới đi du lịch biển hoặc thi thể lực?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi ếch là kiểu bơi học cấp tốc nhanh biết nhất vì đầu dễ nhô lên lấy hơi bằng miệng, nhịp đạp chân – quạt tay đối xứng dễ phối hợp, ít tốn sức khi cần giữ thăng bằng lâu hoặc đứng nước ở chỗ sâu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí khóa học bơi cấp tốc ở Hà Nội và TP.HCM hiện nay khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life ở cả Hà Nội và TP.HCM, học phí lớp nhóm nhỏ 2–3 người dao động từ 2.000.000đ – 2.800.000đ/người, lớp trẻ em 2.500.000đ – 3.800.000đ và khóa kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành đầu ra (chưa gồm vé vào bể). Một số CLB chuyên bơi cấp tốc tại Hà Nội như khóa thầy Phạm Quang Anh cũng áp dụng mức tham khảo khoảng 2.500.000đ/khóa chưa kèm vé bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Những ai không nên ép tiến độ học bơi cấp tốc quá gấp trong 3–5 ngày?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trẻ nhỏ dưới 5 tuổi, người mắc chứng sợ nước nghiêm trọng sau tai nạn đuối nước hoặc người đang gặp vấn đề tim mạch, hô hấp nên học theo tiến độ từ tốn 2–3 buổi/tuần để cơ thể và tâm lý thích nghi tự nhiên thay vì dồn lịch liên tục hằng ngày."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'khi-nao-nen-hoc-boi-cap-toc', text: '1. Khi nào nên đăng ký khóa học bơi cấp tốc 5–7 buổi?' },
+  { id: 'lo-trinh-hoc-boi-ech-cap-toc', text: '2. Lộ trình cách học bơi ếch cấp tốc chuẩn từng buổi' },
+  { id: 'hoc-boi-cap-toc-ha-noi-tphcm', text: '3. Học bơi cấp tốc ở Hà Nội (bao gồm tìm hiểu mô hình thầy Quang Anh) & TP.HCM' },
+  { id: 'tieu-chi-chon-lop-cap-toc-an-toan', text: '4. 4 tiêu chí chọn lớp học bơi cấp tốc an toàn, không vội ẩu' },
+  { id: 'hoi-dap-hoc-boi-cap-toc', text: '5. Câu hỏi thường gặp về khóa học bơi cấp tốc' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Giáo viên hướng dẫn học viên chỉnh góc đạp chân bơi ếch trong khóa học bơi cấp tốc 5 đến 7 buổi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều người đi làm sắp có chuyến du lịch biển, chuẩn bị kiểm tra thể lực ngành hay du học thường tìm kiếm giải pháp
+    <strong>học bơi cấp tốc</strong> để kịp biết bơi chỉ trong 1–2 tuần. Khác với các lớp cộng đồng đông học viên kéo dài cả tháng,
+    giáo án cấp tốc rút gọn số người mỗi thầy xuống còn 1–2 học viên và tối ưu từng phút thực hành dưới nước.
+    Bài viết dưới đây bóc tách lộ trình <strong>học bơi ếch cấp tốc 5–7 buổi</strong>, mức học phí thực tế ở Hà Nội &amp; TP.HCM (Sài Gòn)
+    và cách chọn huấn luyện viên đáng tin cậy.
+  </p>
+
+  <h2 id="khi-nao-nen-hoc-boi-cap-toc">1. Khi nào nên đăng ký khóa học bơi cấp tốc 5–7 buổi?</h2>
+  <p>
+    Học cấp tốc không đồng nghĩa với việc cắt bớt kỹ thuật hay ép người học nín thở bừa bãi. Hình thức này phát huy hiệu quả cao nhất khi bạn đáp ứng đúng 3 điều kiện:
+  </p>
+  <ul>
+    <li><strong>Quỹ thời gian ngắn hạn:</strong> Cần biết bơi an toàn trước ngày đi biển, nghỉ dưỡng hoặc thi tuyển dụng trong vòng 7–14 ngày.</li>
+    <li><strong>Bố trí được tần suất tập liên tục 4–5 buổi/tuần:</strong> Cơ bắp và phản xạ giữ thăng bằng dưới nước cần tính lặp lại sát ngày để không bị "quên nước" giữa các buổi (đọc thêm phân tích trong bài <a href="/cach-hoc-boi-nhanh-nhat/">cách học bơi nhanh nhất</a>).</li>
+    <li><strong>Học kiểu bơi ếch cơ bản trước:</strong> Đối xứng tay – chân giúp người mới học thở và đứng nước nhanh hơn gấp đôi so với học thẳng bơi sải nghiêng đầu thở một bên.</li>
+  </ul>
+
+  <h2 id="lo-trinh-hoc-boi-ech-cap-toc">2. Lộ trình cách học bơi ếch cấp tốc chuẩn từng buổi</h2>
+  <p>
+    Để thực hiện đúng <strong>cách học bơi cấp tốc</strong> mà vẫn giữ an toàn hô hấp và nhịp tim, giáo trình kèm riêng 5–7 buổi cho kiểu <strong>bơi ếch</strong> thường phân bổ chặt chẽ như bảng sau:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Giai đoạn</th>
+          <th>Trọng tâm thực hành dưới nước</th>
+          <th>Mục tiêu đạt được cuối buổi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Buổi 1 – 2</strong></td>
+          <td>Làm quen nước, tập nín thở – thở ra đều bằng mũi, nổi sấp lướt nước (kết hợp bài bổ trợ từ <a href="/hoc-boi-tren-can/">học bơi trên cạn</a>)</td>
+          <td>Hết phản xạ hoảng loạn khi úp mặt xuống nước; lướt thẳng được 3–5m không cần chạm đáy</td>
+        </tr>
+        <tr>
+          <td><strong>Buổi 3 – 4</strong></td>
+          <td>Kỹ thuật bẻ cổ chân – đạp khép chân ếch chuẩn lực đẩy, ghép nhịp đạp chân cùng vươn người lướt</td>
+          <td>Tự di chuyển liên tục 15–20m ngang bể chỉ bằng chân ếch và nhô đầu lấy hơi đều</td>
+        </tr>
+        <tr>
+          <td><strong>Buổi 5 – 6</strong></td>
+          <td>Quạt tay ếch gọn trước ngực, phối hợp đồng bộ Thở – Quạt tay – Đạp chân &amp; tập đứng nước tại chỗ</td>
+          <td>Bơi ếch hết chiều dài bể 25m không bị chìm hông, giữ thăng bằng đứng nước được ở khu vực sâu</td>
+        </tr>
+        <tr>
+          <td><strong>Buổi 7 (nâng độ sâu)</strong></td>
+          <td>Thực hành bơi đường dài ở độ sâu 1m6–2m, xử lý tình huống sặc nước nhẹ hoặc chuột rút</td>
+          <td>Tự tin bơi độc lập không cần thầy kèm sát; sẵn sàng cho bể sâu hoặc khu vực du lịch có giám hộ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên kèm 1-1 chỉnh nhịp thở và góc tay bơi ếch trực tiếp trong nước cho học viên cấp tốc" loading="lazy" width="1920" height="1169" />
+    <figcaption>Khóa kèm riêng 1:1 hoặc nhóm nhỏ 2 người giúp thầy chỉnh ngay lỗi gồng vai và sai góc bàn chân ngay trong từng mét bơi.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-cap-toc-ha-noi-tphcm">3. Học bơi cấp tốc ở Hà Nội &amp; TP.HCM (Sài Gòn): Thực tế đơn vị &amp; học phí</h2>
+  <p>
+    Khi tìm hiểu về thị trường <strong>học bơi cấp tốc ở Hà Nội</strong> và <strong>học bơi cấp tốc TP.HCM</strong>, người tìm kiếm thường tham khảo nhiều mô hình dạy kèm riêng từ cựu vận động viên lẫn các trung tâm liên kết hồ bơi:
+  </p>
+  <ul>
+    <li>
+      <strong>Tại Hà Nội (bao gồm cụm Vạn Bảo, Ba Đình, Cầu Giấy, Đống Đa):</strong> Bên cạnh hệ thống giáo viên kèm riêng của Swim For Life dạy xuyên suốt 4 mùa tại các bể nước ấm trong <a href="/hoc-boi-ha-noi/">danh bạ Học bơi Hà Nội</a>, người học khu vực nội thành cũng hay nhắc đến khóa <strong>học bơi cấp tốc thầy Quang Anh</strong> (do cựu kiện tướng bơi lội quốc gia Phạm Quang Anh đứng lớp 1 kèm 1–2 học viên trong 5–7 buổi bơi ếch, học phí tham khảo khoảng 2.500.000đ/khóa chưa bao gồm vé vào bể; cần liên hệ đúng số chính chủ 0988.369.929 tránh qua trung gian).
+    </li>
+    <li>
+      <strong>Tại TP.HCM / Sài Gòn:</strong> Nhu cầu <strong>học bơi cấp tốc ở Sài Gòn</strong> thường diễn ra tại các hồ thông thoáng quanh Quận 1, Quận 3, Quận 5, Quận 10, Phú Nhuận hay Tân Bình (<a href="/hoc-boi-tphcm/">xem trọn mạng lưới bể TP.HCM</a>). Học viên có thể hẹn lịch tập buổi sáng sớm 06h00 hoặc sau giờ tan ca từ 18h00–20h30 mà không kẹt lịch làm việc.
+    </li>
+    <li>
+      <strong>Mức học phí minh bạch tại Swim For Life (HN &amp; TP.HCM):</strong> Nhóm nhỏ 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, lớp trẻ em <strong>2.500.000đ – 3.800.000đ/khóa</strong> và khóa kèm riêng 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành đến khi bơi độc lập (chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>; chưa tính vé vào cổng tùy bể).
+    </li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg" alt="Huấn luyện viên chuyên môn hướng dẫn chuẩn hóa động tác quạt tay và nhô đầu lấy hơi" loading="lazy" width="1920" height="1280" />
+    <figcaption>Người học bận rộn ở Hà Nội và TP.HCM có thể đăng ký lịch học dồn 4–5 buổi/tuần cùng HLV Swim For Life để kịp tiến độ công tác, du lịch.</figcaption>
+  </figure>
+
+  <h2 id="tieu-chi-chon-lop-cap-toc-an-toan">4. 4 tiêu chí chọn lớp học bơi cấp tốc an toàn, không vội ẩu</h2>
+  <p>
+    Dù chọn học ở CLB nào, hãy kiểm tra 4 yếu tố cốt lõi trước khi đóng học phí để tránh mất tiền mà vẫn ngộp nước khi ra bể sâu:
+  </p>
+  <ol>
+    <li><strong>Cam kết rõ ràng việc tháo phao hoàn toàn:</strong> Không chấp nhận lớp "biết bơi cấp tốc" nhưng học viên vẫn phải đeo phao lưng suốt khóa mới qua được chiều dài bể.</li>
+    <li><strong>Bắt buộc dạy kỹ năng đứng nước và xử lý sự cố:</strong> Chỉ bơi thẳng về phía trước chưa đủ an toàn; cuối khóa bạn phải đứng nước tại chỗ được tối thiểu 30 giây ở độ sâu ngập đầu.</li>
+    <li><strong>Sĩ số tối đa 1–3 học viên/HLV:</strong> Khóa cấp tốc đòi hỏi thầy phải xuống nước thị phạm và chỉnh sai ngay từng nhịp thở, tuyệt đối không chọn lớp ghép 8–10 người.</li>
+    <li><strong>Chuẩn bị sẵn đồ dùng theo <a href="/nhung-dieu-can-luu-y-khi-hoc-boi/">checklist trước khi đi học bơi</a>:</strong> Kính bơi khít mắt và đồ bơi co giãn tốt giúp không gián đoạn các buổi tập sát ngày.</li>
+  </ol>
+  <p>
+    Để được tư vấn lộ trình <strong>khóa học bơi cấp tốc 5–7 buổi</strong> phù hợp thể trạng và bể bơi gần nhà nhất tại Hà Nội hay TP.HCM,
+    bạn xem danh sách các <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a>, <a href="/huong-dan-hoc-boi/">tài liệu hướng dẫn học bơi</a>
+    hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để đặt lịch test nước đầu khóa.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-cap-toc">5. Câu hỏi thường gặp về khóa học bơi cấp tốc</h2>
+
+  <h3>Người lớn 35–50 tuổi sợ nước nặng có theo kịp lớp học bơi cấp tốc 5–7 buổi không?</h3>
+  <p>
+    Với người sợ nước lâu năm, buổi 1–2 sẽ cần dành phần lớn thời gian để giải tỏa tâm lý căng cứng vai gáy và tập thở dưới nước từ từ. Do đó bạn không nên tự tạo áp lực phải bơi giỏi đúng ngày thứ 5; với chính sách kèm 1:1 bảo hành biết bơi tại Swim For Life, thầy sẽ dạy nối tiếp sang buổi 8–10 (hoặc thêm buổi củng cố) mà không thu thêm tiền công giảng dạy.
+  </p>
+
+  <h3>Nên học bơi cấp tốc 1 ngày 2 buổi sáng – chiều cho nhanh hơn không?</h3>
+  <p>
+    Không khuyến khích với người mới chưa quen vận động dưới nước. Tập 2 ca/ngày khiến nhóm cơ đùi và cổ vai mỏi nhừ, dễ gây chuột rút và mất cảm giác nhẹ nhàng của khớp chân ếch. Tần suất tối ưu nhất là 1 buổi/ngày (60–75 phút) hoặc cách ngày tập một buổi để cơ thể hồi phục giữa các ca.
+  </p>
+</BlogLayout>

@@ -175,8 +175,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi long biên | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/long-bien/` |
 | học bơi lội | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi cấp tốc | 10 | - | 0.62 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
-| học bơi cấp tốc thầy quang anh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| học bơi cấp tốc | 10 | - | 0.62 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
+| học bơi cấp tốc thầy quang anh | 10 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | học bơi gì đầu tiên | 10 | - | 0.00 | - | ✅ Đã có | `/boi-ech-hay-boi-sai/` |
 | học bơi hcm | 10 | - | 0.90 | - | ✅ Đã có | `/hoc-boi-tphcm/` |
 | học bơi hiệu quả | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
@@ -855,7 +855,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi em bản | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi fafilm | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cơ bản là bơi gì | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi cấp tốc ở sài gòn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| học bơi cấp tốc ở sài gòn | 0 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | học bơi cần biết | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi cẩm lệ đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi dưới nước | 0 | - | 0.00 | - | ✅ Đã có | `/` |
@@ -1092,7 +1092,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ếch cho người mới bắt đầu | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch đúng kỹ thuật | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
-| học bơi ếch cấp tốc | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| học bơi ếch cấp tốc | 10 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | học cách bơi ếch | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | học bơi ếch cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
 | tự học bơi ếch | 10 | - | 0.00 | - | ✅ Đã có | `/ky-thuat-boi/hoc-boi-ech/` |
@@ -1167,7 +1167,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giáo trình tự hoc học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | giáo trình hướng dẫn học bơi lội | 0 | - | 0.00 | - | ✅ Đã có | `/giao-trinh-hoc-boi/` |
 | cách học bơi ngua | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
-| cách học bơi cấp tốc | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| cách học bơi cấp tốc | 0 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | cách học bơi 1 mình | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | cách học boi tốt nhat cho người chưa biết bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
 | cách học bơi đúng cách | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
@@ -1522,7 +1522,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | địa điểm học bơi quận đống đa hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dong-da/` |
 | địa chỉ học bơi uy tín tại hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | cho bé đi học bơi ở đâu hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
-| học bơi cấp tốc ở hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| học bơi cấp tốc ở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | học bơi co ban hà nội 1 triệu | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | học bơi cho trẻ sơ sinh ở hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/tre-so-sinh/` |
 | học bơi cho bé tại hà nội | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-ha-noi/` |
@@ -1568,7 +1568,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi cho trẻ em ở tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
 | học bơi giá rẻ tại tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-tphcm/` |
 | học bơi giá rẻ tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-gia-re-tphcm/` |
-| học bơi cấp tốc tphcm | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CAP-TOC` |
+| học bơi cấp tốc tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/khoa-hoc-boi-cap-toc/` |
 | học bơi cho người lớn ở tphcm | 10 | - | 1.88 | - | ✅ Đã có bài | `/hoc-boi-nguoi-lon-tphcm/` |
 | học bơi quận tân bình | 10 | - | 0.66 | - | ✅ Đã có | `/hoc-boi-tphcm/tan-binh/` |
 | học bơi trẻ em tphcm | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tre-em-tphcm/` |
