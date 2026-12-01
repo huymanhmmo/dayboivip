@@ -304,7 +304,8 @@
   "hoc-boi-ha-noi:be boi dh cong nghiep ha noi": {
     "slug": "be-boi-dh-cong-nghiep-ha-noi-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua ecohome": {
     "slug": "be-boi-bon-mua-ecohome-ha-noi",

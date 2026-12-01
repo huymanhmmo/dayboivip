@@ -128,7 +128,7 @@
 | ✅ `NEW-POOL-VANTHANH` | Học bơi ở Hồ bơi Văn Thánh (Bình Thạnh) | học bơi ở văn thánh, học bơi hồ bơi văn thánh, học bơi hồ văn thánh, học phí bể bơi văn thánh | `/ho-boi-van-thanh/` |
 | ✅ `NEW-TOPIC-DEN-DA` | Cách học bơi không bị đen da & Chăm sóc da sau khi bơi | học bơi ngoài trời nắng bị đen da, học bơi và da ngăm, học bơi đen da, làm sao để học bơi mà không bị đen da | `/den-da/` |
 | ✅ `NEW-POOL-QUANTH` | Học bơi ở Bể bơi Quán Thánh | học bơi ở 115 quán thánh, học bơi ở bể bơi quan thánh, học phí học bơi đình 115 quan thánh, lớp học bơi cho người lowna tại quán thánh | `/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/` |
-| `NEW-POOL-IUH` | Hồ bơi gần Đại học Công nghiệp | hồ bơi gần đại học công nghiệp, giá bể bơi đại học công nghiệp hà nội, bể bơi đại học công nghiệp hà nội, bể bơi tại hà nội gần đại học công nghiệp | `/dia-diem-hoc-boi/iuh/` |
+| ✅ `NEW-POOL-IUH` | Hồ bơi gần Đại học Công nghiệp | hồ bơi gần đại học công nghiệp, giá bể bơi đại học công nghiệp hà nội, bể bơi đại học công nghiệp hà nội, bể bơi tại hà nội gần đại học công nghiệp | `/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/` |
 | `NEW-POOL-SQTT` | Học bơi Trường Sĩ quan Thông tin (Nha Trang) | học bơi tại trường sĩ quan thông tin, học bơi tại trường sĩ quan thông tin khánh hòa, học bơi tại trường sĩ quan thông tin nha trang | `/dia-diem-hoc-boi/sqtt/` |
 | `NEW-POOL-BCA` | Học bơi ở Bể bơi Bộ Công an | học bơi ở bể bơi bộ công an, học bơi ở sân bóng bộ công an, đăng ký học bơi tại bể bơi bộ công an | `/dia-diem-hoc-boi/bca/` |
 | `NEW-POOL-ANHVIEN` | Học bơi ở Hồ bơi Ánh Viên | học bơi ở hồ bơi ánh viên, học bơi hồ bơi ánh viên, lịch học bơi clb ánh viên cân tho | `/dia-diem-hoc-boi/anhvien/` |

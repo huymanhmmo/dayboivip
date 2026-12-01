@@ -1,0 +1,208 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Đại học Công nghiệp Hà Nội (298 Cầu Diễn) có bể bơi mở bán vé công cộng không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khuôn viên Đại học Công nghiệp Hà Nội (298 Cầu Diễn, Bắc Từ Liêm) tập trung các hạng mục nhà đa năng, sân bóng và sân tennis; không phải mùa nào bể bơi trường cũng mở bán vé lượt đại trà cho người ngoài. Trước khi di chuyển, người bơi nên kiểm tra trực tiếp cổng trường hoặc sang ngay các bể mở cửa đều đặn gần đó như Bể bơi Đức Diễn (số 2 Đức Diễn) hay ĐH Tài nguyên & Môi trường (41A Phú Diễn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi quanh khu vực Đại học Công nghiệp Hà Nội khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các bể bơi sinh viên và bể công cộng quanh khu Cầu Diễn – Phú Diễn như Bể bơi ĐH Tài nguyên & Môi trường hoặc Bể bơi Đức Diễn có mức vé tham khảo từ 40.000đ – 60.000đ/lượt; các bể bốn mùa trong chung cư lân cận như Goldmark City (136 Hồ Tùng Mậu) dao động khoảng 80.000đ/lượt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi gần Đại học Công nghiệp TP.HCM (IUH Gò Vấp) gồm những bể nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trường ĐH Công nghiệp TP.HCM (12 Nguyễn Văn Bảo, Gò Vấp) chưa có hồ bơi thương mại công cộng trong trường. Sinh viên IUH thường ra các hồ bơi lân cận như Hồ bơi K690 (hẻm 1265/312/60A Phan Văn Trị, vé 40k–50k), Cityland Park Hills (18 Phan Văn Trị, vé 15k–20k/suất) hoặc Trung tâm VH Gò Vấp (13/14D Phạm Văn Chiêu, 20k–25k)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm cho sinh viên quanh ĐH Công nghiệp bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Bắc Từ Liêm và Gò Vấp, học phí ghép nhóm 2–3 sinh viên từ 2.000.000đ – 2.800.000đ/người, còn lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-be-boi-dh-cong-nghiep-hn', text: '1. Thực tế Bể bơi Đại học Công nghiệp Hà Nội (298 Cầu Diễn)' },
+  { id: 'ho-boi-tai-ha-noi-gan-dai-hoc-cong-nghiep', text: '2. Danh sách bể bơi tại Hà Nội gần Đại học Công nghiệp & Giá vé' },
+  { id: 'ho-boi-gan-dh-cong-nghiep-tphcm-iuh', text: '3. Phân biệt: Hồ bơi gần Đại học Công nghiệp TP.HCM (IUH Gò Vấp)' },
+  { id: 'lop-hoc-boi-sinh-vien-haui-iuh', text: '4. Kinh nghiệm đăng ký học bơi nhóm sinh viên tiết kiệm' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động trước khi tập bơi tại khu vực gần Đại học Công nghiệp Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều sinh viên và cư dân trục Cầu Diễn – Nhổn tìm kiếm thông tin <strong>bể bơi Đại học Công nghiệp Hà Nội</strong> hoặc <strong>hồ bơi gần Đại học Công nghiệp</strong> để rèn sức khỏe, qua môn thể chất và học bơi mùa hè.
+    Bài viết dưới đây cập nhật thực tế hoạt động tại khu <strong>298 Cầu Diễn (Bắc Từ Liêm)</strong>, bảng giá các bể bơi tại Hà Nội lân cận, đồng thời gợi ý nhanh địa điểm cho cả khu vực <strong>ĐH Công nghiệp TP.HCM (IUH Gò Vấp)</strong>.
+  </p>
+
+  <h2 id="thong-tin-be-boi-dh-cong-nghiep-hn">1. Thực tế Bể bơi Đại học Công nghiệp Hà Nội (298 Cầu Diễn)</h2>
+  <p>
+    Cơ sở chính của Trường Đại học Công nghiệp Hà Nội nằm tại <strong>số 298 đường Cầu Diễn, quận Bắc Từ Liêm, Hà Nội</strong>.
+    Trong khuôn viên trường tập trung nhiều hạng mục thể dục thể thao như nhà thi đấu đa năng, sân bóng đá, sân tennis; tuy nhiên lịch mở cửa khu bơi cho khách ngoài không duy trì cố định quanh năm và thường ưu tiên kế hoạch đào tạo nội bộ hoặc bảo trì theo đợt.
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí kiểm tra</th>
+          <th>Thông tin khu vực ĐH Công nghiệp Hà Nội (HaUI)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ cơ sở chính</strong></td>
+          <td>Số <strong>298 đường Cầu Diễn</strong>, Bắc Từ Liêm, Hà Nội (khu Nhổn – Minh Khai – Phú Diễn)</td>
+        </tr>
+        <tr>
+          <td><strong>Khả năng vào bơi tự do</strong></td>
+          <td>Hạn chế mở vé công cộng quanh năm; nên hỏi trực tiếp bộ phận bảo vệ/quản lý trước khi tới hoặc chọn bể mở đều đặn trong bán kính 1–3km</td>
+        </tr>
+        <tr>
+          <td><strong>Mức giá bể trường đại học quanh khu</strong></td>
+          <td>Khoảng <strong>40.000đ – 60.000đ/lượt</strong> (mức giá phổ thông cho sinh viên khu Bắc Từ Liêm)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ho-boi-tai-ha-noi-gan-dai-hoc-cong-nghiep">2. Danh sách bể bơi tại Hà Nội gần Đại học Công nghiệp &amp; Giá vé</h2>
+  <p>
+    Nếu bạn cần địa điểm bơi có lịch mở cửa ổn định quanh trục Cầu Diễn – Hồ Tùng Mậu thuộc hệ thống <a href="/hoc-boi-ha-noi/bac-tu-liem/">bể bơi quận Bắc Từ Liêm</a>, dưới đây là 4 gợi ý sát trường nhất:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Tên bể bơi gần HaUI</th>
+          <th>Địa chỉ cụ thể</th>
+          <th>Giờ mở &amp; Giá vé tham khảo</th>
+          <th>Điểm nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bể bơi Đức Diễn (Từ Liêm)</strong></td>
+          <td>Số 2 đường Đức Diễn, P. Phú Diễn, Bắc Từ Liêm</td>
+          <td>Theo ca sáng/chiều tối; vé bình dân khu vực</td>
+          <td>Trong nhà có mái che, chia khu trẻ em &amp; người lớn rõ ràng, lọc tuần hoàn sạch</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi ĐH Tài nguyên &amp; Môi trường</strong></td>
+          <td>Số 41A Phú Diễn, Bắc Từ Liêm</td>
+          <td>06h00 – 20h00 | ~40.000đ – 60.000đ/lượt</td>
+          <td>Bể thoáng rộng rất gần ngã tư Cầu Diễn – Phú Diễn, nhiều sinh viên ghép lớp học bơi</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi bốn mùa Goldmark City</strong></td>
+          <td>136 Hồ Tùng Mậu, Phú Diễn, Bắc Từ Liêm</td>
+          <td>06h00 – 21h00 | ~80.000đ/lượt</td>
+          <td>Nước ấm bốn mùa, sạch sẽ, thích hợp học bơi mùa thu đông và buổi tối</td>
+        </tr>
+        <tr>
+          <td><strong>Bể bơi Học viện Kỹ thuật Quân sự</strong></td>
+          <td>Khu 236 Hoàng Quốc Việt (trục Phạm Văn Đồng – Cầu Giấy)</td>
+          <td>Mở theo mùa/ca sáng chiều; vé ~50.000đ – 70.000đ</td>
+          <td><a href="/be-boi-hoc-vien-ky-thuat-mat-ma/">Bể trường khối quân đội</a> thoáng, dài chuẩn, phù hợp luyện sức bền</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Huấn luyện viên hướng dẫn chỉnh sửa kỹ thuật bơi cho học viên gần Cầu Diễn Hà Nội" loading="lazy" width="1920" height="1280" />
+    <figcaption>Sinh viên quanh khu Cầu Diễn – Phú Diễn dễ dàng ghép nhóm 2–3 người tập ở các bể bốn mùa hoặc bể ngoài trời lân cận trường.</figcaption>
+  </figure>
+
+  <h2 id="ho-boi-gan-dh-cong-nghiep-tphcm-iuh">3. Phân biệt: Hồ bơi gần Đại học Công nghiệp TP.HCM (IUH Gò Vấp)</h2>
+  <p>
+    Nhiều bạn tìm từ khóa <strong>hồ bơi gần Đại học Công nghiệp</strong> đang theo học tại <strong>IUH – số 12 Nguyễn Văn Bảo, phường 4, quận Gò Vấp, TP.HCM</strong>.
+    Do trong khuôn viên IUH chưa có hồ bơi thương mại mở bán vé lượt, bạn có thể di chuyển nhanh từ cổng Nguyễn Văn Bảo – Phan Văn Trị sang các điểm thuộc <a href="/hoc-boi-tphcm/go-vap/">bể bơi quận Gò Vấp</a>:
+  </p>
+  <ul>
+    <li><strong>Hồ bơi K690 Gò Vấp (Hẻm 1265/312/60A Phan Văn Trị, P.10):</strong> Cách trường khoảng 10 phút chạy xe, mở 06h00 – 19h30, vé khoảng <strong>40.000đ – 50.000đ/lượt</strong> không giới hạn thời gian.</li>
+    <li><strong>Hồ bơi Cityland Park Hills (18 Phan Văn Trị, P.10):</strong> Cách trường vài phút theo trục Phan Văn Trị, mở 06h00 – 20h00, vé khoảng <strong>15.000đ – 20.000đ/suất 2 giờ</strong>.</li>
+    <li><strong>Hồ bơi Trung tâm Văn hóa Q. Gò Vấp (13/14D Phạm Văn Chiêu):</strong> Mở 06h00 – 20h00, giá vé bình dân <strong>20.000đ – 25.000đ/suất</strong>, rất phù hợp sinh viên học bơi tiết kiệm.</li>
+    <li><strong>Hồ bơi Đạt Đức (410 Thống Nhất, P.16):</strong> Mở 06h00 – 19h00, giá vé từ <strong>25.000đ – 30.000đ/lượt</strong>, có đầy đủ làn sâu cho người tập bơi sải.</li>
+  </ul>
+
+  <h2 id="lop-hoc-boi-sinh-vien-haui-iuh">4. Kinh nghiệm đăng ký học bơi nhóm sinh viên tiết kiệm</h2>
+  <p>
+    Dù bạn đang tìm bể ở <a href="/hoc-boi-ha-noi/">hệ thống bể bơi Hà Nội</a> gần Nhổn – Cầu Diễn hay ở Gò Vấp, hãy ưu tiên ghép nhóm bạn thân 2–3 người để tối ưu học phí mà vẫn giữ được tiến độ sửa động tác sát sao:
+  </p>
+  <ul>
+    <li><strong>Lớp ghép nhóm 2–3 người:</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi ếch chuẩn kỹ thuật 8–12 buổi (chưa gồm vé cổng).</li>
+    <li><strong>Lớp kèm riêng 1:1 (nhất là người sợ nước / cần thi qua môn nhanh):</strong> Từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết biết bơi, biết đứng nước sâu.</li>
+    <li>Xem chi tiết mọi chương trình tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/huong-dan-hoc-boi/">tài liệu hướng dẫn kỹ thuật</a>, <a href="/bang-gia/">bảng giá khóa học</a> hoặc nhắn qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a> để chọn bể gần ký túc xá nhất.</li>
+  </ul>
+</BlogLayout>

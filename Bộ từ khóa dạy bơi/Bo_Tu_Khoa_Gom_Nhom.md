@@ -598,7 +598,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học đường bơi lội anime hay | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi cho học sinh đẹp | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | hồ bơi gần làng đại học | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/di-an/` |
-| hồ bơi gần đại học công nghiệp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
+| hồ bơi gần đại học công nghiệp | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/) | `NEW-POOL-IUH` |
 | học như bơi thuyền ngược nước không tiến sẽ lùi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học nhảy cầu tại hồ bơi | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học nổi người khi bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/hoc-noi/) | `NEW-TOPIC-HOC-NOI` |
@@ -1530,12 +1530,12 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | google học bơi hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/` |
 | giải bơi lội học sinh hà nội 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | giải bơi học sinh hà nội 2017 | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| giá bể bơi đại học công nghiệp hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
+| giá bể bơi đại học công nghiệp hà nội | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/) | `NEW-POOL-IUH` |
 | dậy học bơi tại tây hồ hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tay-ho/` |
 | chứng chỉ bơi tiểu học hà nội 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | chứng chỉ bơi tiểu học hà nội | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
-| bể bơi đại học công nghiệp hà nội | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
-| bể bơi tại hà nội gần đại học công nghiệp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-IUH` |
+| bể bơi đại học công nghiệp hà nội | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/) | `NEW-POOL-IUH` |
+| bể bơi tại hà nội gần đại học công nghiệp | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi/) | `NEW-POOL-IUH` |
 
 ### Địa điểm: TP. HCM (96 từ khóa)
 
