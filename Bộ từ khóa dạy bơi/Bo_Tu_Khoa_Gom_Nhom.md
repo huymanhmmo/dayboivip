@@ -557,7 +557,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hoa lư | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-hoa-lu-quan-1/) | `NEW-POOL-HOALU` |
 | học bơi ở vinhomes mỹ đình | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi/` |
 | học bơi ở văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |
-| học bơi ở xa la hà đông | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-XALA` |
+| học bơi ở xa la hà đông | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-xa-la-ha-dong/) | `NEW-POOL-XALA` |
 | học bơi ở đâu gò vấp | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/go-vap/` |
 | học bơi ở đâu quận bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi ở đâu sạch | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |

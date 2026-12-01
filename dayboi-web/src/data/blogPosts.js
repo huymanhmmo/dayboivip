@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Xa La Hà Đông: Review bể Mường Thanh & CT1A bốn mùa',
+    slug: 'be-boi-xa-la-ha-dong',
+    excerpt: 'Tổng hợp 2 bể bơi học bơi ở Xa La Hà Đông: bể nước muối bốn mùa CT1A (mở 05h30–20h) và bể ngoài trời Khách sạn Mường Thanh 66 Phúc La (vé 40k–80k) kèm lớp 1:1.',
+    image: '/images/locations/ha-noi/hapulico/hapulico-bon-mua-02.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hoa Lư Quận 1: Sự thật & 3 hồ bơi ngay kế bên',
     slug: 'ho-boi-hoa-lu-quan-1',
     excerpt: 'Giải đáp Sân vận động Hoa Lư (Số 2 Đinh Tiên Hoàng, Q.1) có hồ bơi không: thực tế không có bể trong sân; chỉ dẫn sang Hồ bơi Yết Kiêu & 2 bể Q.1 kế bên.',

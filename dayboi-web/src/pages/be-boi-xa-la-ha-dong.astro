@@ -1,0 +1,211 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-xa-la-ha-dong');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Khách sạn Mường Thanh Xa La & Cụm bể KĐT Xa La",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 66 Phúc La & Tòa CT1A KĐT Xa La, phường Phúc La",
+    "addressLocality": "Quận Hà Đông",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHours": "Mo-Su 05:30-22:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ở khu đô thị Xa La (Hà Đông) hiện có những bể bơi nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại KĐT Xa La có hai lựa chọn phổ biến nhất là Bể bơi bốn mùa nước muối tại Tầng 4 Tòa CT1A Xa La (có mái vòm che kín bơi được mùa đông) và Bể bơi ngoài trời Khách sạn Mường Thanh Grand Xa La (số 66 đường Phúc La)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giờ mở cửa và giá vé tham khảo tại bể Mường Thanh Xa La & CT1A là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể Khách sạn Mường Thanh Xa La mở khoảng 06h00–22h00 với giá vé tham khảo 40.000đ–50.000đ (trẻ em) và 60.000đ–80.000đ (người lớn). Bể bốn mùa CT1A Xa La mở theo hai khung sáng (05h30–12h00) và chiều (13h30–20h00), giá vé tùy đợt vận hành."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ nhỏ và người mới sợ nước học bơi ở Xa La nên chọn bể nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vào mùa hè sáng sớm hoặc chiều mát, Bể Mường Thanh Xa La rộng thoáng dễ tập; còn vào mùa lạnh hoặc nếu người học dễ dị ứng mùi clo, Bể nước muối bốn mùa CT1A Xa La giúp giữ ấm và thân thiện với da nhạy cảm hơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí lớp học bơi tại Xa La – Hà Đông khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp nhóm 2–3 học viên tại Hà Đông thường khoảng 2.000.000đ – 2.800.000đ/người; còn khóa kèm riêng 1:1 cho trẻ em hoặc người lớn dao động từ 2.800.000đ – 4.000.000đ/khóa (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tong-quan-hai-be-boi-xa-la', text: '1. Hai bể bơi chính tại KĐT Xa La (Hà Đông): CT1A & Mường Thanh' },
+  { id: 'so-sanh-chi-tiet-gia-ve-va-gio-mo', text: '2. Bảng đối chiếu giờ mở cửa, giá vé & đối tượng phù hợp' },
+  { id: 'lop-hoc-boi-va-hoc-phi-xa-la', text: '3. Khóa học bơi kèm riêng tại Xa La & cụm bể lân cận Hà Đông' },
+  { id: 'kinh-nghiem-chon-ca-boi-va-faq-xa-la', text: '4. Kinh nghiệm chọn ca tập & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Bể bơi bốn mùa trong nhà nước ấm có mái vòm che kín tại Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với mật độ dân cư cao quanh trục đường 70 – Phùng Hưng, nút giao <a href="/hoc-boi-ha-noi/ha-dong/">Hà Đông</a> và <a href="/hoc-boi-ha-noi/kien-hung/">Kiến Hưng</a>, khu đô thị Xa La sở hữu lợi thế hiếm có khi có đủ cả bể bơi bốn mùa trong nhà lẫn bể bơi khách sạn ngoài trời ngay nội khu. Nếu bạn đang tìm nơi <strong>học bơi ở Xa La Hà Đông</strong> cho trẻ nhỏ hoặc người đi làm, bài viết tổng hợp chi tiết hai cơ sở chính kèm giờ mở, mức giá tham khảo và cách xếp lớp hợp lý.
+  </p>
+
+  <h2 id="tong-quan-hai-be-boi-xa-la">1. Hai bể bơi chính tại KĐT Xa La (Hà Đông): CT1A &amp; Mường Thanh</h2>
+
+  <h3>1.1. Bể bơi bốn mùa nước muối CT1A Xa La</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Tầng 4, Tòa nhà <code>CT1A</code>, KĐT Xa La, phường Phúc La cũ, quận Hà Đông, Hà Nội.</li>
+    <li><strong>Đặc điểm:</strong> Thiết kế trong nhà có mái vòm, sử dụng nước muối khoáng bốn mùa giữ ấm vào mùa thu – đông và giảm mùi clo gắt gây khô tóc, cay mắt; có phân tách khu nông trẻ em và khu người lớn.</li>
+    <li><strong>Giờ mở cửa tham khảo:</strong> Ca sáng <code>05h30 – 12h00</code>; ca chiều tối <code>13h30 – 20h00</code> hằng ngày.</li>
+  </ul>
+
+  <h3>1.2. Bể bơi Khách sạn Mường Thanh Grand Xa La</h3>
+  <ul>
+    <li><strong>Địa chỉ:</strong> Số <code>66 đường Phúc La</code>, KĐT Xa La, quận Hà Đông, Hà Nội.</li>
+    <li><strong>Đặc điểm:</strong> Bể bơi ngoài trời thuộc khuôn viên khách sạn 4 sao, không gian rộng mở thoáng mát và nhiều ánh sáng tự nhiên vào mùa nắng.</li>
+    <li><strong>Giờ mở cửa tham khảo:</strong> Khoảng <code>06h00 – 22h00</code> từ Thứ 2 đến Chủ nhật (tùy mùa vận hành).</li>
+    <li><strong>Giá vé lượt tham khảo:</strong> Trẻ em khoảng <code>40.000đ – 50.000đ/lượt</code>; người lớn khoảng <code>60.000đ – 80.000đ/lượt</code> (nên hỏi lễ tân khách sạn nếu mua vé tháng hoặc kiểm tra ngày bảo trì).</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Gợi ý kiểm tra trước khi xuất phát:</strong> Chính sách vé lượt tại bể tòa nhà CT1A có thể thay đổi theo từng giai đoạn bảo dưỡng hệ thống gia nhiệt; bạn nên ghé hỏi trực tiếp quầy vé tầng 4 CT1A hoặc lễ tân Mường Thanh (66 Phúc La) trước khi đóng thẻ tháng dài hạn.
+  </div>
+
+  <h2 id="so-sanh-chi-tiet-gia-ve-va-gio-mo">2. Bảng đối chiếu giờ mở cửa, giá vé &amp; đối tượng phù hợp</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tiêu chí</th>
+        <th>Bể bơi nước muối CT1A Xa La</th>
+        <th>Bể bơi KS Mường Thanh Xa La (66 Phúc La)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Không gian &amp; thời tiết</td>
+        <td>Trong nhà có mái vòm, bơi được bốn mùa</td>
+        <td>Ngoài trời thoáng gió, hợp mùa nắng ấm</td>
+      </tr>
+      <tr>
+        <td>Xử lý nước</td>
+        <td>Nước muối khoáng bốn mùa, ít mùi clo</td>
+        <td>Lọc tuần hoàn tiêu chuẩn khách sạn</td>
+      </tr>
+      <tr>
+        <td>Giá vé tham khảo</td>
+        <td>Theo biểu phí quầy vé tầng 4 CT1A</td>
+        <td>40k–50k trẻ em / 60k–80k người lớn</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-tap-tren-thanh-be.jpg"
+      alt="Học viên thực hành động tác đạp chân trên thành bể dưới sự hướng dẫn của giáo viên"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới rèn kỹ thuật chân ếch trên thành bể trước khi xuống tập lướt nước liên hoàn.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-va-hoc-phi-xa-la">3. Khóa học bơi kèm riêng tại Xa La &amp; cụm bể lân cận Hà Đông</h2>
+  <p>
+    Học viên khu vực Xa La – Viện 103 – Phùng Hưng có thể chọn <a href="/lop-hoc-boi/">lớp học bơi</a> theo nhóm nhỏ hoặc kèm 1:1 linh hoạt theo ca làm việc. Học phí tham khảo tách riêng với vé vào bể:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 học viên:</strong> Khoảng <code>2.000.000đ – 2.800.000đ/người</code>.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ nhỏ hoặc người lớn sợ nước):</strong> Khoảng <code>2.800.000đ – 4.000.000đ/khóa</code> cam kết biết bơi chuẩn kỹ thuật.</li>
+  </ul>
+  <p>
+    Bạn có thể xem thêm <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> và <a href="/bang-gia/">bảng giá học bơi</a> tổng hợp. Nếu muốn tham khảo thêm các cụm bể khác tại Hà Đông khi kín ca chiều, bạn có thể xem <a href="/be-boi-to-hieu-ha-dong/">Bể bơi Tô Hiệu Hà Đông (Xuân Mai Tower)</a>, <a href="/be-boi-rainbow-van-quan/">Bể bơi Rainbow Văn Quán</a> hoặc <a href="/be-boi-the-pride-ha-dong/">Bể bơi The Pride (Tố Hữu)</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-chon-ca-boi-va-faq-xa-la">4. Kinh nghiệm chọn ca tập &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Tránh nắng chiều tại bể ngoài trời:</strong> Nếu bơi ở Mường Thanh Xa La vào tháng 5–8, ưu tiên khung <code>06h00–08h00</code> sáng hoặc <code>17h30–20h30</code> tối để dễ tập thở mà không chói nắng.</li>
+    <li><strong>Chuẩn bị đồ cá nhân:</strong> Kính bơi ôm kín hốc mắt, mũ bơi gọn tóc (bắt buộc ở bể bốn mùa CT1A) và áo choàng giữ nhiệt cho trẻ em.</li>
+  </ul>
+
+  <h3>Cư dân bên ngoài KĐT Xa La có vào bơi tại CT1A và Mường Thanh được không?</h3>
+  <p>Có. Cả hai cơ sở đều có chính sách tiếp nhận khách ngoài theo vé lượt hoặc vé tháng; bạn nên xác nhận nhanh tại quầy lễ tân trước khi đến vào ngày cuối tuần.</p>
+
+  <h3>Từ khu Cầu Bươu – Thanh Hà đi sang bể Xa La có tiện không?</h3>
+  <p>Từ cầu Tó hoặc KĐT Thanh Hà theo trục đường 70 / Phúc La sang Xa La chỉ mất khoảng 5–10 phút di chuyển bằng xe máy.</p>
+
+  <h3>Bể nước muối CT1A Xa La có mở vào giờ trưa không?</h3>
+  <p>Theo lịch chia 2 ca phổ biến, ca sáng của bể CT1A kết thúc lúc <code>12h00</code> và mở lại ca chiều từ <code>13h30</code> để kiểm tra lọc nước nghỉ trưa.</p>
+</BlogLayout>
