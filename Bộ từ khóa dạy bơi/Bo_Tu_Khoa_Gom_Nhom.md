@@ -532,7 +532,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
 | học bơi ở hồ rạch miễu | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-rach-mieu-trung-tam-tdtt-rach-mieu-tphcm/` |
-| học bơi ở k690 | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-K690` |
+| học bơi ở k690 | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-k690-go-vap/) | `NEW-POOL-K690` |
 | học bơi ở khách sạn may | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở khách sạn mường thanh vinh | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở lam sơn | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-lam-son-clb-the-thao-duoi-nuoc-lam-son-tphcm/` |

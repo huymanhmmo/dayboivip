@@ -1,0 +1,212 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-k690-go-vap');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi K690 Gò Vấp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Hẻm 1265/312/60A Phan Văn Trị, Phường 10 (phường Gò Vấp)",
+    "addressLocality": "Quận Gò Vấp",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "openingHours": "Mo-Su 06:00-19:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi K690 nằm ở đâu trên đường Phan Văn Trị Gò Vấp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi K690 nằm tại hẻm 1265/312/60A Phan Văn Trị (thường tìm theo hướng đường số 312/60A Phan Văn Trị, khu Quang Trung), thuộc phường Gò Vấp (Phường 10 cũ), TP.HCM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hồ bơi K690 Gò Vấp mở cửa mấy giờ và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ mở cửa tất cả các ngày trong tuần (kể cả Thứ 2 và cuối tuần) từ khoảng 06h00 đến 19h00–19h30. Giá vé lượt tham khảo khoảng 40.000đ cho trẻ em và 50.000đ cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kích thước và độ sâu của 3 khu hồ tại K690 như thế nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu hồ bơi K690 chia 3 hồ riêng biệt: hồ nhỏ cho trẻ em, hồ trung bình cho người mới học thở và nổi, cùng hồ lớn dài 50m (độ sâu khoảng 1,4m–1,8m) có phân làn cho người bơi đường dài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí đăng ký lớp học bơi kèm riêng ở K690 Gò Vấp khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngoài vé vào cổng 40k–50k/lượt, học phí lớp học bơi tại Gò Vấp dao động khoảng 2.000.000đ – 2.800.000đ/người cho lớp nhóm 2–3 người và 3.500.000đ – 4.200.000đ/khóa kèm riêng 1:1 cam kết biết bơi chuẩn kỹ thuật."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-gio-mo-va-gia-ve-k690', text: '1. Đường đi, giờ mở cửa & giá vé Hồ bơi K690 Gò Vấp' },
+  { id: 'ba-khu-ho-va-khong-gian-yen-tinh', text: '2. Đánh giá 3 phân khu (trẻ em, người mới, 50m) & nước lọc' },
+  { id: 'lop-hoc-boi-k690-go-vap', text: '3. Lớp học bơi trẻ em, người lớn & Học phí tại K690' },
+  { id: 'kinh-nghiem-chon-gio-va-faq-k690', text: '4. Kinh nghiệm chọn giờ bơi thoáng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Toàn cảnh hồ bơi thể thao 50m phân làn rộng rãi phục vụ học bơi tại TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Giữa khu dân cư đông đúc quanh trục Phan Văn Trị – Quang Trung thuộc <a href="/hoc-boi-tphcm/go-vap/">quận Gò Vấp</a>, <strong>Hồ bơi K690</strong> nổi bật nhờ vị trí nằm sâu trong hẻm yên tĩnh, không bị bụi ồn mặt đường và có đủ 3 cấp độ hồ từ bể vầy trẻ em tới đường bơi 50m. Bài viết cung cấp thông tin chỉ đường, khung giờ hoạt động, bảng giá vé và lưu ý khi học bơi tại đây.
+  </p>
+
+  <h2 id="dia-chi-gio-mo-va-gia-ve-k690">1. Đường đi, giờ mở cửa &amp; giá vé Hồ bơi K690 Gò Vấp</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Hẻm <code>1265/312/60A Phan Văn Trị</code> (trên bản đồ hay ghi ngõ <code>312/60A Phan Văn Trị</code>, khu Quang Trung), phường Gò Vấp (Phường 10 cũ), TP.HCM.</li>
+    <li><strong>Giờ mở cửa hằng ngày:</strong> Từ <code>06h00 – 19h00 / 19h30</code> suốt cả tuần (hoạt động bình thường cả Thứ Hai lẫn ngày cuối tuần, ngày lễ).</li>
+    <li><strong>Giá vé lượt tham khảo (không giới hạn suất thời gian):</strong>
+      <ul>
+        <li>Trẻ em: khoảng <code>40.000đ/lượt</code>.</li>
+        <li>Người lớn: khoảng <code>50.000đ/lượt</code> (có chính sách vé tháng tiết kiệm tại quầy cho người bơi thường xuyên).</li>
+      </ul>
+    </li>
+    <li><strong>Bãi gửi xe:</strong> Khuôn viên rộng rãi, giữ xe máy ngay sát cổng vào hồ bơi thuận tiện đưa đón trẻ nhỏ.</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Mẹo tìm đường vào hẻm K690:</strong> Hẻm <code>1265 Phan Văn Trị</code> khá sâu và có nhiều nhánh rẽ vào khu dân cư; lần đầu đến bạn nên bật chỉ đường thẳng "Hồ bơi K690 Gò Vấp" hoặc hỏi người dân ngay đầu ngã tư Quang Trung – Phan Văn Trị để rẽ đúng nhánh 312/60A.
+  </div>
+
+  <h2 id="ba-khu-ho-va-khong-gian-yen-tinh">2. Đánh giá 3 phân khu (trẻ em, người mới, 50m) &amp; nước lọc</h2>
+  <p>
+    Cơ sở hạ tầng tại K690 được thiết kế tách biệt rõ ràng giúp người mới học bơi không bị người bơi nhanh quấy nhiễu mặt nước:
+  </p>
+  <ul>
+    <li><strong>Khu hồ nhỏ cho trẻ em:</strong> Nước nông vừa tầm chân, phù hợp trẻ 4–8 tuổi vui chơi làm quen nước cùng phụ huynh hoặc giáo viên.</li>
+    <li><strong>Khu hồ trung bình:</strong> Dành riêng cho học viên mới tập thở, lướt nước, phối hợp tay chân ếch trước khi ra làn sâu.</li>
+    <li><strong>Khu hồ lớn chuẩn 50m:</strong> Độ sâu khoảng <code>1,4m – 1,8m</code> có giăng phao phân làn, thuận tiện cho người tập bơi sải đường dài và rèn sức bền.</li>
+    <li><strong>Chất lượng nước &amp; dịch vụ:</strong> Lọc tuần hoàn định kỳ giảm mùi clo nồng gắt; có khu tắm tráng, phòng thay đồ và cứu hộ quan sát trực tiếp quanh thành hồ.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/giang-vien-huong-dan-ky-thuat.jpg"
+      alt="Huấn luyện viên hướng dẫn kỹ thuật động tác tay bơi ếch và nhịp thở cho học viên"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới được kèm từng bước kỹ thuật thở nước và quạt tay đúng nhịp tại khu hồ tập trung bình.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-k690-go-vap">3. Lớp học bơi trẻ em, người lớn &amp; Học phí tại K690</h2>
+  <p>
+    Nhờ mở cửa xuyên suốt cả tuần và không gắt suất thời gian ngắn, nhiều phụ huynh và người đi làm tại <a href="/hoc-boi-tphcm/">TP.HCM</a> chọn K690 làm điểm hẹn cho các <a href="/lop-hoc-boi/">lớp học bơi</a> kèm riêng 1:1 hoặc nhóm nhỏ:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức học</th>
+        <th>Đối tượng phù hợp</th>
+        <th>Học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm nhỏ (2–3 học viên)</td>
+        <td>Anh chị em, học sinh hoặc nhóm bạn</td>
+        <td>2.000.000đ – 2.800.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Lớp kèm riêng 1:1 (cam kết biết bơi)</td>
+        <td>Trẻ em nhát nước, người lớn chưa biết gì</td>
+        <td>3.500.000đ – 4.200.000đ/khóa</td>
+      </tr>
+      <tr>
+        <td>Chỉnh dáng bơi Sải / Ngửa / Bướm</td>
+        <td>Người đã biết bơi cơ bản muốn tăng thể lực</td>
+        <td>2.500.000đ – 4.000.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Học phí kèm riêng thường chưa bao gồm vé vào cổng hồ bơi (<code>40k–50k/lượt</code>). Trước khi bắt đầu buổi học đầu tiên, bạn có thể tham khảo <a href="/huong-dan-hoc-boi/">lộ trình hướng dẫn học bơi cơ bản</a> và <a href="/bang-gia/">bảng giá học bơi</a> tổng hợp. Nếu nhà bạn gần trục Lê Văn Thọ hoặc Nguyễn Văn Lượng hơn, bạn có thể đối chiếu thêm với <a href="/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/">Hồ bơi Làng Hoa</a> và <a href="/dia-diem-hoc-boi/ho-boi-dat-duc-tphcm/">Hồ bơi Đạt Đức Gò Vấp</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-chon-gio-va-faq-k690">4. Kinh nghiệm chọn giờ bơi thoáng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Khung giờ mặt nước thoáng:</strong> Sáng sớm <code>06h00–08h00</code> và đầu giờ chiều từ <code>14h00–15h30</code> các ngày trong tuần lượng khách ít hơn nhiều so với khung cao điểm <code>16h30–18h30</code> và sáng Chủ nhật.</li>
+    <li><strong>Bơi ngoài trời tránh nắng:</strong> Vì là hồ ngoài trời thoáng gió, người mới tập nên chọn ca trước 09h00 sáng hoặc sau 16h30 chiều để không bị rát nắng và giữ sức tốt hơn.</li>
+  </ul>
+
+  <h3>Hồ bơi K690 có đóng cửa Thứ Hai hàng tuần để vệ sinh không?</h3>
+  <p>Theo lịch vận hành thông thường, K690 vẫn mở cửa phục vụ cả Thứ Hai từ 06h00 đến 19h00/19h30; tuy nhiên vào ngày bảo trì đặc biệt hoặc mưa bão lớn bạn nên kiểm tra nhanh với quầy vé.</p>
+
+  <h3>Trẻ nhỏ chưa biết bơi đi cùng người lớn vào hồ K690 thì đứng ở khu nào?</h3>
+  <p>Phụ huynh đưa bé vào hẳn khu hồ nhỏ dành riêng cho trẻ em ở đầu cụm bể; lưu ý luôn để mắt quan sát liên tục và trang bị phao lưng/phao tay đạt chuẩn cho bé.</p>
+
+  <h3>Đi bơi ở K690 có chỗ thuê đồ bơi hay kính bơi không?</h3>
+  <p>Quầy dịch vụ tại hồ thường có bán một số đồ thiết yếu như kính, mũ bơi; dù vậy bạn vẫn nên tự mua sẵn kính bơi vừa hốc mắt và quần áo bơi co giãn từ nhà để tập thoải mái nhất.</p>
+</BlogLayout>

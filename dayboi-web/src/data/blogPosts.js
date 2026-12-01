@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Hồ bơi K690 (Gò Vấp): Vé 40k–50k, 3 hồ & Giờ mở',
+    slug: 'ho-boi-k690-go-vap',
+    excerpt: 'Review Hồ bơi K690 Gò Vấp (1265/312/60A Phan Văn Trị): mở 06h00–19h30 hằng ngày, giá vé trẻ em 40k, người lớn 50k, 3 khu bể tới 50m & lớp học kèm 1:1.',
+    image: '/images/locations/tphcm/ho-boi-rach-mieu/rach-mieu-toan-canh-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'TP.HCM'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-tphcm'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Cửa Lò Nghệ An: Điểm tập, Lưu ý hồ & Lớp 1:1',
     slug: 'hoc-boi-cua-lo',
     excerpt: 'Hướng dẫn học bơi ở Cửa Lò Nghệ An: cập nhật thực tế hồ bơi Summer, Mường Thanh Grand 232 Bình Minh, cách chọn bể tại Vinh lân cận & kỹ năng bơi biển an toàn.',

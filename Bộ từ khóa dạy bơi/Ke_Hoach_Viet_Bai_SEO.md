@@ -161,7 +161,7 @@
 | ✅ `NEW-POOL-TOHIEU` | Học bơi ở Bể bơi Tô Hiệu | học bơi ở bể tô hiệu | `/be-boi-to-hieu-ha-dong/` |
 | ✅ `NEW-POOL-TIENSON` | Học bơi ở Cung Thể thao Tiên Sơn (Đà Nẵng) | học bơi ở cung thể thao tiên sơn | `/ho-boi-cung-the-thao-tien-son/` |
 | ✅ `NEW-LOC-CUALO` | Học bơi ở Cửa Lò (Nghệ An) | học bơi ở cửa lò | `/hoc-boi-cua-lo/` |
-| `NEW-POOL-K690` | Học bơi ở Hồ bơi K690 | học bơi ở k690 | `/dia-diem-hoc-boi/k690/` |
+| ✅ `NEW-POOL-K690` | Học bơi ở Hồ bơi K690 | học bơi ở k690 | `/ho-boi-k690-go-vap/` |
 | `NEW-POOL-TTT` | Học bơi ở Bể bơi Tôn Thất Thuyết | học bơi ở bể bơi tôn thất thuyết | `/dia-diem-hoc-boi/ttt/` |
 | `NEW-POOL-HOALU` | Học bơi ở Hồ bơi Hoa Lư (Quận 1) | học bơi ở hoa lư | `/dia-diem-hoc-boi/hoalu/` |
 | `NEW-POOL-XALA` | Học bơi ở Xa La Hà Đông | học bơi ở xa la hà đông | `/dia-diem-hoc-boi/xala/` |
