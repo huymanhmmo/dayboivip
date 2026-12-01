@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Trịnh Hoài Đức (Đống Đa): Thực tế & Bể lân cận',
+    slug: 'be-boi-trinh-hoai-duc',
+    excerpt: 'Cập nhật thực tế học bơi ở Bể bơi Trịnh Hoài Đức (12 Trịnh Hoài Đức, Đống Đa – Ba Đình): đặc thù cơ sở tập huấn công lập và gợi ý các bể bốn mùa sát cạnh.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Đống Đa'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'dong-da'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi ở Hồ bơi Lido Bình Thạnh: Giá vé, Lịch & Học phí',
     slug: 'ho-boi-lido-binh-thanh',
     excerpt: 'Review học bơi ở Hồ bơi Lido (290 Nơ Trang Long, Bình Thạnh): mở cửa 05h30–20h00 (nghỉ Thứ 2), giá vé bình dân 30k–35k/lượt, vé tháng và khóa học kèm 1:1.',

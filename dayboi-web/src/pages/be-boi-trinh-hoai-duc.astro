@@ -1,0 +1,181 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-trinh-hoai-duc');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Trịnh Hoài Đức nằm ở địa chỉ nào và có mở cửa bán vé hằng ngày không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu thể thao gắn với tên Trịnh Hoài Đức nằm tại số 12 phố Trịnh Hoài Đức (phường Cát Linh, Đống Đa giáp ranh Ba Đình, gần SVĐ Hàng Đẫy). Do là cơ sở thể thao công lập ưu tiên lịch tập huấn và bảo trì định kỳ, lịch mở bán vé lẻ cho khách ngoài có thể thay đổi theo từng giai đoạn nên bạn cần kiểm tra trước tại cổng trực."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gần phố Trịnh Hoài Đức – Cát Linh có bể bơi bốn mùa nào ổn định cho người mới học?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay quanh Cát Linh – Ba Đình – Đống Đa trong bán kính 5–10 phút di chuyển có Bể bơi bốn mùa 73 Vạn Bảo, Bể bốn mùa Khách sạn La Thành (Đội Cấn/Vạn Phúc), Bể bốn mùa 14 Đặng Tiến Đông và Bể bơi Thái Hà (Số 5 Thái Hà) phục vụ đều đặn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em và người lớn học bơi quanh khu Trịnh Hoài Đức – Ba Đình tốn bao nhiêu học phí?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi đăng ký học cùng HLV Swim For Life quanh Ba Đình – Đống Đa, lớp nhóm 2–3 người có học phí 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé vào bể)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mùa đông miền Bắc có học bơi được ở khu vực quanh Trịnh Hoài Đức không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Các bể bốn mùa lân cận như 73 Vạn Bảo, Khách sạn La Thành hay 14 Đặng Tiến Đông đều dùng nước gia nhiệt ấm áp trong nhà nên bạn vẫn học tốt suốt 4 mùa."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-be-boi-trinh-hoai-duc', text: '1. Thực tế vận hành tại số 12 Trịnh Hoài Đức (Cát Linh – Hàng Đẫy)' },
+  { id: 'be-boi-lan-can-cat-linh-ba-dinh', text: '2. 4 bể bơi bốn mùa & mùa hè sát cạnh khu Trịnh Hoài Đức – Đống Đa' },
+  { id: 'hoc-phi-hoc-boi-ba-dinh-dong-da', text: '3. Học phí lớp học bơi khu Ba Đình – Đống Đa & Cách đặt lịch' },
+  { id: 'hoi-dap-be-boi-trinh-hoai-duc', text: '4. Câu hỏi thường gặp khi tìm Học bơi ở Trịnh Hoài Đức' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra khu vực thành bể và quy chuẩn an toàn trước buổi học bơi tại trung tâm Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm sát nút giao Cát Linh – Văn Miếu giữa <a href="/hoc-boi-ha-noi/dong-da/">Đống Đa</a> và <a href="/hoc-boi-ha-noi/ba-dinh/">Ba Đình</a>,
+    khu vực phố Trịnh Hoài Đức gần Sân vận động Hàng Đẫy từ lâu nổi tiếng về thể thao nên nhiều người tìm kiếm thông tin
+    <strong>học bơi ở Trịnh Hoài Đức</strong>. Trước khi xách đồ tới tận nơi, bạn nên nắm rõ thực tế hoạt động của cơ sở này và các bể bốn mùa mở ổn định lân cận.
+  </p>
+
+  <h2 id="thuc-te-be-boi-trinh-hoai-duc">1. Thực tế vận hành tại số 12 Trịnh Hoài Đức (Cát Linh – Hàng Đẫy)</h2>
+  <ul>
+    <li><strong>Địa điểm:</strong> Khu thể thao tọa lạc tại <strong>số 12 phố Trịnh Hoài Đức</strong>, phường Cát Linh, quận Đống Đa, Hà Nội (cạnh cụm thể thao Hàng Đẫy).</li>
+    <li><strong>Đặc thù hoạt động:</strong> Đây là công trình thể thao công lập lâu năm phục vụ huấn luyện thể lực, đào tạo vận động viên và tổ chức các đợt tập huấn chuyên môn như bơi cứu hộ.</li>
+    <li><strong>Lưu ý trước khi đi bơi lẻ:</strong> Lịch mở cửa bán vé cho người dân bên ngoài tại số 12 Trịnh Hoài Đức phụ thuộc vào lịch tập huấn nội bộ và các đợt bảo trì, sửa chữa từng năm — không vận hành đồng nhất như bể thương mại tư nhân. Do đó bạn nên kiểm tra trực tiếp tại cổng bảo vệ trước khi di chuyển.</li>
+  </ul>
+
+  <h2 id="be-boi-lan-can-cat-linh-ba-dinh">2. 4 bể bơi bốn mùa &amp; mùa hè sát cạnh khu Trịnh Hoài Đức – Đống Đa</h2>
+  <p>
+    Để tránh bị gián đoạn lịch tập hoặc muốn học ở bể có mái che nước ấm sạch sẽ, học viên khu vực Cát Linh – Văn Miếu thường chuyển ngay sang 4 địa chỉ mở đều đặn sau trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Bể bơi mở ổn định gần nhất</th>
+          <th>Khu vực</th>
+          <th>Ưu điểm cho người học bơi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/">Bể bơi bốn mùa 73 Vạn Bảo</a></strong></td>
+          <td>Ba Đình (cách ~10 phút)</td>
+          <td>Trong nhà, nước ấm bốn mùa, rất phù hợp trẻ em và người sợ lạnh</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-khach-san-la-thanh-ha-noi/">Bể bốn mùa Khách sạn La Thành</a></strong></td>
+          <td>226 Vạn Phúc / Đội Cấn, Ba Đình</td>
+          <td>Mặt nước thoáng, nước ấm quanh năm, tiện đưa đón gia đình</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi/">Bể bốn mùa 14 Đặng Tiến Đông</a></strong></td>
+          <td>Đống Đa</td>
+          <td>Kín gió, giá vé dễ chịu, mở ổn định xuyên cả mùa đông</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/be-boi-thai-ha/">Bể bơi Thái Hà (Số 5 Thái Hà)</a></strong></td>
+          <td>Ngã tư Thái Hà – Tây Sơn</td>
+          <td>Thuận tiện cho sinh viên và người đi làm khu vực Đống Đa dịp hè</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên khởi động kỹ trước khi xuống bể bơi bốn mùa khu vực Ba Đình Đống Đa" loading="lazy" width="1920" height="1280" />
+    <figcaption>Cụm Cát Linh – Ba Đình – Đống Đa có nhiều bể bốn mùa nước ấm 28–30°C giúp bạn duy trì lịch học không phụ thuộc thời tiết.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-ba-dinh-dong-da">3. Học phí lớp học bơi khu Ba Đình – Đống Đa &amp; Cách đặt lịch</h2>
+  <p>
+    Khi đăng ký lịch học cùng HLV Swim For Life quanh trục Trịnh Hoài Đức – Cát Linh – Giảng Võ:
+  </p>
+  <ul>
+    <li><strong>Khóa nhóm nhỏ 2–3 học viên:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi cơ bản 8–12 buổi.</li>
+    <li><strong>Khóa kèm riêng 1:1 (cho trẻ nhỏ từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi ếch chuẩn kỹ thuật và biết đứng nước ở đầu sâu (chưa gồm vé vào bể — chi tiết tại <a href="/bang-gia/">bảng giá khóa học bơi</a>).</li>
+    <li>Gọi ngay Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để được tư vấn bể gần nhà đang mở đúng ngày và khung giờ bạn rảnh.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-trinh-hoai-duc">4. Câu hỏi thường gặp khi tìm Học bơi ở Trịnh Hoài Đức</h2>
+
+  <h3>Người mới chưa biết bơi sinh sống quanh Cát Linh – Hàng Đẫy học bể nào tiện nhất?</h3>
+  <p>
+    Trong bán kính 2–3km quanh Cát Linh, Bể bốn mùa 73 Vạn Bảo, Khách sạn La Thành (Ba Đình) và Bể bốn mùa 14 Đặng Tiến Đông (Đống Đa) là ba điểm dễ tập quanh năm nhất vì có mái che và giữ nước ấm ổn định.
+  </p>
+
+  <h3>Học bơi vào khung giờ sau 18h30 quanh khu Ba Đình – Đống Đa có giáo viên kèm không?</h3>
+  <p>
+    Có. Đội ngũ HLV của Swim For Life nhận dạy linh hoạt các ca sáng sớm, trưa và buổi tối sau giờ hành chính theo lịch rảnh thực tế của học viên.
+  </p>
+</BlogLayout>
