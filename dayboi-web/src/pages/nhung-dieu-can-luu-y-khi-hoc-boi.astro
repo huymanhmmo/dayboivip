@@ -1,0 +1,217 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'nhung-dieu-can-luu-y-khi-hoc-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Đi học bơi lần đầu cần chuẩn bị gì để không thiếu đồ vào bể?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Người mới đi học bơi cần chuẩn bị 5 món cốt lõi: đồ bơi chuyên dụng chất liệu co giãn không thấm nặng nước, kính bơi vừa hốc mắt, mũ bơi silicon hoặc vải, khăn tắm cùng dép lê chống trượt và một chai nước lọc/đồ ăn nhẹ bổ sung sau giờ tập."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trước khi đi học bơi bao lâu thì nên ăn uống và không nên ăn gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bạn nên ăn bữa nhẹ trước khi xuống nước khoảng 60 đến 90 phút để đủ năng lượng vận động mà không bị tức bụng, trào ngược hay chuột rút. Tránh để bụng đói hoàn toàn dễ tụt huyết áp và cũng tránh ăn quá no hay uống đồ có gas sát giờ bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người mới học bơi có nên tự mua kính bơi cận hay phao tay ngay từ buổi đầu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nên đầu tư kính bơi vừa vặn (có chọn độ cận nếu mắt cận từ 1.5 độ trở lên) để nhìn rõ đáy bể và đỡ đỏ mắt vì clo. Riêng phao tay hoặc phao lưng chỉ nên dùng theo hướng dẫn của huấn luyện viên, không nên đeo liên tục suốt khóa vì dễ tạo thói quen ỷ lại vào lực nâng của phao."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Những điều cần chú ý nhất trong 2 buổi đầu để không sợ nước là gì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quan trọng nhất là khởi động đủ 10 phút trên bờ, tắm tráng cho cơ thể quen nhiệt độ nước, luyện nhịp nín thở – thở ra đều bằng mũi dưới nước trước khi tập chân và giữ tâm lý thả lỏng vai cổ thay vì gồng cứng."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'checklist-do-dung-di-hoc-boi', text: '1. Học bơi cần chuẩn bị gì? Checklist đồ dùng đi bơi chuẩn nhất' },
+  { id: 'chuan-bi-the-chat-va-an-uong', text: '2. Lưu ý ăn uống & quy trình khởi động trước khi xuống nước' },
+  { id: 'luu-y-cho-nguoi-moi-tap', text: '3. Những điều cần lưu ý cho người mới học bơi trong buổi đầu' },
+  { id: 'cham-soc-co-the-sau-buoi-boi', text: '4. Những điều cần chú ý sau khi lên bờ & duy trì tiến độ khóa học' },
+  { id: 'hoi-dap-luu-y-hoc-boi', text: '5. Câu hỏi thường gặp trước khi đi học bơi' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên nhí trang bị phao lưng và kính bơi đúng chuẩn an toàn trước giờ học bơi cùng giáo viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Chuẩn bị chu đáo trước buổi tập đầu tiên giúp người mới tránh cảnh bị từ chối xuống hồ vì sai trang phục,
+    hạn chế chuột rút hay cay mắt do nước clo, đồng thời rút ngắn đáng kể thời gian làm quen nước.
+    Dưới đây là trọn bộ <strong>những điều cần lưu ý khi học bơi</strong> và danh sách <em>đồ dùng cần chuẩn bị</em>
+    được đội ngũ huấn luyện viên Swim For Life tổng hợp từ hàng nghìn buổi đứng lớp thực tế.
+  </p>
+
+  <h2 id="checklist-do-dung-di-hoc-boi">1. Học bơi cần chuẩn bị gì? Checklist đồ dùng đi bơi chuẩn nhất</h2>
+  <p>
+    Dù bạn học ở bể bơi công lập hay bể bốn mùa khách sạn, câu hỏi <strong>cần chuẩn bị gì khi đi học bơi</strong> luôn xoay quanh 6 món đồ thiết yếu dưới đây:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Món đồ chuẩn bị</th>
+          <th>Tiêu chuẩn nên chọn</th>
+          <th>Lỗi phổ biến cần tránh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Quần / áo bơi chuyên dụng</strong></td>
+          <td>Chất liệu poly/spandex ôm sát, thoát nước nhanh, không có khóa kim loại</td>
+          <td>Mặc quần đùi cotton hoặc áo phông thấm nặng nước dễ bị nhân viên bể nhắc nhở</td>
+        </tr>
+        <tr>
+          <td><strong>Kính bơi chống đọng sương</strong></td>
+          <td>Đệm cao su mút khít quanh hốc mắt; chọn kính cận nếu cận &ge; 1.5 độ</td>
+          <td>Kính quá lỏng làm tràn nước gây cay mắt hoặc tự sờ tay lau mặt trong kính làm hỏng lớp anti-fog</td>
+        </tr>
+        <tr>
+          <td><strong>Mũ bơi</strong></td>
+          <td>Mũ silicon hoặc mũ vải co giãn ôm gọn toàn bộ tóc</td>
+          <td>Xõa tóc dài xuống hồ dễ vướng tầm nhìn và vi phạm nội quy nhiều bể bốn mùa</td>
+        </tr>
+        <tr>
+          <td><strong>Khăn tắm &amp; Dép chống trượt</strong></td>
+          <td>Khăn sợi thấm hút nhanh, dép cao su có rãnh ma sát bám sàn gạch ướt</td>
+          <td>Đi chân trần chạy trên gạch trơn dễ trượt ngã quanh thành bể</td>
+        </tr>
+        <tr>
+          <td><strong>Túi chống nước &amp; Sữa tắm</strong></td>
+          <td>Túi riêng đựng đồ ướt, sữa tắm dịu nhẹ và nước muối sinh lý nhỏ mắt/rửa mũi</td>
+          <td>Để đồ ướt chung ngăn điện thoại hoặc dùng xà phòng quá khô da sau bơi</td>
+        </tr>
+        <tr>
+          <td><strong>Phao tập (nếu được yêu cầu)</strong></td>
+          <td>Ván đập chân hoặc phao lưng buộc hông theo đúng chỉ định của giáo viên</td>
+          <td>Tự ý đeo phao tay quá dày suốt nhiều buổi khiến người mới ngại úp mặt xuống nước</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="chuan-bi-the-chat-va-an-uong">2. Lưu ý ăn uống &amp; quy trình khởi động trước khi xuống nước</h2>
+  <p>
+    Rất nhiều trường hợp mệt lả hoặc chuột rút giữa buổi xuất phát từ việc bỏ qua các <strong>lưu ý khi đi học bơi</strong> liên quan đến thể trạng trước giờ tập:
+  </p>
+  <ul>
+    <li><strong>Bữa ăn trước giờ tập:</strong> Ăn nhẹ (chuối, bánh mì, sữa chua hoặc cơm nhẹ) trước khi xuống bể khoảng <strong>60–90 phút</strong>. Không bơi khi bụng đói cồn cào (dễ tụt đường huyết) và không ăn no sát giờ bơi để tránh tức bụng, trào ngược khi nằm ngang mặt nước.</li>
+    <li><strong>Khởi động kỹ trên cạn 10 phút:</strong> Xoay nóng khớp cổ, vai, khuỷu tay, cổ tay, hông, đầu gối và cổ chân trước khi chạm nước. Bạn có thể tập thêm các động tác mô phỏng trong bài <a href="/hoc-boi-tren-can/">học bơi trên cạn</a> để cơ bắp sẵn sàng.</li>
+    <li><strong>Tắm tráng nước mát trước khi vào hồ:</strong> Giúp làm sạch mồ hôi, mỹ phẩm trên da và giúp mạch máu thích nghi dần với nhiệt độ nước bể, phòng ngừa sốc nhiệt hoặc choáng nhẹ.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-khoi-dong.jpg" alt="Học viên thực hiện bài khởi động xoay khớp kỹ lưỡng trên thành bể trước khi xuống nước" loading="lazy" width="1920" height="1280" />
+    <figcaption>Khởi động đủ 10 phút trên cạn giúp giảm tối đa nguy cơ chuột rút bắp chân hay căng cơ vai trong buổi tập đầu.</figcaption>
+  </figure>
+
+  <h2 id="luu-y-cho-nguoi-moi-tap">3. Những điều cần lưu ý cho người mới học bơi trong buổi đầu</h2>
+  <p>
+    Nếu bạn mới tiếp xúc với môi trường nước sâu hoặc còn tâm lý e ngại, hãy ghi nhớ ngay 4 <strong>lưu ý cho người mới học bơi</strong> sau để tiến bộ nhanh:
+  </p>
+  <ol>
+    <li><strong>Thả lỏng thay vì gồng cứng người:</strong> Phản xạ tự nhiên khi sợ là rụt cổ, nhô đầu thật cao và đạp loạn xạ — điều này càng làm hông và chân chìm nhanh. Khi tập lướt nước, giữ mắt nhìn chéo xuống đáy bể để cơ thể nổi tự nhiên theo nguyên lý lực đẩy Archimedes.</li>
+    <li><strong>Thành thạo nhịp thở trước khi ghép tay chân:</strong> Trong <a href="/huong-dan-hoc-boi/">giáo án hướng dẫn học bơi chuẩn</a>, bước quan trọng nhất là lấy hơi bằng miệng trên mặt nước và thở ra đều bằng mũi khi úp mặt xuống nước; nín thở quá lâu làm cơ thể căng tức và hụt hơi nhanh.</li>
+    <li><strong>Luôn chọn làn nước phù hợp chiều cao trước:</strong> Với buổi đầu làm quen, ưu tiên khu vực mực nước ngang ngực (1m1–1m3) hoặc tập cùng thầy bên thành bể trước khi ra vùng nước sâu 1m8–2m.</li>
+    <li><strong>Chủ động báo ngay cho HLV khi có dấu hiệu bất thường:</strong> Nếu cảm thấy ớn lạnh, run cơ, chóng mặt hoặc nhói bắp chân, hãy bám thành bể và báo giáo viên lên bờ nghỉ ấm ngay, không cố tập quá sức.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg" alt="Học viên lắng nghe hướng dẫn an toàn dưới nước và kỹ thuật thở trước khi bắt đầu buổi học bơi" loading="lazy" width="1920" height="1081" />
+    <figcaption>Tuân thủ hướng dẫn của giáo viên về độ sâu làn bơi và nhịp thở giúp người mới nhanh chóng xóa bỏ tâm lý sợ nước.</figcaption>
+  </figure>
+
+  <h2 id="cham-soc-co-the-sau-buoi-boi">4. Những điều cần chú ý sau khi lên bờ &amp; duy trì tiến độ khóa học</h2>
+  <p>
+    Hoàn thành giờ tập dưới nước vẫn chưa kết thúc buổi học; bạn đừng quên 3 <strong>điều cần chú ý khi đi học bơi</strong> lúc lên bờ:
+  </p>
+  <ul>
+    <li>Tắm tráng ngay bằng nước ấm và sữa tắm dịu nhẹ để rửa trôi dư lượng clo bám trên da và tóc; lau khô hốc tai nhẹ nhàng và nhỏ nước muối sinh lý.</li>
+    <li>Bù lại lượng nước mất qua hô hấp và vận động bằng nước lọc hoặc nước điện giải nhẹ ngay sau khi mặc đồ xong (cơ thể bơi trong nước mát vẫn đổ mồ hôi nhưng khó nhận ra).</li>
+    <li>Duy trì lịch học đều đặn <strong>2–3 buổi/tuần</strong> theo <a href="/cach-hoc-boi/">lộ trình học bơi bài bản</a> thay vì bỏ cách 2 tuần mới tập lại, giúp bạn biết bơi độc lập trong khoảng 8–12 buổi (xem thêm <a href="/hoc-boi-mat-bao-lau/">học bơi mất bao lâu</a>).</li>
+  </ul>
+  <p>
+    Nếu bạn đang tìm <a href="/lop-hoc-boi/">lớp học bơi bài bản</a> hoặc muốn đăng ký khóa học cho bé (<a href="/hoc-boi-tre-em/">chương trình học bơi trẻ em</a>),
+    hãy tham khảo <a href="/bang-gia/">bảng giá học bơi Swim For Life</a> (nhóm 2–3 người từ 2.000.000đ – 2.800.000đ, kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ)
+    hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được tư vấn cụ thể danh sách đồ tập phù hợp với từng bể bơi.
+  </p>
+
+  <h2 id="hoi-dap-luu-y-hoc-boi">5. Câu hỏi thường gặp trước khi đi học bơi</h2>
+
+  <h3>Người bị cận thị nặng đi học bơi nên đeo kính áp tròng hay dùng kính bơi cận?</h3>
+  <p>
+    Tuyệt đối <strong>không nên đeo kính áp tròng khi xuống bể bơi</strong> vì nước bể dễ gây nhiễm khuẩn giác mạc hoặc làm trôi kính. Giải pháp an toàn nhất là mua kính bơi có độ cận gần nhất với mắt của bạn (thường có các mức từ -1.5 đến -8.0 độ) để quan sát rõ đáy bể và thao tác thị phạm của giáo viên.
+  </p>
+
+  <h3>Không biết bơi buổi đầu có cần tự mua trước ván bơi và phao lưng không?</h3>
+  <p>
+    Hầu hết các trung tâm dạy bơi uy tín như Swim For Life đều trang bị sẵn ván đập chân hoặc phao lưng hỗ trợ học viên trong các buổi đầu. Bạn chỉ cần chuẩn bị bộ đồ bơi gọn gàng, kính bơi, mũ bơi, khăn tắm và dép đi sàn là đủ để bắt đầu ngay buổi học đầu tiên.
+  </p>
+</BlogLayout>

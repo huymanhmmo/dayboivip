@@ -131,7 +131,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lợi ích của việc học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | học bơi ở nhà thi đấu phú thọ | 20 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | mẫu đơn xin nghỉ học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |
-| những điều cần lưu ý khi học bơi | 20 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| những điều cần lưu ý khi học bơi | 20 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | học bơi ở quy nhơn | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-binh-dinh/quy-nhon/` |
 | học bơi đà lạt | 20 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-lam-dong/xuan-huong-da-lat/` |
 | học bơi trong bao lâu | 20 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
@@ -187,7 +187,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | dạy học bơi đà nẵng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi chuyên nghiệp | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi chó | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-BOI-CHO` |
-| học bơi cần chuẩn bị gì | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| học bơi cần chuẩn bị gì | 10 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | học bơi cầu giấy | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |
 | học bơi nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |
 | học bơi nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
@@ -299,7 +299,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quận phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
 | học bơi ở hồ bơi lan anh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANANH` |
-| lưu ý cho người mới học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| lưu ý cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | mẫu đơn xin học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DON-HOC-BOI` |
 | những bước học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
 | học đường bơi lội | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -664,7 +664,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lộ trình học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/lo-trinh-hoc-boi/` |
 | lớn rồi học bơi được không | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-cao-tuoi/` |
 | lớn tuổi có học bơi được không | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-cao-tuoi/` |
-| lưu ý khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| lưu ý khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | lệ phí học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/bang-gia/` |
 | lịch bơi bể bơi đại học hàng hải | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DHHH` |
 | mục đích của việc học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
@@ -686,8 +686,8 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | phát hiện xác chết trong hồ bơi trường đại học | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | những khó khăn khi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CO-KHO` |
 | những nỗi sợ hãi khi học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
-| những điều cần chú ý khi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
-| những điều cần lưu ý khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| những điều cần chú ý khi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
+| những điều cần lưu ý khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | nên bắt đầu học bơi thế nào | 0 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi/` |
 | nên học bơi buổi nào | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | nên học bơi giao viên nữ hay nam | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GV-NAM-NU` |
@@ -932,7 +932,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | có nên học bơi sau 7h tối | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | có nên đi học bơi không | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | cảm nhận khi học môn bơi lội | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không liên quan` |
-| cần chuẩn bị gì khi đi học bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHUAN-BI` |
+| cần chuẩn bị gì khi đi học bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | cẩm nang học bơi | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | cổng vào bể bơi học viện cảnh sát | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-canh-sat/` |
 | dang ki học bơi linh đàm | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-linh-dam/` |

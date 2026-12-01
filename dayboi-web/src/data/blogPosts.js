@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Những điều cần lưu ý khi học bơi & Đồ dùng cần chuẩn bị',
+    slug: 'nhung-dieu-can-luu-y-khi-hoc-boi',
+    excerpt: 'Đi học bơi cần chuẩn bị gì? Tổng hợp checklist đồ dùng bắt buộc, quy tắc khởi động, ăn uống trước buổi tập và những lưu ý an toàn dành cho người mới bắt đầu.',
+    image: '/images/classes/hoc-sinh-trang-bi-phao.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'An toàn bơi lội'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'an-toan-boi-loi'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Học bơi ở Cung Thể thao dưới nước Mỹ Đình: Giá vé & Lịch học',
     slug: 'dia-diem-hoc-boi/cung-the-thao-duoi-nuoc-my-dinh-ha-noi',
     excerpt: 'Review học bơi ở Cung Thể thao dưới nước Mỹ Đình (Lê Đức Thọ): giá vé trong nhà/ngoài trời, giờ mở cửa theo ca, lớp trẻ em & so sánh bể Vinhomes Mỹ Đình.',
