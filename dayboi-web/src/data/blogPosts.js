@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi bể 73 Vạn Bảo (Ba Đình): Giá vé & Lớp học 1:1',
+    slug: 'dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi',
+    excerpt: 'Review học bơi ở Bể bơi bốn mùa 73 Vạn Bảo (Kim Mã, Ba Đình): mở 06h00–21h00, vé trẻ em ~100k, người lớn 110k–120k, bể nước ấm 25m lọc ozone và lớp kèm 1:1.',
+    image: '/images/locations/ha-noi/green-pool-thuy-khue/green-pool-20tk-lan-boi-01.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Ba Đình'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'ba-dinh'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi tại Resort Thuận Thảo (Phú Yên) & Bể bơi Tuy Hòa',
     slug: 'ho-boi-resort-thuan-thao-phu-yen',
     excerpt: 'Cập nhật tình trạng hồ bơi Resort Thuận Thảo (đường Độc Lập, Tuy Hòa, Phú Yên) hiện nay và gợi ý địa điểm học bơi mở cửa ổn định như Sala, Yết Kiêu, TTN Phú Yên.',

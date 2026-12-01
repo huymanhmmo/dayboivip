@@ -2,7 +2,8 @@
   "hoc-boi-ha-noi:be boi bon mua 73 van bao": {
     "slug": "be-boi-bon-mua-73-van-bao-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua khach san la thanh": {
     "slug": "be-boi-bon-mua-khach-san-la-thanh-ha-noi",

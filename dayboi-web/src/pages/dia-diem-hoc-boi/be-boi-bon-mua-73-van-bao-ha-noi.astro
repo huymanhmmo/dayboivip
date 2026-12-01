@@ -1,0 +1,188 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi bốn mùa 73 Vạn Bảo",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 73 Vạn Bảo, phường Kim Mã",
+    "addressLocality": "Quận Ba Đình",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "telephone": "0988.369.929",
+  "openingHours": "Mo-Su 06:00-21:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi 73 Vạn Bảo nằm ở đâu và giờ mở cửa mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi bốn mùa 73 Vạn Bảo nằm trong Khu thể thao Ngoại giao đoàn Vạn Phúc, số 73 phố Vạn Bảo, phường Kim Mã, quận Ba Đình, Hà Nội. Bể mở cửa quanh năm từ 06h00 đến 21h00 tất cả các ngày trong tuần."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé vào Bể bơi Vạn Bảo hiện nay là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại Bể bơi 73 Vạn Bảo khoảng 100.000đ/lượt cho trẻ em (dưới 1,4m) và 110.000đ – 120.000đ/lượt cho người lớn (trên 1,4m). Quầy vé có các gói vé tháng/vé tích lượt ưu đãi hơn cho người bơi đều."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi 73 Vạn Bảo có bể cho trẻ em và nước ấm mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể trang bị hệ thống gia nhiệt Heatpump giữ nước ấm bốn mùa và công nghệ lọc ozone tuần hoàn giúp hạn chế mùi clo. Không gian chia thành khu người lớn dài 25m x 12m (độ sâu 1,2m–1,8m) và khu bể vầy riêng cho trẻ nhỏ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Bể Vạn Bảo (Ba Đình) khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chi phí khóa học bơi tại Bể bơi 73 Vạn Bảo dao động từ 2.000.000đ – 2.800.000đ/người với lớp nhóm 2–3 người và 3.500.000đ – 4.500.000đ/khóa cho lớp kèm riêng 1:1 cam kết biết bơi chuẩn kỹ thuật (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-chung-be-boi-73-van-bao', text: '1. Địa chỉ, SĐT, giờ mở cửa & giá vé Bể bơi 73 Vạn Bảo' },
+  { id: 'co-so-vat-chat-nuoc-am-va-loc-ozone', text: '2. Đánh giá bể 25m bốn mùa, khu trẻ em & tiện ích đi kèm' },
+  { id: 'hoc-boi-o-be-van-bao-ba-dinh', text: '3. Các khóa học bơi Vạn Bảo cho trẻ em, người lớn & Học phí' },
+  { id: 'kinh-nghiem-chon-khung-gio-it-dong-tai-van-bao', text: '4. Kinh nghiệm chọn giờ bơi thoáng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Không gian bể bơi bốn mùa trong nhà nước ấm quanh năm tại Ba Đình Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc trong Khu thể thao Ngoại giao đoàn Vạn Phúc yên tĩnh giữa trung tâm <a href="/hoc-boi-ha-noi/ba-dinh/">quận Ba Đình</a>,
+    <strong>Bể bơi bốn mùa 73 Vạn Bảo</strong> là địa điểm bơi nước ấm quen thuộc quanh năm của cư dân khu Kim Mã – Liễu Giai – Đội Cấn – Nguyễn Chí Thanh.
+    Nếu bạn đang tìm hiểu <strong>học bơi Vạn Bảo</strong> hay <strong>học bơi bể Vạn Bảo</strong> cho bản thân hoặc cho con nhỏ, dưới đây là review thực tế về giá vé, chất lượng nước và lớp dạy kèm tại bể.
+  </p>
+
+  <h2 id="thong-tin-chung-be-boi-73-van-bao">1. Địa chỉ, SĐT, giờ mở cửa &amp; giá vé Bể bơi 73 Vạn Bảo</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Bể bơi 73 Vạn Bảo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>73 phố Vạn Bảo</strong> (Khu thể thao Ngoại giao đoàn Vạn Phúc), P. Kim Mã, Q. Ba Đình, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Ban quản lý &amp; Liên hệ</strong></td>
+          <td>Quầy vé &amp; Ban điều hành Bể bơi 73 Vạn Bảo – SĐT: <strong>0988.369.929</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa quanh năm</strong></td>
+          <td><strong>06h00 – 21h00</strong> tất cả các ngày trong tuần (kể cả mùa đông và cuối tuần)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em (dưới 1,4m): ~<strong>100.000đ/lượt</strong> | Người lớn (trên 1,4m): ~<strong>110.000đ – 120.000đ/lượt</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="co-so-vat-chat-nuoc-am-va-loc-ozone">2. Đánh giá bể 25m bốn mùa, khu trẻ em &amp; tiện ích đi kèm</h2>
+  <ul>
+    <li><strong>Bể bốn mùa trong nhà kín gió:</strong> Sử dụng hệ thống cấp nhiệt Heatpump duy trì nước ấm đều đặn vào mùa thu đông Hà Nội, tránh gió lùa cho người cao tuổi và trẻ em nhạy cảm với lạnh.</li>
+    <li><strong>Kích thước tiêu chuẩn &amp; khu trẻ em riêng:</strong> Bể chính dài <strong>25m, rộng 12m</strong> (độ sâu thoải từ 1,2m đến 1,8m) kết hợp bể vầy riêng cho bé nhỏ tập thở nước an toàn không bị sóng lớn xô đẩy.</li>
+    <li><strong>Công nghệ lọc tuần hoàn Ozone:</strong> Hạn chế mùi clo hăng gắt, giữ mặt nước trong dịu nhẹ cho da và mắt.</li>
+    <li><strong>Tiện ích phụ trợ đầy đủ:</strong> Có bãi gửi xe rộng, tủ đồ locker, khu tắm tráng nóng lạnh sạch sẽ và vị trí ngồi chờ tiện cho phụ huynh quan sát con trong suốt buổi tập.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Giáo viên hướng dẫn sửa động tác tay và nhịp thở bơi ếch cho học viên tại Ba Đình" loading="lazy" width="1920" height="1280" />
+    <figcaption>Mực nước thoải 1,2m–1,8m tại Bể 73 Vạn Bảo thuận tiện cho cả người lớn sợ nước lẫn trẻ em từ 5 tuổi học kèm 1:1.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-o-be-van-bao-ba-dinh">3. Các khóa học bơi Vạn Bảo cho trẻ em, người lớn &amp; Học phí</h2>
+  <p>
+    Nhờ mặt nước phẳng, độ sâu hợp lý và mở cửa tới 21h00, rất nhiều học viên văn phòng quanh Liễu Giai – Đào Tấn – Kim Mã đăng ký khóa học cùng đội ngũ Swim For Life trong danh bạ <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; Người lớn sợ nước):</strong> Học phí từ <strong>3.500.000đ – 4.500.000đ/khóa</strong> (hoàn thiện <a href="/huong-dan-hoc-boi/">bơi ếch cơ bản</a> hoặc bơi sải, đứng nước vùng sâu không dùng phao, chưa gồm vé cổng).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (Gia đình / Đồng nghiệp):</strong> Từ <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa 8–12 buổi linh động khung giờ sáng sớm hoặc chiều tối sau 18h00.</li>
+    <li>Xem chi tiết toàn bộ gói học tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn gói</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-chon-khung-gio-it-dong-tai-van-bao">4. Kinh nghiệm chọn giờ bơi thoáng &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Vào các buổi chiều 17h00–19h00 ngày hè, bể thường đông phụ huynh đưa con đi học bơi. Nếu muốn không gian tập yên tĩnh hơn, bạn nên đi ca sáng <strong>06h00 – 08h00</strong>, khung <strong>14h00 – 16h00</strong> hoặc ca tối <strong>19h30 – 20h45</strong>.
+    Nếu cần tìm thêm bể 50m dài chuẩn ở ngay cùng quận Ba Đình, bạn có thể tham khảo <a href="/dia-diem-hoc-boi/be-boi-115-quan-thanh-ha-noi/">Bể bơi 115 Quán Thánh</a>.
+  </p>
+
+  <h3>Đi bơi ở 73 Vạn Bảo có bắt buộc đội mũ bơi không?</h3>
+  <p>
+    Hầu hết các bể bơi trong nhà lọc tuần hoàn tại Ba Đình đều khuyến nghị hoặc yêu cầu đội mũ bơi để giữ sạch hệ thống lọc và bảo vệ tóc khỏi nước hồ. Bạn nên chuẩn bị sẵn mũ bơi, kính bơi và khăn tắm cá nhân khi tới quầy vé.
+  </p>
+</BlogLayout>

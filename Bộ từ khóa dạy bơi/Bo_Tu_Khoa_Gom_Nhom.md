@@ -490,7 +490,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi victory hotel | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi và da ngăm | 0 | - | 0.00 | - | ✅ Đã xuất bản (/den-da/) | `NEW-TOPIC-DEN-DA` |
 | học bơi vĩnh trụ hà nam | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ninh-binh/ha-nam/` |
-| học bơi vạn bảo | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANBAO` |
+| học bơi vạn bảo | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/) | `NEW-POOL-VANBAO` |
 | học bơi ở aeon | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-aeon-mall/` |
 | học bơi ở bảo sơn | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở bến cát bình dương | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-BENCAT` |
@@ -864,7 +864,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi bể phúc tân | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể quân sự | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể từ liêm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
-| học bơi bể vạn bảo | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-VANBAO` |
+| học bơi bể vạn bảo | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/) | `NEW-POOL-VANBAO` |
 | học bơi bể đặng tiến đông | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-DTD` |
 | học bơi bạc liêu | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi bể asian | 0 | - | 0.00 | - | ✅ Đã có | `/` |

@@ -138,7 +138,7 @@
 | ✅ `NEW-TOPIC-THEO-BUOI` | Học bơi theo buổi (Đóng tiền từng buổi) — Nên chọn hay đóng trọn gói? | học bơi theo buổi, học bơi theo buổi gò vấp | `/theo-buoi/` |
 | ✅ `NEW-POOL-ECOPARK` | Học bơi tại Ecopark (Hưng Yên) | học bơi trong ecopark, học bơi tại ecopark | `/dia-diem-hoc-boi/he-thong-be-boi-resort-ecopark-westbay-rung-co-vuon-tung-hung-yen/` |
 | ✅ `NEW-POOL-THUANTHAO` | Học bơi tại Resort Thuận Thảo (Phú Yên) | học bơi tại resort thuận thảo, lịch học bơi tại hồ bơi thuận thảo phú yên | `/ho-boi-resort-thuan-thao-phu-yen/` |
-| `NEW-POOL-VANBAO` | Học bơi Vạn Bảo (Ba Đình) | học bơi vạn bảo, học bơi bể vạn bảo | `/dia-diem-hoc-boi/vanbao/` |
+| ✅ `NEW-POOL-VANBAO` | Học bơi Vạn Bảo (Ba Đình) | học bơi vạn bảo, học bơi bể vạn bảo | `/dia-diem-hoc-boi/be-boi-bon-mua-73-van-bao-ha-noi/` |
 | `NEW-POOL-BENCAT` | Học bơi ở Bến Cát | học bơi ở bến cát bình dương, học bơi ở hồ bơi bến cát | `/dia-diem-hoc-boi/bencat/` |
 | `NEW-POOL-DTD` | Học bơi ở Bể bơi Đặng Tiến Đông | học bơi ở bể bơi đặng tiến đông, học bơi bể đặng tiến đông | `/dia-diem-hoc-boi/dtd/` |
 | `NEW-POOL-HIENNHAN` | Học bơi bể bơi Trường THCS Hiển Nhân | học bơi ể bơi của trường thcs hiển nhân, học bơi bể bơi của trường thcs hiển nhân | `/dia-diem-hoc-boi/hiennhan/` |
