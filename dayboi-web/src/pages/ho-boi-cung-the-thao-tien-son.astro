@@ -1,0 +1,196 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-cung-the-thao-tien-son');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cung Thể thao Tiên Sơn (Đà Nẵng) có hồ bơi mở cửa đón khách học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Cung Thể thao Tiên Sơn (số 03 Phan Đăng Lưu, phường Hòa Cường, Hải Châu, Đà Nẵng) là nhà thi đấu đa năng phục vụ sự kiện thể thao trên cạn, không có bể bơi công cộng đại trà. Tuy nhiên ngay sát cạnh trên đường 2 Tháng 9 và đường Duy Tân có nhiều bể bơi chuyên dụng."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi nào gần Cung Thể thao Tiên Sơn nhất để học bơi tại Đà Nẵng?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gần Cung Thể thao Tiên Sơn nhất là Bể bơi Thành Tích Cao Đà Nẵng (đường 2 Tháng 9, cách vài trăm mét) và Bể bơi Quân Khu 5 (số 7 Duy Tân, chỉ vài phút chạy xe). Cả hai đều có mái che thoáng mát và tổ chức lớp học bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Khu vực Hòa Cường – Tuyên Sơn có điểm vui chơi dưới nước cho trẻ em không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay trong Làng Thể thao Tuyên Sơn (đường Nại Nam 2, sát Cung Tiên Sơn) thường có tổ hợp Công viên nước Holie hoạt động theo mùa hè cho trẻ em vui chơi, nhưng để học bơi bài bản dài ngày thì nên chọn Bể bơi Quân Khu 5 hoặc Bể Thành Tích Cao."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi quanh khu vực Cung Thể thao Tiên Sơn – Hải Châu khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chi phí lớp học bơi tại Đà Nẵng quanh khu vực Hải Châu – Hòa Cường dao động từ 1.200.000đ – 2.000.000đ/người với lớp nhóm và 2.500.000đ – 3.500.000đ/khóa kèm riêng 1:1 (chưa tính vé cổng vào bể tùy cơ sở)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'cung-tien-son-co-ho-boi-khong', text: '1. Giải đáp thực tế: Cung Thể thao Tiên Sơn có hồ bơi không?' },
+  { id: 'ba-be-boi-gan-cung-tien-son', text: '2. 3 địa điểm học bơi sát Cung Thể thao Tiên Sơn (Hòa Cường)' },
+  { id: 'lop-hoc-boi-va-hoc-phi-hai-chau', text: '3. Chi phí học bơi & gợi ý chọn bể theo nhu cầu' },
+  { id: 'luu-y-di-chuyen-va-faq-tien-son', text: '4. Lưu ý di chuyển trục 2/9 – Phan Đăng Lưu & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên theo sát và đảm bảo an toàn cho học viên mới học bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều phụ huynh và người mới tập tại phường <a href="/hoc-boi-da-nang/hoa-cuong/">Hòa Cường</a> hay <a href="/hoc-boi-da-nang/hai-chau/">Hải Châu</a> tìm từ khóa "<strong>học bơi ở Cung Thể thao Tiên Sơn</strong>" do thấy cụm công trình thể thao lớn ngay giao lộ 2 Tháng 9 – Phan Đăng Lưu. Bài viết làm rõ công năng thực tế của nhà thi đấu Tiên Sơn và tổng hợp 3 bể bơi chuẩn đang mở lớp dạy bơi nằm ngay sát khu vực này.
+  </p>
+
+  <h2 id="cung-tien-son-co-ho-boi-khong">1. Giải đáp thực tế: Cung Thể thao Tiên Sơn có hồ bơi không?</h2>
+  <p>
+    Câu trả lời chính xác là <strong>Không có bể bơi công cộng bên trong nhà thi đấu Tiên Sơn</strong>.
+  </p>
+  <ul>
+    <li><strong>Địa chỉ Cung Thể thao Tiên Sơn:</strong> Số 03 Phan Đăng Lưu, phường Hòa Cường, quận Hải Châu, TP. Đà Nẵng (nổi bật với kiến trúc mái vòm hình đĩa bay).</li>
+    <li><strong>Công năng thực tế:</strong> Công trình phục vụ các môn thể thao trong nhà như bóng rổ, bóng chuyền, cầu lông, võ thuật và sự kiện văn hóa lớn, không xây dựng bể bơi cho khách vào tập hay dạy bơi.</li>
+    <li><strong>Lý do dễ gây nhầm lẫn:</strong> Khuôn viên Cung Tiên Sơn nằm kề cận <em>Làng Thể thao Tuyên Sơn</em> và trục cụm thể thao đường 2 Tháng 9 — nơi tập trung các bể bơi lớn của thành phố chỉ cách vài trăm mét.</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Gợi ý nhanh:</strong> Nếu bạn định đến Cung Tiên Sơn để hỏi đăng ký học bơi, hãy đi thẳng ra trục <strong>đường 2 Tháng 9</strong> (tới Bể bơi Thành Tích Cao) hoặc rẽ sang <strong>số 7 Duy Tân</strong> (Bể bơi Quân Khu 5) để vào đúng điểm có mặt nước và quầy vé.
+  </div>
+
+  <h2 id="ba-be-boi-gan-cung-tien-son">2. 3 địa điểm học bơi sát Cung Thể thao Tiên Sơn (Hòa Cường)</h2>
+  <p>
+    Trong bán kính 500m – 2km quanh khu vực Hòa Cường – <a href="/hoc-boi-da-nang/">Đà Nẵng</a>, bạn có thể chọn một trong 3 điểm tập bơi thực tế sau:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Tên địa điểm</th>
+        <th>Vị trí so với Cung Tiên Sơn</th>
+        <th>Đặc điểm nổi bật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-thanh-tich-cao-da-nang-da-nang/">Bể bơi Thành Tích Cao Đà Nẵng</a></td>
+        <td>Trên đường 2 Tháng 9 (cách ~500m)</td>
+        <td>Bể chuẩn thi đấu Olympic có mái che, thích hợp luyện kỹ thuật bài bản</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-quan-khu-5-da-nang/">Bể bơi Quân Khu 5</a></td>
+        <td>Số 7 Duy Tân, Hòa Cường (cách ~1,5km)</td>
+        <td>Bể công cộng thoáng rộng có mái che, giá vé bình dân, dễ xin lớp kèm</td>
+      </tr>
+      <tr>
+        <td><a href="/dia-diem-hoc-boi/be-boi-bon-mua-30-4-da-nang/">Bể bơi Bốn Mùa 30/4</a></td>
+        <td>Khu trung tâm Hải Châu – Thanh Khê</td>
+        <td>Bể có mái che giữ nước dễ chịu hơn vào mùa mưa gió miền Trung</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Ngoài ra, vào dịp hè, khu vực Làng Thể thao Tuyên Sơn (đường Nại Nam 2, nằm ngay giữa Cung Tiên Sơn và Helio Center) có tổ hợp Công viên nước Holie thiên về vui chơi nhà phao, cầu trượt giải trí cho trẻ nhỏ chứ không chuyên về giáo án bơi kỹ thuật dài ngày.
+  </p>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg"
+      alt="Giáo viên trực tiếp hướng dẫn động tác tay và nhịp thở cho người mới học bơi tại bể"
+      width="1920"
+      height="1280"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Chọn bể bơi có phân làn và mái che giúp buổi học duy trì đều đặn dù trời nắng hay mưa nhẹ.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-va-hoc-phi-hai-chau">3. Chi phí học bơi &amp; gợi ý chọn bể theo nhu cầu</h2>
+  <p>
+    Khi đăng ký <a href="/lop-hoc-boi/">lớp học bơi</a> quanh khu vực Hải Châu – Hòa Cường, học viên cần tách rõ tiền vé vào hồ (tùy chính sách từng bể công lập/dịch vụ) và học phí với giáo viên:
+  </p>
+  <ul>
+    <li><strong>Trẻ em cần học đại trà giá tiết kiệm:</strong> Lớp nhóm 5–8 bé tại cụm Quân Khu 5 thường dao động khoảng <code>1.200.000đ – 1.800.000đ/khóa</code>.</li>
+    <li><strong>Người lớn bận rộn hoặc trẻ nhát nước:</strong> Chọn khóa kèm riêng 1:1 linh hoạt khung sáng sớm hoặc chiều tối (khoảng <code>2.500.000đ – 3.500.000đ/khóa</code>), tập trung làm quen nước theo <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi từng bước</a>.</li>
+  </ul>
+  <p>
+    Bạn có thể xem thêm <a href="/bang-gia/">bảng giá học bơi</a> tổng quát hoặc tra cứu toàn bộ danh sách hồ mở cửa trên <a href="/hoc-boi-da-nang/">danh bạ Học bơi Đà Nẵng</a> trước khi hẹn lịch với giáo viên.
+  </p>
+
+  <h2 id="luu-y-di-chuyen-va-faq-tien-son">4. Lưu ý di chuyển trục 2/9 – Phan Đăng Lưu &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Kiểm tra giờ mở cửa khách lẻ:</strong> Với bể thuộc đơn vị thể thao thành tích cao hoặc quân đội, một số khung giờ trong ngày ưu tiên đội tuyển tập luyện; bạn nên hỏi trước tại cổng bảo vệ/quầy vé trước khi mang đồ đến bơi.</li>
+    <li><strong>Chuẩn bị đồ bơi đầy đủ:</strong> Kính bơi, mũ bơi gọn tóc, nước uống cá nhân và áo khoác nhẹ khi rời bể vào khung gió chiều từ sông Hàn thổi lên.</li>
+  </ul>
+
+  <h3>Hồ bơi Quân Khu 5 cách Cung Thể thao Tiên Sơn mấy phút?</h3>
+  <p>Từ vòng xoay đường 2 Tháng 9 – Phan Đăng Lưu chạy thẳng sang Duy Tân chỉ mất khoảng 4–5 phút đi xe máy (khoảng 1,5 km).</p>
+
+  <h3>Người mới chưa biết gì học bơi ở Đà Nẵng mùa mưa được không?</h3>
+  <p>Miền Trung có mùa mưa từ tháng 9 đến tháng 12, vì vậy bạn nên ưu tiên các bể có mái che kiên cố hoặc bể điều nhiệt trong nhà như hệ thống Quân Khu 5, Thành Tích Cao hoặc Bể Bốn Mùa 30/4 để tránh gián đoạn buổi học.</p>
+
+  <h3>Trong khu Tiên Sơn hay Tuyên Sơn có chỗ gửi xe tiện sang bể không?</h3>
+  <p>Mỗi bể trên đường 2 Tháng 9 và số 7 Duy Tân đều có cổng và khu giữ xe máy riêng sát hồ bơi, bạn không cần gửi xe ở Cung Tiên Sơn rồi đi bộ sang.</p>
+</BlogLayout>

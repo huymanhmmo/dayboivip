@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Cung Thể thao Tiên Sơn Đà Nẵng: Sự thật & 3 bể gần',
+    slug: 'ho-boi-cung-the-thao-tien-son',
+    excerpt: 'Giải đáp Cung Thể thao Tiên Sơn Đà Nẵng có hồ bơi không: nhà thi đấu 03 Phan Đăng Lưu không mở bể công cộng; gợi ý 3 bể bơi sát cạnh trên đường 2/9 & Duy Tân.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Đà Nẵng'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-da-nang'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Bể bơi Tô Hiệu (Xuân Mai Tower Hà Đông): Vé & Giờ mở',
     slug: 'be-boi-to-hieu-ha-dong',
     excerpt: 'Review Bể bơi Tô Hiệu Hà Đông (Tầng 5 Xuân Mai Tower): giờ mở 06h–09h & 14h–20h30, giá vé trẻ em 40k, người lớn 60k, lọc ozone và phân biệt 14 Tô Hiệu Cầu Giấy.',
