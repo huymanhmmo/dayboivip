@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Làng Hoa (Gò Vấp): Vé 25k–30k & Học phí',
+    slug: 'dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm',
+    excerpt: 'Review học bơi tại Hồ bơi Làng Hoa (57/1 Lê Văn Thọ, Gò Vấp): mở 05h30–10h00 & 14h00–17h30 (nghỉ T2), vé 25k–30k, lọc nước ozone và lớp kèm riêng 1:1.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Gò Vấp'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'go-vap'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi bể bơi Trường THCS Hiển Nhân (Cẩm Lệ, Đà Nẵng)',
     slug: 'ho-boi-truong-thcs-hien-nhan-da-nang',
     excerpt: 'Cập nhật thông tin học bơi tại bể bơi Trường THCS & THPT Hiển Nhân (204 Lương Nhữ Hộc, Cẩm Lệ, Đà Nẵng): lịch mở cửa ngoài giờ, SĐT 0236.3695691 và bể lân cận.',

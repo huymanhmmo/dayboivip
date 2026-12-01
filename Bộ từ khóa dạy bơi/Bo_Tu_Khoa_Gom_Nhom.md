@@ -527,7 +527,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở hương khê ha ti nh | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở hạ long | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở hồ bơi bến cát | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/) | `NEW-POOL-BENCAT` |
-| học bơi ở hồ bơi làng hoa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
+| học bơi ở hồ bơi làng hoa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/) | `NEW-POOL-LANGHOA` |
 | học bơi ở hồ bơi thiên thai | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-THIENTHAI` |
 | học bơi ở hồ bơi ánh viên | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/anh-vien-swim-club-tphcm/) | `NEW-POOL-ANHVIEN` |
 | học bơi ở hồ kỳ hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-ky-hoa/) | `NEW-POOL-KYHOA` |
@@ -972,7 +972,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | chỗ học bơi khu thái thịnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | chỗ học bơi quận thanh khê đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi imperial | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi hồ bơi làng hoa gò vấp | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANGHOA` |
+| học bơi hồ bơi làng hoa gò vấp | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/) | `NEW-POOL-LANGHOA` |
 | học bơi hồ bơi phú thọ lý thường kiệt | 0 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
 | học bơi hồ bơi vân đồn | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/ho-boi-van-don-trung-tam-tdtt-quan-4-tphcm/) | `NEW-POOL-VANDON` |
 | học bơi hồ bơi văn thánh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-van-thanh/) | `NEW-POOL-VANTHANH` |

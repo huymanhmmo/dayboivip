@@ -1,0 +1,191 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Hồ bơi Làng Hoa Gò Vấp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 57/1 Lê Văn Thọ, Phường 11",
+    "addressLocality": "Quận Gò Vấp",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN"
+  },
+  "telephone": "0968.265.654",
+  "openingHours": "Tu-Su 05:30-10:00, 14:00-17:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi Làng Hoa Gò Vấp nằm ở địa chỉ nào và có nghỉ ngày nào không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ bơi Làng Hoa nằm tại số 57/1 Lê Văn Thọ, Phường 11, Quận Gò Vấp, TP.HCM (ngay khu Công viên Làng Hoa). Hồ mở cửa từ Thứ 3 đến Chủ Nhật (sáng 05h30–10h00, chiều 14h00–17h30/19h00) và thường nghỉ Thứ Hai hằng tuần để thay lọc vệ sinh hồ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi ở Hồ bơi Làng Hoa hiện nay bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé tại Hồ bơi Làng Hoa thuộc nhóm bình dân ở Gò Vấp: khoảng 25.000đ/lượt đối với trẻ em và 30.000đ/lượt đối với người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chất lượng nước và độ sâu Hồ bơi Làng Hoa có phù hợp cho bé mới tập không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hồ phân tách rõ hồ lớn (độ sâu khoảng 1,6m) cho người lớn hoặc trẻ đã biết bơi và hồ vầy nông riêng cho trẻ nhỏ, sử dụng công nghệ lọc ozone giảm mùi clo nên an toàn cho da bé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở Hồ bơi Làng Hoa Gò Vấp bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy lựa chọn lớp nhóm CLB hay lớp kèm riêng 1:1 của giáo viên tại Gò Vấp, học phí dao động khoảng 2.000.000đ – 2.800.000đ/người (nhóm 2–3 học viên) và 3.500.000đ – 4.500.000đ/khóa kèm 1:1 cam kết biết bơi chuẩn kỹ thuật (chưa gồm vé cổng 25k–30k/lượt)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-ho-boi-lang-hoa', text: '1. Địa chỉ, SĐT, giờ mở cửa & giá vé Hồ bơi Làng Hoa Gò Vấp' },
+  { id: 'review-khong-gian-loc-ozone-va-phan-khu', text: '2. Đánh giá phân khu trẻ em – người lớn & công nghệ lọc nước' },
+  { id: 'khoa-hoc-boi-ho-boi-lang-hoa-go-vap', text: '3. Khóa học bơi Làng Hoa cho bé & người lớn, Học phí kèm 1:1' },
+  { id: 'kinh-nghiem-chon-suat-boi-va-ho-lan-can', text: '4. Lưu ý tránh ngày nghỉ vệ sinh & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Lớp học bơi thiếu nhi kèm sát kỹ thuật tại khu vực Công viên Làng Hoa Gò Vấp"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm yên tĩnh trong khu cây xanh Công viên Làng Hoa giữa trung tâm <a href="/hoc-boi-tphcm/go-vap/">quận Gò Vấp</a>,
+    <strong>Hồ bơi Làng Hoa (57/1 Lê Văn Thọ)</strong> là điểm bơi lâu năm được nhiều phụ huynh Phường 8, 9, 11 và khu vực Quang Trung – Thống Nhất chọn làm nơi cho con tập bơi mỗi chiều hay dịp hè.
+    Nếu bạn đang cần xem giá vé lượt, lịch nghỉ thay nước hay đăng ký <strong>học bơi ở Hồ bơi Làng Hoa</strong>, bài viết dưới đây cung cấp đầy đủ thông tin trước khi xuống hồ.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-ho-boi-lang-hoa">1. Địa chỉ, SĐT, giờ mở cửa &amp; giá vé Hồ bơi Làng Hoa Gò Vấp</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Hồ bơi Làng Hoa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Số <strong>57/1 đường Lê Văn Thọ</strong>, Phường 11, Quận Gò Vấp, TP. Hồ Chí Minh (khu Công viên Làng Hoa)</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại liên hệ CLB / Vé</strong></td>
+          <td><strong>0968.265.654</strong> / <strong>0903.612.897</strong> (Thầy Hưng &amp; Bộ phận lễ tân CLB Làng Hoa)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa (Thứ 3 – Chủ Nhật)</strong></td>
+          <td>Ca sáng: <strong>05h30 – 10h00</strong> | Ca chiều: <strong>14h00 – 17h30</strong> (một số ngày hè kéo dài tới 19h00)</td>
+        </tr>
+        <tr>
+          <td><strong>Ngày nghỉ vệ sinh hồ</strong></td>
+          <td><strong>Nghỉ Thứ Hai hằng tuần</strong> để thay lọc nước và tổng vệ sinh hồ</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: <strong>25.000đ/lượt</strong> | Người lớn: <strong>30.000đ/lượt</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-loc-ozone-va-phan-khu">2. Đánh giá phân khu trẻ em – người lớn &amp; công nghệ lọc nước</h2>
+  <ul>
+    <li><strong>Phân tách hồ lớn và hồ vầy trẻ em:</strong> Hồ người lớn có độ sâu khoảng <strong>1,6m</strong> dành cho người biết bơi hoặc học viên tập đứng nước; bên cạnh là hồ nông riêng cho các bé nhỏ làm quen nước an toàn.</li>
+    <li><strong>Lọc nước ozone ít mùi clo:</strong> Hệ thống lọc tuần hoàn sử dụng ozone giữ mặt nước trong và dễ chịu cho da nhạy cảm của trẻ nhỏ.</li>
+    <li><strong>Không gian xanh mát, có mái che ghế chờ:</strong> Nhờ nằm sát mảng cây xanh Làng Hoa nên dù là hồ ngoài trời, khu vực quanh thành bể thoáng gió và có ghế nghỉ có mái che cho phụ huynh ngồi quan sát con.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra tư thế nổi nước an toàn cho học viên trước khi bơi tự do tại Gò Vấp" loading="lazy" width="1920" height="1081" />
+    <figcaption>Nhờ tách riêng khu nước nông cho trẻ em và hồ 1,6m, người mới học tại Làng Hoa dễ vượt qua nỗi sợ hụt chân.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-ho-boi-lang-hoa-go-vap">3. Khóa học bơi Làng Hoa cho bé &amp; người lớn, Học phí kèm 1:1</h2>
+  <p>
+    Ngoài lớp phong trào CLB Làng Hoa, học viên tại khu vực <a href="/hoc-boi-tphcm/">hồ bơi TP.HCM</a> quanh Lê Văn Thọ có thể đăng ký lớp kèm sát Swim For Life để chủ động lịch học:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ từ 5 tuổi &amp; Người lớn sợ nước):</strong> Học phí trọn khóa <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch</a>, tự nổi và đứng nước sâu 1,6m không dùng phao (chưa gồm vé vào cổng).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> cho anh chị em hoặc bạn bè cùng tập luyện 8–12 buổi.</li>
+    <li>Xem thêm hướng dẫn phân biệt hình thức học trọn gói hay <a href="/theo-buoi/">học bơi theo buổi tại Gò Vấp</a>, tham khảo <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá trọn khóa</a> hoặc nhắn qua <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-chon-suat-boi-va-ho-lan-can">4. Lưu ý tránh ngày nghỉ vệ sinh &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Tránh đi vào Thứ Hai:</strong> Rất nhiều hồ công cộng ở Gò Vấp nói chung và Hồ bơi Làng Hoa nói riêng nghỉ Thứ Hai để xử lý nước, bạn hãy sắp xếp lịch bơi từ Thứ Ba đến Chủ Nhật.</li>
+    <li><strong>Hồ bơi lân cận trong Gò Vấp:</strong> Nếu cần thêm lựa chọn gần trục Phan Văn Trị – Dương Quảng Hàm để học buổi tối muộn hơn 17h30, bạn có thể tham khảo cụm hồ <a href="/dia-diem-hoc-boi/ho-boi-trung-tam-tdtt-thi-xa-ben-cat-tphcm/">Bến Cát (173 Dương Quảng Hàm, mở đến 19h)</a> hoặc Hồ bơi K690 Phan Văn Trị.</li>
+  </ul>
+
+  <h3>Hồ bơi Làng Hoa có gửi xe và cho thuê đồ bơi tại chỗ không?</h3>
+  <p>
+    Cổng hồ có khu vực giữ xe thuận tiện ngay lối Công viên Làng Hoa và tủ đồ thay tắm tráng. Tuy vậy, bạn vẫn nên tự mang theo kính bơi chống mờ sương, mũ bơi và khăn tắm riêng cho bé để thoải mái và vệ sinh hơn.
+  </p>
+</BlogLayout>

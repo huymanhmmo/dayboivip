@@ -423,7 +423,8 @@
   "hoc-boi-tphcm:ho boi lang hoa": {
     "slug": "ho-boi-lang-hoa-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-lang-hoa-tphcm/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-tphcm:anh vien swim club": {
     "slug": "anh-vien-swim-club-tphcm",
