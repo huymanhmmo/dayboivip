@@ -1,0 +1,168 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-truong-si-quan-thong-tin-nha-trang');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Người dân bên ngoài có vào học bơi tại Trường Sĩ quan Thông tin Nha Trang được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khu vực hồ bơi trong khuôn viên Trường Sĩ quan Thông tin (số 101 Mai Xuân Thưởng, Vĩnh Hòa, Nha Trang) là công trình thể thao quân đội phục vụ huấn luyện thể lực, bơi vũ trang và hội thao nội bộ của cán bộ, học viên nhà trường, không mở bán vé thương mại đại trà cho người ngoài."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học viên muốn học bơi gần khu Vĩnh Hòa – Mai Xuân Thưởng (Nha Trang) nên chọn hồ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cư dân khu bắc Nha Trang và sinh viên quanh Mai Xuân Thưởng – Phạm Văn Đồng có thể đăng ký bơi tại Hồ bơi Yersin (Trung tâm VHTT Nha Trang, số 10 Yersin), Hồ bơi Không Quân (75A Nguyễn Thị Minh Khai) hoặc các bể khách sạn ven đường Phạm Văn Đồng như Mường Thanh Luxury Viễn Triều."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Thời tiết Nha Trang – Khánh Hòa học bơi mùa nào thuận lợi nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khí hậu Nha Trang nắng ấm quanh năm nên rất thuận lợi tập bơi từ tháng 2 đến tháng 9; riêng giai đoạn mưa bão cuối năm (tháng 10–12), người mới nên ưu tiên các buổi sáng nắng nhẹ hoặc bể có mái che tại trung tâm thành phố."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trường Sĩ quan Thông tin đào tạo nội dung bơi gì cho học viên quân sự?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bên cạnh bơi ếch và bơi tự do rèn thể lực cơ bản, các hội thi bơi của Trường Sĩ quan Thông tin thường kiểm tra kỹ năng bơi tiếp sức, bơi mang bao gói trang bị và bơi vũ trang phục vụ nhiệm vụ quốc phòng."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thuc-te-ho-boi-truong-sqtt', text: '1. Thực tế hồ bơi Trường Sĩ quan Thông tin (101 Mai Xuân Thưởng)' },
+  { id: 'quy-dinh-ra-vao-va-hoat-dong-noi-bo', text: '2. Vì sao bể trong doanh trại không bán vé đại trà?' },
+  { id: 'goi-y-ho-boi-nha-trang-khanh-hoa', text: '3. Các hồ bơi công cộng mở bán vé & lớp học bơi tại Nha Trang' },
+  { id: 'kinh-nghiem-hoc-boi-cho-cu-dan-vinh-hoa', text: '4. Lời khuyên chọn lớp học bơi an toàn gần khu Bắc Nha Trang' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động kỹ thuật trên thành bể trước khi học bơi tại Nha Trang Khánh Hòa"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nhiều phụ huynh và bạn trẻ sống quanh khu vực Vĩnh Hòa – Bắc Nha Trang tìm kiếm từ khóa <strong>học bơi tại Trường Sĩ quan Thông tin</strong>,
+    với mong muốn tìm một hồ bơi chuẩn kỷ luật gần đường Mai Xuân Thưởng. Trước khi di chuyển tới cổng doanh trại,
+    bạn cần nắm rõ quy chế sử dụng thực tế của công trình quân đội này cùng danh sách hồ bơi công cộng mở cửa đón dân quanh <a href="/hoc-boi-khanh-hoa/">khu vực Nha Trang – Khánh Hòa</a>.
+  </p>
+
+  <h2 id="thuc-te-ho-boi-truong-sqtt">1. Thực tế hồ bơi Trường Sĩ quan Thông tin (101 Mai Xuân Thưởng)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Thông tin cần biết</th>
+          <th>Trạng thái thực tế tại Trường Sĩ quan Thông tin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ đơn vị</strong></td>
+          <td>Số <strong>101 Mai Xuân Thưởng</strong>, khu vực Vĩnh Hòa / Bắc Nha Trang, tỉnh Khánh Hòa</td>
+        </tr>
+        <tr>
+          <td><strong>Phạm vi phục vụ</strong></td>
+          <td>Công trình huấn luyện <strong>nội bộ quân đội</strong> dành cho cán bộ, giảng viên, nhân viên và học viên của trường</td>
+        </tr>
+        <tr>
+          <td><strong>Mở bán vé tự do bên ngoài</strong></td>
+          <td><strong>Không mở bán vé thương mại công cộng</strong> như các trung tâm thể thao dân sự</td>
+        </tr>
+        <tr>
+          <td><strong>Nội dung huấn luyện đặc thù</strong></td>
+          <td>Bơi ếch, bơi tự do rèn thể lực, bơi tiếp sức, bơi mang bao gói trang bị và bơi vũ trang phục vụ quân sự</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="quy-dinh-ra-vao-va-hoat-dong-noi-bo">2. Vì sao bể trong doanh trại không bán vé đại trà?</h2>
+  <p>
+    Khác với một số cơ sở thể thao dân sự có khu liên kết ngoài doanh trại, <strong>Trường Sĩ quan Thông tin</strong> là học viện quân sự thuộc Bộ Quốc phòng có chế độ bảo vệ doanh trại nghiêm ngặt.
+    Khu bể bơi nằm trong khuôn viên huấn luyện chính nên chỉ mở theo kế hoạch giảng dạy thể lực học viên, hội thao bơi quân sự hoặc đợt kiểm tra định kỳ hằng năm.
+    Người dân không thuộc biên chế đơn vị sẽ không tự do mua vé lượt vào cổng tập bơi hay thuê thầy dạy ngoài vào hướng dẫn.
+  </p>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ thuật thở và an toàn nước trước khi xuống bể" loading="lazy" width="1920" height="1081" />
+    <figcaption>Thay vì mất công tới cổng doanh trại, cư dân khu Vĩnh Hòa nên chọn các hồ bơi công cộng có cứu hộ và bán vé rõ ràng tại Nha Trang.</figcaption>
+  </figure>
+
+  <h2 id="goi-y-ho-boi-nha-trang-khanh-hoa">3. Các hồ bơi công cộng mở bán vé &amp; lớp học bơi tại Nha Trang</h2>
+  <p>
+    Nếu bạn đang ở khu Mai Xuân Thưởng – Phạm Văn Đồng (Vĩnh Hòa) hoặc nội thành Nha Trang và cần nơi bơi thực sự mở cửa cho công chúng, hãy tham khảo 3 điểm gần và tiện di chuyển nhất trên hệ thống <a href="/hoc-boi-khanh-hoa/">học bơi Khánh Hòa</a>:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-yersin-trung-tam-vhtt-the-thao-nha-trang-khanh-hoa/">Hồ bơi Yersin (Trung tâm VHTT&amp;TT TP. Nha Trang)</a>:</strong> Tọa lạc tại số 10 Yersin (trung tâm Nha Trang), quy mô bể dài 25m–50m quen thuộc cho người dân thành phố tập bơi, thi đấu phong trào và mở lớp dạy bơi hè cho thiếu nhi lẫn người lớn.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-khong-quan-khanh-hoa/">Hồ bơi Không Quân Nha Trang</a>:</strong> Thuộc khu vực 75A Nguyễn Thị Minh Khai, có mở cửa đón khách vào tập luyện, nước sạch và thoáng, thuận tiện cho người muốn rèn thể lực bơi ếch – bơi sải đường dài.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/ho-boi-muong-thanh-luxury-vien-trieu-khanh-hoa/">Hồ bơi Mường Thanh Luxury Viễn Triều (Bắc Nha Trang)</a>:</strong> Nằm ngay đầu Phạm Văn Đồng gần khu Hòn Chồng – Vĩnh Hòa, cực kỳ gần trục 101 Mai Xuân Thưởng cho gia đình và trẻ nhỏ ưu tiên không gian sạch đẹp.</li>
+  </ul>
+
+  <h2 id="kinh-nghiem-hoc-boi-cho-cu-dan-vinh-hoa">4. Lời khuyên chọn lớp học bơi an toàn gần khu Bắc Nha Trang</h2>
+  <ul>
+    <li><strong>Phân biệt học bơi hồ vs. tắm biển Hòn Chồng – Bãi Dương:</strong> Rất nhiều bạn ở gần biển nghĩ chỉ cần tập dưới biển, nhưng dòng chảy xa bờ và sóng ngầm rất dễ làm người mới hoảng loạn. Hãy học thành thạo kỹ thuật thở nước, đứng nước và <a href="/huong-dan-hoc-boi/">bơi ếch cơ bản</a> ở hồ bơi có cứu hộ trước khi ra biển.</li>
+    <li><strong>Kiểm tra đội ngũ cứu hộ và mực nước trẻ em:</strong> Trước khi đăng ký cho bé từ 5–10 tuổi, kiểm tra bể có khu nông 0,8m–1,1m tách riêng khỏi làn sâu hay không, đồng thời chọn giáo viên kèm sát 1:1 hoặc nhóm nhỏ 2–3 bạn cùng độ tuổi.</li>
+    <li>Tham khảo thêm cấu trúc khóa học tại <a href="/lop-hoc-boi/">danh sách lớp học bơi</a>, <a href="/bang-gia/">bảng giá tham khảo</a> hoặc đặt câu hỏi khu vực trực tiếp trên <a href="/lien-he/">trang liên hệ Swim For Life</a>.</li>
+  </ul>
+</BlogLayout>

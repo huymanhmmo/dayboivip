@@ -461,9 +461,9 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi tại cung văn hóa lao động | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-CVHLD` |
 | học bơi với kính cận | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KINH-CAN` |
 | học bơi xa stress | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi tại trường sĩ quan thông tin | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-SQTT` |
-| học bơi tại trường sĩ quan thông tin khánh hòa | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-SQTT` |
-| học bơi tại trường sĩ quan thông tin nha trang | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-SQTT` |
+| học bơi tại trường sĩ quan thông tin | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-si-quan-thong-tin-nha-trang/) | `NEW-POOL-SQTT` |
+| học bơi tại trường sĩ quan thông tin khánh hòa | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-si-quan-thong-tin-nha-trang/) | `NEW-POOL-SQTT` |
+| học bơi tại trường sĩ quan thông tin nha trang | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-truong-si-quan-thong-tin-nha-trang/) | `NEW-POOL-SQTT` |
 | học bơi tại trường thể dục thể thao đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi tại trường thể thao 10-10 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |
 | học bơi tại trường thể thao 10-10 có tốt không | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-truong-10-10/` |

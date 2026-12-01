@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Trường Sĩ quan Thông tin (Nha Trang, Khánh Hòa)',
+    slug: 'ho-boi-truong-si-quan-thong-tin-nha-trang',
+    excerpt: 'Cập nhật thông tin hồ bơi Trường Sĩ quan Thông tin (101 Mai Xuân Thưởng, Nha Trang): quy định sử dụng nội bộ quân đội và các bể công cộng lân cận tại Khánh Hòa.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Địa điểm học bơi', 'Học bơi Khánh Hòa', 'Nha Trang'],
+    tagSlugs: ['dia-diem-hoc-boi', 'hoc-boi-khanh-hoa', 'nha-trang'],
+    readTime: '5 phút đọc',
+  },
+  {
     title: 'Bể bơi Đại học Công nghiệp Hà Nội & Hồ bơi lân cận',
     slug: 'dia-diem-hoc-boi/be-boi-dh-cong-nghiep-ha-noi-ha-noi',
     excerpt: 'Cập nhật thông tin Bể bơi Đại học Công nghiệp Hà Nội (298 Cầu Diễn), giá vé tham khảo và gợi ý hồ bơi gần ĐH Công nghiệp tại Bắc Từ Liêm (HN) & Gò Vấp (HCM).',
