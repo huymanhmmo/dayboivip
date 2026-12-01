@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-the-pride-ha-dong');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi The Pride nằm ở đâu tại Hà Đông và mở cửa mấy giờ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi nằm trong tổ hợp tòa nhà The Pride (Hải Phát), mặt đường Tố Hữu, phường La Khê, quận Hà Đông, Hà Nội. Bể mở cửa quanh năm từ khoảng 06h00 đến 22h00 hằng ngày, kể cả Thứ Bảy, Chủ Nhật và ngày lễ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt và vé tháng Bể bơi The Pride Tố Hữu bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại Bể bơi bốn mùa The Pride khoảng 100.000đ – 120.000đ/lượt với trẻ em (dưới 1,4m) và 120.000đ – 150.000đ/lượt với người lớn; vé tháng dao động khoảng 1.600.000đ – 2.000.000đ tùy gói lẻ hay kết hợp phòng gym/fitness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi The Pride có nước ấm vào mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Đây là bể bơi bốn mùa trong nhà diện tích rộng khoảng 500–600m², sử dụng hệ thống lọc tuần hoàn và gia nhiệt bằng máy bơm nhiệt (Heatpump) giúp giữ nhiệt độ nước ổn định suốt mùa thu đông."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí học bơi 1 kèm 1 quanh khu vực Tố Hữu – The Pride Hà Đông bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Hà Đông, khóa học nhóm 2–3 người là 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa cam kết biết bơi chuẩn kỹ thuật và đứng nước sâu (chưa gồm vé cổng vào bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-be-boi-the-pride', text: '1. Địa chỉ, giờ mở cửa & giá vé Bể bơi The Pride (Tố Hữu, Hà Đông)' },
+  { id: 'review-co-so-vat-chat-bon-mua-the-pride', text: '2. Đánh giá quy mô bể 500–600m² & tiện ích đi kèm' },
+  { id: 'khoa-hoc-boi-pride-to-huu-ha-dong', text: '3. Đăng ký học bơi quanh Tố Hữu – The Pride & Học phí 1:1' },
+  { id: 'so-sanh-be-lan-can-ha-dong', text: '4. Lựa chọn bể nước ấm khác tại Hà Đông & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Không gian bể bơi bốn mùa nước ấm phục vụ lớp học bơi khu vực Hà Đông"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Tọa lạc ngay mặt đường trục Tố Hữu – Lê Văn Lương kéo dài thuộc <a href="/hoc-boi-ha-noi/ha-dong/">quận Hà Đông</a>,
+    <strong>Bể bơi bốn mùa The Pride (Hải Phát)</strong> là một trong những bể nước ấm có quy mô mặt nước rộng và giờ mở cửa muộn tới 22h00.
+    Nếu cư dân các tòa The Pride, Anland, Usilk hay khu Dương Nội – La Khê đang cần xem giá vé và đăng ký <strong>học bơi Pride</strong>, dưới đây là review thực tế kèm bảng chi phí tham khảo.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-be-boi-the-pride">1. Địa chỉ, giờ mở cửa &amp; giá vé Bể bơi The Pride (Tố Hữu, Hà Đông)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại Bể bơi The Pride</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Tổ hợp chung cư – dịch vụ <strong>The Pride</strong>, đường Tố Hữu, P. La Khê, Q. Hà Đông, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa quanh năm</strong></td>
+          <td>Khoảng <strong>06h00 – 22h00</strong> tất cả các ngày trong tuần (kể cả cuối tuần &amp; ngày lễ)</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em (&lt;1,4m): ~<strong>100.000đ – 120.000đ/lượt</strong> | Người lớn: ~<strong>120.000đ – 150.000đ/lượt</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Vé tháng tham khảo</strong></td>
+          <td>Khoảng <strong>1.600.000đ – 2.000.000đ/tháng</strong> tùy gói bơi lẻ hoặc kèm hội viên phòng tập</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-co-so-vat-chat-bon-mua-the-pride">2. Đánh giá quy mô bể 500–600m² &amp; tiện ích đi kèm</h2>
+  <ul>
+    <li><strong>Diện tích rộng rãi 500–600m²:</strong> Mặt bể đủ dài và rộng để người đã biết bơi tập cự ly liên tục hoặc chia làn dạy học tách biệt không bị vướng nhau vào giờ cao điểm.</li>
+    <li><strong>Hệ thống gia nhiệt Heatpump bốn mùa:</strong> Giữ nhiệt độ nước ấm ổn định vào mùa thu đông, hạn chế cảm lạnh khi tập luyện sau giờ làm buổi tối (từ 19h00–21h30).</li>
+    <li><strong>Kết hợp dịch vụ fitness – xông hơi:</strong> Nằm trong cụm tiện ích thể thao có phòng tắm nóng lạnh sạch sẽ, khu thay đồ khang trang, tủ gửi đồ và dịch vụ phòng tập/xông hơi ngay kế bên.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên hỗ trợ chỉnh sửa động tác tay chân cho học viên dưới nước tại Hà Đông" loading="lazy" width="1920" height="1169" />
+    <figcaption>Bể bốn mùa trong nhà quanh trục Tố Hữu phù hợp cho dân văn phòng tập ca tối sau 18h00.</figcaption>
+  </figure>
+
+  <h2 id="khoa-hoc-boi-pride-to-huu-ha-dong">3. Đăng ký học bơi quanh Tố Hữu – The Pride &amp; Học phí 1:1</h2>
+  <p>
+    Với học viên muốn đăng ký khóa học bài bản tại cụm <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu Hà Đông cùng huấn luyện viên Swim For Life:
+  </p>
+  <ul>
+    <li><strong>Lớp kèm riêng 1:1 (Trẻ em từ 5 tuổi &amp; Người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> cam kết hoàn thiện <a href="/huong-dan-hoc-boi/">kỹ thuật bơi ếch cơ bản</a>, biết đứng nước vùng sâu không dùng phao (chưa gồm vé cổng vào bể).</li>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (Cư dân / Đồng nghiệp):</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> cho khóa 8–12 buổi linh hoạt lịch cuối tuần.</li>
+    <li>Xem chi tiết toàn bộ <a href="/lop-hoc-boi/">danh mục lớp học bơi</a>, <a href="/bang-gia/">bảng giá cập nhật</a> hoặc nhắn trực tiếp tại <a href="/lien-he/">trang liên hệ Swim For Life (0979.121.097)</a>.</li>
+  </ul>
+
+  <h2 id="so-sanh-be-lan-can-ha-dong">4. Lựa chọn bể nước ấm khác tại Hà Đông &amp; Câu hỏi thường gặp</h2>
+  <p>
+    Nếu bạn muốn tham khảo thêm các điểm học bơi quanh quận Hà Đông có mức vé lượt tiết kiệm hơn hoặc thuận tiện hơn cho tuyến đi làm trục Quang Trung – Trần Phú – Văn Quán:
+  </p>
+  <ul>
+    <li><strong><a href="/be-boi-rainbow-van-quan/">Bể bơi Rainbow Văn Quán (Tầng 6 tòa Rainbow)</a>:</strong> Bể bốn mùa nước ấm ngay trung tâm Văn Quán với giá vé tham khảo mềm hơn.</li>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh (C500 Trần Phú)</a> &amp; <a href="/be-boi-hoc-vien-ky-thuat-mat-ma/">khu Học viện Mật mã (141 Chiến Thắng)</a>:</strong> Mức vé lượt chỉ khoảng 40.000đ – 60.000đ cho sinh viên và người bơi thường xuyên.</li>
+  </ul>
+
+  <h3>Nên hỏi trước điều gì tại sảnh The Pride trước khi mua vé vào bơi?</h3>
+  <p>
+    Do chính sách vé lẻ và combo phòng tập tại The Pride có thể điều chỉnh theo từng giai đoạn vận hành của đơn vị quản lý mới, bạn nên hỏi rõ tại quầy lễ tân xem gói hiện tại bán theo vé lượt rời hay bắt buộc thẻ hội viên tháng để tránh mất công đi lại.
+  </p>
+</BlogLayout>

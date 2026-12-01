@@ -379,7 +379,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi học viên ngân hàng | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-hoc-vien-ngan-hang/) | `NEW-POOL-HVNH` |
 | bể bơi học viên quân y | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
 | bể bơi học viên quân y 103 | 0 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-quan-y/` |
-| học bơi pride | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-PRIDE` |
+| học bơi pride | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-the-pride-ha-dong/) | `NEW-POOL-PRIDE` |
 | học bơi q12 | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/quan-12/` |
 | học bơi q6 | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/quan-6/` |
 | học bơi quận cầu giấy | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/cau-giay/` |

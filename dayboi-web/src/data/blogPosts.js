@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi The Pride (Tố Hữu, Hà Đông): Vé 100k–150k & Giờ mở',
+    slug: 'be-boi-the-pride-ha-dong',
+    excerpt: 'Review Bể bơi bốn mùa The Pride (Tố Hữu, La Khê, Hà Đông): bể 500–600m² gia nhiệt Heatpump, mở 06h00–22h00, vé trẻ em 100k–120k, người lớn 120k–150k & lớp 1:1.',
+    image: '/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Đông'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'ha-dong'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bể bơi Quan Hoa (165 Cầu Giấy): Giá vé, Giờ mở & Học bơi',
     slug: 'be-boi-quan-hoa-cau-giay',
     excerpt: 'Review Bể bơi Quan Hoa (số 165 Cầu Giấy, Hà Nội): mở cửa theo ca sáng chiều mùa hè, giá vé 40k–80k/lượt, phân khu người lớn – trẻ em và lớp kèm bơi ếch 1:1.',
