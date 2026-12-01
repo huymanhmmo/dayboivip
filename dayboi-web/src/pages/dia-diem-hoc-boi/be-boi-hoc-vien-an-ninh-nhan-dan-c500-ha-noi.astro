@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Học viện An ninh (C500) nằm ở đâu và người ngoài có vào bơi được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi C500 nằm trong khuôn viên Học viện An ninh Nhân dân, khu vực đường 19/5 – Trần Phú, phường Văn Quán / Mộ Lao, quận Hà Đông, Hà Nội. Bể tiếp nhận cả học viên nội bộ lẫn người dân và học sinh bên ngoài mua vé lượt hoặc học bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé bơi và giờ mở cửa Bể bơi Học viện An ninh C500 bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại C500 khoảng 40.000đ – 60.000đ/lượt tùy đối tượng trẻ em hay người lớn; giờ hoạt động phổ biến khoảng 06h00 – 21h00 chia theo ca sáng và chiều tối (nên kiểm tra trực tiếp quầy vé dịp chuyển mùa hoặc ngày trường có lịch huấn luyện)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quy mô Bể bơi C500 Hà Đông có phù hợp cho trẻ em học bơi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể có chiều dài tiêu chuẩn 50m phân làn rộng rãi và lọc nước tuần hoàn liên tục, rất thoáng để luyện tập. Với trẻ nhỏ hoặc người mới sợ nước chưa đứng tới đáy ở đầu sâu, nên đăng ký lớp có giáo viên kèm sát 1:1 để đảm bảo an toàn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi kèm tại khu vực Văn Quán – C500 khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Hà Đông, học phí lớp nhóm 2–3 người là 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa gồm vé cổng bể)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-c500', text: '1. Địa chỉ, giờ mở cửa & giá vé Bể bơi Học viện An ninh (C500)' },
+  { id: 'review-khong-gian-50m-c500', text: '2. Đánh giá quy mô bể 50m và chất lượng nước tại C500 Văn Quán' },
+  { id: 'hoc-boi-c500-ha-dong', text: '3. Khóa học bơi quanh khu Văn Quán – Hà Đông & Học phí Swim For Life' },
+  { id: 'hoi-dap-be-boi-an-ninh', text: '4. Câu hỏi thường gặp khi đi bơi tại Bể bơi Học viện An ninh' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên khởi động trước khi xuống làn bơi tiêu chuẩn 50m tại khu vực Văn Quán Hà Đông"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Nằm ngay trục Trần Phú – 19/5 nối giữa Thanh Xuân và <a href="/hoc-boi-ha-noi/ha-dong/">quận Hà Đông</a>,
+    <strong>Bể bơi Học viện An ninh Nhân dân (C500)</strong> là một trong những bể thể thao 50m lâu đời và có mức vé rất hợp lý cho sinh viên, cư dân Văn Quán – Mộ Lao.
+    Dưới đây là thông tin giá vé, lịch mở cửa và kinh nghiệm đăng ký học bơi tại đây.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-c500">1. Địa chỉ, giờ mở cửa &amp; giá vé Bể bơi Học viện An ninh (C500)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin thực tế tại cơ sở C500</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Địa chỉ chính xác</strong></td>
+          <td>Khuôn viên Học viện An ninh Nhân dân, trục <strong>đường 19/5 – Trần Phú</strong>, Văn Quán / Mộ Lao, Q. Hà Đông, Hà Nội</td>
+        </tr>
+        <tr>
+          <td><strong>Điện thoại ban quản lý</strong></td>
+          <td>024.3854.4455 (bộ phận điều hành &amp; bán vé bể C500)</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>06h00 – 21h00</strong> hằng ngày theo ca sáng và chiều tối <em>(kiểm tra lịch chuyển mùa hoặc ngày huấn luyện nội bộ tại cổng)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Khoảng <strong>40.000đ – 60.000đ/lượt</strong> tùy đối tượng trẻ em hoặc người lớn; có bán vé tháng tập luyện</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="review-khong-gian-50m-c500">2. Đánh giá quy mô bể 50m và chất lượng nước tại C500 Văn Quán</h2>
+  <ul>
+    <li><strong>Bể dài chuẩn thi đấu 50m:</strong> Mặt nước rộng, các làn bơi tách rõ giúp người đã biết bơi thoải mái kéo cự ly dài hoặc luyện chuẩn bị thi đầu vào, rèn sức bền.</li>
+    <li><strong>Hệ thống lọc tuần hoàn:</strong> Nguồn nước lọc liên tục giữ độ trong ổn định, rất thuận tiện cho cả học sinh lẫn sinh viên các trường lân cận quanh đường Nguyễn Trãi – Chiến Thắng.</li>
+    <li><strong>Vị trí đắc địa cho khu Văn Quán – Tân Triều:</strong> Chỉ cách <a href="/be-boi-hoc-vien-ky-thuat-mat-ma/">khu Học viện Kỹ thuật Mật mã (141 Chiến Thắng)</a> khoảng 1km nên nhiều sinh viên Mật mã, Kiến trúc, Bưu chính thường sang đây học bơi ghép nhóm.</li>
+  </ul>
+
+  <figure class="post-image">
+    <img src="/images/classes/dam-bao-an-toan.jpg" alt="Giáo viên kiểm tra kỹ thuật an toàn nước cho học viên mới tập tại Hà Đông" loading="lazy" width="1920" height="1081" />
+    <figcaption>Do bể dài 50m có mực nước khá sâu ở đầu cuối, người mới nên tập ở khu vực đứng chạm đáy và có HLV hỗ trợ sát sao.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-c500-ha-dong">3. Khóa học bơi quanh khu Văn Quán – Hà Đông &amp; Học phí Swim For Life</h2>
+  <p>
+    Khi đăng ký lịch tập cùng giáo viên Swim For Life trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a> khu Hà Đông – Thanh Xuân:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người (rất hợp sinh viên ghép lớp):</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi cơ bản 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành bơi đúng kỹ thuật và tự đứng nước an toàn (chưa gồm vé cổng).</li>
+    <li>Xem chi tiết mọi gói kèm tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để kiểm tra khung giờ trống ở C500 và các bể bốn mùa quanh Văn Quán.</li>
+  </ul>
+
+  <h2 id="hoi-dap-be-boi-an-ninh">4. Câu hỏi thường gặp khi đi bơi tại Bể bơi Học viện An ninh</h2>
+
+  <h3>Khách ngoài đi bơi ở C500 có phải mang giấy tờ gì qua cổng trường không?</h3>
+  <p>
+    Với khu vực dịch vụ thể thao mở đón nhân dân ở C500, bạn tuân theo hướng dẫn gửi xe của bảo vệ cổng khu dân sự; nếu đi vào khung giờ đặc biệt có tập luyện của học viên an ninh, bảo vệ sẽ hướng dẫn lối hoặc khung giờ vào phù hợp.
+  </p>
+
+  <h3>Quanh Văn Quán còn bể nào có mái che nước ấm mùa đông nếu C500 bảo trì?</h3>
+  <p>
+    Ngay gần đó dọc đường Chiến Thắng – 19/5 – Nguyễn Xiển có các bể bốn mùa nước ấm tại Văn Quán, Hồ Gươm Plaza (102 Trần Phú) và Housinco Tân Triều để bạn duy trì tập luyện suốt 4 mùa.
+  </p>
+</BlogLayout>

@@ -160,7 +160,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | bể bơi đại học hàng hải | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | bể bơi đại học hàng hải hải phòng | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-dai-hoc-hang-hai-hai-phong/` |
 | bí quyết học bơi nhanh | 10 | - | 0.00 | - | ✅ Đã có | `/cach-hoc-boi-nhanh-nhat/` |
-| bể bơi học viện an ninh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-HVAN` |
+| bể bơi học viện an ninh | 10 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/) | `NEW-POOL-HVAN` |
 | bể bơi học viện chính trị | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-hoc-vien-chinh-tri-quoc-gia/` |
 | cách dạy học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | cách làm đơn xin miễn học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/don-xin-mien-hoc-boi/` |

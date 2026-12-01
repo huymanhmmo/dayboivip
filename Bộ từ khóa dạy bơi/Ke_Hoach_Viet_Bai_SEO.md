@@ -109,7 +109,7 @@
 | 37 | ✅ `NEW-TOPIC-KHONG-BIET-BOI` | Tại sao học bơi mãi không biết bơi? 7 lỗi sai phổ biến & Cách khắc phục | **tại sao học bơi mãi không bơi được** (10) | học mãi mà không biết bơi (0) | 10 | `/khong-biet-boi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 38 | ✅ `NEW-TOPIC-CHIEU-CAO` | Học bơi có tăng chiều cao không? Kiểu bơi nào giúp phát triển chiều cao tốt nhất | **học bơi có cao không** (10) | học bơi tăng chiều cao (0) | 10 | `/chieu-cao/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 39 | ✅ `NEW-POOL-HVQP` | Review Bể bơi Học viện Quốc phòng | **bể bơi học viện quốc phòng** (10) | *(Bài đơn từ khóa)* | 10 | `/be-boi-hoc-vien-quoc-phong/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
-| 40 | `NEW-POOL-HVAN` | Review Bể bơi Học viện An ninh | **bể bơi học viện an ninh** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/hvan/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
+| 40 | ✅ `NEW-POOL-HVAN` | Review Bể bơi Học viện An ninh | **bể bơi học viện an ninh** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 41 | `NEW-POOL-KEANGNAM` | Học bơi ở Keangnam (Bể bơi & Học phí) | **học bơi ở keangnam** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/keangnam/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 42 | `NEW-POOL-ETOWN` | Học bơi ở Etown (Tân Bình) | **học bơi ở etown** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/etown/` | `/hoc-boi-tphcm/` & `/bang-gia/` |
 | 43 | `NEW-POOL-LIDO` | Học bơi Hồ bơi Lido | **học bơi ở hồ bơi lido** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/lido/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |

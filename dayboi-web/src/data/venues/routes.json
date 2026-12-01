@@ -147,7 +147,8 @@
   "hoc-boi-ha-noi:be boi hoc vien an ninh nhan dan c500": {
     "slug": "be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi bon mua mai phuc long bien": {
     "slug": "be-boi-bon-mua-mai-phuc-long-bien-ha-noi",

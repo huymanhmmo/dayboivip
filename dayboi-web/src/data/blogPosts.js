@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Review Bể bơi Học viện An ninh C500 Hà Đông: Giá vé & Lịch',
+    slug: 'dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi',
+    excerpt: 'Review Bể bơi Học viện An ninh Nhân dân C500 (đường 19/5, Văn Quán, Hà Đông): bể 50m lọc tuần hoàn, mở 06h00–21h00, vé 40k–60k và khóa học kèm riêng 1:1.',
+    image: '/images/classes/hoc-vien-khoi-dong.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Hà Đông'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'ha-dong'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Bể bơi Học viện Quốc phòng: Thực tế 93 Hoàng Quốc Việt',
     slug: 'be-boi-hoc-vien-quoc-phong',
     excerpt: 'Giải đáp thực tế về bể bơi Học viện Quốc phòng (93 Hoàng Quốc Việt): cổng trường không bán vé công khai, tránh nhầm sang bể Học viện KTQS 236 Hoàng Quốc Việt.',
