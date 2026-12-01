@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Tại sao học bơi mãi không bơi được? 7 lỗi sai & Cách sửa',
+    slug: 'khong-biet-boi',
+    excerpt: 'Giải đáp tại sao học bơi mãi không bơi được dù đi tập nhiều buổi: 7 lỗi sai ở nhịp thở, góc đầu, cổ chân bơi ếch khiến nhanh đuối sức và cách sửa dứt điểm.',
+    image: '/images/classes/giao-vien-chinh-sua-ky-thuat.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Kỹ thuật bơi', 'Lớp học bơi'],
+    tagSlugs: ['huong-dan-hoc-boi', 'ky-thuat-boi', 'lop-hoc-boi'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Hồ bơi Trường Nguyễn Thượng Hiền Tân Bình: Vé & Lịch mở',
     slug: 'ho-boi-truong-nguyen-thuong-hien',
     excerpt: 'Review hồ bơi Trường THPT Nguyễn Thượng Hiền (Lê Bình – Hoàng Văn Thụ, Tân Bình): hồ có mái che sạch sẽ, giá vé bình dân 20k–30k, giờ mở cho khách ngoài và học phí.',

@@ -1,0 +1,180 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'khong-biet-boi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Tại sao học bơi mãi không bơi được dù đã đi bể nhiều tuần?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nguyên nhân lớn nhất không phải do thể lực kém mà do sai kỹ thuật nền tảng: nín thở khi úp mặt xuống nước dẫn đến ngợp hơi, ngẩng đầu làm chân chìm, bẻ sai cổ chân bơi ếch nên đạp không tiến, hoặc thiếu nhịp lướt khiến cơ thể tốn sức gấp đôi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người học mãi mà không biết bơi nên quay lại sửa động tác nào đầu tiên?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hãy quay lại thành bể nông 1,0m–1,2m để sửa nhịp thở nước (hít miệng trên bờ, thở đều bằng mũi dưới nước) và tập lại tư thế nổi sấp giữ gáy thẳng trước khi phối hợp quạt tay – đạp chân."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người lớn cứng cơ hoặc từng bị sặc nước có học lại để bơi thành thạo được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hoàn toàn được. Chỉ cần sửa các lỗi kỹ thuật cốt lõi dưới sự quan sát trực tiếp 1:1 từ giáo viên và duy trì đều 2–3 buổi/tuần, đa số người học lại có thể bơi liền mạch 25m chỉ sau 5–8 buổi chỉnh sửa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí khóa chỉnh kỹ thuật hoặc học lại từ đầu tại Swim For Life bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lớp nhóm 2–3 người có học phí 2.000.000đ – 2.800.000đ/người, lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi ếch chuẩn kỹ thuật và biết đứng nước an toàn."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'bay-loi-sai-kinh-dien', text: '1. 7 lỗi sai khiến nhiều người học bơi mãi không bơi được' },
+  { id: 'bang-chan-doan-va-cach-sua', text: '2. Bảng đối chiếu nhanh: Thấy dấu hiệu gì thì sửa ở đâu?' },
+  { id: 'lo-trinh-sua-goc-trong-5-buoi', text: '3. Lộ trình chỉnh lại kỹ thuật cho người học mãi không biết bơi' },
+  { id: 'hoi-dap-hoc-boi-khong-duoc', text: '4. Giải đáp tâm lý & câu hỏi thường gặp cho người tập lại' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Huấn luyện viên phát hiện và chỉnh sửa trực tiếp các lỗi sai phổ biến khi tập bơi"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Rất nhiều người lớn và trẻ em chia sẻ rằng bản thân <strong>học mãi mà không biết bơi</strong> dù đã đi bể cả tháng,
+    càng tập càng mỏi vai, đau lưng hoặc chỉ bơi được 5–7 mét là hụt hơi phải đứng dậy.
+    Thực tế, phần lớn trường hợp <strong>tại sao học bơi mãi không bơi được</strong> không phải do tố chất mà xuất phát từ 7 lỗi kỹ thuật nền tảng dưới đây.
+  </p>
+
+  <h2 id="bay-loi-sai-kinh-dien">1. 7 lỗi sai khiến nhiều người học bơi mãi không bơi được</h2>
+  <ol>
+    <li><strong>Nín thở khi úp mặt xuống nước:</strong> Phổi căng tức CO2 làm tim đập nhanh chỉ sau 5 giây, đầu óc hoảng và buộc phải ngẩng lên gấp để hớp không khí.</li>
+    <li><strong>Ngẩng đầu nhìn thẳng về phía trước:</strong> Giống nguyên lý bập bênh, đầu nhấc lên cao bao nhiêu thì hông và hai chân chìm xuống đáy bể sâu bấy nhiêu, tạo lực cản rất nặng.</li>
+    <li><strong>Quên bẻ mũi bàn chân ra ngoài khi đạp chân ếch:</strong> Rất nhiều học viên chỉ co rồi duỗi thẳng bàn chân giống đi bộ nên đạp hàng chục cái mà người vẫn đứng yên một chỗ.</li>
+    <li><strong>Quạt tay quá rộng ra tận sau lưng:</strong> Quạt tay ếch quá sâu làm mất lực nâng đầu lên lấy hơi và dễ sai nhịp khớp với chân.</li>
+    <li><strong>Không có khoảng dừng lướt nước:</strong> Quạt tay và đạp chân rối rít liên tục khiến nhịp tim tăng vọt mà quãng đường tiến được rất ngắn.</li>
+    <li><strong>Nhảy cóc sang bơi sải quá sớm:</strong> Chưa thạo thở nước và giữ thăng bằng đã chuyển sang xoay vai, đánh chân sải dễ bị chìm hông và sặc nước.</li>
+    <li><strong>Tập đứt quãng hoặc học lớp quá đông:</strong> Một tuần chỉ đi 1 buổi hoặc học lớp đông 15 người không có thầy soi từng động tác khiến lỗi sai ăn sâu thành thói quen.</li>
+  </ol>
+
+  <figure class="post-image">
+    <img src="/images/techniques/chinh-sua-ky-thuat-boi-ech.jpg" alt="Giáo viên chỉnh khớp cổ chân và góc tay cho học viên học bơi ếch chuẩn kỹ thuật" loading="lazy" width="1920" height="1081" />
+    <figcaption>Chỉ cần chỉnh lại góc cổ chân và giữ 1–2 giây lướt nước sau mỗi nhịp đạp chân ếch, quãng đường bơi sẽ tăng lên rõ rệt.</figcaption>
+  </figure>
+
+  <h2 id="bang-chan-doan-va-cach-sua">2. Bảng đối chiếu nhanh: Thấy dấu hiệu gì thì sửa ở đâu?</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Triệu chứng khi đang tập</th>
+          <th>Lỗi kỹ thuật ẩn phía sau</th>
+          <th>Cách khắc phục ngay buổi tập tới</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bơi vài mét đã hụt hơi, tức ngực</strong></td>
+          <td>Nín thở dưới nước hoặc quên thở ra trước khi ngẩng mặt</td>
+          <td>Thổi bong bóng liên tục bằng mũi khi mặt ở dưới nước; lên mặt chỉ hít một nhịp ngắn</td>
+        </tr>
+        <tr>
+          <td><strong>Đạp chân mỏi nhừ mà người đứng yên</strong></td>
+          <td>Mũi chân duỗi thẳng, không bẻ gập cổ chân chữ V</td>
+          <td>Co gót gần mông, xoay mũi bàn chân hướng ra hai bên rồi đạp vòng ép lòng bàn chân về sau</td>
+        </tr>
+        <tr>
+          <td><strong>Chân chìm kéo cả người chìm xuống</strong></td>
+          <td>Ngẩng cằm nhìn bờ đối diện hoặc gồng cứng khớp hông</td>
+          <td>Nhìn thẳng xuống đáy bể khi lướt, tập lại 2 bài cơ bản trong bài <a href="/hoc-noi/">kỹ thuật học nổi</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lo-trinh-sua-goc-trong-5-buoi">3. Lộ trình chỉnh lại kỹ thuật cho người học mãi không biết bơi</h2>
+  <p>
+    Thay vì tiếp tục cố gắng bơi dài một mình, bạn hãy lùi về khu nước nông và thực hiện lại theo <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi đúng trình tự</a>:
+  </p>
+  <ul>
+    <li><strong>Buổi 1–2 (Làm lại gốc):</strong> Tập lại thở nước nhịp nhàng tại thành bể, lướt nước duỗi thẳng 4–5 mét và giữ cơ thể nổi ngang mặt nước, đồng thời bổ sung <a href="/ky-thuat-boi/ky-nang-dung-nuoc/">kỹ năng đứng nước</a> để xóa cảm giác sợ chìm.</li>
+    <li><strong>Buổi 3–4 (Chuẩn hóa chân ếch &amp; nhịp nghỉ):</strong> Tập riêng chân <a href="/ky-thuat-boi/hoc-boi-ech/">kỹ thuật bơi ếch</a> với ván nổi, tập đếm "co – bẻ – đạp – khép – lướt 2 giây".</li>
+    <li><strong>Buổi 5+ (Ghép nhịp chậm &amp; tăng cự ly):</strong> Chỉ ghép 1 tay 1 hơi nhẹ, hoàn thành cự ly 25m không nghỉ mệt. Bạn cũng có thể đọc thêm <a href="/hoc-boi-co-kho-khong/">bài phân tích tâm lý cho người mới</a> nếu còn lo ngại trước khi xuống bể.</li>
+  </ul>
+  <p>
+    Nếu muốn tiết kiệm thời gian tự sửa sai, bạn hãy đăng ký <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người chỉ <strong>2.000.000đ – 2.800.000đ/người</strong> hoặc kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>) để giáo viên bắt đúng điểm nghẽn ngay trong buổi đầu tiên.
+  </p>
+
+  <h2 id="hoi-dap-hoc-boi-khong-duoc">4. Giải đáp tâm lý &amp; câu hỏi thường gặp cho người tập lại</h2>
+
+  <h3>Có người nào bẩm sinh không bao giờ biết bơi được không?</h3>
+  <p>
+    Không có ai khỏe mạnh bình thường mà không học bơi được. Phần lớn những người nghĩ mình "bẩm sinh chìm nước" thực chất chỉ vì chưa được dạy đúng cách thả lỏng gáy, kiểm soát nhịp thở và bẻ cổ chân khi đạp nước.
+  </p>
+
+  <h3>Từng học ở trung tâm khác rồi nhưng vẫn chưa bơi được thì học lại ở Swim For Life mất bao lâu?</h3>
+  <p>
+    Thường bạn không phải học lại từ con số 0. Gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để thầy đánh giá nhanh thói quen cũ trong 15 phút đầu giờ; đa số học viên đã có nền tảng tâm lý nước chỉ cần 4–6 buổi sửa lỗi là bơi tự tin.
+  </p>
+</BlogLayout>

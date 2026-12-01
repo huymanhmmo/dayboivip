@@ -323,7 +323,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | đi học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | đi học bơi bị chết đuối | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | lợi ích của học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
-| tại sao học bơi mãi không bơi được | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
+| tại sao học bơi mãi không bơi được | 10 | - | 0.00 | - | ✅ Đã xuất bản (/khong-biet-boi/) | `NEW-TOPIC-KHONG-BIET-BOI` |
 | nên học bơi ở đâu | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-o-dau/` |
 | nội quy bể bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
 | nội quy hồ bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
@@ -582,7 +582,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học cứu hộ hồ bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/chung-chi-cuu-ho-be-boi/` |
 | học dạy bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-chung-chi-day-boi/` |
 | học em bơi an toàn ở đâu tại đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
-| học mãi mà không biết bơi | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-KHONG-BIET-BOI` |
+| học mãi mà không biết bơi | 0 | - | 0.00 | - | ✅ Đã xuất bản (/khong-biet-boi/) | `NEW-TOPIC-KHONG-BIET-BOI` |
 | học mấy buổi thì biết bơi | 0 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-mat-bao-lau/` |
 | học như bơi ngược dòng | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi ở tây ninh canada | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
