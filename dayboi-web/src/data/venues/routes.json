@@ -291,7 +291,8 @@
   "hoc-boi-ha-noi:be boi bon mua nghia tan": {
     "slug": "be-boi-bon-mua-nghia-tan-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/",
-    "indexable": true
+    "indexable": true,
+    "existingPage": true
   },
   "hoc-boi-ha-noi:be boi vuon nhat zen park smart city": {
     "slug": "be-boi-vuon-nhat-zen-park-smart-city-ha-noi",

@@ -426,7 +426,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi trước hay sau hust | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi trường lê lợi đà nẵng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-da-nang/` |
 | học bơi trường lê quý đôn đà nẵng 2019 | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
-| học bơi trường nghĩa tân | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-NGHIATAN` |
+| học bơi trường nghĩa tân | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/) | `NEW-POOL-NGHIATAN` |
 | học bơi tại công viên hải nam | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại công viên nguyên công hoan | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi tại công viên phú lâm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-lam/` |

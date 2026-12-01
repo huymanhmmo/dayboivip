@@ -1,0 +1,212 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { blogPosts } from '../../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Bốn Mùa Trường THCS Nghĩa Tân",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Số 14 Tô Hiệu, Trường THCS Nghĩa Tân, phường Nghĩa Đô",
+    "addressLocality": "Quận Cầu Giấy",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHours": "Mo-Fr 07:00-13:30, 16:00-22:00; Sa-Su 07:00-22:00"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Trường Nghĩa Tân nằm ở đâu và mở cửa khung giờ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Bốn Mùa Nghĩa Tân nằm trong khuôn viên Trường THCS Nghĩa Tân, số 14 Tô Hiệu, phường Nghĩa Đô (khu vực Cầu Giấy cũ), Hà Nội. Thứ 2 đến Thứ 6 bể mở cho khách lẻ buổi sáng từ 07h00–13h30 và buổi chiều tối từ 16h00–22h00; Thứ 7 và Chủ nhật mở liên tục 07h00–22h00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé lượt vào Bể bơi Bốn Mùa Nghĩa Tân khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Giá vé lượt tham khảo tại quầy khoảng 50.000đ – 60.000đ/lượt cho trẻ em và 80.000đ – 100.000đ/lượt cho người lớn, tùy thời điểm và gói vé tháng theo đợt vận hành của bể."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nước ở bể bơi Trường THCS Nghĩa Tân có ấm vào mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể sử dụng hệ thống gia nhiệt bốn mùa trong nhà kết hợp lọc tuần hoàn công nghệ ozone, giúp giữ nhiệt độ nước ổn định và hạn chế mùi clo nồng gây cay mắt cho trẻ nhỏ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chi phí đăng ký học bơi kèm riêng tại Nghĩa Tân – Cầu Giấy là bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Học phí lớp kèm riêng 1:1 hoặc nhóm nhỏ tại khu vực Cầu Giấy thường dao động từ 2.500.000đ – 4.000.000đ/khóa tùy đối tượng và kiểu bơi, chưa bao gồm vé vào cổng bể bơi theo lượt."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-nghia-tan', text: '1. Địa chỉ, giờ mở cửa & giá vé Bể bơi Trường Nghĩa Tân' },
+  { id: 'danh-gia-chat-luong-nuoc-co-so-vat-chat', text: '2. Đánh giá bể nước ấm trong nhà & công nghệ lọc ozone' },
+  { id: 'lop-hoc-boi-kem-rieng-tai-nghia-tan', text: '3. Học phí & lớp học bơi trẻ em, người lớn quanh Tô Hiệu' },
+  { id: 'luu-y-gio-hoc-va-faq-nghia-tan', text: '4. Kinh nghiệm chọn khung giờ vắng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Học viên tập kỹ thuật bơi trên thành bể trong nhà tại khu vực Cầu Giấy Hà Nội"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với các gia đình sinh sống quanh trục Tô Hiệu, Hoàng Quốc Việt hay phường <a href="/hoc-boi-ha-noi/nghia-do/">Nghĩa Đô</a> và <a href="/hoc-boi-ha-noi/cau-giay/">Cầu Giấy</a>, <strong>Bể bơi Trường Nghĩa Tân</strong> (Bể bơi Bốn Mùa Nghĩa Tân) là điểm tập bơi quen thuộc nhờ nằm ngay trong khuôn viên trường học nhưng được đầu tư hệ thống nước ấm quanh năm. Bài viết tổng hợp chi tiết giờ mở cửa theo ngày, mức giá vé lượt tham khảo và gợi ý tổ chức lớp học bơi phù hợp cho cả học sinh lẫn người đi làm.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-nghia-tan">1. Địa chỉ, giờ mở cửa &amp; giá vé Bể bơi Trường Nghĩa Tân</h2>
+  <p>
+    Bể nằm trong khuôn viên <strong>Trường THCS Nghĩa Tân</strong>, mặt đường Tô Hiệu rất dễ nhận biết và thuận tiện gửi xe cho phụ huynh đưa đón trẻ nhỏ sau giờ tan học hoặc cuối tuần.
+  </p>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Số 14 Tô Hiệu, Trường THCS Nghĩa Tân, phường Nghĩa Đô (khu Nghĩa Tân, quận Cầu Giấy cũ), Hà Nội.</li>
+    <li><strong>Giờ mở cửa ngày thường (Thứ 2 – Thứ 6):</strong> Ca sáng/trưa từ <code>07h00 – 13h30</code>; ca chiều/tối từ <code>16h00 – 22h00</code> (khung đầu giờ chiều 13h30–16h00 thường ưu tiên tiết giáo dục thể chất học đường).</li>
+    <li><strong>Giờ mở cửa cuối tuần (Thứ 7 – Chủ nhật):</strong> Mở liên tục từ <code>07h00 – 22h00</code>.</li>
+    <li><strong>Giá vé lượt tham khảo:</strong> Trẻ em khoảng <code>50.000đ – 60.000đ/lượt</code>; người lớn khoảng <code>80.000đ – 100.000đ/lượt</code> (có thể thay đổi nhẹ theo từng mùa vận hành gia nhiệt và chính sách vé tháng tại quầy).</li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Lưu ý khi đến bơi buổi chiều:</strong> Khung giờ <code>13h30 – 16h00</code> từ Thứ 2 đến Thứ 6 có thể hạn chế nhận khách lẻ do lịch học của nhà trường. Bạn nên gọi hỏi trước tại quầy hoặc đi sau <code>16h00</code> để không phải chờ chuyển ca.
+  </div>
+
+  <h2 id="danh-gia-chat-luong-nuoc-co-so-vat-chat">2. Đánh giá bể nước ấm trong nhà &amp; công nghệ lọc ozone</h2>
+  <p>
+    Là mô hình bể học đường kết hợp dịch vụ bốn mùa đạt chuẩn, cơ sở vật chất tại Trường THCS Nghĩa Tân được thiết kế ưu tiên sự an toàn cho trẻ em và người mới làm quen với nước:
+  </p>
+  <ul>
+    <li><strong>Hệ thống gia nhiệt trong nhà:</strong> Bể có mái che kín gió và máy cấp nhiệt giữ nước ấm ổn định vào mùa thu – đông, hạn chế tình trạng trẻ bị nhiễm lạnh hoặc chuột rút khi tập thở nước.</li>
+    <li><strong>Xử lý nước tuần hoàn ozone:</strong> Công nghệ lọc ozone kết hợp thay lọc định kỳ giúp giảm mùi clo nồng, bớt kích ứng da và mắt cho học sinh tiểu học, THCS.</li>
+    <li><strong>Khu thay đồ và tráng rửa riêng biệt:</strong> Có khu vực tắm nước nóng sau khi lên bờ, tủ gửi đồ gọn gàng và nhân viên cứu hộ quan sát trực tiếp trên thành bể.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg"
+      alt="Huấn luyện viên trực tiếp hướng dẫn và chỉnh động tác bơi dưới nước cho học viên"
+      width="1920"
+      height="1169"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới được huấn luyện viên theo sát động tác thở và giữ thăng bằng ngay trong nước.
+    </figcaption>
+  </figure>
+
+  <h2 id="lop-hoc-boi-kem-rieng-tai-nghia-tan">3. Học phí &amp; lớp học bơi trẻ em, người lớn quanh Tô Hiệu</h2>
+  <p>
+    Do lượng học sinh theo học vào cuối giờ chiều khá đông, nhiều phụ huynh và người lớn bận rộn lựa chọn hình thức kèm riêng theo trình độ để rút ngắn thời gian hoàn thiện kỹ năng. Bạn có thể tham khảo lộ trình <a href="/lop-hoc-boi/">lớp học bơi</a> theo nhóm hoặc 1 kèm 1 trong khu vực Cầu Giấy – Nghĩa Đô:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Hình thức học</th>
+        <th>Đối tượng phù hợp</th>
+        <th>Mức học phí tham khảo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lớp nhóm nhỏ (2 – 4 học viên)</td>
+        <td>Học sinh tiểu học, THCS hoặc nhóm bạn</td>
+        <td>2.000.000đ – 2.800.000đ/người</td>
+      </tr>
+      <tr>
+        <td>Lớp kèm riêng 1:1 linh hoạt</td>
+        <td>Trẻ em nhát nước, người lớn bận rộn</td>
+        <td>2.800.000đ – 4.000.000đ/khóa</td>
+      </tr>
+      <tr>
+        <td>Nâng cao kỹ thuật (Sải / Ngửa / Bướm)</td>
+        <td>Người đã biết bơi ếch cơ bản</td>
+        <td>2.500.000đ – 4.500.000đ/khóa</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Mức học phí trên thường chưa bao gồm vé vào cổng bể bơi theo lượt của học viên và huấn luyện viên (tùy thỏa thuận từng gói). Trước khi đăng ký, người học có thể xem thêm <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> và bài viết <a href="/hoc-lan/">học bơi có phải học lặn không</a> để chuẩn bị tâm lý thoải mái từ buổi đầu.
+  </p>
+  <p>
+    Nếu muốn so sánh thêm địa điểm gần trục Tô Hiệu – Cầu Giấy, bạn có thể tham khảo <a href="/be-boi-quan-hoa-cau-giay/">Bể bơi Quan Hoa Cầu Giấy</a>, <a href="/dia-diem-hoc-boi/be-boi-bon-mua-so-7-ton-that-thuyet-ha-noi/">Bể bơi bốn mùa số 7 Tôn Thất Thuyết</a> hoặc xem danh bạ tổng hợp tại trang <a href="/dia-diem-hoc-boi/">địa điểm học bơi</a>. Ngoài ra, đừng nhầm phố Tô Hiệu (Cầu Giấy) với cụm bể tại <a href="/hoc-boi-ha-noi/ha-dong/">khu vực Tô Hiệu – Hà Đông</a> khi tra cứu bản đồ.
+  </p>
+
+  <h2 id="luu-y-gio-hoc-va-faq-nghia-tan">4. Kinh nghiệm chọn khung giờ vắng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Khung giờ mặt nước thoáng:</strong> Sáng <code>07h00 – 09h30</code> và tối muộn sau <code>19h30</code> là thời điểm ít lớp học sinh đông người, thuận tiện cho người lớn tập bơi sải hoặc luyện nhịp thở.</li>
+    <li><strong>Chuẩn bị đồ dùng:</strong> Luôn mang theo kính bơi vừa khít hốc mắt, mũ bơi gọn tóc, khăn tắm giữ ấm khi bước lên bờ và dép chống trượt đi quanh thành bể.</li>
+  </ul>
+
+  <h3>Bể bơi Trường Nghĩa Tân mở cửa cuối tuần lúc mấy giờ?</h3>
+  <p>Thứ 7 và Chủ nhật, bể đón khách liên tục từ <code>07h00</code> sáng đến <code>22h00</code> tối. Buổi trưa 11h30–14h00 thường yên tĩnh hơn khung 16h30–18h30.</p>
+
+  <h3>Trẻ 5–6 tuổi chưa biết gì có học ở bể Nghĩa Tân được không?</h3>
+  <p>Được, miễn là có người lớn hoặc giáo viên kèm sát ở phần làn nông và sử dụng phao hỗ trợ đúng cách trong 2–3 buổi đầu làm quen với độ nổi và nhịp thở.</p>
+
+  <h3>Giá vé bơi đã bao gồm gửi xe và tủ đồ chưa?</h3>
+  <p>Thông thường vé lượt chỉ tính quyền vào bể và sử dụng tủ đồ/khu tắm tráng; phí gửi xe máy hoặc ô tô tại cổng trường được thu riêng theo quy định bãi xe.</p>
+</BlogLayout>

@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Trường Nghĩa Tân (14 Tô Hiệu): Vé, Giờ mở & Học phí',
+    slug: 'dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi',
+    excerpt: 'Review Bể bơi bốn mùa Trường Nghĩa Tân (14 Tô Hiệu, Cầu Giấy): giờ mở cửa chi tiết T2–CN, giá vé 50k–100k, nước ấm lọc ozone và lớp kèm riêng.',
+    image: '/images/classes/hoc-sinh-tap-tren-thanh-be.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi có phải học lặn không? 4 bước tập thở & lặn cơ bản',
     slug: 'hoc-lan',
     excerpt: 'Giải đáp học bơi phải học lặn trước không: sự khác biệt giữa tập úp mặt thở nước với lặn sâu đáy bể, và lộ trình 4 bước giúp người mới hết sợ nước chỉ sau 2 buổi.',
