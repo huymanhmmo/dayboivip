@@ -312,7 +312,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | lịch bể bơi quốc học huế | 10 | - | 0.00 | - | ✅ Đã có bài | `/be-boi-quoc-hoc-hue/` |
 | lịch học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/` |
 | lịch học bơi phú thọ | 10 | - | 0.00 | - | ✅ Đã có bài | `/dia-diem-hoc-boi/ho-boi-phu-tho-trung-tam-tdtt-phu-tho-tphcm/` |
-| học bơi ở rainbow văn quán | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-RAINBOW` |
+| học bơi ở rainbow văn quán | 10 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-rainbow-van-quan/) | `NEW-POOL-RAINBOW` |
 | học bơi ở thuận an bình dương | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |
 | học bơi ở thành phố vinh | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-nghe-an/thanh-vinh/` |
 | đăng ký học bơi ở nha trang | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-khanh-hoa/nha-trang/` |

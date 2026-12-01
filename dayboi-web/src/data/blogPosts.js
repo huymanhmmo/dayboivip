@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Rainbow Văn Quán Hà Đông: Giá vé & Bể bốn mùa',
+    slug: 'be-boi-rainbow-van-quan',
+    excerpt: 'Review học bơi ở Bể bơi bốn mùa Rainbow Văn Quán (tầng 6 đường 19/5, Hà Đông): mở 06h00–20h00, vé lượt 70k–150k, tránh nhầm Rainbow Linh Đàm và học phí 1:1.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi Hà Nội', 'Địa điểm học bơi', 'Hà Đông'],
+    tagSlugs: ['hoc-boi-ha-noi', 'dia-diem-hoc-boi', 'ha-dong'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Hồ bơi Trường THPT Nguyễn Đình Chiểu: Mỹ Tho & Bến Tre',
     slug: 'dia-diem-hoc-boi/ho-boi-truong-thpt-nguyen-dinh-chieu-dong-thap',
     excerpt: 'Thông tin Hồ bơi Trường THPT Nguyễn Đình Chiểu tại TP. Mỹ Tho (8 bis Hùng Vương, Đồng Tháp/Tiền Giang) có bể mái che học đường, phân biệt trường ở Bến Tre và học phí.',

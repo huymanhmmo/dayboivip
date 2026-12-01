@@ -1,0 +1,173 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-rainbow-van-quan');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Rainbow Văn Quán nằm ở đâu và khác gì Rainbow Linh Đàm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Rainbow Văn Quán nằm tại tầng 6 tòa nhà Rainbow, đường 19/5, Khu đô thị Văn Quán, quận Hà Đông, Hà Nội. Không nên nhầm địa điểm này với Bể bốn mùa Rainbow Linh Đàm nằm bên quận Hoàng Mai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Rainbow Văn Quán mở cửa giờ nào và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể mở cửa tham khảo từ 06h00 đến 20h00 hằng ngày. Giá vé lượt tham khảo khoảng 70.000đ – 100.000đ/lượt cho trẻ em và khoảng 100.000đ – 150.000đ/lượt cho người lớn, ngoài ra còn có vé tháng, vé quý ưu đãi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi bốn mùa Rainbow Văn Quán có nước ấm vào mùa đông không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Đây là bể bơi bốn mùa trong nhà bao kính cường lực kín gió, trang bị hệ thống gia nhiệt giữ nước ấm và lọc tuần hoàn giúp trẻ em và người lớn tập luyện thoải mái cả vào mùa lạnh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học phí học bơi ở khu Văn Quán – Rainbow Hà Đông khoảng bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tại Swim For Life khu vực Hà Đông, học phí lớp nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi (chưa bao gồm vé cổng hồ)."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'dia-chi-va-phan-biet-hai-rainbow', text: '1. Địa chỉ tầng 6 Rainbow Văn Quán (lưu ý tránh nhầm Rainbow Linh Đàm)' },
+  { id: 'gia-ve-va-thiet-ke-bon-mua', text: '2. Giờ mở cửa, giá vé tham khảo & không gian bể bốn mùa kín gió' },
+  { id: 'hoc-boi-van-quan-ha-dong', text: '3. Khóa học bơi khu Văn Quán Hà Đông & Cụm bể lân cận' },
+  { id: 'hoi-dap-rainbow-van-quan', text: '4. Câu hỏi thường gặp khi đi học bơi tại Rainbow Văn Quán' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra an toàn nước tại bể bơi bốn mùa trong nhà phục vụ học viên khu vực Văn Quán Hà Đông"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Với vị trí trung tâm Khu đô thị Văn Quán (<a href="/hoc-boi-ha-noi/ha-dong/">quận Hà Đông</a>), nhiều gia đình và dân văn phòng tìm thông tin
+    <strong>học bơi ở Rainbow Văn Quán</strong> nhờ lợi thế bể bốn mùa trong nhà sạch đẹp, không lo mưa gió.
+    Bài viết cập nhật giá vé tầng 6, giờ mở cửa và lưu ý quan trọng để bạn không đặt nhầm sang cơ sở Linh Đàm cùng tên Rainbow.
+  </p>
+
+  <h2 id="dia-chi-va-phan-biet-hai-rainbow">1. Địa chỉ tầng 6 Rainbow Văn Quán (lưu ý tránh nhầm Rainbow Linh Đàm)</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác Rainbow Văn Quán:</strong> Tầng 6, Tòa nhà Rainbow Văn Quán, mặt <strong>đường 19/5</strong>, Khu đô thị Văn Quán, Q. Hà Đông, Hà Nội (ngay khu hồ Văn Quán và sát đường Trần Phú – Nguyễn Trãi).</li>
+    <li><strong>Tránh nhầm với Rainbow Linh Đàm:</strong> Cùng mang thương hiệu tòa nhà Rainbow nhưng <a href="/dia-diem-hoc-boi/be-boi-bon-mua-rainbow-linh-dam-ha-noi/">Bể bốn mùa Rainbow Linh Đàm</a> nằm ở khu Tây Nam Linh Đàm (quận Hoàng Mai). Khi đặt lịch với giáo viên, bạn cần chốt rõ là <strong>Rainbow Văn Quán – Hà Đông</strong>.</li>
+  </ul>
+
+  <h2 id="gia-ve-va-thiet-ke-bon-mua">2. Giờ mở cửa, giá vé tham khảo &amp; không gian bể bốn mùa kín gió</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Thông tin tham khảo tại Bể bơi Rainbow Văn Quán</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vị trí trong tòa nhà</strong></td>
+          <td>Tầng 6 tòa nhà Rainbow, đường 19/5, KĐT Văn Quán, Hà Đông</td>
+        </tr>
+        <tr>
+          <td><strong>Loại hình</strong></td>
+          <td><strong>Bể bơi bốn mùa trong nhà</strong> bao kính cường lực, gia nhiệt nước ấm quanh năm</td>
+        </tr>
+        <tr>
+          <td><strong>Giờ mở cửa tham khảo</strong></td>
+          <td>Khoảng <strong>06h00 – 20h00</strong> các ngày trong tuần</td>
+        </tr>
+        <tr>
+          <td><strong>Giá vé lượt tham khảo</strong></td>
+          <td>Trẻ em: khoảng <strong>70.000đ – 100.000đ/lượt</strong> · Người lớn: khoảng <strong>100.000đ – 150.000đ/lượt</strong> (có vé tháng, vé quý tiết kiệm)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/giao-vien-chinh-sua-ky-thuat.jpg" alt="Huấn luyện viên hướng dẫn kỹ thuật bơi đúng động tác cho học viên tại bể bốn mùa Hà Nội" loading="lazy" width="1920" height="1280" />
+    <figcaption>Học bơi tại bể bốn mùa giúp người mới sợ lạnh tập đều suốt 4 mùa, không bị bỏ dở kỹ thuật vào mùa thu đông.</figcaption>
+  </figure>
+
+  <h2 id="hoc-boi-van-quan-ha-dong">3. Khóa học bơi khu Văn Quán Hà Đông &amp; Cụm bể lân cận</h2>
+  <p>
+    Khu vực KĐT Văn Quán – Chiến Thắng có mật độ bể rất thuận tiện trong hệ thống <a href="/hoc-boi-ha-noi/">bể bơi Hà Nội</a>. Ngoài bể tầng 6 Rainbow Văn Quán, bạn có thể cân nhắc so sánh thêm:
+  </p>
+  <ul>
+    <li><strong><a href="/dia-diem-hoc-boi/be-boi-hoc-vien-an-ninh-nhan-dan-c500-ha-noi/">Bể bơi Học viện An ninh C500</a>:</strong> Ngay trên trục đường 19/5 – Trần Phú, bể dài 50m vé chỉ 40k–60k/lượt.</li>
+    <li><strong>Cụm quanh đường Chiến Thắng:</strong> Xem gợi ý chi tiết tại bài <a href="/be-boi-hoc-vien-ky-thuat-mat-ma/">khu vực đường Chiến Thắng – Văn Quán</a> nếu bạn ở phía Tân Triều sang.</li>
+    <li><strong>Học phí kèm Swim For Life tại Văn Quán – Hà Đông:</strong> Nhóm nhỏ 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>; kèm riêng 1:1 cho trẻ em từ 5 tuổi &amp; người lớn <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi (chưa gồm vé cổng — chi tiết tại <a href="/bang-gia/">bảng giá</a>).</li>
+    <li>Liên hệ Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ Swim For Life</a> để kiểm tra quy định tiếp nhận giáo viên ngoài và đặt lịch nhanh.</li>
+  </ul>
+
+  <h2 id="hoi-dap-rainbow-van-quan">4. Câu hỏi thường gặp khi đi học bơi tại Rainbow Văn Quán</h2>
+
+  <h3>Gia đình cho bé 5 tuổi học bơi vào cuối thu ở Rainbow Văn Quán có sợ lạnh không?</h3>
+  <p>
+    Không. Nhờ không gian bao kính kín gió và hệ thống gia nhiệt giữ nước ấm, bé 5 tuổi có thể duy trì lịch học bình thường vào cuối thu và mùa đông mà ít bị nhiễm lạnh hơn bể ngoài trời.
+  </p>
+
+  <h3>Đi bơi thường xuyên tại tầng 6 Rainbow Văn Quán có mua được vé tháng không?</h3>
+  <p>
+    Có. Ngoài vé lượt 70k–150k, quầy lễ tân thường có các gói vé tháng, vé quý hoặc vé năm với đơn giá mỗi buổi tiết kiệm hơn cho cư dân KĐT Văn Quán và người bơi lâu dài.
+  </p>
+</BlogLayout>
