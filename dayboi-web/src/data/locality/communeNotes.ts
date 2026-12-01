@@ -104,4 +104,24 @@ export const communePracticalNotes: Record<string, { vi: CommunePracticalNote; e
       ],
     },
   },
+  'hoc-boi-tphcm/tan-uyen': {
+    vi: {
+      advice:
+        'Phường Tân Uyên (sáp nhập từ phường Uyên Hưng, xã Bạch Đằng, Tân Lập, Tân Mỹ thuộc TP. Tân Uyên, Bình Dương cũ) có điểm tập trung tâm quanh khu vực Uyên Hưng như Hồ bơi Trung tâm Văn hóa Thể thao Tân Uyên và Hồ bơi Phương Linh. Ngoài ra, người học quanh khu vực Tân Uyên cũ còn có thể tham khảo Hồ bơi Khách sạn Khánh Bình (443 Đường Khánh Bình 28) hoặc Công viên nước Bình Hòa 2 (ĐH 417, Tân Phước Khánh).',
+      notes: [
+        { label: 'Điểm bơi trọng tâm & lân cận', value: 'Khu vực Uyên Hưng có Hồ bơi Trung tâm VHTT Tân Uyên và Hồ bơi Phương Linh; lân cận có Hồ bơi Khách sạn Khánh Bình (443 Khánh Bình 28) và Công viên nước Bình Hòa 2 (ĐH 417, mở khoảng 08:00–18:00, vé 50.000–100.000đ).' },
+        { label: 'Lưu ý giờ mở cửa & vé', value: 'Các hồ địa phương và khu vui chơi nước tại Tân Uyên thường điều chỉnh suất mở cửa theo mùa mưa/nắng; nên hỏi trước ban quản lý hoặc giáo viên lịch nhận khách lẻ.' },
+        { label: 'Di chuyển & chuẩn bị', value: 'Ưu tiên đi trục ĐT 746 / ĐT 747 về trung tâm Uyên Hưng; mang sẵn kính bơi, mũ bơi và nước uống cá nhân vì một số hồ dịch vụ nhỏ không cho thuê đầy đủ phụ kiện.' },
+      ],
+    },
+    en: {
+      advice:
+        'Tan Uyen Ward (formed from Uyen Hung Ward and Bach Dang, Tan Lap, and Tan My Communes in former Tan Uyen City, Binh Duong) centers around Uyen Hung with Tan Uyen Cultural Sports Center Pool and Phuong Linh Pool. Learners across the wider Tan Uyen area can also check Khanh Binh Hotel Pool (443 Khanh Binh 28 Street) or Binh Hoa 2 Water Park (DH 417, Tan Phuoc Khanh).',
+      notes: [
+        { label: 'Local & nearby pools', value: 'In Uyen Hung: Tan Uyen Cultural Sports Center Pool and Phuong Linh Pool; nearby options include Khanh Binh Hotel Pool (443 Khanh Binh 28) and Binh Hoa 2 Water Park (DH 417, roughly 08:00–18:00, 50,000–100,000 VND).' },
+        { label: 'Hours & seasonal check', value: 'Local community and hotel pools in Tan Uyen often adjust session hours between dry and rainy seasons; confirm public access in advance.' },
+        { label: 'Access & gear', value: 'Accessible via DT 746 / DT 747 toward Uyen Hung center; bring your own swim goggles, cap, and drinking water as smaller venues may have limited rentals.' },
+      ],
+    },
+  },
 };

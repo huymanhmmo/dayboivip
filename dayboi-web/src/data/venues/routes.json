@@ -2214,5 +2214,20 @@
     "slug": "ho-boi-vinhomes-grand-park-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-vinhomes-grand-park-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi trung tam van hoa the thao tan uyen": {
+    "slug": "ho-boi-trung-tam-van-hoa-the-thao-tan-uyen-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-van-hoa-the-thao-tan-uyen-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi phuong linh": {
+    "slug": "ho-boi-phuong-linh-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-phuong-linh-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi khach san khanh binh": {
+    "slug": "ho-boi-khach-san-khanh-binh-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-khach-san-khanh-binh-tphcm/",
+    "indexable": false
   }
 }

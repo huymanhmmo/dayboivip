@@ -770,6 +770,63 @@ export const communePools = [
   },
   {
     "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "tan-uyen",
+    "name": "Hồ bơi Trung tâm Văn hóa Thể thao Tân Uyên",
+    "address": "Khu vực Uyên Hưng, phường Tân Uyên, TP.HCM (TP. Tân Uyên, Bình Dương cũ)",
+    "access": "Hồ bơi thể thao công cộng",
+    "environment": "Ngoài trời / Bể tiêu chuẩn rộng rãi / Có khu vực tập cho thiếu nhi và người mới",
+    "services": "Phục vụ bơi lội rèn luyện sức khỏe hằng ngày và tổ chức lớp học bơi cơ bản cho học sinh, cư dân khu vực Uyên Hưng.",
+    "detail": "Điểm tập bơi công cộng quen thuộc tại trung tâm phường Tân Uyên (khu vực Uyên Hưng cũ); nên hỏi trực tiếp quầy vé về suất mở cửa theo mùa.",
+    "venueContact": {
+      "role": "Ban quản lý & quầy vé bể bơi",
+      "name": "Hồ bơi Trung tâm Văn hóa Thể thao Tân Uyên",
+      "phone": "",
+      "note": "Liên hệ tại quầy vé khu vực Uyên Hưng để xác nhận suất bơi và lịch lớp học",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/",
+      "sourceTitle": "Thông tin Hồ bơi Trung tâm Văn hóa Thể thao Tân Uyên"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "tan-uyen",
+    "name": "Hồ bơi Phương Linh",
+    "address": "Khu vực Uyên Hưng, phường Tân Uyên, TP.HCM (TP. Tân Uyên, Bình Dương cũ)",
+    "access": "Hồ bơi dịch vụ địa phương",
+    "environment": "Ngoài trời / Phù hợp làm quen nước / Chia khu người lớn và trẻ em",
+    "services": "Tiếp nhận khách bơi tự do và các lớp dạy bơi cơ bản đến nâng cao cho trẻ em, người lớn quanh khu vực Tân Uyên.",
+    "detail": "Cơ sở bơi lội dịch vụ tại khu vực Uyên Hưng; khách ở xa nên xác nhận trước chỉ đường cụ thể và khung giờ mở cửa trước khi di chuyển.",
+    "venueContact": {
+      "role": "Quầy vé & quản lý hồ bơi",
+      "name": "Hồ bơi Phương Linh",
+      "phone": "",
+      "note": "Hỏi trực tiếp đường đi và khung giờ mở cửa theo mùa tại khu vực Uyên Hưng",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/",
+      "sourceTitle": "Thông tin Hồ bơi Phương Linh tại Tân Uyên"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "tan-hiep",
+    "name": "Hồ bơi Khách sạn Khánh Bình",
+    "address": "Số 443 Đường Khánh Bình 28, phường Tân Hiệp, TP.HCM (phường Khánh Bình, TP. Tân Uyên, Bình Dương cũ)",
+    "access": "Hồ bơi khách sạn",
+    "environment": "Không gian gọn gàng / Lọc nước định kỳ / Ít ồn ào",
+    "services": "Phục vụ khách lưu trú và người dân địa phương có nhu cầu bơi thư giãn hoặc tập luyện cuối tuần.",
+    "detail": "Phù hợp cho người học và khách khu vực Khánh Bình – Tân Hiệp – Tân Uyên muốn tìm không gian bơi yên tĩnh.",
+    "venueContact": {
+      "role": "Lễ tân & quản lý hồ bơi",
+      "name": "Hồ bơi Khách sạn Khánh Bình",
+      "phone": "",
+      "note": "Liên hệ lễ tân để hỏi điều kiện vào bơi theo lượt và khung giờ phục vụ khách ngoài",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/",
+      "sourceTitle": "Thông tin Hồ bơi Khách sạn Khánh Bình"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
     "targetCommune": "an-phu",
     "name": "Hồ bơi Masteri An Phú",
     "address": "179 Xa Lộ Hà Nội, phường An Phú, TP. Thủ Đức, TP.HCM",

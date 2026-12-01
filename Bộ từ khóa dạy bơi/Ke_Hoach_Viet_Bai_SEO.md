@@ -153,7 +153,7 @@
 | ✅ `NEW-POOL-OLYMPIA` | Bể bơi Olympia | học bơi olympia | `/be-boi-olympia/` |
 | ✅ `NEW-TOPIC-HOC-LAN` | Học bơi có phải học lặn trước không? Kỹ thuật lặn cơ bản cho người mới | học bơi phải học lặn | `/hoc-lan/` |
 | ✅ `NEW-POOL-NGHIATAN` | Học bơi Trường Nghĩa Tân (Cầu Giấy) | học bơi trường nghĩa tân | `/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/` |
-| `NEW-BD-TANUYEN` | Học bơi Tân Uyên Bình Dương | học bơi tân uyên bình dương | `/hoc-boi-tphcm/tan-uyen/` |
+| ✅ `NEW-BD-TANUYEN` | Học bơi Tân Uyên Bình Dương | học bơi tân uyên bình dương | `/hoc-boi-tphcm/tan-uyen/` |
 | `NEW-LOC-NINHTHUAN` | Học bơi tại Ninh Thuận | học bơi tại ninh thuận | `/hoc-boi-ninhthuan/` |
 | `NEW-POOL-CVHLD` | Học bơi Cung Văn hóa Lao động TP.HCM | học bơi tại cung văn hóa lao động | `/dia-diem-hoc-boi/cvhld/` |
 | `NEW-TOPIC-KINH-CAN` | Kinh nghiệm học bơi với kính cận: Cách chọn độ & Bảo vệ mắt | học bơi với kính cận | `/kinh-can/` |
