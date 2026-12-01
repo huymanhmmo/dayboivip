@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi ở Hồ bơi Lan Anh Q.10: Tình trạng 2026 & Điểm thay thế',
+    slug: 'ho-boi-lan-anh',
+    excerpt: 'Cập nhật mới nhất về Hồ bơi CLB Lan Anh (291 CMT8, Quận 10): toàn khu đã ngưng hoạt động từ 05/2025 và gợi ý 3 hồ mở cửa thay thế ngay tại Quận 10 kèm học phí.',
+    image: '/images/classes/dam-bao-an-toan.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Học bơi TP.HCM', 'Địa điểm học bơi', 'Quận 10'],
+    tagSlugs: ['hoc-boi-tphcm', 'dia-diem-hoc-boi', 'quan-10'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Hồ bơi Trường Đại học Tài chính - Marketing (UFM) & Đồ bơi',
     slug: 'ho-boi-dai-hoc-tai-chinh-marketing',
     excerpt: 'Thông tin hồ bơi Trường Đại học Tài chính - Marketing (UFM) tại cơ sở Thủ Đức và Quận 7: gợi ý bể bơi gần trường, quy định đồ bơi GDTC và khóa học bơi cấp tốc.',

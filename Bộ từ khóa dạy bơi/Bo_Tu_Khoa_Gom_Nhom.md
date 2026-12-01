@@ -298,7 +298,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở quận hai bà trưng | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/hai-ba-trung/` |
 | học bơi ở quận phú nhuận | 10 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/phu-nhuan/` |
 | học bơi ở quận tân phú | 10 | - | 0.00 | - | ✅ Đã có bài | `/hoc-boi-tphcm/tan-phu/` |
-| học bơi ở hồ bơi lan anh | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANANH` |
+| học bơi ở hồ bơi lan anh | 10 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lan-anh/) | `NEW-POOL-LANANH` |
 | lưu ý cho người mới học bơi | 10 | - | 0.00 | - | ✅ Đã có bài | `/nhung-dieu-can-luu-y-khi-hoc-boi/` |
 | mẫu đơn xin học bơi | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-DON-HOC-BOI` |
 | những bước học bơi cơ bản | 10 | - | 0.00 | - | ✅ Đã có | `/huong-dan-hoc-boi/` |
@@ -513,7 +513,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể tô hiệu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TOHIEU` |
 | học bơi ở co nhue | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bac-tu-liem/` |
 | học bơi ở cung thể thao tiên sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TIENSON` |
-| học bơi ở câu lạc bộ lan anh | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANANH` |
+| học bơi ở câu lạc bộ lan anh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lan-anh/) | `NEW-POOL-LANANH` |
 | học bơi ở công viên nước đại thế giới | 0 | - | 0.00 | - | ✅ Đã có bài | `/ho-boi-dai-the-gioi/` |
 | học bơi ở cửa lò | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-LOC-CUALO` |
 | học bơi ở ftu | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -1232,7 +1232,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | giá đồ bơi học sinh | 0 | - | 0.00 | - | ✅ Đã có | `/day-boi-hoc-sinh-tieu-hoc/` |
 | học bơi rẻ ở bình thạnh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-thanh/` |
 | học bơi với giáo viên nữ | 0 | - | 0.00 | - | ✅ Đã có | `/` |
-| học bơi ở câu lạc bộ lan anh bao nhiêu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-LANANH` |
+| học bơi ở câu lạc bộ lan anh bao nhiêu | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lan-anh/) | `NEW-POOL-LANANH` |
 | học bơi ở rạch giá | 0 | - | 0.00 | - | ✅ Đã có | `/` |
 | học bơi ở tây ninh bao nhiêu tiền một tháng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
 | học bơi ở tây ninh bao nhiêu tiền một thsáng | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |

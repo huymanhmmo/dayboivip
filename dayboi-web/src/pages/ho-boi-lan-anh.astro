@@ -1,0 +1,175 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'ho-boi-lan-anh');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hồ bơi CLB Lan Anh (291 Cách Mạng Tháng 8, Quận 10) hiện nay còn mở cửa không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không. Toàn bộ khu CLB Lan Anh tại số 291 Cách Mạng Tháng 8, Quận 10 đã chính thức dừng hoạt động và tháo dỡ mặt bằng từ tháng 5/2025. Hiện tại hồ bơi tại đây không còn mở bán vé hay tổ chức dạy bơi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Giá vé và học phí cũ ở CLB Lan Anh còn áp dụng không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Không còn áp dụng. Các mức vé tham khảo cũ trước đây (khoảng 45.000đ – 60.000đ/lượt) trên các trang đánh giá cũ đã hết hiệu lực sau khi mặt bằng CLB Lan Anh giải tỏa vào giữa năm 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tìm hồ bơi nào thay thế CLB Lan Anh ngay trong Quận 10?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ngay tại Quận 10 có 3 hồ đang mở cửa ổn định: Hồ bơi Công viên Lê Thị Riêng (875 Cách Mạng Tháng 8, vé 22k–40k), Hồ bơi Kỳ Hòa 2 (796 Sư Vạn Hạnh, có mái che, vé 40k–50k) và Hồ bơi Nguyễn Tri Phương (27A Đồng Nai, vé 25k–35k)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Học bơi kèm riêng ở khu vực Quận 10 hiện nay chi phí bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi chuyển sang các hồ còn mở cửa ở Quận 10 cùng Swim For Life, học phí lớp nhóm 2–3 người từ 2.000.000đ – 2.800.000đ/người và lớp kèm riêng 1:1 từ 3.500.000đ – 4.500.000đ/khóa bảo hành biết bơi."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'tinh-trang-clb-lan-anh', text: '1. Cập nhật thực tế: CLB Lan Anh (291 CMT8) đã ngưng hoạt động từ 05/2025' },
+  { id: 'ba-ho-boi-thay-the-o-quan-10', text: '2. 3 hồ bơi Quận 10 mở cửa bình thường thay thế Hồ bơi Lan Anh' },
+  { id: 'hoc-phi-hoc-boi-quan-10', text: '3. Học phí lớp học bơi tại Quận 10 & Hướng dẫn đăng ký nhanh' },
+  { id: 'hoi-dap-ho-lan-anh', text: '4. Câu hỏi thường gặp khi tìm CLB Lan Anh Quận 10' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Kiểm tra an toàn trước khi xuống nước tại các hồ bơi đang hoạt động ở Quận 10 TP.HCM"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Từng là một trong những tổ hợp thể thao – giải trí lâu năm nhất <a href="/hoc-boi-tphcm/quan-10/">Quận 10</a>,
+    tới nay vẫn còn rất nhiều bài viết cũ trên mạng giới thiệu bảng giá khi <strong>học bơi ở Hồ bơi Lan Anh</strong> (291 Cách Mạng Tháng 8).
+    Tuy nhiên, bạn cần cập nhật tình trạng mới nhất dưới đây để tránh đi tới cổng cũ nay đã giải tỏa.
+  </p>
+
+  <h2 id="tinh-trang-clb-lan-anh">1. Cập nhật thực tế: CLB Lan Anh (291 CMT8) đã ngưng hoạt động từ 05/2025</h2>
+  <ul>
+    <li><strong>Trạng thái hiện tại:</strong> Từ tháng 5/2025, toàn bộ khuôn viên <strong>CLB Lan Anh tại số 291 Cách Mạng Tháng 8, Phường 12, Quận 10</strong> (gồm cả sân khấu và khu dịch vụ thể thao bên trong) đã chính thức đóng cửa và tháo dỡ mặt bằng.</li>
+    <li><strong>Về giá vé &amp; lớp học cũ:</strong> Toàn bộ bảng giá vé lượt (~45k–60k trước đây) và các suất học bơi tại địa chỉ 291 CMT8 đều <strong>không còn hoạt động</strong>.</li>
+  </ul>
+
+  <h2 id="ba-ho-boi-thay-the-o-quan-10">2. 3 hồ bơi Quận 10 mở cửa bình thường thay thế Hồ bơi Lan Anh</h2>
+  <p>
+    Cư dân khu vực Cách Mạng Tháng 8 – Sư Vạn Hạnh – Tô Hiến Thành có thể chuyển thẳng sang 3 hồ đang vận hành ổn định trong <a href="/hoc-boi-tphcm/">hệ thống hồ bơi TP.HCM</a>:
+  </p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Hồ bơi mở cửa thay thế</th>
+          <th>Địa chỉ tại Quận 10</th>
+          <th>Giá vé tham khảo &amp; ưu điểm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Công viên Lê Thị Riêng</a></strong></td>
+          <td>875 Cách Mạng Tháng 8, P.15, Q.10 (cùng trục đường CMT8)</td>
+          <td>Vé khoảng <strong>22.000đ – 40.000đ/lượt</strong>, không gian công viên rộng thoáng</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ho-boi-ky-hoa/">Hồ bơi Kỳ Hòa 2</a></strong></td>
+          <td>796 Sư Vạn Hạnh, P.12, Q.10</td>
+          <td>Vé khoảng <strong>40.000đ – 50.000đ/lượt</strong>, có mái che chống nắng mưa, mở 06h00–20h00</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/dia-diem-hoc-boi/ho-boi-nguyen-tri-phuong-tphcm/">Hồ bơi Nguyễn Tri Phương</a></strong></td>
+          <td>27A Đồng Nai, P.15 (Cư xá Bắc Hải), Q.10</td>
+          <td>Vé khoảng <strong>25.000đ – 35.000đ/suất</strong>, có riêng bể tập 25m nông 0,8m–1,4m</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/hoc-vien-chinh-sua-trong-nuoc.jpg" alt="Giáo viên chỉnh kỹ thuật thở nước và nổi thăng bằng cho học viên tại Quận 10" loading="lazy" width="1920" height="1169" />
+    <figcaption>Học viên khu vực 291 Cách Mạng Tháng 8 dễ dàng chuyển sang tập kèm 1:1 tại Lê Thị Riêng hoặc Kỳ Hòa 2 chỉ cách vài phút di chuyển.</figcaption>
+  </figure>
+
+  <h2 id="hoc-phi-hoc-boi-quan-10">3. Học phí lớp học bơi tại Quận 10 &amp; Hướng dẫn đăng ký nhanh</h2>
+  <p>
+    Nếu bạn thắc mắc <em>học bơi ở câu lạc bộ bao nhiêu tiền</em> hiện nay ở Quận 10 khi đặt lịch cùng Swim For Life tại các hồ thay thế nêu trên:
+  </p>
+  <ul>
+    <li><strong>Lớp nhóm nhỏ 2–3 người:</strong> <strong>2.000.000đ – 2.800.000đ/người</strong> trọn khóa bơi cơ bản 8–12 buổi.</li>
+    <li><strong>Lớp kèm riêng 1:1 (trẻ em từ 5 tuổi &amp; người lớn sợ nước):</strong> <strong>3.500.000đ – 4.500.000đ/khóa</strong> bảo hành biết bơi ếch chuẩn và tự đứng nước ở đầu sâu (chưa gồm vé cổng hồ).</li>
+    <li>Xem chi tiết các gói học tại <a href="/bang-gia/">bảng giá khóa học bơi</a> hoặc gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để được sắp xếp HLV ngay tại hồ gần nhà nhất.</li>
+  </ul>
+
+  <h2 id="hoi-dap-ho-lan-anh">4. Câu hỏi thường gặp khi tìm CLB Lan Anh Quận 10</h2>
+
+  <h3>Gần ngã tư Cách Mạng Tháng 8 – Tô Hiến Thành đi hồ nào gần nhất?</h3>
+  <p>
+    Bạn chạy thẳng lên hướng Bắc khoảng 5–7 phút trên đường Cách Mạng Tháng 8 là tới <a href="/dia-diem-hoc-boi/ho-boi-cong-vien-van-hoa-le-thi-rieng-tphcm/">Hồ bơi Lê Thị Riêng (875 CMT8)</a> hoặc rẽ sang 796 Sư Vạn Hạnh tới <a href="/ho-boi-ky-hoa/">Hồ bơi Kỳ Hòa 2</a>.
+  </p>
+
+  <h3>Nếu muốn bể có mái che tránh nắng giữa trưa ở Quận 10 thì chọn hồ nào?</h3>
+  <p>
+    Hồ bơi Kỳ Hòa 2 (796 Sư Vạn Hạnh) là lựa chọn phù hợp nhất ngay trung tâm Quận 10 nhờ thiết kế mái che cố định và giờ mở cửa kéo dài tới 20h00.
+  </p>
+</BlogLayout>
