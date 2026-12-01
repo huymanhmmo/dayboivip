@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi Bể bơi Tô Hiệu (Xuân Mai Tower Hà Đông): Vé & Giờ mở',
+    slug: 'be-boi-to-hieu-ha-dong',
+    excerpt: 'Review Bể bơi Tô Hiệu Hà Đông (Tầng 5 Xuân Mai Tower): giờ mở 06h–09h & 14h–20h30, giá vé trẻ em 40k, người lớn 60k, lọc ozone và phân biệt 14 Tô Hiệu Cầu Giấy.',
+    image: '/images/classes/lop-hoc-boi-tre-em-tphcm.jpg',
+    date: '01/12',
+    category: 'Địa Điểm Học Bơi',
+    categorySlug: 'dia-diem-hoc-boi',
+    tags: ['Lớp học bơi', 'Địa điểm học bơi', 'Hà Nội'],
+    tagSlugs: ['lop-hoc-boi', 'dia-diem-hoc-boi', 'hoc-boi-ha-noi'],
+    readTime: '6 phút đọc',
+  },
+  {
     title: 'Học bơi Bể bơi 75 Tam Trinh (Helios): Vé, Giờ mở & Học phí',
     slug: 'be-boi-75-tam-trinh',
     excerpt: 'Review Bể bơi bốn mùa 75 Tam Trinh (Helios Tower, Hoàng Mai): mở 05h30–22h00, SĐT 0977.886.010, vé lượt tham khảo 90k–180k, xông hơi & lớp kèm 1:1.',

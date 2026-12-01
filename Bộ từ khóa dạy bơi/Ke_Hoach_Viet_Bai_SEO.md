@@ -158,7 +158,7 @@
 | ✅ `NEW-POOL-CVHLD` | Học bơi Cung Văn hóa Lao động TP.HCM | học bơi tại cung văn hóa lao động | `/dia-diem-hoc-boi/ho-boi-cung-van-hoa-lao-dong-tp-hcm-tphcm/` |
 | ✅ `NEW-TOPIC-KINH-CAN` | Kinh nghiệm học bơi với kính cận: Cách chọn độ & Bảo vệ mắt | học bơi với kính cận | `/kinh-can/` |
 | ✅ `NEW-POOL-75TT` | Học bơi ở Bể bơi 75 Tam Trinh | học bơi ở bể bơi 75 tam trinh | `/be-boi-75-tam-trinh/` |
-| `NEW-POOL-TOHIEU` | Học bơi ở Bể bơi Tô Hiệu | học bơi ở bể tô hiệu | `/dia-diem-hoc-boi/tohieu/` |
+| ✅ `NEW-POOL-TOHIEU` | Học bơi ở Bể bơi Tô Hiệu | học bơi ở bể tô hiệu | `/be-boi-to-hieu-ha-dong/` |
 | `NEW-POOL-TIENSON` | Học bơi ở Cung Thể thao Tiên Sơn (Đà Nẵng) | học bơi ở cung thể thao tiên sơn | `/dia-diem-hoc-boi/tienson/` |
 | `NEW-LOC-CUALO` | Học bơi ở Cửa Lò (Nghệ An) | học bơi ở cửa lò | `/hoc-boi-cualo/` |
 | `NEW-POOL-K690` | Học bơi ở Hồ bơi K690 | học bơi ở k690 | `/dia-diem-hoc-boi/k690/` |

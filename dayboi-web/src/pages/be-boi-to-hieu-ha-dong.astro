@@ -1,0 +1,213 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'be-boi-to-hieu-ha-dong');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const locationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Bể bơi Tô Hiệu Hà Đông (Xuân Mai Tower)",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 5, Tòa A, Chung cư Xuân Mai Tower (CT2), đường Tô Hiệu, phường Hà Cầu",
+    "addressLocality": "Quận Hà Đông",
+    "addressRegion": "Hà Nội",
+    "addressCountry": "VN"
+  },
+  "openingHours": "Mo-Su 06:00-09:00, 14:00-20:30"
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bể bơi Tô Hiệu ở Hà Đông nằm chính xác tại tòa nhà nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bể bơi Tô Hiệu Hà Đông nằm tại Tầng 5, Tòa A, Chung cư Xuân Mai Tower (CT2), mặt đường Tô Hiệu, phường Hà Cầu, quận Hà Đông, Hà Nội (gần khu hành chính và Metro Hà Đông)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bể bơi Xuân Mai Tower Tô Hiệu mở cửa mấy giờ và giá vé bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trong mùa hoạt động, bể mở cửa hai ca sáng (06h00–09h00) và chiều tối (14h00–20h00/20h30). Giá vé tham khảo khoảng 40.000đ/lượt cho trẻ em dưới 1m3 và 60.000đ/lượt cho người lớn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cần lưu ý gì để không đi nhầm Bể bơi Tô Hiệu Hà Đông với Tô Hiệu Cầu Giấy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hà Nội có hai đường Tô Hiệu lớn đều có bể bơi: đường Tô Hiệu (Hà Đông) là bể bơi ngoài trời tầng 5 Xuân Mai Tower, còn số 14 Tô Hiệu (Cầu Giấy) là Bể bơi bốn mùa trong nhà Trường THCS Nghĩa Tân. Bạn cần chọn đúng quận khi đặt xe hoặc tra bản đồ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em học bơi tại khu vực Tô Hiệu Hà Đông mùa đông thì bơi ở đâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vì Bể bơi Xuân Mai Tower Tô Hiệu là bể ngoài trời trên cao chủ yếu phục vụ mùa nắng ấm, vào mùa đông phụ huynh tại Hà Đông có thể chuyển sang các bể bốn mùa nước ấm lân cận như Bể bơi The Pride Tố Hữu hoặc khu vực Kiến Hưng – Thanh Hà."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'thong-tin-tong-quan-be-to-hieu', text: '1. Địa chỉ, giờ mở cửa & giá vé Bể bơi Tô Hiệu (Xuân Mai Tower)' },
+  { id: 'phan-biet-to-hieu-ha-dong-cau-giay', text: '2. Phân biệt Bể Tô Hiệu (Hà Đông) và 14 Tô Hiệu (Cầu Giấy)' },
+  { id: 'danh-gia-khong-gian-va-lop-hoc-boi', text: '3. Đánh giá kích thước 8x25m, hệ thống lọc & lớp học bơi' },
+  { id: 'kinh-nghiem-di-boi-va-faq-to-hieu', text: '4. Kinh nghiệm chọn giờ bơi thoáng & Câu hỏi thường gặp' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, locationSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Trẻ em thực hành kỹ năng bơi cơ bản dưới sự hướng dẫn của huấn luyện viên"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Khi tìm kiếm từ khóa "<strong>bể bơi Tô Hiệu</strong>" ở Hà Nội, rất nhiều phụ huynh ở phía Tây Nam dễ nhầm giữa cụm bể khu <a href="/hoc-boi-ha-noi/ha-dong/">quận Hà Đông</a> và tuyến đường trùng tên bên Cầu Giấy. Tại Hà Đông, điểm tập bơi quen thuộc mang tên đường này là <strong>Bể bơi Xuân Mai Tower</strong> nằm trên tầng 5 khối đế chung cư Tô Hiệu, giá vé bình dân và có sẵn hồ vầy trẻ em.
+  </p>
+
+  <h2 id="thong-tin-tong-quan-be-to-hieu">1. Địa chỉ, giờ mở cửa &amp; giá vé Bể bơi Tô Hiệu (Xuân Mai Tower)</h2>
+  <ul>
+    <li><strong>Địa chỉ chính xác:</strong> Tầng 5, Tòa A, Chung cư CT2 Xuân Mai Tower, đường Tô Hiệu, phường Hà Cầu, quận Hà Đông, Hà Nội (khu vực trung tâm hành chính <a href="/hoc-boi-ha-noi/ha-dong/">Hà Đông</a>).</li>
+    <li><strong>Mô hình bể:</strong> Bể bơi ngoài trời trên cao (khu sảnh tầng 5 thoáng gió), hoạt động mạnh nhất vào các tháng mùa xuân – hè – đầu thu.</li>
+    <li><strong>Giờ mở cửa tham khảo:</strong>
+      <ul>
+        <li>Ca sáng: <code>06h00 – 09h00</code> (một số ngày hè mở sớm từ 05h30).</li>
+        <li>Ca chiều tối: <code>14h00 – 20h00 / 20h30</code> tất cả các ngày trong tuần.</li>
+      </ul>
+    </li>
+    <li><strong>Giá vé lượt tham khảo:</strong>
+      <ul>
+        <li>Trẻ em (dưới 1m3): khoảng <code>40.000đ/lượt</code>.</li>
+        <li>Người lớn: khoảng <code>60.000đ/lượt</code>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 id="phan-biet-to-hieu-ha-dong-cau-giay">2. Phân biệt Bể Tô Hiệu (Hà Đông) và 14 Tô Hiệu (Cầu Giấy)</h2>
+  <p>
+    Do cùng nằm trên trục phố mang tên Tô Hiệu, trước khi gọi xe hoặc hẹn giáo viên dạy bơi bạn nên kiểm tra nhanh bảng đối chiếu sau:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Tiêu chí</th>
+        <th>Bể bơi Tô Hiệu Hà Đông (Xuân Mai Tower)</th>
+        <th>14 Tô Hiệu Cầu Giấy (THCS Nghĩa Tân)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Quận / Khu vực</td>
+        <td>Phường Hà Cầu, Hà Đông</td>
+        <td>Phường Nghĩa Đô (Cầu Giấy cũ)</td>
+      </tr>
+      <tr>
+        <td>Loại hình bể</td>
+        <td>Ngoài trời tầng 5 (thoáng gió, bơi mùa hè)</td>
+        <td>Bể bốn mùa trong nhà nước ấm quanh năm</td>
+      </tr>
+      <tr>
+        <td>Giá vé tham khảo</td>
+        <td>40.000đ – 60.000đ/lượt</td>
+        <td>50.000đ – 100.000đ/lượt</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Nếu bạn cần tìm bể Cầu Giấy, hãy xem chi tiết tại bài <a href="/dia-diem-hoc-boi/be-boi-bon-mua-nghia-tan-ha-noi/">Bể bơi bốn mùa Trường Nghĩa Tân (14 Tô Hiệu)</a>.
+  </p>
+
+  <h2 id="danh-gia-khong-gian-va-lop-hoc-boi">3. Đánh giá kích thước 8x25m, hệ thống lọc &amp; lớp học bơi</h2>
+  <ul>
+    <li><strong>Kích thước và phân khu:</strong> Bể chính dài khoảng <code>25m</code> rộng <code>8m</code>, tách riêng khu vực hồ nông trẻ em và có thêm khu vực bồn sục massage thư giãn.</li>
+    <li><strong>Xử lý nước:</strong> Sử dụng hệ thống lọc nước tuần hoàn kết hợp ozone/muối giảm mùi clo gắt, có cứu hộ túc trực trong các ca mở cửa công cộng.</li>
+    <li><strong>Tổ chức lớp học bơi:</strong> Với học sinh nghỉ hè và người mới làm quen nước tại Hà Đông, lớp nhóm 2–3 học viên hoặc <a href="/lop-hoc-boi/">lớp học bơi</a> kèm riêng 1:1 thường chọn ca sáng <code>06h30–08h30</code> hoặc chiều muộn sau <code>17h00</code> để tránh nắng nóng trên sân thượng tầng 5.</li>
+  </ul>
+
+  <figure class="my-6">
+    <img
+      src="/images/classes/hoc-sinh-lang-nghe-an-toan.jpg"
+      alt="Học sinh chú ý lắng nghe giáo viên hướng dẫn quy tắc an toàn trước khi xuống hồ"
+      width="1920"
+      height="1081"
+      loading="lazy"
+      class="rounded-xl w-full h-auto"
+    />
+    <figcaption class="text-sm text-gray-500 mt-2 text-center">
+      Học viên mới được hướng dẫn làm quen nước và quy tắc đứng nước an toàn ngay từ buổi đầu.
+    </figcaption>
+  </figure>
+
+  <p>
+    Chi phí thuê giáo viên kèm riêng quanh Hà Đông dao động khoảng <code>2.500.000đ – 4.000.000đ/khóa</code> (chưa gồm vé cổng <code>40k–60k/lượt</code>). Bạn có thể tham khảo <a href="/bang-gia/">bảng giá học bơi</a> và <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi cho người mới</a> để chuẩn bị kỹ năng thở nước trước ngày xuống bể. Khi thời tiết sang thu đông, học viên quanh Hà Đông – <a href="/hoc-boi-ha-noi/kien-hung/">Kiến Hưng</a> có thể chuyển sang bơi nước ấm trong nhà tại <a href="/be-boi-the-pride-ha-dong/">Bể bơi The Pride (Tố Hữu)</a> hoặc <a href="/be-boi-rainbow-van-quan/">Bể bơi Rainbow Văn Quán</a>.
+  </p>
+
+  <h2 id="kinh-nghiem-di-boi-va-faq-to-hieu">4. Kinh nghiệm chọn giờ bơi thoáng &amp; Câu hỏi thường gặp</h2>
+  <ul>
+    <li><strong>Tránh khung giữa chiều nắng:</strong> Khoảng `14h00–16h00` mùa hè mặt bể ngoài trời tầng 5 khá nắng, nên đi vào khung `06h00–08h00` sáng hoặc `17h30–20h00` tối.</li>
+    <li><strong>Mang sẵn đồ cá nhân:</strong> Chuẩn bị kính bơi có chống chói UV (khi bơi buổi sáng), mũ bơi và áo khoác mỏng vì trên tầng 5 đón gió khá mát khi bước lên khỏi mặt nước.</li>
+  </ul>
+
+  <h3>Bể bơi Xuân Mai Tower Tô Hiệu có mở vào mùa đông không?</h3>
+  <p>Đây là bể bơi ngoài trời không mái che gia nhiệt toàn phần nên thường tập trung phục vụ từ cuối xuân sang thu; trước khi đi vào ngày giao mùa bạn nên xác nhận trước với ban quản lý tòa nhà.</p>
+
+  <h3>Người ngoài không ở chung cư Xuân Mai Tower có mua vé bơi được không?</h3>
+  <p>Được. Bể mở bán vé lượt cho cư dân lẫn khách ngoài theo hai khung giờ sáng và chiều tối nêu trên.</p>
+
+  <h3>Từ ga tàu điện Cát Linh – Hà Đông đi tới bể Tô Hiệu có xa không?</h3>
+  <p>Rất gần, từ ga Hà Đông hoặc ga Văn Khê trên đường Quang Trung rẽ vào Tô Hiệu chỉ mất khoảng 3–5 phút di chuyển.</p>
+</BlogLayout>

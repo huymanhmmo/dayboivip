@@ -510,7 +510,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi ở bể bơi từ liêm | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/tu-liem/` |
 | học bơi ở bể bơi đặng tiến đông | 0 | - | 0.00 | - | ✅ Đã xuất bản (/dia-diem-hoc-boi/be-boi-bon-mua-dang-tien-dong-thai-thinh-ha-noi/) | `NEW-POOL-DTD` |
 | học bơi ở bể bơi định công | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/dinh-cong/` |
-| học bơi ở bể tô hiệu | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TOHIEU` |
+| học bơi ở bể tô hiệu | 0 | - | 0.00 | - | ✅ Đã xuất bản (/be-boi-to-hieu-ha-dong/) | `NEW-POOL-TOHIEU` |
 | học bơi ở co nhue | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ha-noi/bac-tu-liem/` |
 | học bơi ở cung thể thao tiên sơn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-POOL-TIENSON` |
 | học bơi ở câu lạc bộ lan anh | 0 | - | 0.00 | - | ✅ Đã xuất bản (/ho-boi-lan-anh/) | `NEW-POOL-LANANH` |
