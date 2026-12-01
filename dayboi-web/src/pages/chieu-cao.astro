@@ -1,0 +1,177 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { blogPosts } from '../data/blogPosts.js';
+
+const post = blogPosts.find((p) => p.slug === 'chieu-cao');
+if (!post) throw new Error('Post not found in blogPosts.js');
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'Tin tức', href: '/tin-tuc/' },
+  { label: post.category, href: `/${post.categorySlug}/` },
+  { label: post.title },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.excerpt,
+  "image": `https://dayboi.vip${post.image}`,
+  "author": {
+    "@type": "Person",
+    "name": "Nguyễn Huy Mạnh",
+    "jobTitle": "Giám đốc đào tạo",
+    "url": "https://dayboi.vip/#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Swim For Life Việt Nam",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dayboi.vip/images/logo/swim-for-life-logo.png"
+    }
+  },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://dayboi.vip/${post.slug}/`
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Học bơi có cao không ở tuổi học sinh và dậy thì?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ở trẻ em và thanh thiếu niên đang còn sụn tăng trưởng, bơi lội giúp giảm tải trọng lực lên cột sống và khớp gối, kéo giãn cơ thân người tự nhiên và hỗ trợ tiết hormone tăng trưởng khi kết hợp ngủ đủ giấc và dinh dưỡng cân đối."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Người lớn trên 22 tuổi đi bơi còn cao thêm được không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khi sụn đầu xương đã đóng ở tuổi trưởng thành, bơi lội không làm tăng thêm chiều dài xương ống chân. Tuy nhiên, tập bơi đều đặn giúp kéo giãn cột sống, chỉnh dáng lưng thẳng (giảm gù vai) nên tổng thể vóc dáng trông cao ráo và cân đối hơn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kiểu bơi nào hỗ trợ vươn người và phát triển vóc dáng tốt nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bơi sải (trườn sấp) có động tác với tay dài qua đầu kết hợp vẩy cổ chân liên tục nên giãn cơ thân trên tốt nhất; bơi ngửa giúp mở ngực sửa gù lưng, còn bơi ếch là lựa chọn dễ tiếp cận để trẻ em tạo thói quen vận động đều."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trẻ em nên đi bơi bao nhiêu buổi một tuần để hỗ trợ thể chất tốt nhất?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lịch hợp lý là khoảng 2–3 buổi/tuần, mỗi buổi 45–60 phút vừa sức, tránh tập quá tải gây mệt mỏi và kết hợp bữa ăn giàu protein, canxi cùng giấc ngủ sâu ban đêm."
+      }
+    }
+  ]
+};
+
+const tocItems = [
+  { id: 'co-che-tac-dong-cua-boi-loi', text: '1. Học bơi có cao không? Câu trả lời khách quan theo từng độ tuổi' },
+  { id: 'kieu-boi-ho-tro-voc-dang', text: '2. So sánh 4 kiểu bơi dưới góc độ giãn cơ và vươn cột sống' },
+  { id: 'lich-tap-va-dinh-duong-ket-hop', text: '3. Lịch bơi, giấc ngủ và dinh dưỡng giúp trẻ phát triển tối ưu' },
+  { id: 'hoi-dap-boi-tang-chieu-cao', text: '4. Câu hỏi thường gặp khi cho trẻ học bơi tăng chiều cao' },
+];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.excerpt}
+  canonical={`https://dayboi.vip/${post.slug}/`}
+  breadcrumbs={breadcrumbs}
+  schema={[articleSchema, faqSchema]}
+  category={post.category}
+  readTime={post.readTime}
+  publishDate={post.date}
+  featuredImage={post.image}
+  featuredImageAlt="Trẻ em luyện tập bơi lội đúng tư thế giúp phát triển thể chất và giãn cơ toàn thân"
+  intro={post.excerpt}
+  tocItems={tocItems}
+>
+  <p>
+    Bên cạnh kỹ năng phòng chống đuối nước, nhiều phụ huynh quan tâm liệu <strong>học bơi có cao không</strong> và nên cho trẻ tập kiểu bơi nào.
+    Dưới góc nhìn khoa học vận động, hiệu quả của bơi lội đối với chiều cao và vóc dáng phụ thuộc rõ rệt vào độ tuổi còn sụn tăng trưởng hay đã trưởng thành.
+  </p>
+
+  <h2 id="co-che-tac-dong-cua-boi-loi">1. Học bơi có cao không? Câu trả lời khách quan theo từng độ tuổi</h2>
+  <ul>
+    <li><strong>Trẻ em và lứa tuổi dậy thì (6–18 tuổi):</strong> Trong giai đoạn sụn đầu xương vẫn đang phát triển, môi trường nước tạo lực đẩy Ác-si-mét nâng đỡ trọng lượng cơ thể, giúp các đĩa đệm và đầu gối giải phóng áp lực nén so với đứng hay ngồi học cả ngày. Khi trẻ vận động đều đặn và kết hợp ngủ đủ giấc, tuyến yên tiết hormone tăng trưởng thuận lợi hơn, từ đó hỗ trợ <strong>học bơi tăng chiều cao</strong> rất tích cực trong giới hạn di truyền và dinh dưỡng của trẻ.</li>
+    <li><strong>Người trưởng thành (sau 22–25 tuổi):</strong> Khi sụn tăng trưởng ở xương dài đã cốt hóa hoàn toàn, không có môn thể thao nào làm xương dài thêm. Dù vậy, thói quen đi bơi vẫn giúp giãn đốt sống cổ – lưng bị gù do ngồi văn phòng, cải thiện dáng đứng thẳng nên vóc dáng trông cao thoáng hơn.</li>
+  </ul>
+
+  <h2 id="kieu-boi-ho-tro-voc-dang">2. So sánh 4 kiểu bơi dưới góc độ giãn cơ và vươn cột sống</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu bơi</th>
+          <th>Cơ chế vận động nổi bật</th>
+          <th>Mức độ phù hợp cho mục tiêu phát triển vóc dáng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-sai/">Bơi sải (bơi trườn sấp)</a></strong></td>
+          <td>Hai tay vươn dài tối đa về phía trước kết hợp đánh chân duỗi mu bàn chân liên tục</td>
+          <td>Rất tốt cho kéo giãn cơ vai, lồng ngực, cơ lưng và tăng độ dẻo dai toàn thân</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-ech/">Bơi ếch</a></strong></td>
+          <td>Nhịp vươn tay – rướn ngực – đạp khép hai chân đối xứng</td>
+          <td>Dễ học nhất với người mới và trẻ nhỏ 5–10 tuổi, rèn nhịp thở đều và cơ đùi – hông</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-ngua/">Bơi ngửa</a></strong></td>
+          <td>Giữ cột sống nằm thẳng ngửa mặt trên nước, vai mở rộng tự nhiên</td>
+          <td>Rất hữu ích cho học sinh hay cúi cổ, vai khom về trước khi ngồi bàn học lâu</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/ky-thuat-boi/hoc-boi-buom/">Bơi bướm</a></strong></td>
+          <td>Phối hợp sóng thân toàn bộ cột sống và đẩy hông mạnh</td>
+          <td>Phù hợp ở bước nâng cao khi đã thành thạo ếch – sải và có nền thể lực tốt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="post-image">
+    <img src="/images/classes/lop-hoc-boi-tre-em-tphcm.jpg" alt="Các bé tham gia lớp học bơi rèn luyện thể chất và kỹ năng an toàn dưới nước" loading="lazy" width="1920" height="1081" />
+    <figcaption>Trẻ em học đúng kỹ thuật bơi ếch và bơi sải từ sớm giúp cột sống thẳng, vai mở cân đối và tăng sức bền hô hấp.</figcaption>
+  </figure>
+
+  <h2 id="lich-tap-va-dinh-duong-ket-hop">3. Lịch bơi, giấc ngủ và dinh dưỡng giúp trẻ phát triển tối ưu</h2>
+  <p>
+    Bơi lội chỉ phát huy tốt hiệu quả khi đi cùng sinh hoạt khoa học chứ không phải cứ ngâm nước thật lâu là sẽ cao:
+  </p>
+  <ul>
+    <li><strong>Tần suất vừa sức:</strong> Khoảng <strong>2–3 buổi/tuần</strong>, mỗi buổi tập vận động thực tế <strong>45–60 phút</strong>, giữ nhịp độ thoải mái để trẻ hứng thú duy trì quanh năm (tham khảo thêm bài <a href="/loi-ich-cua-viec-hoc-boi/">lợi ích của việc học bơi</a>).</li>
+    <li><strong>Giấc ngủ ban đêm rất quan trọng:</strong> Hormone tăng trưởng tiết ra mạnh nhất trong giấc ngủ sâu ban đêm; tránh để trẻ thức khuya làm bài muộn khiến hiệu quả rèn luyện giảm đi.</li>
+    <li><strong>Bổ sung dưỡng chất sau tập:</strong> Sau mỗi buổi bơi trẻ thường đói nhanh, phụ huynh nên chuẩn bị bữa nhẹ giàu đạm, canxi, kẽm và vitamin D (sữa, trứng, cá, rau xanh) và cho tắm nước ấm kịp thời nếu trời gió.</li>
+    <li>Xem thêm lộ trình tự rèn trong <a href="/huong-dan-hoc-boi/">hướng dẫn học bơi</a> hoặc đăng ký trực tiếp <a href="/lop-hoc-boi/">lớp học bơi Swim For Life</a> (nhóm 2–3 người <strong>2.000.000đ – 2.800.000đ/người</strong>, kèm 1:1 <strong>3.500.000đ – 4.500.000đ/khóa</strong> tại <a href="/bang-gia/">bảng giá</a>).</li>
+  </ul>
+
+  <h2 id="hoi-dap-boi-tang-chieu-cao">4. Câu hỏi thường gặp khi cho trẻ học bơi tăng chiều cao</h2>
+
+  <h3>Trẻ mấy tuổi nên bắt đầu học bơi để tốt cho thể chất?</h3>
+  <p>
+    Từ <strong>5 đến 6 tuổi</strong> là giai đoạn rất thuận lợi để trẻ bước vào học kỹ thuật bơi ếch rồi lên bơi sải bài bản, vừa rèn kỹ năng sinh tồn chống đuối nước vừa tạo thói quen vận động sớm.
+  </p>
+
+  <h3>Nếu con mới biết mỗi bơi ếch thì có cần học thêm bơi sải không?</h3>
+  <p>
+    Nên học thêm bơi sải sau khi đã vững bơi ếch, vì động tác với tay xa kết hợp duỗi chân sải giúp vươn cột sống rất đều. Phụ huynh có thể gọi Hotline <strong>0979.121.097</strong> tại <a href="/lien-he/">trang liên hệ</a> để đăng ký khóa nâng cao bơi sải – bơi ngửa ngắn buổi cho bé.
+  </p>
+</BlogLayout>

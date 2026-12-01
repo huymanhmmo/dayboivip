@@ -1,5 +1,17 @@
 export const blogPosts = [
   {
+    title: 'Học bơi có cao không? Kiểu bơi & lịch tập theo độ tuổi',
+    slug: 'chieu-cao',
+    excerpt: 'Giải đáp học bơi có cao không theo độ tuổi: cơ chế giãn cột sống khi còn tuổi dậy thì, kiểu bơi sải – ếch – ngửa phù hợp và lịch tập an toàn cho trẻ em.',
+    image: '/images/classes/hoc-sinh-tap-tren-thanh-be.jpg',
+    date: '01/12',
+    category: 'Hướng Dẫn Học Bơi',
+    categorySlug: 'huong-dan-hoc-boi',
+    tags: ['Hướng dẫn học bơi', 'Lớp học bơi', 'Bơi lội trẻ em'],
+    tagSlugs: ['huong-dan-hoc-boi', 'lop-hoc-boi', 'boi-loi-tre-em'],
+    readTime: '7 phút đọc',
+  },
+  {
     title: 'Tại sao học bơi mãi không bơi được? 7 lỗi sai & Cách sửa',
     slug: 'khong-biet-boi',
     excerpt: 'Giải đáp tại sao học bơi mãi không bơi được dù đi tập nhiều buổi: 7 lỗi sai ở nhịp thở, góc đầu, cổ chân bơi ếch khiến nhanh đuối sức và cách sửa dứt điểm.',

@@ -329,7 +329,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | nội quy hồ bơi trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/noi-quy-be-boi-truong-hoc/` |
 | quy định về bể bơi trong trường học | 10 | - | 0.00 | - | ✅ Đã có bài | `/tieu-chuan-thiet-ke-be-boi-truong-hoc/` |
 | sợ học bơi | 10 | - | 0.00 | - | ✅ Đã có | `/khoa-hoc-boi/nguoi-so-nuoc/` |
-| học bơi có cao không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHIEU-CAO` |
+| học bơi có cao không | 10 | - | 0.00 | - | ✅ Đã xuất bản (/chieu-cao/) | `NEW-TOPIC-CHIEU-CAO` |
 | học bơi có giảm cân không | 10 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-GIAM-CAN` |
 | học bơi có tác dụng gì | 10 | - | 0.00 | - | ✅ Đã có bài | `/loi-ich-cua-viec-hoc-boi/` |
 | học bơi cô như ý | 10 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
@@ -412,7 +412,7 @@ Tổng số từ khóa thu thập được (sau khi loại trùng): **1,859 từ
 | học bơi phải học lặn | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-HOC-LAN` |
 | học bơi phủ lý hà bam | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-ninh-binh/phu-ly/` |
 | học bơi tây ninh | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tay-ninh/` |
-| học bơi tăng chiều cao | 0 | - | 0.00 | - | 🟡 Cần viết mới | `NEW-TOPIC-CHIEU-CAO` |
+| học bơi tăng chiều cao | 0 | - | 0.00 | - | ✅ Đã xuất bản (/chieu-cao/) | `NEW-TOPIC-CHIEU-CAO` |
 | học bơi tạ bể bơi trường lâm | 0 | - | 0.00 | - | ⛔ Loại bỏ | `Ngoài phạm vi / Không phù hợp` |
 | học bơi tại biên hòa | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-dong-nai/bien-hoa/` |
 | học bơi tại bình dương | 0 | - | 0.00 | - | ✅ Đã có | `/hoc-boi-tphcm/binh-duong/` |

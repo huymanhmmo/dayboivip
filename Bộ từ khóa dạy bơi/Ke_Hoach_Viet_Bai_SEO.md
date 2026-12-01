@@ -107,7 +107,7 @@
 | 35 | ✅ `NEW-TOPIC-HOC-NOI` | Kỹ thuật học nổi người trên mặt nước cho người mới sợ nước | **học nổi khi bơi** (10) | học nổi người khi bơi (0) | 10 | `/hoc-noi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 36 | ✅ `NEW-POOL-NTH` | Hồ bơi Trường THPT Nguyễn Thượng Hiền (Tân Bình) | **hồ bơi trường học nguyễn thượng hiền** (10) | học bơi trường nguyễn thượng hiền (0) | 10 | `/ho-boi-truong-nguyen-thuong-hien/` | `/hoc-boi-tphcm/` & `/bang-gia/` |
 | 37 | ✅ `NEW-TOPIC-KHONG-BIET-BOI` | Tại sao học bơi mãi không biết bơi? 7 lỗi sai phổ biến & Cách khắc phục | **tại sao học bơi mãi không bơi được** (10) | học mãi mà không biết bơi (0) | 10 | `/khong-biet-boi/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
-| 38 | `NEW-TOPIC-CHIEU-CAO` | Học bơi có tăng chiều cao không? Kiểu bơi nào giúp phát triển chiều cao tốt nhất | **học bơi có cao không** (10) | học bơi tăng chiều cao (0) | 10 | `/chieu-cao/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
+| 38 | ✅ `NEW-TOPIC-CHIEU-CAO` | Học bơi có tăng chiều cao không? Kiểu bơi nào giúp phát triển chiều cao tốt nhất | **học bơi có cao không** (10) | học bơi tăng chiều cao (0) | 10 | `/chieu-cao/` | `/lop-hoc-boi/` & `/huong-dan-hoc-boi/` |
 | 39 | `NEW-POOL-HVQP` | Review Bể bơi Học viện Quốc phòng | **bể bơi học viện quốc phòng** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/hvqp/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 40 | `NEW-POOL-HVAN` | Review Bể bơi Học viện An ninh | **bể bơi học viện an ninh** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/hvan/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
 | 41 | `NEW-POOL-KEANGNAM` | Học bơi ở Keangnam (Bể bơi & Học phí) | **học bơi ở keangnam** (10) | *(Bài đơn từ khóa)* | 10 | `/dia-diem-hoc-boi/keangnam/` | `/hoc-boi-ha-noi/` & `/bang-gia/` |
