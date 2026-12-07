@@ -38,7 +38,7 @@ const directoryTree = locations.map((location) => {
 
 const preferredRegionOrder = ['Miền Bắc', 'Miền Trung', 'Tây Nguyên & Đông Nam Bộ', 'Miền Tây Nam Bộ'];
 const regions = preferredRegionOrder.filter((region) => directoryTree.some((location) => location.region === region));
-const featuredSlugs = ['hoc-boi-ha-noi', 'hoc-boi-tphcm', 'hoc-boi-da-nang', 'hoc-boi-hai-phong', 'hoc-boi-can-tho'];
+const featuredSlugs = ['hoc-boi-ha-noi', 'hoc-boi-tphcm', 'hoc-boi-da-nang', 'hoc-boi-bac-ninh', 'hoc-boi-hai-phong', 'hoc-boi-can-tho', 'hoc-boi-hue'];
 const featuredLocations = featuredSlugs.map((slug) => directoryTree.find((location) => location.slug === slug)).filter(Boolean);
 const totalAreas = directoryTree.reduce((total, location) => total + location.areas.length, 0);
 const totalVenues = directoryTree.reduce((total, location) => total + location.venueCount, 0);
@@ -79,8 +79,8 @@ const schema = {
 ---
 
 <PageLayout
-  title="Học Bơi Ở Đâu? Danh Bạ Lớp Học Bơi Theo Tỉnh Thành"
-  description="Tìm lớp học bơi, nơi dạy bơi và bể bơi theo tỉnh thành, quận huyện trên toàn quốc. Xem địa chỉ, khu vực và cách liên hệ trước khi chọn lớp phù hợp."
+  title="Tìm Hồ Bơi Gần Đây & Lớp Học Bơi 34 Tỉnh Thành [2026]"
+  description="Tra cứu hồ bơi gần đây, bể bơi bốn mùa và giáo viên dạy bơi theo 34 tỉnh thành, phường xã trên toàn quốc. Xem địa chỉ, giờ mở cửa và liên hệ trực tiếp."
   canonical="https://dayboi.vip/hoc-boi-o-dau/"
   image="/images/classes/lop-hoc-boi-ha-noi.jpg"
   type="website"

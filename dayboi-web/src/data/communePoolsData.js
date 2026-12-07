@@ -1755,5 +1755,100 @@ export const communePools = [
       "sourceTitle": "Thông tin Hồ bơi Trung tâm Thể thao Diên Khánh tại địa phương"
     },
     "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-da-nang",
+    "targetCommune": "hoa-khanh",
+    "name": "Hồ bơi Khách sạn Xanh (Green Hotel)",
+    "address": "Số 64 Hoàng Văn Thái, phường Hòa Minh (nay thuộc phường Hòa Khánh), Đà Nẵng",
+    "access": "Hồ bơi khách sạn mở cho khách ngoài & lớp học bơi",
+    "environment": "Ngoài trời / Bể rộng hình cánh bướm / Có khu vực tập cho người mới",
+    "services": "Bán vé bơi tự do (giá tham khảo khoảng 60.000đ/lượt) và có lớp dạy bơi kèm riêng cho trẻ em, người lớn.",
+    "detail": "Địa điểm bơi lội quen thuộc của cư dân Hòa Khánh, Hòa Minh và khu vực giáp ranh quận Liên Chiểu cũ.",
+    "venueContact": {
+      "role": "Quầy lễ tân & dịch vụ hồ bơi Khách sạn Xanh",
+      "name": "Hồ bơi Khách sạn Xanh Đà Nẵng",
+      "phone": "",
+      "note": "Xác nhận giờ mở cửa và vé khách ngoài tại quầy lễ tân 64 Hoàng Văn Thái",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-da-nang/hoa-khanh/",
+      "sourceTitle": "Thông tin Hồ bơi Khách sạn Xanh (Green Hotel) Hòa Khánh, Đà Nẵng"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "thoi-an",
+    "name": "Hồ bơi Thới An Riverside",
+    "address": "Số 161/9 Đường TA 13, phường Thới An, Quận 12, TP.HCM",
+    "access": "Hồ bơi dịch vụ công cộng",
+    "environment": "Ngoài trời / Nước xử lý tuần hoàn / Khu vực tập cho trẻ em và người lớn",
+    "services": "Mở cửa tham khảo 06:00–20:00 (cần kiểm tra lịch vệ sinh đầu tuần), giá vé tham khảo 25.000–35.000đ/lượt.",
+    "detail": "Hồ bơi phục vụ cư dân khu vực Thới An – Thạnh Xuân – trục Lê Văn Khương, Quận 12 cũ.",
+    "venueContact": {
+      "role": "Ban quản lý & quầy vé Hồ bơi Thới An Riverside",
+      "name": "Quầy vé Hồ bơi Thới An Riverside",
+      "phone": "",
+      "note": "Xác nhận ca bơi tự do, giờ nghỉ trưa và quy định học kèm tại quầy vé",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/thoi-an/",
+      "sourceTitle": "Thông tin Hồ bơi Thới An Riverside tại phường Thới An, TP.HCM"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-lam-dong",
+    "targetCommune": "phan-thiet",
+    "name": "Hồ bơi Xuân Mai",
+    "address": "Số 13 Trần Khánh Dư, phường Phú Trinh (nay thuộc phường Phan Thiết), Lâm Đồng",
+    "access": "Hồ bơi dịch vụ khu vực trung tâm Phan Thiết",
+    "environment": "Ngoài trời / Nước sạch thường xuyên / Phù hợp học sinh và gia đình",
+    "services": "Phục vụ bơi lội rèn luyện sức khỏe và tổ chức lớp học bơi cơ bản cho trẻ em, người lớn.",
+    "detail": "Một trong những điểm bơi quen thuộc tại khu vực Phú Trinh – trung tâm Phan Thiết.",
+    "venueContact": {
+      "role": "Quầy vé & quản lý Hồ bơi Xuân Mai",
+      "name": "Hồ bơi Xuân Mai Phan Thiết",
+      "phone": "",
+      "note": "Xác nhận giờ mở cửa sáng/chiều và giá vé lượt tại địa chỉ 13 Trần Khánh Dư",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-lam-dong/phan-thiet/",
+      "sourceTitle": "Thông tin Hồ bơi Xuân Mai tại Phan Thiết"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-lam-dong",
+    "targetCommune": "phan-thiet",
+    "name": "Hồ bơi Trường Năng Khiếu tỉnh Bình Thuận",
+    "address": "Số 162/32 Hải Thượng Lãn Ông, phường Phú Trinh (nay thuộc phường Phan Thiết), Lâm Đồng",
+    "access": "Hồ bơi thể thao trường học / địa phương",
+    "environment": "Bể tập luyện thể thao / Độ sâu phân làn rõ / Đội ngũ HLV giàu kinh nghiệm",
+    "services": "Tập luyện bơi lội, phổ cập bơi học đường và rèn luyện kỹ thuật bơi tiêu chuẩn.",
+    "detail": "Cơ sở tập luyện gắn với tuyến đường Hải Thượng Lãn Ông, trung tâm phường Phan Thiết.",
+    "venueContact": {
+      "role": "Quản lý cơ sở hồ bơi",
+      "name": "Hồ bơi Trường Năng Khiếu (Phan Thiết)",
+      "phone": "",
+      "note": "Kiểm tra khung giờ mở cửa cho khách ngoài hoặc lịch chiêu sinh theo mùa tại cơ sở",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-lam-dong/phan-thiet/",
+      "sourceTitle": "Thông tin Hồ bơi Trường Năng Khiếu tại phường Phan Thiết"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-ca-mau",
+    "targetCommune": "hoa-binh",
+    "name": "Hồ bơi Hòa Bình (Nhà nghỉ – Hồ bơi Hòa Bình)",
+    "address": "Quốc lộ 1A, khu vực thị trấn Hòa Bình cũ (nay thuộc xã Hòa Bình), Cà Mau",
+    "access": "Hồ bơi dịch vụ công cộng",
+    "environment": "Ngoài trời rộng rãi / Phân khu tập cơ bản và bơi tự do",
+    "services": "Giờ mở cửa tham khảo 06:30–18:30 hằng ngày; giá vé tham khảo khoảng 30.000đ/lượt.",
+    "detail": "Địa điểm bơi lội và dạy bơi phổ cập thuận tiện nhất dọc trục Quốc lộ 1A qua xã Hòa Bình.",
+    "venueContact": {
+      "role": "Quầy dịch vụ Nhà nghỉ – Hồ bơi Hòa Bình",
+      "name": "Hồ bơi Hòa Bình",
+      "phone": "",
+      "note": "Xác nhận giờ mở cửa theo ngày và vé lượt trực tiếp tại quầy",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-ca-mau/hoa-binh/",
+      "sourceTitle": "Thông tin Hồ bơi Hòa Bình tại xã Hòa Bình, Cà Mau"
+    },
+    "instructors": []
   }
 ];

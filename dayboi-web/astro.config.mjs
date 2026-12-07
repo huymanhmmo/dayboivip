@@ -7,16 +7,6 @@ import { viProvinceToEn } from './src/utils/i18nRouting.js';
 import { laiThieuVenueCatalog } from './src/data/laiThieuVenueCatalog.js';
 import {newVenuePages} from './src/data/venues/catalog.js';
 
-const EN_INDEXABLE_PROVINCES = new Set([
-  'hoc-boi-ha-noi',
-  'hoc-boi-tphcm',
-  'hoc-boi-da-nang',
-  'hoc-boi-khanh-hoa',
-  'hoc-boi-hai-phong',
-  'hoc-boi-hue',
-  'hoc-boi-can-tho',
-]);
-
 const areaSlugSet = new Set(publishedLocationAreas.map((area) => `${area.parentSlug}/${area.slug}`));
 const noIndexUrlPaths = new Set();
 for (const venue of newVenuePages) if (!venue.indexable) noIndexUrlPaths.add(venue.detailHref);
@@ -27,15 +17,15 @@ for (const venue of laiThieuVenueCatalog) {
 
 for (const commune of getAllCommunePages()) {
   const key = `${commune.parentSlug}/${commune.slug}`;
+  // Consolidate English directory authority at province level (/en/swimming-lessons-<province>/)
+  // to avoid ward-level EN pSEO cannibalization.
+  const enLoc = viProvinceToEn(commune.parentSlug);
+  noIndexUrlPaths.add(`/en/${enLoc}/${commune.slug}/`);
+
   if (areaSlugSet.has(key)) continue;
 
   if (!commune.hasVenues) {
     noIndexUrlPaths.add(`/${commune.parentSlug}/${commune.slug}/`);
-  }
-
-  if (!commune.hasVenues || !EN_INDEXABLE_PROVINCES.has(commune.parentSlug)) {
-    const enLoc = viProvinceToEn(commune.parentSlug);
-    noIndexUrlPaths.add(`/en/${enLoc}/${commune.slug}/`);
   }
 }
 

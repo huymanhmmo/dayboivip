@@ -389,5 +389,44 @@ export function getCommuneSeoMeta(c, currentYear = 2026) {
     description = description.slice(0, 162).trim() + '...';
   }
 
+  const COMMUNE_SEO_OVERRIDES = {
+    'hoc-boi-tphcm/tan-binh': {
+      title: 'Hồ Bơi Tân Bình & Triển Lãm Tân Bình: Giờ Mở Cửa, Vé [2026]',
+      description: 'Tra cứu Hồ bơi Triển lãm Tân Bình (67 Xuân Hồng) & Hồ bơi Cộng Hòa: giờ mở 05:30–20:00 (nghỉ thứ Hai), giá vé 20k–35k/lượt và lớp dạy bơi 1-1.',
+    },
+    'hoc-boi-tphcm/hoa-binh': {
+      title: 'Hồ Bơi Hòa Bình (9 Phạm Hùng): Giờ Mở Cửa, Giá Vé & Lớp Bơi',
+      description: 'Thông tin Hồ bơi Hòa Bình (Số 9 Phạm Hùng, Quận 8 cũ / P. Hòa Bình TP.HCM): giờ mở cửa, giá vé, lưu ý nghỉ thứ Hai thay nước và lớp học bơi kèm riêng.',
+    },
+    'hoc-boi-tphcm/quan-4': {
+      title: 'Hồ Bơi Quận 4: Địa Chỉ Vân Đồn, Khánh Hội 2, Giá Vé & Lớp Bơi',
+      description: 'Cập nhật hồ bơi Quận 4: Hồ bơi Khánh Hội 2 (công viên Khánh Hội), lưu ý sửa chữa cụm Vân Đồn, giờ mở cửa, giá vé lượt và giáo viên kèm riêng.',
+    },
+    'hoc-boi-tphcm/thoi-an': {
+      title: 'Hồ Bơi Thới An Quận 12: Địa Chỉ Riverside, Giá Vé & Lớp 1-1',
+      description: 'Tra cứu Hồ bơi Thới An Riverside (161/9 TA 13, Quận 12) & khu vực Thạnh Xuân – Thới An: giờ mở 06:00–20:00, giá vé 25k–35k và lớp học bơi kèm riêng.',
+    },
+    'hoc-boi-da-nang/hoa-khanh': {
+      title: 'Hồ Bơi Hòa Khánh (Liên Chiểu, Đà Nẵng): Địa Chỉ & Lớp Bơi',
+      description: 'Danh sách hồ bơi khu vực Hòa Khánh, Liên Chiểu, Đà Nẵng gồm Hồ bơi Khách sạn Xanh (64 Hoàng Văn Thái) và các bể lân cận; địa chỉ, giá vé & lớp học bơi.',
+    },
+    'hoc-boi-lam-dong/phan-thiet': {
+      title: 'Hồ Bơi Phan Thiết: Địa Chỉ Xuân Mai, Trường Năng Khiếu & Vé',
+      description: 'Tra cứu hồ bơi tại Phường Phan Thiết (Phú Trinh – Bình Hưng – Lạc Đạo): Hồ bơi Xuân Mai, Trường Năng Khiếu và lịch dạy bơi cho trẻ em, người lớn.',
+    },
+  };
+
+  const override = COMMUNE_SEO_OVERRIDES[`${c.parentSlug}/${c.slug}`];
+  if (override) {
+    return {
+      title: override.title,
+      h1,
+      h1Prefix,
+      h1Suffix,
+      description: override.description,
+      angle,
+    };
+  }
+
   return { title, h1, h1Prefix, h1Suffix, description, angle };
 }

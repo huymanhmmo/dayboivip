@@ -150,16 +150,41 @@ const effectiveAlternateUrl = noIndex
       revealElements.forEach((el) => observer.observe(el));
     }
 
-    // Track clicks to GiaPha.vip ecosystem banners in GA4
+    // Track ecosystem promo & core lead/conversion actions in GA4
     document.addEventListener('click', (e) => {
-      const target = e.target instanceof Element ? e.target.closest('[data-gp-promo-link]') : null;
-      if (target && typeof window.gtag === 'function') {
+      if (!(e.target instanceof Element) || typeof window.gtag !== 'function') return;
+
+      const gpPromo = e.target.closest('[data-gp-promo-link]');
+      if (gpPromo) {
         window.gtag('event', 'giapha_promo_click', {
-          placement: target.getAttribute('data-gp-placement') || 'unknown',
-          variant: target.getAttribute('data-gp-variant') || 'unknown',
-          destination: target.getAttribute('data-gp-target') || target.getAttribute('href') || '',
+          placement: gpPromo.getAttribute('data-gp-placement') || 'unknown',
+          variant: gpPromo.getAttribute('data-gp-variant') || 'unknown',
+          destination: gpPromo.getAttribute('data-gp-target') || gpPromo.getAttribute('href') || '',
           page_path: window.location.pathname
         });
+      }
+
+      const anchor = e.target.closest('a[href]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      const pagePath = window.location.pathname;
+
+      if (href.startsWith('tel:')) {
+        const phoneNumber = href.slice(4);
+        window.gtag('event', 'contact_phone_click', { phone_number: phoneNumber, page_path: pagePath });
+        window.gtag('event', 'generate_lead', { lead_channel: 'phone', contact_target: phoneNumber, page_path: pagePath });
+      } else if (href.includes('zalo.me/')) {
+        window.gtag('event', 'contact_zalo_click', { destination: href, page_path: pagePath });
+        window.gtag('event', 'generate_lead', { lead_channel: 'zalo', contact_target: href, page_path: pagePath });
+      } else if (href.includes('google.com/maps') || href.includes('maps.google.com')) {
+        window.gtag('event', 'maps_direction_click', { destination: href, page_path: pagePath });
+      } else if (
+        href === '/hoc-boi-o-dau/' ||
+        href === '/en/swimming-locations/' ||
+        href === '/lien-he/' ||
+        href === '/en/contact/'
+      ) {
+        window.gtag('event', 'cta_navigation_click', { destination: href, page_path: pagePath });
       }
     });
   </script>

@@ -2232,5 +2232,30 @@
     "slug": "ho-boi-khach-san-khanh-binh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-khach-san-khanh-binh-tphcm/",
     "indexable": false
+  },
+  "hoc-boi-da-nang:ho boi khach san xanh green hotel": {
+    "slug": "ho-boi-khach-san-xanh-green-hotel-da-nang",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-khach-san-xanh-green-hotel-da-nang/",
+    "indexable": false
+  },
+  "hoc-boi-tphcm:ho boi thoi an riverside": {
+    "slug": "ho-boi-thoi-an-riverside-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-thoi-an-riverside-tphcm/",
+    "indexable": false
+  },
+  "hoc-boi-lam-dong:ho boi xuan mai": {
+    "slug": "ho-boi-xuan-mai-lam-dong",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-xuan-mai-lam-dong/",
+    "indexable": false
+  },
+  "hoc-boi-lam-dong:ho boi truong nang khieu tinh binh thuan": {
+    "slug": "ho-boi-truong-nang-khieu-tinh-binh-thuan-lam-dong",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-truong-nang-khieu-tinh-binh-thuan-lam-dong/",
+    "indexable": false
+  },
+  "hoc-boi-ca-mau:ho boi hoa binh nha nghi ho boi hoa binh": {
+    "slug": "ho-boi-hoa-binh-ca-mau",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-hoa-binh-ca-mau/",
+    "indexable": false
   }
 }

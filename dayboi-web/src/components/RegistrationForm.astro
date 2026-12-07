@@ -109,6 +109,19 @@ const { id = 'enterprise-inquiry-form', className = '', flat = false, lang = 'vi
         const endpoint = 'https://script.google.com/macros/s/AKfycbwPnFxy2-YUeJjxBbQp78MPHKkX3BKXuLh85acL4zLsz0LR4gHCA7ot0JRh7XNPXlR1-g/exec';
         try {
           await fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...payload, leadType: 'enterprise' }) });
+          if (typeof (window as any).gtag === 'function') {
+            (window as any).gtag('event', 'enterprise_form_submit', {
+              program_type: String(payload.course || ''),
+              group_scale: String(payload.scale || ''),
+              page_path: window.location.pathname,
+            });
+            (window as any).gtag('event', 'generate_lead', {
+              lead_channel: 'enterprise_form',
+              program_type: String(payload.course || ''),
+              group_scale: String(payload.scale || ''),
+              page_path: window.location.pathname,
+            });
+          }
           form.hidden = true;
           const success = form.parentElement?.querySelector<HTMLElement>('.enterprise-form__success');
           if (success) success.hidden = false;

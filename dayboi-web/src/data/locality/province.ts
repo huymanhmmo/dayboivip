@@ -23,9 +23,13 @@ export function buildProvincePage(loc:any,lang:'vi'|'en'='vi'):RegionPageData {
   let index=0;
   const venues=categories.flatMap(c=>c.venues.map(v=>makeVenue({...v,provinceSlug:loc.slug,category:c.id},index++,loc.name,lang,'venue')));
   const communes=getCommunesForLocation(loc.slug).map(c=>({label:en?`${c.name} ${c.type==='xã'?'Commune':c.type==='phường'?'Ward':'Special Zone'}`:c.fullName,href:localPath(loc.slug,c.slug,lang),description:c.previous?.join(', '),hasVenues:c.hasVenues,icon:'pin'}));
+  const featuredPoolNames=venues.slice(0,2).map(v=>v.name).join(', ');
+  const viDesc=research?.providers
+    ?`${venues.length} bể bơi & nơi học bơi tại ${loc.name}${featuredPoolNames?` (${featuredPoolNames}...)`:''}. Phân nhóm theo khu vực, đối tượng học, tiện ích và liên hệ trực tiếp.`
+    :`Tra cứu ${venues.length} bể bơi, câu lạc bộ và giáo viên dạy bơi tại ${loc.name}. Người học chủ động kiểm tra và liên hệ trực tiếp với từng cơ sở.`;
   const page:Omit<RegionPageData,'site'|'schema'>={lang,level:'province',id:loc.slug,name,shortName:name,parentName:en?'Vietnam':'Việt Nam',
     title:en?`Swimming Pools & Lesson Providers in ${name} [${new Date().getFullYear()}]`:(research?.providers?`Học Bơi ${loc.name}: Bể Bơi & Lớp Học Theo Khu Vực`:`Học Bơi ${loc.name}: Danh Bạ Bể Bơi & Giáo Viên`),
-    description:en?`Find swimming pools, clubs, and instructors in ${name}. Compare locations, public contact channels, access notes, and what to verify before booking a lesson.`:(research?.providers?`Danh sách bể bơi và trung tâm học bơi tại ${loc.name}, phân nhóm theo khu vực. Có đối tượng học, hình thức lớp, tiện ích và hướng dẫn liên hệ trực tiếp.`:`Tra cứu bể bơi, câu lạc bộ và giáo viên dạy bơi tại ${loc.name}. Người học chủ động kiểm tra và liên hệ trực tiếp với từng cơ sở.`),
+    description:en?`Find swimming pools, clubs, and instructors in ${name}. Compare locations, public contact channels, access notes, and what to verify before booking a lesson.`:viDesc,
     canonical:'https://dayboi.vip'+localPath(loc.slug,undefined,lang),noindex:false,alternateUrl:localPath(loc.slug,undefined,en?'vi':'en'),
     breadcrumbs:[{label:en?'Home':'Trang chủ',href:en?'/en/':'/'},{label:en?'Locations':'Toàn quốc',href:globalDirectory(lang)},{label:name}],image:loc.image,
     eyebrow:en?'SWIMMING, CLOSER TO HOME':'HỌC BƠI GẦN BẠN',

@@ -124,4 +124,104 @@ export const communePracticalNotes: Record<string, { vi: CommunePracticalNote; e
       ],
     },
   },
+  'hoc-boi-tphcm/tan-binh': {
+    vi: {
+      advice:
+        'Phường Tân Bình tập trung hai hồ bơi lớn nhất khu vực quận Tân Bình cũ là Hồ bơi Triển lãm Tân Bình (67 Xuân Hồng / 446–448 Hoàng Văn Thụ) và Hồ bơi Cộng Hòa (20 Cộng Hòa). Cụm Triển lãm có bể Olympic 50m và bể thiếu nhi 0,6–1,2m, mở 05:30–20:00 (nghỉ Thứ Hai vệ sinh nước), giá vé tham khảo 20.000–35.000đ/lượt.',
+      notes: [
+        { label: 'Giờ mở cửa tham khảo', value: '05:30 – 20:00 hàng ngày tại Hồ bơi Triển lãm Tân Bình; nghỉ Thứ Hai hàng tuần để tổng vệ sinh và xử lý nước.' },
+        { label: 'Giá vé tham khảo', value: 'Khoảng 20.000 – 35.000đ/lượt (có vé tháng; gọi quầy vé 028.3844.0416 trước khi đến).' },
+        { label: 'Di chuyển & gửi xe', value: 'Vào cổng 67 Xuân Hồng hoặc mặt tiền Hoàng Văn Thụ / 20 Cộng Hòa (hồ Cộng Hòa); khu Triển lãm có bãi giữ xe máy & ô tô rộng.' },
+      ],
+    },
+    en: {
+      advice:
+        'Tan Binh Ward hosts two major public swimming venues: Tan Binh Exhibition Pool (67 Xuan Hong / 446-448 Hoang Van Thu) and Cong Hoa Pool (20 Cong Hoa). The exhibition complex offers a 50m pool and a shallow learners pool, opening 05:30–20:00 (closed Mondays for cleaning) with tickets around 20,000–35,000 VND.',
+      notes: [
+        { label: 'Reference hours', value: '05:30 – 20:00 daily; typically closed Mondays for water maintenance.' },
+        { label: 'Reference admission', value: 'Around 20,000 – 35,000 VND per session; call 028.3844.0416 to confirm ticket desk schedule.' },
+        { label: 'Access & parking', value: 'Enter via 67 Xuan Hong or Hoang Van Thu for the Exhibition Pool, or 20 Cong Hoa for Cong Hoa Pool.' },
+      ],
+    },
+  },
+  'hoc-boi-da-nang/hoa-khanh': {
+    vi: {
+      advice:
+        'Phường Hòa Khánh (gồm Hòa Khánh Nam, Hòa Minh và Hòa Sơn) có Hồ bơi Khách sạn Xanh (64 Hoàng Văn Thái, Hòa Minh) mở cửa cho khách ngoài với mức vé tham khảo khoảng 60.000đ/lượt, cùng lựa chọn giáp ranh như Hồ bơi ĐH Bách Khoa Đà Nẵng (54 Nguyễn Lương Bằng). Nên gọi quầy lễ tân trước khi đi vào giờ cao điểm chiều.',
+      notes: [
+        { label: 'Điểm bơi thực tế', value: 'Hồ bơi Khách sạn Xanh (64 Hoàng Văn Thái); ngoài ra có thể di chuyển nhanh sang Hồ bơi ĐH Bách Khoa (54 Nguyễn Lương Bằng) lân cận.' },
+        { label: 'Giá vé & lịch mở', value: 'Vé tham khảo tại Khách sạn Xanh khoảng 60.000đ/lượt; xác nhận khung giờ nhận khách ngoài và lịch lớp kèm trước khi tới.' },
+        { label: 'Di chuyển & chuẩn bị', value: 'Trục Hoàng Văn Thái thông thoáng, có chỗ để xe trong khuôn viên khách sạn; mang đủ kính bơi, mũ bơi cá nhân.' },
+      ],
+    },
+    en: {
+      advice:
+        'Hoa Khanh Ward (covering Hoa Khanh Nam, Hoa Minh, and Hoa Son) features Green Hotel Pool (64 Hoang Van Thai), with Da Nang University of Science and Technology Pool (54 Nguyen Luong Bang) just nearby. Confirm walk-in hours before afternoon peak times.',
+      notes: [
+        { label: 'Primary venues', value: 'Green Hotel Pool (64 Hoang Van Thai) and nearby DUT Pool (54 Nguyen Luong Bang).' },
+        { label: 'Reference admission', value: 'Green Hotel day pass is roughly 60,000 VND; confirm public swim hours at reception.' },
+        { label: 'Access & gear', value: 'On-site parking along Hoang Van Thai; bring your own swim cap and goggles.' },
+      ],
+    },
+  },
+  'hoc-boi-tphcm/thoi-an': {
+    vi: {
+      advice:
+        'Phường Thới An (hợp nhất Thới An và Thạnh Xuân, Quận 12 cũ) có Hồ bơi Thới An Riverside tại 161/9 Đường TA 13, giờ mở cửa tham khảo 06:00–20:00 và giá vé khoảng 25.000–35.000đ/lượt. Người học cũng có thể cân nhắc các điểm lân cận Quận 12 như Hồ bơi Bến Xưa (Hà Huy Giáp) hoặc Hồ bơi Tô Ký nếu gần trục di chuyển hơn.',
+      notes: [
+        { label: 'Giờ mở cửa tham khảo', value: '06:00 – 20:00 hàng ngày tại Hồ bơi Thới An Riverside (hỏi trước lịch nghỉ vệ sinh đầu tuần nếu đi Thứ Hai).' },
+        { label: 'Giá vé tham khảo', value: 'Khoảng 25.000 – 35.000đ/lượt tùy ca và độ tuổi.' },
+        { label: 'Di chuyển & gửi xe', value: 'Đường TA 13 kết nối trục Lê Văn Khương; kiểm tra cổng vào và chỗ gửi xe trực tiếp tại khu phức hợp.' },
+      ],
+    },
+    en: {
+      advice:
+        'Thoi An Ward (former Thoi An and Thanh Xuan in District 12) is served by Thoi An Riverside Pool at 161/9 TA 13 Street, operating roughly 06:00–20:00 with tickets around 25,000–35,000 VND. Nearby District 12 options include Ben Xua Pool and To Ky Pool.',
+      notes: [
+        { label: 'Reference hours', value: '06:00 – 20:00 daily; check Monday maintenance hours in advance.' },
+        { label: 'Reference admission', value: 'Approximately 25,000 – 35,000 VND per visit.' },
+        { label: 'Access & parking', value: 'Accessible via Le Van Khuong – TA 13 Street with on-site parking.' },
+      ],
+    },
+  },
+  'hoc-boi-lam-dong/phan-thiet': {
+    vi: {
+      advice:
+        'Phường Phan Thiết (hợp nhất Phú Trinh, Lạc Đạo, Bình Hưng) có hai điểm bơi trong khu vực Phú Trinh là Hồ bơi Xuân Mai (13 Trần Khánh Dư) và Hồ bơi Trường Năng Khiếu (162/32 Hải Thượng Lãn Ông). Do lịch mở cửa phục vụ khách ngoài và chiêu sinh theo mùa thường thay đổi giữa mùa học và mùa hè, nên kiểm tra trực tiếp trước khi đến.',
+      notes: [
+        { label: 'Địa điểm trong phường', value: 'Hồ bơi Xuân Mai (13 Trần Khánh Dư) và Hồ bơi Trường Năng Khiếu (162/32 Hải Thượng Lãn Ông).' },
+        { label: 'Lưu ý giờ & vé', value: 'Khung giờ tập và quy định bán vé lượt cho khách ngoài có thể khác nhau theo từng cơ sở; cần hỏi tại quầy hoặc quản lý.' },
+        { label: 'Di chuyển & chuẩn bị', value: 'Hai điểm đều nằm ngay khu trung tâm Phú Trinh – Phan Thiết; nên đi ca sáng sớm hoặc chiều mát để tránh nắng.' },
+      ],
+    },
+    en: {
+      advice:
+        'Phan Thiet Ward (covering Phu Trinh, Lac Dao, and Binh Hung) includes Xuan Mai Pool (13 Tran Khanh Du) and Binh Thuan Sports Gifted School Pool (162/32 Hai Thuong Lan Ong). Check public swim hours ahead as schedules shift between school terms and summer.',
+      notes: [
+        { label: 'Local venues', value: 'Xuan Mai Pool (13 Tran Khanh Du) and Binh Thuan Gifted School Pool (162/32 Hai Thuong Lan Ong).' },
+        { label: 'Schedule check', value: 'Verify walk-in hours and ticketing rules for outside visitors before arriving.' },
+        { label: 'Access & timing', value: 'Both sit in central Phu Trinh; early morning or late afternoon offers cooler outdoor conditions.' },
+      ],
+    },
+  },
+  'hoc-boi-ca-mau/hoa-binh': {
+    vi: {
+      advice:
+        'Xã Hòa Bình (trục Quốc lộ 1A, Bạc Liêu cũ nay thuộc tỉnh Cà Mau) có điểm bơi địa phương là Hồ bơi Hòa Bình tại Nhà nghỉ – Hồ bơi Hòa Bình trên Quốc lộ 1A. Bể mở cửa tham khảo 06:30–18:30 với mức vé khoảng 30.000đ/lượt, thuận tiện cho người học khu vực dọc Quốc lộ 1A.',
+      notes: [
+        { label: 'Giờ mở cửa tham khảo', value: 'Khoảng 06:30 – 18:30 hàng ngày.' },
+        { label: 'Giá vé tham khảo', value: 'Khoảng 30.000đ/người/lượt (xác nhận lại giá vé hiện hành tại quầy).' },
+        { label: 'Di chuyển', value: 'Nằm ngay mặt trục Quốc lộ 1A qua khu vực thị trấn Hòa Bình cũ, dễ tìm và có chỗ đậu xe.' },
+      ],
+    },
+    en: {
+      advice:
+        'Hoa Binh Commune along National Highway 1A (former Bac Lieu, now Ca Mau) is served locally by Hoa Binh Pool operating roughly 06:30–18:30 at around 30,000 VND per session.',
+      notes: [
+        { label: 'Reference hours', value: '06:30 – 18:30 daily.' },
+        { label: 'Reference admission', value: 'Roughly 30,000 VND per visit.' },
+        { label: 'Access', value: 'Directly on National Highway 1A in former Hoa Binh Town.' },
+      ],
+    },
+  },
 };
