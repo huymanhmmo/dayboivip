@@ -3004,4 +3004,904 @@ export const communePracticalNotes: Record<string, { vi: CommunePracticalNote; e
       ],
     },
   },
+  'hoc-boi-ha-noi/xuan-phuong': {
+    vi: {
+      advice:
+        'Phường Xuân Phương (hợp nhất Phương Canh, Xuân Phương cùng phần Đại Mỗ, Tây Mỗ, Vân Canh, Minh Khai) nằm ngay cạnh trục Trần Hữu Dực – Đường 70, thuận tiện sang bể bốn mùa KĐT FLC Premier Parc Đại Mỗ, bể Đức Diễn và cụm Smart City.',
+      notes: [
+        { label: 'Các bể gần thuận tiện', value: 'Bể bơi KĐT FLC Premier Parc Đại Mỗ (Lê Quang Đạo kéo dài), Bể bốn mùa Từ Liêm (2 Đức Diễn) và cụm Smart City lân cận.' },
+        { label: 'Đi lại qua cầu vượt Trần Hữu Dực', value: 'Từ Xuân Phương – Phương Canh chạy thẳng Trần Hữu Dực sang Mỹ Đình hoặc rẽ QL32 về Đức Diễn chỉ mất 10 phút.' },
+        { label: 'Lưu ý học mùa đông', value: 'Ưu tiên bể nước ấm Đức Diễn hoặc FLC Đại Mỗ để không gián đoạn khóa bơi khi gió mùa về.' },
+      ],
+    },
+    en: {
+      advice:
+        'Xuan Phuong Ward (combining Phuong Canh and Xuan Phuong west of My Dinh) links directly via Tran Huu Duc Blvd to indoor heated pools at FLC Premier Parc Dai Mo and Duc Dien.',
+      notes: [
+        { label: 'Closest indoor options', value: 'FLC Premier Parc Dai Mo Pool (Le Quang Dao ext.) and Tu Liem 4-Season Pool (2 Duc Dien).' },
+        { label: 'Commute', value: 'About 10 minutes across Tran Huu Duc overpass toward My Dinh or Highway 32.' },
+        { label: 'Check ahead', value: 'Verify guest ticket fees and private coaching access at FLC reception.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/dong-ngac': {
+    vi: {
+      advice:
+        'Phường Đông Ngạc mới (gộp Đức Thắng, Cổ Nhuế 2, Thụy Phương và Đông Ngạc) sở hữu ngay bể bốn mùa nước ấm muối khoáng Ecohome 3 và bể mái vòm 9 làn của Học viện Tài chính, rất thuận cho sinh viên và gia đình Bắc Từ Liêm cũ.',
+      notes: [
+        { label: 'Bể bơi trong phường', value: 'Bể bơi Bốn Mùa Ecohome (KĐT Ecohome 3, Tân Xuân — gia nhiệt muối khoáng) và Bể Học viện Tài chính (58 Lê Văn Hiến — 9 làn mái vòm).' },
+        { label: 'Chọn theo mùa vụ', value: 'Học viện Tài chính mở chủ yếu vào mùa nắng nóng; mùa thu đông nên chọn Ecohome 3 hoặc Aqua-Tots Tây Hồ lân cận.' },
+        { label: 'Di chuyển trục Tân Xuân – Cổ Nhuế', value: 'Gần chân cầu Thăng Long và nút Phạm Văn Đồng nên đi sớm nếu tập vào khung 17:30.' },
+      ],
+    },
+    en: {
+      advice:
+        'Dong Ngac Ward (combining Duc Thang, Co Nhue 2, Thuy Phuong, and Dong Ngac near Thang Long Bridge) hosts Ecohome 3’s heated saltwater indoor pool alongside the 9-lane Academy of Finance pool.',
+      notes: [
+        { label: 'Local venues', value: 'Ecohome Four-Season Pool (Ecohome 3, Tan Xuan St. — heated saltwater) and Academy of Finance Pool (58 Le Van Hien — seasonal 9 lanes).' },
+        { label: 'All-weather pick', value: 'Ecohome maintains warm indoor water in winter while the campus pool fits warm-weather student lap swimming.' },
+        { label: 'Check ahead', value: 'Confirm outside-visitor slots at Ecohome and campus hours at 58 Le Van Hien.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/linh-nam': {
+    vi: {
+      advice:
+        'Phường Lĩnh Nam (hợp nhất Lĩnh Nam, Thanh Trì, Trần Phú, Yên Sở cũ) nằm ven đê Hữu Hồng phía Đông Nam, thuận đường qua Ngọc Hồi tới Green Pool Thanh Trì hoặc lên cầu Vĩnh Tuy sang khu Times City – Long Biên.',
+      notes: [
+        { label: 'Hướng bể bốn mùa gần nhất', value: 'Green Pool Thanh Trì (ngõ 673 Ngọc Hồi), Times City (458 Minh Khai) và Housinco Tân Triều.' },
+        { label: 'Trục đường Tam Trinh – Lĩnh Nam', value: 'Một số đoạn Tam Trinh đang mở rộng dễ ùn xe tải nhẹ; chọn ca tối sau 19:00 hoặc sáng sớm cuối tuần đi sẽ thoáng hơn.' },
+        { label: 'Gợi ý cho trẻ em', value: 'Green Pool Thanh Trì nằm trong Trung tâm VHTT, giáo viên có bằng sư phạm thể thao kèm trẻ rất sát.' },
+      ],
+    },
+    en: {
+      advice:
+        'Linh Nam Ward spans southeast Hanoi along the Red River dike, connecting smoothly toward Green Pool Thanh Tri on Ngoc Hoi or north to Times City and AEON Long Bien.',
+      notes: [
+        { label: 'Nearest indoor pools', value: 'Green Pool Thanh Tri (673 Ngoc Hoi), Times City 4-Season Pool (458 Minh Khai), and Renaissance AEON Long Bien.' },
+        { label: 'Traffic tip', value: 'Tam Trinh roadworks can slow afternoon commutes; morning weekend slots offer smoother access.' },
+        { label: 'Family note', value: 'Green Pool Thanh Tri runs year-round heated lanes inside the district sports compound.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/phu-thuong': {
+    vi: {
+      advice:
+        'Phường Phú Thượng (hợp nhất Phú Thượng, Xuân La, Xuân Đỉnh và Xuân Tảo) bao trọn KĐT Ciputra và Starlake Tây Hồ Tây, nơi tập trung trường bơi quốc tế Aqua-Tots Tây Hồ và cụm bể bốn mùa Ecohome – Cổ Nhuế.',
+      notes: [
+        { label: 'Bể bơi nổi bật khu vực', value: 'Aqua-Tots Tây Hồ (Lô H3-LC KĐT Starlake — chuẩn Mỹ nước ấm 30–32°C), Bể bốn mùa Ecohome 3 và Green Pool 20 Thụy Khuê.' },
+        { label: 'Thuận tiện cho cư dân Ciputra – Starlake', value: 'Nhiều gia đình chọn Aqua-Tots cho trẻ mầm non – tiểu học nhờ quy trình giám sát chặt và phòng thay đồ gia đình.' },
+        { label: 'Di chuyển Võ Chí Công – Lạc Long Quân', value: 'Đường Võ Chí Công rộng rãi giúp đưa đón con học bơi từ cầu Nhật Tân sang rất nhanh.' },
+      ],
+    },
+    en: {
+      advice:
+        'Phu Thuong Ward covers Ciputra and Starlake in northwest Hanoi, anchored by Aqua-Tots Tay Ho inside Starlake and heated neighborhood pools near Thang Long Bridge.',
+      notes: [
+        { label: 'Highlighted pools', value: 'Aqua-Tots Tay Ho (Lot H3-LC Starlake — 30–32°C kids swim school), Ecohome 3 Pool, and Green Pool Thuy Khue.' },
+        { label: 'Expat & family hub', value: 'Wide Vo Chi Cong avenues give fast drop-off access for families living across Ciputra and West Lake.' },
+        { label: 'Booking tip', value: 'Schedule Aqua-Tots placement assessments ahead for weekday after-school slots.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/phuc-loi': {
+    vi: {
+      advice:
+        'Phường Phúc Lợi (gồm phần Phúc Lợi, Việt Hưng, Giang Biên, Thạch Bàn và Cổ Bi) có mật độ bể bơi bốn mùa trong nhà rất cao, nổi bật quanh khu Việt Hưng – Mai Phúc và sát trục Chu Huy Mân.',
+      notes: [
+        { label: 'Các bể ngay gần nhà', value: 'Bể bốn mùa Mai Phúc (190 Mai Phúc), Bể bốn mùa Olympia Việt Hưng (Lô TH05 KĐT Việt Hưng) và Green House CT17 Việt Hưng.' },
+        { label: 'Công nghệ nước & mùa vụ', value: 'Cả 3 cơ sở đều có gia nhiệt nước ấm quanh năm; Olympia Việt Hưng dùng hệ thống lọc tuần hoàn kiểu Nhật.' },
+        { label: 'Gửi xe & đón trẻ', value: 'Đường nội bộ KĐT Việt Hưng và phố Mai Phúc thoáng rộng, dễ dừng đỗ ô tô gia đình.' },
+      ],
+    },
+    en: {
+      advice:
+        'Phuc Loi Ward spans eastern Long Bien around Viet Hung and Mai Phuc, giving families three year-round heated indoor pools within a few minutes’ drive.',
+      notes: [
+        { label: 'Nearby heated pools', value: 'Mai Phuc 4-Season Pool (190 Mai Phuc), Olympia Viet Hung (Lot TH05), and Green House CT17.' },
+        { label: 'Year-round standard', value: 'All three maintain warm indoor lanes suitable for children’s lessons through northern winters.' },
+        { label: 'Easy drop-off', value: 'Spacious Viet Hung streets offer stress-free car parking right outside.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/viet-hung': {
+    vi: {
+      advice:
+        'Phường Việt Hưng (hợp nhất Giang Biên, Phúc Đồng, Việt Hưng và Phúc Lợi) là trung tâm khu đô thị phía Bắc Long Biên, sở hữu hai bể bốn mùa tiêu chuẩn ngay trong KĐT Việt Hưng và bể Mai Phúc cách chỉ 5 phút.',
+      notes: [
+        { label: 'Bể bốn mùa trong địa bàn', value: 'Bể bơi Bốn Mùa Olympia Việt Hưng (Lô TH05 KĐT Việt Hưng), Green House CT17 Việt Hưng (tòa GH6) và Bể Mai Phúc (190 Mai Phúc).' },
+        { label: 'Lựa chọn cho cả bé và người lớn', value: 'Olympia Việt Hưng tách rõ khu trẻ em và khu người lớn; Green House có nhiều cây xanh yên tĩnh.' },
+        { label: 'Kết nối AEON Mall Cổ Linh', value: 'Từ Việt Hưng chạy thẳng Đoàn Khuê – Cổ Linh cũng tới AEON Mall trong vòng 10 phút.' },
+      ],
+    },
+    en: {
+      advice:
+        'Viet Hung Ward anchors northern Long Bien’s planned urban quarter, housing Olympia Viet Hung, Green House CT17, and nearby Mai Phuc heated indoor pools.',
+      notes: [
+        { label: 'In-ward options', value: 'Olympia Viet Hung (Lot TH05) and Green House CT17 (GH6 Tower), plus Mai Phuc 4-Season Pool (190 Mai Phuc).' },
+        { label: 'Family fit', value: 'Separate shallow youth areas and quiet residential streets suit beginner swim lessons.' },
+        { label: 'Bonus nearby', value: 'Renaissance Pool at AEON Mall Long Bien is a 10-minute straight drive south.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/vinh-hung': {
+    vi: {
+      advice:
+        'Phường Vĩnh Hưng mới (gộp Vĩnh Hưng cùng phần Lĩnh Nam, Thanh Trì, Vĩnh Tuy) nằm kề sát đại đô thị Times City trên trục Minh Khai – Tam Trinh, thuận tiện nhất là tiếp cận cụm bể bốn mùa Times City hoặc sang Green Pool Thanh Trì.',
+      notes: [
+        { label: 'Bể gần sát ranh', value: 'Bể Bốn Mùa Vinhomes Times City (Tầng hầm B2 tòa T18, 458 Minh Khai) và Green Pool Thanh Trì (ngõ 673 Ngọc Hồi).' },
+        { label: 'Quy định vào cửa', value: 'Bể Times City ưu tiên cư dân hoặc học viên có đối tác liên kết/bảo lãnh; Green Pool Thanh Trì đón khách ngoài theo vé lượt hoặc khóa.' },
+        { label: 'Lưu ý giao thông Minh Khai', value: 'Nên đi sớm trước 17:00 hoặc sau 19:00 để tránh giờ tan tầm chân cầu Vĩnh Tuy.' },
+      ],
+    },
+    en: {
+      advice:
+        'Vinh Hung Ward sits adjacent to Times City and the Vinh Tuy Bridge corridor, putting Times City’s basement 4-season pools and Green Pool Thanh Tri minutes away.',
+      notes: [
+        { label: 'Closest heated pools', value: 'Vinhomes Times City 4-Season Pool (458 Minh Khai) and Green Pool Thanh Tri (673 Ngoc Hoi).' },
+        { label: 'Access difference', value: 'Times City enforces resident/partner rules while Green Pool Thanh Tri sells walk-in tickets and course packages.' },
+        { label: 'Commute note', value: 'Minh Khai near Vinh Tuy ramp slows down around 17:30—plan morning or later evening swims.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/xuan-dinh': {
+    vi: {
+      advice:
+        'Phường Xuân Đỉnh mới (gồm Xuân Đỉnh cùng phần Cổ Nhuế 1, Xuân La, Xuân Tảo) ôm trục Phạm Văn Đồng – Võ Chí Công – Ngoại Giao Đoàn, tập trung đồng thời trường bơi trẻ em quốc tế, bể 50m học viện và bể chung cư bốn mùa.',
+      notes: [
+        { label: 'Cụm bể trong bán kính 3 km', value: 'Aqua-Tots Tây Hồ (Starlake), Bể Bốn Mùa Green Stars (234 Phạm Văn Đồng) và Bể 50m Học viện Kỹ thuật Quân sự (236 Hoàng Quốc Việt).' },
+        { label: 'Phân loại cho từng đối tượng', value: 'Trẻ mầm non chọn Aqua-Tots; cư dân Ngoại Giao Đoàn / Green Stars tiện tập nước ấm tại 234 Phạm Văn Đồng; sinh viên bơi hè chọn HVKTQS.' },
+        { label: 'Đi lại Vành đai 3 trên cao', value: 'Trục Phạm Văn Đồng mới thông thoáng nhưng các lối rẽ vào khu tập thể cần chú ý làn đường.' },
+      ],
+    },
+    en: {
+      advice:
+        'Xuan Dinh Ward borders Starlake and the Diplomatic Corps district along Pham Van Dong, uniting an international kids swim school, indoor condo heated lanes, and a 50m outdoor campus pool.',
+      notes: [
+        { label: 'Pools within 3 km', value: 'Aqua-Tots Tay Ho (Starlake), Green Stars 4-Season Pool (234 Pham Van Dong), and Military Technical Academy 50m Pool.' },
+        { label: 'Match by need', value: 'Aqua-Tots excels for preschool water safety; Green Stars provides winter lap heat; MTA offers summer 50m endurance.' },
+        { label: 'Check ahead', value: 'Confirm seasonal opening months before heading to the outdoor MTA 50m pool.' },
+      ],
+    },
+  },
+  'hoc-boi-ha-noi/yen-so': {
+    vi: {
+      advice:
+        'Phường Yên Sở mới (hợp nhất Thịnh Liệt, Yên Sở, Tứ Hiệp và phần Hoàng Liệt) nằm ở cửa ngõ phía Nam quanh công viên Yên Sở – Giải Phóng – Linh Đàm, dễ tiếp cận loạt bể bốn mùa tại Linh Đường và Ngọc Hồi.',
+      notes: [
+        { label: 'Bể bốn mùa lân cận 5–10 phút', value: 'Green Pool Hoàng Mai (5 Linh Đường), Rainbow Linh Đàm (tầng 22 tòa A2-CT2) và Green Pool Thanh Trì (ngõ 673 Ngọc Hồi).' },
+        { label: 'Tập luyện cuối tuần', value: 'Kết hợp dạo công viên Yên Sở rồi cho trẻ học bơi tại cụm Linh Đàm rất tiện cho cả gia đình.' },
+        { label: 'Chú ý nút Pháp Vân', value: 'Khu vực cửa ngõ Giải Phóng – Pháp Vân đông xe khách liên tỉnh vào cuối tuần; nên di chuyển theo đường nội khu Gamuda – Tam Trinh.' },
+      ],
+    },
+    en: {
+      advice:
+        'Yen So Ward anchors southern Hanoi around Yen So Park, linking within 5–10 minutes to heated indoor pools in Linh Dam and Thanh Tri.',
+      notes: [
+        { label: 'Nearby heated pools', value: 'Green Pool Hoang Mai (5 Linh Duong), Rainbow Linh Dam (22nd fl.), and Green Pool Thanh Tri (673 Ngoc Hoi).' },
+        { label: 'Family routine', value: 'Easy weekend pairing with Yen So Park activities for south-Hanoi families.' },
+        { label: 'Traffic tip', value: 'Expect heavier weekend coach traffic near Phap Van interchange; use inner Linh Dam or Tam Trinh routes.' },
+      ],
+    },
+  },
+  'hoc-boi-tphcm/an-hoi-dong': {
+    vi: {
+      advice:
+        'Phường An Hội Đông (hợp nhất Phường 15 và 16 quận Gò Vấp cũ quanh Thống Nhất – Lê Đức Thọ – Xóm Mới) sở hữu Hồ bơi Đạt Đức ngay trên trục Thống Nhất và nằm sát Hồ bơi Làng Hoa.',
+      notes: [
+        { label: 'Hồ bơi trong và sát ranh', value: 'Hồ bơi Đạt Đức (410 Thống Nhất — nhiều bóng cây xanh, chia khu trẻ em) và Hồ bơi Làng Hoa (57/1 Lê Văn Thọ — lọc ozone).' },
+        { label: 'Lựa chọn cho trẻ nhạy cảm clo', value: 'Hồ Làng Hoa lân cận ứng dụng lọc ozone ít mùi clo; Hồ Đạt Đức thuận tiện đi bộ/xe máy ngay trục Thống Nhất.' },
+        { label: 'Khung giờ thoáng', value: 'Ca sáng từ 06:00–08:30 tại cả hai hồ thường ít đông hơn chiều cuối tuần.' },
+      ],
+    },
+    en: {
+      advice:
+        'An Hoi Dong Ward (covering former Go Vap Wards 15 and 16 along Thong Nhat) sits right beside neighborhood Dat Duc Pool and ozone-treated Lang Hoa Pool.',
+      notes: [
+        { label: 'Closest local pools', value: 'Dat Duc Pool (410 Thong Nhat — tree-shaded with separate kids zone) and Lang Hoa Pool (57/1 Le Van Tho — ozone filtration).' },
+        { label: 'Comfort tip', value: 'Lang Hoa’s ozone system is gentler on sensitive eyes; morning hours are calmest.' },
+        { label: 'Check ahead', value: 'Confirm opening hours and weekday youth lane closures at the gate.' },
+      ],
+    },
+  },
+  'hoc-boi-tphcm/hoa-binh': {
+    vi: {
+      advice:
+        'Phường Hòa Bình (hợp nhất Phường 5 và 14 Quận 11 cũ quanh trục Hòa Bình – Lạc Long Quân – Ông Ích Khiêm) nằm đối diện Công viên nước Đầm Sen và cách Hồ bơi Phú Thọ chưa tới 10 phút.',
+      notes: [
+        { label: 'Lựa chọn sát bên', value: 'Công viên nước Đầm Sen (3 Hòa Bình), Hồ bơi Phú Thọ (215A Lý Thường Kiệt) và Hồ bơi Lý Thánh Tông (180/22 Lý Thánh Tông hướng Tân Phú).' },
+        { label: 'Tách mục tiêu vui chơi vs học kỹ thuật', value: 'Đầm Sen hợp cho trẻ vui chơi làm quen nước; học kỹ thuật bài bản nên sang cụm 3 hồ Phú Thọ hoặc Lý Thánh Tông có phần mái che.' },
+        { label: 'Giao thông Lũy Bán Bích – Hòa Bình', value: 'Đoạn trước cổng Đầm Sen đông đúc vào Chủ nhật và ngày lễ; đi tập nên chọn ca sáng ngày thường.' },
+      ],
+    },
+    en: {
+      advice:
+        'Hoa Binh Ward (combining former District 11 Wards 5 and 14 beside Dam Sen Park) places residents within minutes of Dam Sen Water Park, Phu Tho Sports Complex, and Ly Thanh Tong Pool.',
+      notes: [
+        { label: 'Nearby venues', value: 'Phu Tho Sports Complex (215A Ly Thuong Kiet), Ly Thanh Tong Pool (180/22 Ly Thanh Tong), and Dam Sen (3 Hoa Binh).' },
+        { label: 'Right pick for lessons', value: 'Pick Phu Tho or partially shaded Ly Thanh Tong for structured lessons; reserve Dam Sen for recreational water play.' },
+        { label: 'Weekend crowds', value: 'Roads beside Dam Sen get congested on Sundays—book weekday morning or early afternoon slots.' },
+      ],
+    },
+  },
+  'hoc-boi-tphcm/minh-phung': {
+    vi: {
+      advice:
+        'Phường Minh Phụng (hợp nhất Phường 1, 7 và 16 Quận 11 cũ dọc trục Minh Phụng – Ba Tháng Hai – Hồng Bàng) kết nối cực gần cả cụm hồ Quận 6 (Phú Lâm, Nhà Thiếu nhi Quận 6) lẫn cụm Phú Thọ và Quận 5.',
+      notes: [
+        { label: 'Hồ bơi trong bán kính 2 km', value: 'Hồ bơi Nhà Thiếu nhi Quận 6 (212 Nguyễn Văn Luông), Hồ bơi Phú Lâm (157 Kinh Dương Vương), Hồ bơi Phú Thọ (215A Lý Thường Kiệt) và Hồ bơi Tản Đà (69 Tản Đà — có mái che).' },
+        { label: 'Chọn hồ có mái che', value: 'Hồ bơi Tản Đà có mái che kín chắn nắng mưa rất tiện nếu muốn học vào khung giờ trưa.' },
+        { label: 'Hỏi lịch thay nước', value: 'Các hồ công lập khu vực Quận 6 – Quận 11 thường nghỉ vệ sinh Thứ Hai; nên xác nhận trước khi đi.' },
+      ],
+    },
+    en: {
+      advice:
+        'Minh Phung Ward (covering former District 11 Wards 1, 7, and 16 around 3 Thang 2 and Minh Phung) sits within 2 km of District 6, Phu Tho, and Chinatown covered pools.',
+      notes: [
+        { label: 'Nearby options within 2 km', value: 'District 6 Children’s House Pool (212 Nguyen Van Luong), Phu Tho Complex, and roofed Tan Da Pool (69 Tan Da).' },
+        { label: 'Sun protection', value: 'Tan Da Pool offers full overhead shelter if scheduling daytime or rainy-season classes.' },
+        { label: 'Check ahead', value: 'Verify Monday municipal maintenance closures before going.' },
+      ],
+    },
+  },
+  'hoc-boi-tphcm/thuan-an': {
+    vi: {
+      advice:
+        'Phường Thuận An mới (gồm Hưng Định, An Thạnh và An Sơn vùng ven sông Sài Gòn — nay thuộc TP.HCM) có điểm tập quen thuộc là Hồ bơi Tiên Phong tại An Thạnh cũ và kết nối nhanh sang cụm Lái Thiêu trên trục QL13.',
+      notes: [
+        { label: 'Hồ bơi trong & sát địa bàn', value: 'Hồ bơi Tiên Phong (99E/2 An Thạnh 15 — tách khu người lớn và trẻ nhỏ) và cụm Hồ bơi Nhật An tại phường Lái Thiêu kế bên.' },
+        { label: 'Giao thông vùng An Sơn – Hưng Định', value: 'Đường ĐT745 qua chợ Búng khá hẹp giờ tan tầm; hẹn học kèm nên chừa thêm thời gian di chuyển.' },
+        { label: 'Xác nhận giờ mở cửa', value: 'Hỏi trực tiếp quản lý hồ về suất mở tự do và lịch giáo viên dạy kèm từng buổi.' },
+      ],
+    },
+    en: {
+      advice:
+        'Thuan An Ward (combining Hung Dinh, An Thanh, and An Son along the Saigon River, now part of HCMC) is served locally by Tien Phong Pool and sits minutes from Lai Thieu.',
+      notes: [
+        { label: 'Local pools', value: 'Tien Phong Pool (99E/2 An Thanh 15 — separate kids and adult areas) and nearby Nhat An Pool in Lai Thieu.' },
+        { label: 'Commute note', value: 'Allow extra travel buffer along DT745 near Bung Market during afternoon rush.' },
+        { label: 'Check ahead', value: 'Verify current ticket fees, opening hours, and coach availability directly at the gate.' },
+      ],
+    },
+  },
+  'hoc-boi-hai-phong/an-bien': {
+    vi: {
+      advice:
+        'Phường An Biên (hợp nhất An Dương, An Biên, Trần Nguyên Hãn và Vĩnh Niệm thuộc nội thành Hải Phòng) kết nối thẳng dọc trục Trần Nguyên Hãn – Hồ Sen – Võ Nguyên Giáp tới hàng loạt bể bốn mùa nước ấm.',
+      notes: [
+        { label: 'Cụm bể sát ranh 5–10 phút', value: 'Bể Bốn Mùa Hồ Sen (10 Hồ Sen — đáy thoai thoải 0,8–1,4m), CT Pool Hoàng Huy Commerce (Võ Nguyên Giáp — điện phân muối) và Bể nước mặn Cựu Viên (cầu Niệm).' },
+        { label: 'Lựa chọn qua cầu Niệm', value: 'Từ khu Vĩnh Niệm – An Dương qua cầu Niệm sang Cựu Viên hoặc Hải Long (91 Quán Trữ) cũng rất gần.' },
+        { label: 'Tập mùa đông đất Cảng', value: 'Tất cả các cơ sở lân cận kể trên đều là bể trong nhà hoặc có mái che nước ấm quanh năm.' },
+      ],
+    },
+    en: {
+      advice:
+        'An Bien Ward links inner Hai Phong neighborhoods toward both Ho Sen 4-Season Pool, CT Pool Hoang Huy Commerce, and across Niem Bridge to Cuu Vien saltwater pools.',
+      notes: [
+        { label: 'Closest heated pools', value: 'Ho Sen 4-Season Pool (10 Ho Sen), CT Pool Hoang Huy Commerce (Vo Nguyen Giap), and Cuu Vien Saltwater Pool.' },
+        { label: 'Beginner-friendly', value: 'Ho Sen offers gradual 0.8–1.4m depths while Hoang Huy and Cuu Vien use gentle saltwater filtration.' },
+        { label: 'Check ahead', value: 'Verify walk-in passes vs club membership at Hoang Huy Commerce.' },
+      ],
+    },
+  },
+  'hoc-boi-hai-phong/an-duong': {
+    vi: {
+      advice:
+        'Phường An Dương (gộp Thị trấn An Dương, Nam Sơn, An Hải, Lê Lợi và Đồng Thái) nằm ở cửa ngõ phía Tây Hải Phòng dọc Quốc lộ 5, sở hữu cả bể công lập trung tâm lẫn hai bể tư nhân nổi tiếng là Biển Đông và Muối khoáng Trang Quan.',
+      notes: [
+        { label: 'Bể bơi trong khu vực An Dương', value: 'Bể bơi Trung tâm VHTT An Dương, Trung tâm Bơi lặn Biển Đông (Quỳnh Hoàng — có mái che, lọc Tây Ban Nha) và Bể muối khoáng Trang Quan (ngõ 54 Chùa Nghèo, An Đồng).' },
+        { label: 'Ưu điểm muối khoáng & mái che', value: 'Trang Quan dùng muối khoáng nhẹ mắt; Biển Đông có mái che mát phục vụ các ca học ban ngày.' },
+        { label: 'Lưu ý trục QL5 – Tôn Đức Thắng', value: 'Hạn chế đi qua ngã tư Quán Toan giờ cao điểm xe container; ưu tiên lối đường Máng Nước hoặc cầu An Đồng.' },
+      ],
+    },
+    en: {
+      advice:
+        'An Duong Ward anchors western Hai Phong along Highway 5, combining a municipal sports pool with covered Bien Dong Pool and gentle-water Trang Quan Mineral Salt Pool.',
+      notes: [
+        { label: 'Local venues', value: 'An Duong Sports Center Pool, Bien Dong Swim Center (roofed), and Trang Quan Salt Pool (An Dong).' },
+        { label: 'Kid-friendly water', value: 'Trang Quan’s mineral salt treatment reduces chlorine sting for sensitive swimmers.' },
+        { label: 'Traffic tip', value: 'Watch heavy truck traffic on Highway 5; local backroads through An Dong are calmer for family drop-offs.' },
+      ],
+    },
+  },
+  'hoc-boi-hai-phong/kien-an': {
+    vi: {
+      advice:
+        'Phường Kiến An (hợp nhất Bắc Sơn, Trần Thành Ngọ, Đồng Hòa, Nam Sơn) sở hữu cụm bể bơi đa dạng từ bể nước mặn bốn mùa đầu tiên tại Hải Phòng ở Cựu Viên tới bể bốn mùa Hải Long và bể 50m ĐH Hải Phòng.',
+      notes: [
+        { label: 'Cụm bể trong phường', value: 'Bể bơi nước mặn Cựu Viên (Bắc Sơn — điện phân Pháp + Jacuzzi, 3 mức sâu 0,4/0,8/1,2m), Bể bốn mùa Hải Long (91 Quán Trữ — kín gió) và Bể 50m ĐH Hải Phòng (171 Phan Đăng Lưu).' },
+        { label: 'Chọn theo thời tiết', value: 'Mùa đông và ngày mưa nên chọn Cựu Viên hoặc Hải Long; mùa hè sinh viên và người tập cự ly có thể qua bể 50m ĐH Hải Phòng.' },
+        { label: 'Đa dạng độ sâu cho trẻ nhỏ', value: 'Cựu Viên phân rõ khu 0,4m và 0,8m cực kỳ an toàn cho trẻ mới làm quen nước.' },
+      ],
+    },
+    en: {
+      advice:
+        'Kien An Ward (uniting Bac Son, Tran Thanh Ngo, and Dong Hoa) stands out with Hai Phong’s pioneer Cựu Viên 3-depth saltwater pool, heated Hai Long Pool, and Hai Phong University’s 50m pool.',
+      notes: [
+        { label: 'In-ward options', value: 'Cuu Vien Saltwater Pool (Bac Son — 0.4/0.8/1.2m basins), Hai Long 4-Season Pool (91 Quan Tru), and HPU 50m Campus Pool (171 Phan Dang Luu).' },
+        { label: 'Seasonal fit', value: 'Cuu Vien and Hai Long operate comfortably year-round while HPU offers summer 50m training.' },
+        { label: 'Check ahead', value: 'Verify public hours at the university campus during academic terms.' },
+      ],
+    },
+  },
+  'hoc-boi-cao-bang/thuc-phan': {
+    vi: {
+      advice:
+        'Phường Thục Phán (hợp nhất Hợp Giang, Sông Hiến, Đề Thám và Hưng Đạo) là trung tâm TP. Cao Bằng cũ, nơi quy tụ cả bể bơi trong nhà nước ấm 5 sao tại phố Kim Đồng và bể thể thao công lập của tỉnh.',
+      notes: [
+        { label: 'Các bể tại trung tâm', value: 'Hồ bơi Trong nhà Khách sạn Mường Thanh Luxury Cao Bằng (042 Kim Đồng — kín gió bốn mùa) và Bể Trung tâm HL&TĐ TDTT Cao Bằng (Kim Đồng — ngoài trời chuẩn thi đấu).' },
+        { label: 'Học bơi mùa lạnh vùng núi', value: 'Cao Bằng rét sâu từ cuối thu đến đầu xuân; chỉ nên cho trẻ tập trong bể kín gió nước ấm tại khu Kim Đồng.' },
+        { label: 'Kiểm tra vé khách ngoài', value: 'Liên hệ trước lễ tân Mường Thanh Luxury để hỏi giờ nhận khách không lưu trú và suất mời HLV.' },
+      ],
+    },
+    en: {
+      advice:
+        'Thuc Phan Ward unites central Cao Bang around Kim Dong St., combining an enclosed heated 5-star hotel pool for winter months with the provincial outdoor training pool.',
+      notes: [
+        { label: 'Central venues', value: 'Muong Thanh Luxury Indoor Pool (042 Kim Dong) and Provincial Sports Training Pool (Kim Dong).' },
+        { label: 'Mountain winter note', value: 'Enclosed hotel heating makes winter swim lessons viable despite sharp northern highland cold.' },
+        { label: 'Check ahead', value: 'Confirm hotel day-pass access at Muong Thanh reception before visiting.' },
+      ],
+    },
+  },
+  'hoc-boi-tuyen-quang/ha-giang-1': {
+    vi: {
+      advice:
+        'Phường Hà Giang 1 (hợp nhất Nguyễn Trãi, Quang Trung, Phương Thiện và Phương Độ) nằm dọc trục đường Nguyễn Trãi phía Nam Hà Giang cũ, gắn liền với cụm bể khách sạn Yên Biên Luxury và kết nối vài phút qua phường Hà Giang 2.',
+      notes: [
+        { label: 'Cụm bể trung tâm Hà Giang cũ', value: 'Hồ bơi Khách sạn Yên Biên Luxury (517 Nguyễn Trãi — ngoài trời) và Tổ hợp Bơi lội Bốn Mùa H2T (192 Lý Thường Kiệt, phường Hà Giang 2 kế bên — nước ấm 28–32°C).' },
+        { label: 'Lựa chọn khi trời rét', value: 'H2T ở 192 Lý Thường Kiệt duy trì nước ấm 28–32°C quanh năm, rất hữu ích cho trẻ em vào mùa đông miền núi.' },
+        { label: 'Hỏi lịch mở cửa trước', value: 'Gọi kiểm tra khung giờ đón khách ngoài tại Yên Biên Luxury hoặc hotline H2T (0978 204 996).' },
+      ],
+    },
+    en: {
+      advice:
+        'Ha Giang 1 Ward anchors southern central Ha Giang along Nguyen Trai St., right beside Yen Bien Luxury Hotel Pool and minutes from H2T’s year-round heated complex in Ha Giang 2.',
+      notes: [
+        { label: 'Main options', value: 'Yen Bien Luxury Hotel Pool (517 Nguyen Trai — outdoor) and nearby H2T 4-Season Pool (192 Ly Thuong Kiet — 28–32°C heated).' },
+        { label: 'Cold season pick', value: 'Head five minutes north to H2T for reliable indoor warm water in winter.' },
+        { label: 'Check ahead', value: 'Confirm hotel guest-pass fees at Yen Bien or call H2T ahead for youth slot schedules.' },
+      ],
+    },
+  },
+  'hoc-boi-tuyen-quang/ha-giang-2': {
+    vi: {
+      advice:
+        'Phường Hà Giang 2 (hợp nhất Ngọc Hà, Trần Phú, Minh Khai và phần Quang Trung) là khu trung tâm bờ Đông sông Lô, sở hữu Tổ hợp Bơi lội Bốn Mùa H2T trang bị máy cấp nhiệt nước ấm quanh năm hiếm có tại vùng cực Bắc.',
+      notes: [
+        { label: 'Bể nước ấm trọng điểm', value: 'Tổ hợp Bơi lội Bốn Mùa H2T Hà Giang (192 Lý Thường Kiệt, Trần Phú cũ — gia nhiệt tự động 28–32°C, ĐT 0978 204 996).' },
+        { label: 'Lựa chọn ngoài trời gần kề', value: 'Cụm Hồ bơi Khách sạn Yên Biên Luxury (517 Nguyễn Trãi) ngay bên kia cầu Yên Biên.' },
+        { label: 'Phù hợp trẻ nhỏ miền núi', value: 'Nước ấm ổn định tại H2T giúp trẻ hoàn thành khóa học bơi sinh tồn trọn vẹn kể cả vào tháng 10–3.' },
+      ],
+    },
+    en: {
+      advice:
+        'Ha Giang 2 Ward covers central Tran Phu and Ngoc Ha across the Lo River, anchored by the H2T 4-Season Indoor Heated Swimming Complex.',
+      notes: [
+        { label: 'Primary indoor heated pool', value: 'H2T 4-Season Pool (192 Ly Thuong Kiet — kept at 28–32°C year-round; phone 0978 204 996).' },
+        { label: 'Why it matters locally', value: 'Automatic water heating makes winter swimming safe and accessible for highland school children.' },
+        { label: 'Check ahead', value: 'Verify weekend beginner group times by phone before heading over.' },
+      ],
+    },
+  },
+  'hoc-boi-dien-bien/dien-bien-phu': {
+    vi: {
+      advice:
+        'Phường Điện Biên Phủ (hợp nhất Him Lam, Tân Thanh, Mường Thanh, Thanh Bình, Thanh Trường và Thanh Minh) tập trung các bể bơi trọng điểm của lòng chảo Điện Biên từ bể 50m công lập đến bể khách sạn và cụm khoáng nóng Thanh Luông lân cận.',
+      notes: [
+        { label: 'Các bể tiêu biểu', value: 'Bể bơi Trung tâm HL&TĐ TDTT Điện Biên (Trường Chinh — 50m), Hồ bơi KS Mường Thanh Grand (514 Võ Nguyên Giáp), Him Lam Resort và Khu khoáng nóng Thanh Luông (cách ~4 km).' },
+        { label: 'Lợi thế khoáng nóng mùa lạnh', value: 'Khoáng nóng Thanh Luông & U Va có nguồn nước ấm tự nhiên quanh năm, phù hợp tập nhẹ nhàng vào mùa đông Tây Bắc.' },
+        { label: 'Kiểm tra lịch mở cửa', value: 'Hỏi trước lịch giải phong trào tại sân Trường Chinh và vé ngày cho khách ngoài tại Mường Thanh Grand.' },
+      ],
+    },
+    en: {
+      advice:
+        'Dien Bien Phu Ward encompasses the central valley floor, offering a 50m provincial sports pool, a 4-star hotel pool, and natural thermal mineral pools just 4 km outside town.',
+      notes: [
+        { label: 'Key pools', value: 'Provincial Sports Center Pool (Truong Chinh — 50m), Muong Thanh Grand Hotel (514 Vo Nguyen Giap), Him Lam Resort, and Thanh Luong Hot Springs (~4 km).' },
+        { label: 'Winter option', value: 'Thanh Luong natural thermal mineral pools stay warm through cool valley winters.' },
+        { label: 'Check ahead', value: 'Confirm public hours at the Sports Center and non-guest day passes at hotels.' },
+      ],
+    },
+  },
+  'hoc-boi-lai-chau/doan-ket': {
+    vi: {
+      advice:
+        'Phường Đoàn Kết mới (hợp nhất Đoàn Kết, Quyết Tiến, Quyết Thắng và Lản Nhì Thàng) là khu trung tâm tỉnh Lai Châu với bể bơi rộng gần 500m² tại Khách sạn Mường Thanh Grand và bể dân sinh Đầu Nguồn.',
+      notes: [
+        { label: 'Cụm bể trung tâm', value: 'Hồ bơi Khách sạn Mường Thanh Grand Lai Châu (004 Hoàng Văn Thái — ~500m², có khu trẻ em) và Bể Thể thao Đầu Nguồn (Bế Văn Đàn).' },
+        { label: 'Bể công lập gần kề', value: 'Bể bơi Trung tâm HL&TĐ TDTT Lai Châu (đường 30/4, phường Tân Phong / Đông Phong cũ).' },
+        { label: 'Thời tiết vùng cao', value: 'Khí hậu Lai Châu mát mẻ quanh năm nhưng sáng sớm và chiều tối hơi se lạnh; nên tập vào khung có nắng ấm đối với bể ngoài trời.' },
+      ],
+    },
+    en: {
+      advice:
+        'Doan Ket Ward centers on central Lai Chau City, linking the 500m² Muong Thanh Grand Hotel Pool with Dau Nguon neighborhood pool and the nearby provincial sports center.',
+      notes: [
+        { label: 'Central pools', value: 'Muong Thanh Grand Lai Chau (004 Hoang Van Thai — ~500m² with kids zone), Dau Nguon Pool (Be Van Dan), and Provincial Sports Pool (30/4 St.).' },
+        { label: 'Highland sun timing', value: 'For outdoor pools, schedule late-morning or mid-afternoon sessions when mountain air is warmest.' },
+        { label: 'Check ahead', value: 'Verify seasonal opening hours and non-guest admission fees directly at hotel reception.' },
+      ],
+    },
+  },
+  'hoc-boi-son-la/to-hieu': {
+    vi: {
+      advice:
+        'Phường Tô Hiệu mới (hợp nhất Quyết Thắng, Quyết Tâm, Chiềng Lề và Tô Hiệu) là lõi đô thị TP. Sơn La cũ, nơi học viên có thể lựa chọn bể 4 mùa nước ấm KGT duy trì ~31°C hoặc bể khách sạn Mường Thanh Luxury.',
+      notes: [
+        { label: 'Các bể trong phường', value: 'Bể bơi 4 Mùa Nước Ấm KGT Sơn La (KĐT mới Quyết Thắng — heat pump ~31°C quanh năm), Hồ bơi KS Mường Thanh Luxury (02 Tô Hiệu) và Bể TT HL TDTT tỉnh (Chiềng Lề).' },
+        { label: 'Ưu điểm học mùa lạnh', value: 'Bể KGT Quyết Thắng khắc phục hoàn toàn cái rét vùng cao Tây Bắc nhờ gia nhiệt ổn định và lọc cát thạch anh.' },
+        { label: 'Kiểm tra lịch phổ cập hè', value: 'Cơ sở Chiềng Lề thường tổ chức nhiều lớp học sinh và giải bơi tỉnh vào dịp nghỉ hè.' },
+      ],
+    },
+    en: {
+      advice:
+        'To Hieu Ward unifies central Son La City, featuring KGT’s indoor 31°C heated four-season pool alongside Muong Thanh Luxury and the provincial sports training facility.',
+      notes: [
+        { label: 'Main venues', value: 'KGT 4-Season Heated Pool (Quyet Thang — ~31°C year-round), Muong Thanh Luxury (2 To Hieu), and Provincial Sports Pool (Chieng Le).' },
+        { label: 'All-season choice', value: 'KGT’s heat-pump pool keeps highland swim classes comfortable during winter cold snaps.' },
+        { label: 'Check ahead', value: 'Verify afternoon public slots and hotel guest-pass fees prior to arriving.' },
+      ],
+    },
+  },
+  'hoc-boi-son-la/moc-chau': {
+    vi: {
+      advice:
+        'Phường Mộc Châu (hợp nhất Mộc Lỵ, Mường Sang và Chiềng Hắc) là trung tâm thị xã cao nguyên Mộc Châu mới, kết nối rất gần tới bể bơi bốn mùa mái kính tại Thảo Nguyên Resort giúp bơi ấm áp giữa tiết trời sương mù.',
+      notes: [
+        { label: 'Bể nước ấm cao nguyên', value: 'Bể bơi Bốn Mùa Thảo Nguyên Resort Mộc Châu (trong nhà mái kính, nước nóng quanh năm) và Bể Mường Thanh Holiday (Hoàng Quốc Việt — ngoài trời view đồi chè).' },
+        { label: 'Phân biệt theo thời tiết', value: 'Với khí hậu se lạnh quanh năm ở Mộc Châu, trẻ em và người sợ lạnh nên ưu tiên bể trong nhà tại Thảo Nguyên Resort.' },
+        { label: 'Xác nhận khách ngoài', value: 'Cả hai bể nằm trong khu nghỉ dưỡng/khách sạn 4 sao nên cần hỏi lễ tân về vé ngày trước khi qua.' },
+      ],
+    },
+    en: {
+      advice:
+        'Moc Chau Ward anchors the cool Moc Chau plateau, offering glass-enclosed indoor heated swimming at Thao Nguyen Resort plus outdoor tea-hill views at Muong Thanh Holiday.',
+      notes: [
+        { label: 'Top options', value: 'Thao Nguyen Resort 4-Season Pool (glass-roofed heated indoor) and Muong Thanh Holiday Moc Chau (outdoor seasonal).' },
+        { label: 'Weather advice', value: 'Moc Chau nights and winter mornings turn chilly—pick Thao Nguyen Resort’s indoor heated pool for regular lessons.' },
+        { label: 'Check ahead', value: 'Call resort reception to confirm outside visitor day-pass rates and hours.' },
+      ],
+    },
+  },
+  'hoc-boi-thai-nguyen/phan-dinh-phung': {
+    vi: {
+      advice:
+        'Phường Phan Đình Phùng mới (gộp Trưng Vương, Quang Trung, Hoàng Văn Thụ, Tân Thịnh, Gia Sàng, Phan Đình Phùng…) là toàn bộ khu trung tâm TP. Thái Nguyên cũ, quy tụ bể bốn mùa điện phân muối lẫn bể ĐH Sư phạm và Olympia Gia Sàng.',
+      notes: [
+        { label: 'Cụm bể trung tâm', value: 'Bể Bốn Mùa Prime Fitness (Tầng 3 Tháp đôi Prime, số 1 Hoàng Văn Thụ — điện phân muối nước ấm), Bể ĐH Sư phạm Thái Nguyên (20 Lương Ngọc Quyến) và Olympia Gia Sàng (116 Bắc Nam).' },
+        { label: 'Tập mùa đông vs mùa hè', value: 'Prime Fitness hoạt động 4 mùa không cay mắt; ĐH Sư phạm và Olympia Gia Sàng đông vui, rộng rãi vào mùa hè.' },
+        { label: 'Lưu ý gửi xe & giờ tan học', value: 'Đường Hoàng Văn Thụ – Lương Ngọc Quyến nhiều học sinh giờ 17:00; học kèm nên hẹn ca sớm hoặc tối.' },
+      ],
+    },
+    en: {
+      advice:
+        'Phan Dinh Phung Ward encompasses downtown Thai Nguyen City, spanning Prime Fitness’s indoor heated saltwater pool, Thai Nguyen University of Education Pool, and Olympia Gia Sang.',
+      notes: [
+        { label: 'Downtown venues', value: 'Prime Fitness 4-Season Pool (Prime Twin Towers, 1 Hoang Van Thu — heated saltwater), Education University Pool (20 Luong Ngoc Quyen), and Olympia Gia Sang.' },
+        { label: 'Year-round split', value: 'Prime Fitness operates indoor heated lanes through winter; campus and Olympia pools thrive in warmer months.' },
+        { label: 'Check ahead', value: 'Verify non-member day passes at Prime Twin Towers reception.' },
+      ],
+    },
+  },
+  'hoc-boi-thai-nguyen/song-cong': {
+    vi: {
+      advice:
+        'Phường Sông Công (hợp nhất Thắng Lợi, Phố Cò và Cải Đan) nằm ngay trục công nghiệp phía Nam Thái Nguyên, có bể 25m công lập ngay trung tâm và tổ hợp bể sinh thái Dũng Tân quy mô gần 3.000m².',
+      notes: [
+        { label: 'Bể bơi trong phường', value: 'Bể bơi Trung tâm VHTT TP. Sông Công (đường 3/2, Thắng Lợi cũ — 25m có mái che khán đài) và Bể KDL sinh thái Dũng Tân (Cải Đan cũ — gần 3.000m²).' },
+        { label: 'Lựa chọn cho trẻ & gia đình', value: 'Cả hai bể tách riêng khu trẻ em và khu người lớn tập bơi kỹ thuật ếch, sải.' },
+        { label: 'Kiểm tra lịch mở theo mùa', value: 'Bể ngoài trời ở Sông Công phục vụ chính vào giai đoạn nắng ấm tháng 4–10.' },
+      ],
+    },
+    en: {
+      advice:
+        'Song Cong Ward (combining Thang Loi, Pho Co, and Cai Dan) provides both a 25m municipal training pool on 3/2 St. and the massive nearly 3,000m² Dung Tan Eco-Tourism swimming complex.',
+      notes: [
+        { label: 'Local options', value: 'Song Cong Sports Center Pool (3/2 St. — 25m with shaded stands) and Dung Tan Eco-Park Pool (Cai Dan — ~3,000m²).' },
+        { label: 'Family fit', value: 'Separate youth shallow areas and open fitness lanes make weekend trips easy.' },
+        { label: 'Seasonal note', value: 'Confirm outdoor pool opening dates before visiting in early spring or late autumn.' },
+      ],
+    },
+  },
+  'hoc-boi-phu-tho/viet-tri': {
+    vi: {
+      advice:
+        'Phường Việt Trì mới (gộp Tân Dân, Gia Cẩm, Minh Nông, Dữu Lâu và Trưng Vương) là trung tâm TP. Việt Trì với tổ hợp bể bốn mùa Minh Phương, bể muối khoáng Happy Land và bể thi đấu Khu Liên hợp Thể thao tỉnh.',
+      notes: [
+        { label: 'Cụm bể tại Việt Trì', value: 'Bể bơi Khu Liên hợp Thể thao tỉnh (đường Hùng Vương, Thọ Sơn cũ), Happy Land (1606A Hùng Vương — muối khoáng) và Bể bốn mùa Minh Phương (KĐT Minh Phương — nước ấm).' },
+        { label: 'Tập luyện quanh năm', value: 'Minh Phương Four Seasons có gia nhiệt nước ấm kết hợp gym/yoga; Liên hợp Thể thao và Happy Land lý tưởng cho mùa hè.' },
+        { label: 'Dễ tìm trên trục Hùng Vương', value: 'Hai cơ sở lớn nằm ngay mặt trục Hùng Vương, bãi gửi xe ô tô rộng rãi.' },
+      ],
+    },
+    en: {
+      advice:
+        'Viet Tri Ward spans central Viet Tri City, pairing the provincial sports complex and saltwater Happy Land Pool on Hung Vuong Blvd with Minh Phuong’s indoor heated complex.',
+      notes: [
+        { label: 'Core venues', value: 'Viet Tri Provincial Sports Complex (Hung Vuong), Happy Land Pool (1606A Hung Vuong — saltwater), and Minh Phuong 4-Season Pool (Minh Phuong Urban Area).' },
+        { label: 'Winter vs summer', value: 'Train indoors at Minh Phuong during cooler winter fronts and outdoors along Hung Vuong in summer.' },
+        { label: 'Check ahead', value: 'Verify public lane hours when provincial school competitions are scheduled.' },
+      ],
+    },
+  },
+  'hoc-boi-phu-tho/vinh-yen': {
+    vi: {
+      advice:
+        'Phường Vĩnh Yên (hợp nhất Tích Sơn, Hội Hợp, Đồng Tâm và Thanh Trù) kết nối liền kề với khu vực Vĩnh Phúc (Nguyễn Chí Thanh, Đống Đa cũ), rất thuận tiện tới bể bốn mùa Fami Fitness lọc ozone và Hồ bơi Tỉnh Đội Tích Sơn.',
+      notes: [
+        { label: 'Các bể ngay khu trung tâm Vĩnh Yên cũ', value: 'Hồ bơi Tỉnh Đội Vĩnh Phúc (đường Lam Sơn, Tích Sơn — có mái che) và Bể Bốn Mùa Fami Fitness (32A Nguyễn Chí Thanh — lọc ozone nước ấm).' },
+        { label: 'Phân loại theo nhu cầu', value: 'Fami Fitness có nước ấm quanh năm sạch mùi clo cho bé; Hồ bơi Tỉnh Đội có mái che chi phí dễ tiếp cận.' },
+        { label: 'Di chuyển nội đô ngắn', value: 'Từ Tích Sơn sang đường Nguyễn Chí Thanh chỉ mất khoảng 5–8 phút xe máy.' },
+      ],
+    },
+    en: {
+      advice:
+        'Vinh Yen Ward covers western former Vinh Yen City (Tich Son to Dong Tam), offering shaded swimming at Tinh Doi Pool and ozone-heated indoor lanes at Fami Fitness minutes away.',
+      notes: [
+        { label: 'Main options', value: 'Tinh Doi Vinh Phuc Pool (Lam Son St. — roofed) and Fami Fitness 4-Season Pool (32A Nguyen Chi Thanh — ozone-heated).' },
+        { label: 'All-weather comfort', value: 'Fami Fitness maintains warm indoor water year-round while Tinh Doi keeps entry fees accessible.' },
+        { label: 'Check ahead', value: 'Confirm private instructor availability and weekend guest passes at reception.' },
+      ],
+    },
+  },
+  'hoc-boi-lang-son/dong-kinh': {
+    vi: {
+      advice:
+        'Phường Đông Kinh mới (hợp nhất Vĩnh Trại, Đông Kinh, Yên Trạch và Mai Pha) là trung tâm TP. Lạng Sơn cũ, gắn liền với bể ngoài trời Khách sạn Mường Thanh Luxury, bể trong nhà Mai Pha và bể bốn mùa Vincom ở phường kế bên.',
+      notes: [
+        { label: 'Các bể tại trung tâm Lạng Sơn', value: 'Bể Khách sạn Mường Thanh Luxury Lạng Sơn (68 Ngô Quyền — mở tham khảo 14:30–19:00), Bể Trong nhà Trường Anh Việt (Mai Pha) và Bể Bốn Mùa Vincom Plaza (số 2 Trần Hưng Đạo, ~05:30–21:30).' },
+        { label: 'Ưu tiên nước ấm xứ Lạng', value: 'Mùa đông Lạng Sơn rét đậm, nên chọn Bể bốn mùa tầng 5 Vincom Plaza hoặc bể kín mái che Trường Anh Việt.' },
+        { label: 'Lưu ý giờ mở cửa', value: 'Kiểm tra lại khung giờ nhận khách ngoài tại khách sạn Mường Thanh trước khi di chuyển.' },
+      ],
+    },
+    en: {
+      advice:
+        'Dong Kinh Ward anchors central Lang Son City (Vinh Trai to Mai Pha), connecting Muong Thanh Luxury and indoor Mai Pha School Pool with the heated 4-season Vincom Plaza pool nearby.',
+      notes: [
+        { label: 'Local venues', value: 'Vincom Plaza 4-Season Pool (5th fl., 2 Tran Hung Dao — heated 05:30–21:30), Truong Anh Viet Indoor Pool (Mai Pha), and Muong Thanh Luxury (68 Ngo Quyen).' },
+        { label: 'Winter climate tip', value: 'Lang Son winters turn very cold—choose Vincom’s climate-controlled pool from Nov through March.' },
+        { label: 'Check ahead', value: 'Verify afternoon public opening times at Muong Thanh hotel reception.' },
+      ],
+    },
+  },
+  'hoc-boi-lao-cai/lao-cai': {
+    vi: {
+      advice:
+        'Phường Lào Cai mới (gộp Cốc Lếu, Duyên Hải, Kim Tân, Lào Cai, Vạn Hòa) tập trung cả bể bốn mùa thông minh Đức Huy Grand, bể trong nhà Sapaly gần cửa khẩu và bể thể thao công lập đường Hoàng Liên.',
+      notes: [
+        { label: 'Cụm bể ngay trong trung tâm', value: 'Bể Bốn Mùa Đức Huy Grand Hotel (072–074 Trần Hưng Đạo — điều nhiệt nước ấm quanh năm), Bể trong nhà KS Sapaly (48 Nguyễn Huệ) và Bể Nhà Thi Đấu TDTT tỉnh (Hoàng Liên, Kim Tân).' },
+        { label: 'Chọn theo mùa', value: 'Đức Huy Grand và Sapaly có mái che trong nhà giúp học bơi quanh năm; bể Kim Tân chủ yếu sôi động các khóa hè.' },
+        { label: 'Gửi xe thuận tiện', value: 'Trục Đại lộ Trần Hưng Đạo rộng thoáng hơn khu vực phố cửa khẩu Nguyễn Huệ.' },
+      ],
+    },
+    en: {
+      advice:
+        'Lao Cai Ward unites central Lao Cai City (Coc Leu, Kim Tan, and border districts), featuring year-round temperature-controlled swimming at Duc Huy Grand alongside Sapaly Hotel and provincial lanes.',
+      notes: [
+        { label: 'Top options', value: 'Duc Huy Grand 4-Season Pool (072–074 Tran Hung Dao — heated year-round), Sapaly Hotel Indoor Pool (48 Nguyen Hue), and Provincial Sports Pool (Kim Tan).' },
+        { label: 'Best year-round fit', value: 'Duc Huy Grand’s heated indoor filtration runs smoothly through misty winter months.' },
+        { label: 'Parking tip', value: 'Tran Hung Dao Blvd offers spacious parking compared to busy border-gate streets.' },
+      ],
+    },
+  },
+  'hoc-boi-lao-cai/yen-bai': {
+    vi: {
+      advice:
+        'Phường Yên Bái (hợp nhất Đồng Tâm, Yên Ninh, Minh Tân và Nguyễn Thái Học — nay thuộc Lào Cai mở rộng) sở hữu đủ hai cơ sở bể bốn mùa nước ấm lọc điện phân muối của hệ thống I Fitness & Yoga cùng bể thi đấu 50m tại Đồng Tâm.',
+      notes: [
+        { label: 'Cụm bể trong phường', value: 'Bể Bốn Mùa Trung tâm I Fitness & Yoga (đường Nguyễn Thái Học), Bể Bốn Mùa I Fitness & Yoga (02 Hoàng Hoa Thám, Yên Ninh) và Bể 50m TT Huấn luyện TDTT tỉnh (Đinh Tiên Hoàng, Đồng Tâm).' },
+        { label: 'Bể nước ấm quanh năm', value: 'Cả hai bể I Fitness đều gia nhiệt nước ấm và điện phân muối, giúp trẻ em tập cả mùa đông không ngại rét.' },
+        { label: 'Kết nối khu vực lân cận', value: 'Cư dân từ các xã vùng quanh Yên Bái cũ có thể ghé cụm Nguyễn Thái Học hoặc Hoàng Hoa Thám để hẹn lớp cuối tuần.' },
+      ],
+    },
+    en: {
+      advice:
+        'Yen Bai Ward unites central former Yen Bai City (now part of expanded Lao Cai), offering two indoor heated saltwater pools at I Fitness & Yoga plus a seasonal 50m provincial pool.',
+      notes: [
+        { label: 'In-ward venues', value: 'I Fitness & Yoga Pools (Nguyen Thai Hoc St. & 02 Hoang Hoa Tham — heated saltwater) and Provincial Sports 50m Pool (Dinh Tien Hoang).' },
+        { label: 'Winter suitability', value: 'Heated saltwater lanes keep lessons comfortable during chilly northern mountain seasons.' },
+        { label: 'Check ahead', value: 'Compare single-session drop-in prices vs monthly passes at the I Fitness reception desks.' },
+      ],
+    },
+  },
+  'hoc-boi-hung-yen/thai-binh': {
+    vi: {
+      advice:
+        'Phường Thái Bình (hợp nhất Lê Hồng Phong, Bồ Xuyên, Tiền Phong và Tân Hòa — nay thuộc Hưng Yên mở rộng) quy tụ các bể bơi nước ấm tầng cao hiện đại bậc nhất khu vực quanh Quang Trung – Lý Bôn – Lê Lợi.',
+      notes: [
+        { label: 'Bể bơi trong phường', value: 'Sunrise Swimming Pool – Khách sạn Selegend (Tầng 12, 36 Quang Trung — có mái che, xông sục), Bể Bốn Mùa Eden Garden (458 Lý Bôn và Tầng 4 Chung cư Eden Garden Lê Lợi — heat-pump 31°C).' },
+        { label: 'Học bơi quanh năm', value: 'Hệ thống Eden Garden và Selegend đều che chắn kín gió, giúp trẻ duy trì lịch học đều vào mùa lạnh.' },
+        { label: 'Hỏi vé lẻ vs thẻ hội viên', value: 'Cần xác nhận trực tiếp quầy lễ tân Selegend và Eden Garden về suất dành cho khách ngoài hoặc học kèm 1-1.' },
+      ],
+    },
+    en: {
+      advice:
+        'Thai Binh Ward covers downtown former Thai Binh City (now part of expanded Hung Yen), anchored by elevated indoor heated pools at Selegend Hotel and Eden Garden.',
+      notes: [
+        { label: 'Highlighted pools', value: 'Sunrise Pool at Selegend Hotel (12th fl., 36 Quang Trung), Eden Garden Pool (458 Ly Bon), and Eden Garden Condos (31°C heat pump, Le Loi).' },
+        { label: 'All-weather comfort', value: 'Sheltered indoor heating keeps water comfortable despite winter winds.' },
+        { label: 'Check ahead', value: 'Ask hotel/condo reception about outside-visitor passes and private lesson booking rules.' },
+      ],
+    },
+  },
+  'hoc-boi-ninh-binh/ha-nam': {
+    vi: {
+      advice:
+        'Phường Hà Nam (hợp nhất Lam Hạ, Tân Hiệp, Quang Trung và Hoàng Đông khu vực Phủ Lý cũ — nay thuộc Ninh Bình mở rộng) kết nối nhanh tới bể bơi công lập Sân vận động tỉnh và bể bốn mùa 5 sao Khách sạn Mường Thanh Luxury.',
+      notes: [
+        { label: 'Bể bơi khu vực Phủ Lý cũ', value: 'Bể Bốn Mùa Khách sạn Mường Thanh Luxury Hà Nam (đường Lê Hoàn, gần cầu Hồng Phú — nước ấm 4 mùa) và Bể Tân Thủy tại Sân vận động tỉnh (Lý Thái Tổ).' },
+        { label: 'Mục tiêu học sinh & người lớn', value: 'Bể Tân Thủy thường mở lớp phổ cập hè và cấp chứng nhận cơ bản; Mường Thanh phù hợp học bốn mùa.' },
+        { label: 'Lưu ý di chuyển QL1A', value: 'Trục Lê Hoàn – Lý Thái Tổ đi lại thuận tiện từ cả khu vực Duy Tiên và trung tâm Phủ Lý cũ.' },
+      ],
+    },
+    en: {
+      advice:
+        'Ha Nam Ward covers northern former Phu Ly City (now under expanded Ninh Binh), placing residents minutes from Mường Thanh Luxury’s 4-season indoor pool and the Provincial Stadium swimming center.',
+      notes: [
+        { label: 'Key venues', value: 'Muong Thanh Luxury Ha Nam (Le Hoan St. — year-round heated indoor) and Tan Thuy Provincial Stadium Pool (Ly Thai To St.).' },
+        { label: 'All-season choice', value: 'Tan Thuy runs active summer youth safety courses, while Muong Thanh provides winter warmth.' },
+        { label: 'Check ahead', value: 'Confirm day-pass access with hotel reception before visiting.' },
+      ],
+    },
+  },
+  'hoc-boi-quang-ninh/uong-bi': {
+    vi: {
+      advice:
+        'Phường Uông Bí (hợp nhất Quang Trung, Thanh Sơn, Yên Thanh và Trưng Vương) nằm dọc trục QL18 với đủ cả bể bốn mùa nước ấm công nghiệp mỏ, bể dạy kèm tư nhân và khu sinh thái Suối Ngọc.',
+      notes: [
+        { label: 'Cụm bể trong khu vực Uông Bí', value: 'Bể Bốn Mùa Than Nam Mẫu (Quang Trung cũ — nước ấm quanh năm), Hot Swimming Uông Bí (Ngõ 2 Trần Quang Khải — có mái che một phần) và Khu sinh thái Suối Ngọc (Nam Khê cũ).' },
+        { label: 'Lựa chọn mùa đông', value: 'Bể Than Nam Mẫu có hệ thống nước ấm giúp trẻ em và gia đình không bị gián đoạn tập bơi khi trời trở gió.' },
+        { label: 'Xác nhận giờ mở cửa', value: 'Hỏi trước lịch khai giảng khóa trẻ em tại Hot Swimming hoặc khung giờ đón công chúng của bể Than Nam Mẫu.' },
+      ],
+    },
+    en: {
+      advice:
+        'Uong Bi Ward spans central Uong Bi City along Highway 18, combining year-round heated lanes at Than Nam Mau with local swim school Hot Swimming and eco-park swimming at Suoi Ngoc.',
+      notes: [
+        { label: 'Main options', value: 'Than Nam Mau 4-Season Pool (heated year-round), Hot Swimming Uong Bi (2 Tran Quang Khai), and Suoi Ngoc Eco Pool (Nam Khe).' },
+        { label: 'Year-round training', value: 'Than Nam Mau maintains heated water through northern winter cold fronts.' },
+        { label: 'Check ahead', value: 'Confirm public walk-in slots and youth class start dates at each desk.' },
+      ],
+    },
+  },
+  'hoc-boi-bac-ninh/yen-phong': {
+    vi: {
+      advice:
+        'Xã Yên Phong mới (hợp nhất Thị trấn Chờ, Trung Nghĩa, Long Châu và Đông Tiến) là thủ phủ công nghiệp quanh KCN Samsung – Viglacera, tập trung tới 3 bể bơi phục vụ chuyên gia, công nhân viên và học sinh địa phương.',
+      notes: [
+        { label: 'Cụm bể tại Yên Phong', value: 'Bể bơi KCN Yên Phong Viglacera (trong nhà & ngoài trời), Bể bơi Khánh Sinh (thôn Chi Long, Long Châu — sát Samsung, có bạt che nắng) và Bể bơi Anh Vũ (đường 286, Yên Phụ — có bể sục).' },
+        { label: 'Tránh khung giờ tan ca KCN', value: 'Khung 17:30–19:00 xung quanh KCN Samsung – Yên Phong lượng xe đưa đón công nhân rất đông; nên đi sớm hơn hoặc vào buổi sáng cuối tuần.' },
+        { label: 'Xác nhận thẻ hội viên', value: 'Khu Viglacera có phần tiện ích cho chuyên gia và cư dân KĐT, hãy hỏi trước vé lẻ cho khách ngoài.' },
+      ],
+    },
+    en: {
+      advice:
+        'Yen Phong Commune (combining Cho Town, Long Chau, and neighboring industrial zones) serves Samsung-area professionals and families with three distinct pools within short rides.',
+      notes: [
+        { label: 'Local options', value: 'Yen Phong Viglacera Pool (indoor & outdoor), Khanh Sinh Pool (Chi Long near Samsung — sun-shaded), and Anh Vu Pool (Route 286 — with spa jets).' },
+        { label: 'Rush hour note', value: 'Shift changes near the Samsung industrial zone slow traffic around 17:30–19:00; morning or weekend slots are smoother.' },
+        { label: 'Check ahead', value: 'Verify guest day passes at Viglacera reception prior to arrival.' },
+      ],
+    },
+  },
+  'hoc-boi-quang-binh/dong-ha': {
+    vi: {
+      advice:
+        'Phường Đông Hà (hợp nhất Phường 1, 3, 4 và Đông Giang) là trung tâm TP. Đông Hà cũ (nay thuộc địa bàn hợp nhất với Quảng Bình), nổi bật với bể bốn mùa vách kính trên tầng mái Vincom Plaza và cụm bể khách sạn Mường Thanh Grand.',
+      notes: [
+        { label: 'Bể bơi tại Đông Hà', value: 'Bể Bốn Mùa Vincom Plaza Đông Hà (tầng mái góc Trương Công Kỉnh – Lê Lợi — có cả bể nước ấm trong nhà và bể ngoài trời), KS Mường Thanh Grand (68 Lê Duẩn) và Bể Hạnh Nguyên (KĐT Nam Đông Hà).' },
+        { label: 'Khắc phục mùa mưa gió Lào', value: 'Bể nước ấm vách kính Vincom Plaza giúp trẻ em tập đều cả mùa gió mùa Đông Bắc lẫn những ngày nắng nóng.' },
+        { label: 'Gửi xe tiện lợi', value: 'Hầm TTTM Vincom Plaza thuận tiện đỗ xe cho phụ huynh kết hợp đưa đón con học bơi.' },
+      ],
+    },
+    en: {
+      advice:
+        'Dong Ha Ward anchors central Dong Ha around Le Loi and Le Duan, highlighted by a rooftop glass-walled four-season heated pool inside Vincom Plaza alongside hotel and community options.',
+      notes: [
+        { label: 'Top pools', value: 'Vincom Plaza 4-Season Pool (rooftop heated indoor + outdoor), Muong Thanh Grand (68 Le Duan), and Hanh Nguyen Pool (Nam Dong Ha).' },
+        { label: 'All-weather comfort', value: 'Vincom’s climate-controlled glass enclosure shields learners from both winter chill and summer heat.' },
+        { label: 'Parking', value: 'Easy basement parking inside Vincom Plaza for family drop-offs.' },
+      ],
+    },
+  },
+  'hoc-boi-quang-binh/dong-hoi': {
+    vi: {
+      advice:
+        'Phường Đồng Hới (hợp nhất Đồng Hải, Đồng Phú, Phú Hải và Đức Ninh Đông) là trung tâm lõi TP. Đồng Hới, nơi quy tụ từ bể thiếu nhi công lập Hùng Vương đến hồ điện phân muối hiện đại tại Bảo Ninh – Nhật Lệ.',
+      notes: [
+        { label: 'Cụm bể trung tâm Đồng Hới', value: 'Bể Nhà Thiếu Nhi Quảng Bình (01 Hùng Vương — có mái lưới che cho trẻ), Regal Legend Pool (đường Võ Nguyên Giáp, Bảo Ninh — điện phân muối), KS Mường Thanh Holiday (119 Trương Pháp) và KS SAM (118A Hữu Nghị).' },
+        { label: 'Chọn theo nhu cầu', value: 'Nhà Thiếu Nhi hợp học bơi cơ bản và sinh tồn hè; Regal Legend có muối khoáng êm dịu mắt cho bé.' },
+        { label: 'Xác nhận ngày mở cửa', value: 'Hỏi trước chính sách bán vé cho khách ngoài tại các bể khách sạn ven biển Bảo Ninh – Trương Pháp.' },
+      ],
+    },
+    en: {
+      advice:
+        'Dong Hoi Ward covers central Dong Hoi across both banks of the Nhat Le River, uniting a public youth training pool on Hung Vuong with modern resort saltwater swimming at Regal Legend.',
+      notes: [
+        { label: 'Core venues', value: 'Quang Binh Children’s House Pool (1 Hung Vuong — shaded youth lanes), Regal Legend Pool (Bao Ninh — saltwater), Muong Thanh Holiday (119 Truong Phap), and SAM Hotel.' },
+        { label: 'Family pick', value: 'Regal Legend uses gentler salt filtration while Hung Vuong focuses on affordable youth swim skills.' },
+        { label: 'Check ahead', value: 'Confirm non-guest pass rules at hotel and resort desks before going.' },
+      ],
+    },
+  },
+  'hoc-boi-dak-lak/tan-an': {
+    vi: {
+      advice:
+        'Phường Tân An (gộp Tân An, Ea Tu và Hòa Thuận) nằm ở cửa ngõ Đông Bắc Buôn Ma Thuột dọc Quốc lộ 14 – Nguyễn Tất Thành, nơi tập trung hệ thống 3 bể Trường Quốc tế Hoàng Việt, bể khách sạn Mường Thanh và hồ Dr. Thanh.',
+      notes: [
+        { label: 'Các bể ngay trong phường', value: 'Hệ thống Hồ bơi Trường Quốc tế Hoàng Việt (42 Phạm Hùng — 3 bể trong nhà), KS Mường Thanh Luxury (81 Nguyễn Tất Thành — 550m²) và Hồ bơi Dr. Thanh (3/9 Đặng Nguyên Cẩn — hạn chế clo).' },
+        { label: 'Thuận tiện trục QL14 – Nguyễn Tất Thành', value: 'Vị trí cửa ngõ giúp người học từ Cư M’gar hoặc Buôn Hồ vào thành phố tiếp cận nhanh mà không phải xuyên lõi chợ trung tâm.' },
+        { label: 'Xác nhận giờ nhận học viên ngoài', value: 'Hỏi trước lịch tiếp nhận khách ngoài tại Trường Hoàng Việt và lễ tân Mường Thanh.' },
+      ],
+    },
+    en: {
+      advice:
+        'Tan An Ward sits on northeastern Buon Ma Thuot’s Highway 14 gateway, packing Hoang Viet International School’s 3-pool indoor complex, Muong Thanh Luxury, and low-chlorine Dr. Thanh Pool.',
+      notes: [
+        { label: 'In-ward options', value: 'Hoang Viet International School (42 Pham Hung — 3 enclosed pools), Muong Thanh Luxury (81 Nguyen Tat Thanh), and Dr. Thanh Pool (3/9 Dang Nguyen Can).' },
+        { label: 'Easy highway access', value: 'Convenient arrival for learners commuting from northern districts without crossing downtown traffic.' },
+        { label: 'Check ahead', value: 'Confirm outside-student registration windows at Hoang Viet School.' },
+      ],
+    },
+  },
+  'hoc-boi-dong-nai/bien-hoa': {
+    vi: {
+      advice:
+        'Phường Biên Hòa (hợp nhất Tân Hạnh, Hóa An, Bửu Hòa và Tân Vạn) nằm ngay cửa ngõ cầu Đồng Nai – Quốc lộ 1K, kết nối nhanh qua trung tâm Biên Hòa cũ (Hồ bơi Sông Phố 05 Nguyễn Ái Quốc) hoặc hướng Làng Đại học Thủ Đức.',
+      notes: [
+        { label: 'Cụm bể gần khu vực Biên Hòa', value: 'Hồ bơi Sông Phố Biên Hòa (05 Nguyễn Ái Quốc, Tân Phong — bể lớn truyền thống tỉnh), Cát Tường (02 Lê Quý Đôn, Tân Hiệp) và Thảo Linh (Long Bình).' },
+        { label: 'Tùy chọn hướng Dĩ An / QL1K', value: 'Cư dân phía Tân Hạnh – Hóa An đi ngược QL1K khoảng 10–15 phút cũng tới ngay cụm Hồ bơi Bình Nguyên và Nhà khách ĐHQG.' },
+        { label: 'Kiểm tra lưu lượng xe tải', value: 'Nút ngã tư Vũng Tàu và đường Bùi Hữu Nghĩa nhiều xe tải nặng; nên ưu tiên giờ sáng hoặc cuối tuần.' },
+      ],
+    },
+    en: {
+      advice:
+        'Bien Hoa Ward spans western Bien Hoa along Highway 1K across the Dong Nai River bridge, giving easy access eastward to Song Pho Pool and westward toward the VNU University Village pools.',
+      notes: [
+        { label: 'Regional pools', value: 'Song Pho Pool (05 Nguyen Ai Quoc — province flagship lanes), Cat Tuong (2 Le Quy Don), and VNU/Binh Nguyen pools just west along QL1K.' },
+        { label: 'Commute note', value: 'Watch heavy freight traffic on Bui Huu Nghia and Vung Tau Junction during weekday afternoons.' },
+        { label: 'Check ahead', value: 'Verify team training lane schedules at Song Pho before heading over.' },
+      ],
+    },
+  },
+  'hoc-boi-tay-ninh/long-an': {
+    vi: {
+      advice:
+        'Phường Long An mới (hợp nhất Phường 1, 3, 4, 5, 6, Hướng Thọ Phú và Bình Thạnh khu vực TP. Tân An cũ — nay thuộc Tây Ninh mở rộng) quy tụ toàn bộ các hồ bơi trọng điểm khu Tân An gồm Hồ bơi 175 có mái che toàn phần, Biển Đông và Hàng Giang.',
+      notes: [
+        { label: 'Hồ bơi trong địa bàn Tân An cũ', value: 'Hồ bơi 175 – Tỉnh đội Long An (175 Quốc lộ 62 — mái che kín toàn phần tránh nắng mưa), Hồ bơi Biển Đông (Nguyễn An Ninh) và Hàng Giang (Hướng Thọ Phú).' },
+        { label: 'Lợi thế tập bất chấp thời tiết', value: 'Hồ bơi 175 có mái che toàn bộ giúp học sinh học buổi trưa hoặc mùa mưa không bị gián đoạn.' },
+        { label: 'Đa dạng lựa chọn', value: 'Biển Đông nằm ngay trung tâm thuận tiện đi lại; Hàng Giang có khuôn viên sinh thái thoáng mát.' },
+      ],
+    },
+    en: {
+      advice:
+        'Long An Ward unites central former Tan An City (now part of expanded Tay Ninh), hosting covered all-weather military-managed 175 Pool alongside central Bien Dong and Hang Giang pools.',
+      notes: [
+        { label: 'Local trio', value: '175 Long An Military Pool (175 QL62 — full-roof sun/rain cover), Bien Dong Pool (Nguyen An Ninh St.), and Hang Giang Eco Pool (Huong Tho Phu).' },
+        { label: 'Sun & rain shelter', value: 'Pool 175’s full canopy keeps daytime and rainy-season swim classes running steadily.' },
+        { label: 'Check ahead', value: 'Confirm opening hours and swim-cap rules at the QL62 gate.' },
+      ],
+    },
+  },
+  'hoc-boi-tay-ninh/tan-ninh': {
+    vi: {
+      advice:
+        'Phường Tân Ninh (hợp nhất Phường 1, 2, 3, IV, Hiệp Ninh và Thái Bình) là khu lõi trung tâm TP. Tây Ninh cũ, nơi có hồ bơi bốn mùa nước ấm 5 sao duy nhất trong vùng tại Meliá Vinpearl cùng cụm công lập Thanh Thiếu Nhi và Mai Anh.',
+      notes: [
+        { label: 'Hồ bơi trong địa bàn', value: 'Hồ bơi Bốn Mùa Meliá Vinpearl (90 Lê Duẩn — nước ấm trong nhà), Hồ bơi TT Sinh hoạt Thanh Thiếu Nhi (đường 30/4 — mái che lưới cho bé) và Hồ bơi Mai Anh (140A Phạm Văn Xuyên).' },
+        { label: 'Phù hợp từng ngân sách', value: 'Thanh Thiếu Nhi và Mai Anh có mức vé bình dân gần gũi; Meliá Vinpearl cung cấp trải nghiệm trong nhà 5 sao ngắm núi Bà Đen.' },
+        { label: 'Kiểm tra vé khách ngoài', value: 'Tại Meliá Vinpearl cần hỏi lễ tân chính sách vé bơi lẻ và quy định HLV đi cùng.' },
+      ],
+    },
+    en: {
+      advice:
+        'Tan Ninh Ward spans downtown former Tay Ninh City, featuring the city’s only 5-star indoor heated pool at Melia Vinpearl alongside public youth lanes and Mai Anh family pool.',
+      notes: [
+        { label: 'In-ward options', value: 'Melia Vinpearl 4-Season Pool (90 Le Duan — indoor heated), Tay Ninh Youth Center Pool (30/4 St.), and Mai Anh Pool (140A Pham Van Xuyen).' },
+        { label: 'Budget & comfort range', value: 'Youth Center and Mai Anh serve budget neighborhood lessons; Vinpearl offers heated indoor comfort.' },
+        { label: 'Check ahead', value: 'Confirm Vinpearl day-pass availability at the hotel desk before visiting.' },
+      ],
+    },
+  },
+  'hoc-boi-vinh-long/tra-vinh': {
+    vi: {
+      advice:
+        'Phường Trà Vinh (hợp nhất Phường 1, 3 và 9 khu vực trung tâm Trà Vinh cũ — nay thuộc Vĩnh Long mở rộng) kết nối trong bán kính vài km tới cả Hồ bơi KDL Sinh Thái Huỳnh Kha (Phường 4 cũ) và Hồ bơi Nhà Thi Đấu gần Ao Bà Om.',
+      notes: [
+        { label: 'Cụm hồ tiêu biểu sát trung tâm', value: 'Hồ bơi KDL Sinh Thái Huỳnh Kha (đường Chu Văn An — lọc tuần hoàn kèm khu trò chơi trẻ em) và Hồ bơi Nhà Thi Đấu Trà Vinh (khu Ao Bà Om).' },
+        { label: 'Di chuyển nội ô thuận lợi', value: 'Đường Chu Văn An và trục Nguyễn Đáng rộng rãi, đi từ trung tâm Phường Trà Vinh sang chỉ 5–10 phút.' },
+        { label: 'Trọng tâm cho trẻ nhỏ', value: 'Khu vực nhiều sông rạch nên cho trẻ tập thuần thục đứng nước và nổi ngửa tại khu nông trước khi bơi cự ly dài.' },
+      ],
+    },
+    en: {
+      advice:
+        'Tra Vinh Ward covers central former Tra Vinh City (now part of expanded Vinh Long), sitting 5–10 minutes from Huynh Kha Eco Pool and the Sports Arena Pool near Ao Ba Om.',
+      notes: [
+        { label: 'Nearest pools', value: 'Huynh Kha Eco-Tourism Pool (Chu Van An St. — kids water play + lap area) and Tra Vinh Sports Arena Pool (Ao Ba Om complex).' },
+        { label: 'Short rides', value: 'Both complexes lie within 5–10 minutes via wide Chu Van An and Nguyen Dang boulevards.' },
+        { label: 'Check ahead', value: 'Verify afternoon public swim hours and weekday class schedules at the gate.' },
+      ],
+    },
+  },
+  'hoc-boi-vinh-long/long-ho': {
+    vi: {
+      advice:
+        'Xã Long Hồ (hợp nhất Thị trấn Long Hồ, Long An và Long Phước) nằm ngay cửa ngõ phía Nam TP. Vĩnh Long cũ dọc Quốc lộ 53 – Quốc lộ 57, có Công viên Nước Hoàng Hảo ngay sát địa bàn và cách hồ bơi có mái che Minh Anh chỉ khoảng 10 phút.',
+      notes: [
+        { label: 'Hồ bơi ngay gần nhất', value: 'Hồ bơi Công viên Nước Hoàng Hảo (71A QL57, Thanh Đức — cách TP. Vĩnh Long cũ ~2 km), Hồ bơi Minh Anh (3Y Nguyễn Văn Đáng — có mái che kiên cố) và Hồ bơi Cá Heo (160 Bờ Kinh).' },
+        { label: 'Tránh nắng rát cho bé', value: 'Nếu học bơi đều vào giờ ban ngày nên chọn Hồ bơi Minh Anh nhờ hệ thống mái che kiên cố.' },
+        { label: 'Di chuyển QL53 – QL57', value: 'Nút giao QL53 và QL57 kết nối trực tiếp vào khu Thanh Đức và Phường 8 rất dễ đi.' },
+      ],
+    },
+    en: {
+      advice:
+        'Long Ho Commune borders southern Vinh Long along Highways 53 and 57, placing families minutes from Hoang Hao Water Park and fully roofed Minh Anh Pool.',
+      notes: [
+        { label: 'Closest pools', value: 'Hoang Hao Water Park Pool (71A QL57, Thanh Duc), roofed Minh Anh Pool (3Y Nguyen Van Dang), and Ca Heo Pool (160 Bo Kinh).' },
+        { label: 'Shade tip', value: 'Pick Minh Anh Pool’s solid roofed enclosure if scheduling mid-morning or afternoon beginner classes.' },
+        { label: 'Check ahead', value: 'Confirm weekend water-park crowd hours vs quiet weekday coaching slots.' },
+      ],
+    },
+  },
+  'hoc-boi-an-giang/rach-gia': {
+    vi: {
+      advice:
+        'Phường Rạch Giá (gộp Vĩnh Quang, Vĩnh Thanh, Vĩnh Thanh Vân, Vĩnh Lạc và khu trung tâm Rạch Giá cũ — nay thuộc An Giang mở rộng) sở hữu cụm hồ bơi sầm uất từ hồ KĐT lấn biển Phú Cường đến bể có mái che trong TTTM Go!.',
+      notes: [
+        { label: 'Cụm hồ ngay tại Rạch Giá', value: 'Hồ bơi Phú Cường Park (01 Nguyễn Thanh Nhàn, KĐT Lấn Biển), Bể bơi TTTM Go! Rạch Giá (đường 3/2 — có mái che) và Hồ bơi Khách sạn Sài Gòn Rạch Giá (844 Nguyễn Trung Trực).' },
+        { label: 'Lựa chọn theo nhu cầu', value: 'Go! Rạch Giá tiện cho gia đình kết hợp mua sắm và tránh nắng; Phú Cường Park rộng thoáng chuẩn khu đô thị; KS Sài Gòn yên tĩnh cho người lớn.' },
+        { label: 'Gió biển buổi chiều', value: 'Khu lấn biển gió khá mạnh vào cuối chiều, trẻ nhỏ mới tập cần mang khăn choàng giữ ấm sau khi lên bờ.' },
+      ],
+    },
+    en: {
+      advice:
+        'Rach Gia Ward anchors coastal former Kien Giang (now part of expanded An Giang), blending seaside urban pools at Phu Cuong Park with a shaded mall pool inside Go! Rach Gia.',
+      notes: [
+        { label: 'Main options', value: 'Phu Cuong Park Pool (1 Nguyen Thanh Nhan, seafront urban zone), Go! Rach Gia Mall Pool (3/2 St. — shaded), and Saigon Rach Gia Hotel (844 Nguyen Trung Truc).' },
+        { label: 'Practical picks', value: 'Go! Mall suits shaded family classes while Saigon Hotel offers quiet 1-on-1 adult practice.' },
+        { label: 'Check ahead', value: 'Verify non-guest passes at Saigon Rach Gia reception and evening wind conditions at Phu Cuong.' },
+      ],
+    },
+  },
+  'hoc-boi-ca-mau/an-xuyen': {
+    vi: {
+      advice:
+        'Phường An Xuyên (hợp nhất Phường 1, Phường 2, Phường 9 và Tân Xuyên) là toàn bộ khu trung tâm TP. Cà Mau cũ, quy tụ đầy đủ các hồ bơi trọng điểm của đất Mũi từ Nhà Thiếu Nhi Cà Mau đến hai bể khách sạn 4–5 sao trên đường Phan Ngọc Hiển.',
+      notes: [
+        { label: 'Các hồ trong trung tâm', value: 'Hồ bơi Thanh Thế – Nhà Thiếu Nhi Cà Mau (Lê Duẩn — có mái che lưới), KS Mường Thanh Luxury (Phan Ngọc Hiển, P.9 cũ), KS Phú Cường (30 Phan Ngọc Hiển) và Hồ bơi Bạch Đằng (P.7 cũ).' },
+        { label: 'Phổ thông vs kèm riêng', value: 'Nhà Thiếu Nhi là địa chỉ truyền thống học phí bình dân cho thiếu nhi; Phú Cường và Mường Thanh phù hợp kèm 1-1 riêng tư.' },
+        { label: 'Trọng tâm bơi sinh tồn', value: 'Mạng lưới kênh rạch Cà Mau chằng chịt, phụ huynh nên cho trẻ luyện kỹ năng đứng nước ít nhất 2 phút.' },
+      ],
+    },
+    en: {
+      advice:
+        'An Xuyen Ward consolidates downtown Ca Mau City (former Wards 1, 2, and 9), hosting the Children’s House municipal learn-to-swim hub alongside two modern hotel pools on Phan Ngoc Hien.',
+      notes: [
+        { label: 'Downtown venues', value: 'Thanh The Children’s House Pool (Le Duan — shaded net cover), Muong Thanh Luxury Ca Mau, Phu Cuong Hotel (30 Phan Ngoc Hien), and Bach Dang Pool.' },
+        { label: 'Choosing a pool', value: 'Thanh The is ideal for budget youth courses; hotel pools offer quieter 1-on-1 adult instruction.' },
+        { label: 'Check ahead', value: 'Confirm hotel day passes at Phu Cuong or Muong Thanh front desks.' },
+      ],
+    },
+  },
+  'hoc-boi-ca-mau/bac-lieu': {
+    vi: {
+      advice:
+        'Phường Bạc Liêu mới (hợp nhất Phường 1, 2, 3, 7 và 8 khu vực TP. Bạc Liêu cũ — nay thuộc Cà Mau mở rộng) có hai điểm bơi lội trung tâm ngay trên trục Lê Duẩn và Điện Biên Phủ là ĐH Bạc Liêu và Khách sạn Công Tử Bạc Liêu.',
+      notes: [
+        { label: 'Hồ bơi tại Bạc Liêu cũ', value: 'Hồ bơi Trường Đại học Bạc Liêu (đường Lê Duẩn — có mái che, mở lớp hè cho học sinh) và Hồ bơi Tầng 5 Khách sạn Công Tử Bạc Liêu (13 Điện Biên Phủ — view sông Bạc Liêu).' },
+        { label: 'Phân biệt đối tượng phục vụ', value: 'ĐH Bạc Liêu phù hợp cho học sinh – sinh viên tập bơi phổ cập; bể tầng 5 KS Công Tử hợp người lớn tập nhẹ hoặc khách lưu trú.' },
+        { label: 'Xác nhận giờ nhận khách ngoài', value: 'Kiểm tra trước lịch nghỉ hè của ĐH Bạc Liêu và chính sách vé ngày tại quầy lễ tân khách sạn.' },
+      ],
+    },
+    en: {
+      advice:
+        'Bac Lieu Ward unites central former Bac Lieu City (now part of expanded Ca Mau), offering a shaded campus pool at Bac Lieu University and a 5th-floor hotel pool on Dien Bien Phu St.',
+      notes: [
+        { label: 'Central venues', value: 'Bac Lieu University Pool (Le Duan — roofed, active in summer youth courses) and Cong Tu Bac Lieu Hotel (5th fl., 13 Dien Bien Phu).' },
+        { label: 'Access split', value: 'Check university summer schedule openings for non-students and hotel day-pass policies at reception.' },
+        { label: 'Safety focus', value: 'Reinforce basic floating and breaststroke endurance for local students.' },
+      ],
+    },
+  },
 };

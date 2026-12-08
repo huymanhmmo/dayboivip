@@ -558,4 +558,274 @@ export const venueEnrichments: Record<string, VenueEnrichment> = {
     environmentNote: 'Bể trong nhà giữ nhiệt đều giúp học viên thoải mái tập luyện cả buổi chiều tối lạnh.',
     checkInTip: 'Số 111 Nguyễn Văn Trỗi; liên hệ trước để xem khung giờ nhận lớp kèm riêng tránh ca đông.',
   },
+  'hoc-boi-ha-noi:be boi tang bat ho': {
+    suitability: 'Thuận tiện cho cư dân và dân văn phòng khu Hai Bà Trưng – Hoàn Kiếm tập bơi bốn mùa hoặc học kèm buổi sáng sớm.',
+    environmentNote: 'Bể trong nhà gia nhiệt tự động kết hợp xử lý nước ozone giảm mùi clo, mái che kín gió.',
+    checkInTip: 'Số 3 Tăng Bạt Hổ; ca 17:00–18:30 có nhiều lớp thiếu nhi, người bơi tự do nên chọn buổi sáng hoặc sau 19:00.',
+  },
+  'hoc-boi-ha-noi:be boi dai hoc thuy loi': {
+    suitability: 'Lựa chọn hàng đầu cho sinh viên, người tập bơi cự ly 50m có mái che khung thép tại Đống Đa với khu trẻ em sâu ~1,0m tách riêng.',
+    environmentNote: 'Lòng bể chính 50m x 25m chia 6 làn sâu 1,4–2,0m, có khán đài bậc thang và bãi gửi xe rộng.',
+    checkInTip: 'Ngõ 95 Chùa Bộc; xác nhận thời điểm khai mở mùa hè và quy định mũ bơi khi xuống làn 50m.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua green stars': {
+    suitability: 'Hợp với gia đình cư dân trục Phạm Văn Đồng – Cổ Nhuế tìm bể trong nhà nước ấm có khu nước nông cho trẻ em.',
+    environmentNote: 'Đặt tại tầng hầm B1 tòa nhà KĐT Green Stars, duy trì nhiệt độ ổn định qua mùa lạnh.',
+    checkInTip: 'Số 234 Phạm Văn Đồng; hỏi trước bảo vệ/quầy vé vị trí thang máy xuống hầm B1 và chính sách vé khách ngoài.',
+  },
+  'hoc-boi-ha-noi:be boi hoc vien ky thuat quan su': {
+    suitability: 'Rất phù hợp cho người bơi thể lực trên bể 50m 9 làn và học sinh khu Nghĩa Đô – Hoàng Quốc Việt học bơi mùa hè.',
+    environmentNote: 'Bể ngoài trời 50m x 25m sâu 1,3–2,0m có khán đài mái che một bên.',
+    checkInTip: 'Số 236 Hoàng Quốc Việt; gửi xe trong khuôn viên học viện và hỏi lịch mở cửa theo mùa nắng ấm.',
+  },
+  'hoc-boi-ha-noi:be boi hoc vien tai chinh': {
+    suitability: 'Thuận tiện cho sinh viên Bắc Từ Liêm – Đông Ngạc tập luyện trên 9 làn bơi dưới mái vòm kính che nắng mưa.',
+    environmentNote: 'Mặt bằng gần 1.000m² có cầu thang 4 góc và bục xuất phát, chủ yếu mở cửa theo mùa nóng.',
+    checkInTip: 'Số 58 Lê Văn Hiến; kiểm tra lịch học giáo dục thể chất sinh viên để chọn ca mở cho khách ngoài.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua rainbow linh dam': {
+    suitability: 'Phù hợp cho cư dân bán đảo Linh Đàm ưa thích bơi nước ấm trên tầng cao ngắm toàn cảnh hồ.',
+    environmentNote: 'Tọa lạc tại tầng 22 tòa A2-CT2 KĐT Tây Nam Linh Đàm, không gian kín gió.',
+    checkInTip: 'Kiểm tra quy định thẻ thang máy lên tầng 22 và chính sách bảo lãnh khách ngoài tại quầy dịch vụ tòa nhà.',
+  },
+  'hoc-boi-ha-noi:green pool thanh tri': {
+    suitability: 'Phù hợp cho trẻ em khu Thanh Trì – Ngọc Hồi – Linh Nam theo học giáo viên có chứng chỉ sư phạm thể thao.',
+    environmentNote: 'Bể bốn mùa nước ấm nằm trong khuôn viên Trung tâm VHTT Thanh Trì.',
+    checkInTip: 'Ngõ 673 Ngọc Hồi; sân gửi xe trung tâm thể thao rộng rãi, dễ đón trả vào giờ tan tầm.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua housinco tan trieu': {
+    suitability: 'Hợp với cư dân cụm Kim Giang – Nguyễn Xiển tìm bể vòm kính nước ấm có chứng nhận hoạt động đầy đủ.',
+    environmentNote: 'Tầng 5 Housinco Grand Tower đón sáng tự nhiên qua mái vòm kính và có cứu hộ trực.',
+    checkInTip: 'Ô CT5 KĐT Tây Nam Kim Giang I; hỏi quầy quản lý bể giờ nhận khách ngoài và vé tháng.',
+  },
+  'hoc-boi-ha-noi:be boi ho guom plaza': {
+    suitability: 'Thuận tiện cho dân văn phòng và gia đình khu Trần Phú – Mộ Lao (Hà Đông) bơi bốn mùa lọc ozone ngay trung tâm.',
+    environmentNote: 'Đặt tại tầng 5 tòa Hồ Gươm Plaza, phòng thay đồ và tắm tráng nóng lạnh sạch sẽ.',
+    checkInTip: 'Số 102 Trần Phú (Hà Đông); dễ kết hợp di chuyển bằng tuyến tàu điện Cát Linh – Hà Đông.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua thanh ha kdt thanh ha cienco 5': {
+    suitability: 'Đáp ứng tốt nhu cầu học bơi của hàng nghìn hộ dân KĐT Thanh Hà – Kiến Hưng nhờ diện tích mặt nước lớn 1.250m².',
+    environmentNote: 'Bể trong nhà có mái che kiên cố, cấp nhiệt bốn mùa và phân khu người lớn – trẻ em rõ ràng.',
+    checkInTip: 'Khu liên hợp thể thao Thanh Hà B – Cienco 5; hỏi lịch lớp kèm 1-1 buổi chiều cuối tuần.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua mai phuc long bien': {
+    suitability: 'Điểm bơi nước ấm dịch vụ quen thuộc cho học sinh và gia đình khu Phúc Đồng – Bồ Đề – Long Biên.',
+    environmentNote: 'Bể trong nhà mái che kín gió, gia nhiệt ổn định suốt mùa thu đông.',
+    checkInTip: 'Số 190 Mai Phúc; đường trước cổng thoáng, thuận tiện dừng xe đưa đón.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua olympia viet hung': {
+    suitability: 'Hợp với trẻ em và người lớn KĐT Việt Hưng muốn tập tại bể nước nóng bốn mùa với công nghệ lọc Nhật Bản.',
+    environmentNote: 'Lô TH05 KĐT mới Việt Hưng, tách rõ khu tập trẻ em và làn bơi thể thao người lớn.',
+    checkInTip: 'Kiểm tra lịch mở cửa buổi sáng sớm và giờ khóa học sinh buổi chiều để chọn ca phù hợp.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua green house ct17 viet hung': {
+    suitability: 'Phù hợp cho cư dân cụm chung cư Việt Hưng ưa thích bể bốn mùa nước ấm yên tĩnh nhiều cây xanh.',
+    environmentNote: 'Tầng 2 tòa GH6 CT17 Việt Hưng, môi trường gia đình gọn gàng.',
+    checkInTip: 'Xác nhận quy định thẻ cư dân hoặc vé khách ngoài tại quầy quản lý tầng 2.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua renaissance aeon mall long bien': {
+    suitability: 'Lý tưởng cho gia đình, người đi làm và khách Nhật/expat cần tiêu chuẩn câu lạc bộ bơi & fitness chuẩn Nhật ngay trong TTTM.',
+    environmentNote: 'Bể trong nhà nước ấm ~30°C quanh năm chia 6–7 làn bơi, có làn đi bộ dưới nước, khu trẻ em và khu tắm onsen.',
+    checkInTip: 'Tầng 1–2 AEON Mall Long Biên (27 Cổ Linh); gửi xe tại bãi TTTM và kiểm tra chính sách gói hội viên vs vé trải nghiệm.',
+  },
+  'hoc-boi-ha-noi:aqua tots gia lam vinhomes ocean park': {
+    suitability: 'Chuyên biệt cho trẻ nhỏ từ mầm non khu Vinhomes Ocean Park – Gia Lâm theo giáo trình chuẩn Mỹ sĩ số ít.',
+    environmentNote: 'Nằm tại PT-01, duy trì nước ấm 30–32°C quanh năm và thiết bị đồng bộ nhập khẩu.',
+    checkInTip: 'Cần liên hệ đặt lịch đánh giá trình độ trước khi chọn ca học cố định trong tuần.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua mai kinh sapphire 2 vinhomes ocean park 1': {
+    suitability: 'Phục vụ cư dân Vinhomes Ocean Park bơi bốn mùa trên mặt bể quy mô 1.000m² dưới mái kính toàn cảnh.',
+    environmentNote: 'Tầng 6 nhà để xe nổi phân khu Sapphire 2, cấp nhiệt nước ấm quanh năm.',
+    checkInTip: 'Cần xuất trình thẻ/vân tay cư dân Vinhomes Ocean Park hoặc đi cùng cư dân bảo lãnh theo quy định BQL.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua khu do thi dang xa gia lam': {
+    suitability: 'Lựa chọn chi phí bình dân cho gia đình và học sinh quanh Đặng Xá – Trâu Quỳ tập bơi bốn mùa có mái che.',
+    environmentNote: 'Tòa nhà Dịch vụ Thể thao KĐT Đặng Xá, nguồn nước xử lý định kỳ quanh năm.',
+    checkInTip: 'Xác nhận tại quầy giờ mở cửa sáng/chiều và lịch giáo viên dạy kèm riêng.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua sapphire vinhomes smart city': {
+    suitability: 'Dành cho cư dân phân khu Sapphire – Vinhomes Smart City muốn bơi làn 25m và khu bể vầy trẻ em trong nhà.',
+    environmentNote: 'Gia nhiệt nước ấm tự động và lọc ozone kèm phòng tắm tráng nóng lạnh.',
+    checkInTip: 'Kiểm tra kỹ điều kiện đăng ký cư dân/khách đi kèm tại ban quản lý phân khu Sapphire.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua an hung duong noi': {
+    suitability: 'Phù hợp cho học sinh và người lớn dọc trục Tố Hữu – Dương Nội tìm bể bốn mùa lọc ozone có cứu hộ trực 100%.',
+    environmentNote: 'Tòa CT7 KĐT An Hưng, duy trì làn riêng cho học viên tập luyện.',
+    checkInTip: 'Nút giao Tố Hữu hay đông lúc 17:30; ưu tiên đi bằng đường nội khu hoặc ca sau 19:00.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua 33c pham ngu lao': {
+    suitability: 'Tiện cho người đi làm khu Hoàn Kiếm – Phan Chu Trinh tập bơi nước ấm và học kèm riêng ngay trung tâm phố cổ.',
+    environmentNote: 'Bể trong nhà gia nhiệt bốn mùa, bố trí làn riêng cho lớp học kèm.',
+    checkInTip: 'Số 33C Phạm Ngũ Lão; phố trung tâm chỗ đỗ ô tô hạn chế, thuận tiện nhất bằng xe máy.',
+  },
+  'hoc-boi-ha-noi:be boi cung thieu nhi dong anh': {
+    suitability: 'Điểm học bơi hè quen thuộc cho thiếu nhi Đông Anh với bể nông an toàn, phao phân làn và khán đài chờ.',
+    environmentNote: 'Đường Cao Lỗ, bể ngoài trời có mái che nắng hoạt động mạnh mùa hè.',
+    checkInTip: 'Kiểm tra lịch tuyển sinh khóa thiếu nhi dịp tháng 5–8 tại Cung Thiếu nhi.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua hinode royal park': {
+    suitability: 'Phục vụ cư dân KĐT Hinode Royal Park – Hoài Đức bơi bốn mùa điện phân muối kết hợp xông hơi.',
+    environmentNote: 'Bể trong nhà giữ ấm mùa đông và làn bơi tiêu chuẩn tập luyện.',
+    checkInTip: 'Xác nhận quy định thẻ cư dân hoặc vé khách ngoài tại ban quản lý KĐT Di Trạch.',
+  },
+  'hoc-boi-ha-noi:be boi kdt tan tay do': {
+    suitability: 'Phù hợp cho trẻ em khu Đan Phượng nhờ bể nông 0,8m riêng biệt bên cạnh khu 25m cho người lớn.',
+    environmentNote: 'Có mái che và xử lý nước ít mùi clo gắt.',
+    checkInTip: 'KĐT Tân Tây Đô (Tân Lập); hỏi lịch giờ học buổi chiều ít nắng.',
+  },
+  'hoc-boi-ha-noi:be boi the thao dh fpt hoa lac': {
+    suitability: 'Phục vụ sinh viên và học viên khu Công nghệ cao Hòa Lạc rèn bơi sải 6 làn và kỹ năng bơi sinh tồn.',
+    environmentNote: 'Bể ngoài trời 6 làn trang bị phao cứu sinh tại xã Thạch Hòa.',
+    checkInTip: 'Hỏi trước cổng kiểm soát ra vào khu campus Hòa Lạc nếu là học viên ngoài trường.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua nghia tan': {
+    suitability: 'Rất thuận tiện cho học sinh và phụ huynh khu Nghĩa Đô – Tô Hiệu học bơi bốn mùa nước ấm lọc ozone.',
+    environmentNote: 'Nằm tại Trường THCS Nghĩa Tân (14 Tô Hiệu), mở dịch vụ bốn mùa quanh năm.',
+    checkInTip: 'Gửi xe ngay cổng phụ khu thể thao; tránh ca 16:30–18:00 lúc học sinh tan trường rất đông.',
+  },
+  'hoc-boi-ha-noi:be boi vuon nhat zen park smart city': {
+    suitability: 'Hợp với cư dân Smart City thích tập bơi ngoài trời cảnh quan vườn Nhật cùng khu bể trẻ em tách biệt.',
+    environmentNote: 'KĐT Vinhomes Smart City (Tây Mỗ); chủ yếu vận hành vào mùa nắng ấm.',
+    checkInTip: 'Bắt buộc tuân thủ quy định cư dân/người bảo lãnh của Vinhomes Smart City.',
+  },
+  'hoc-boi-ha-noi:be boi kdt flc premier parc dai mo': {
+    suitability: 'Thuận tiện cho cư dân và khách khu Đại Mỗ – Xuân Phương bơi nước ấm bốn mùa kèm xông hơi khô và tủ đồ thông minh.',
+    environmentNote: 'Bể trong nhà điều nhiệt trên trục Lê Quang Đạo kéo dài.',
+    checkInTip: 'Liên hệ trước lễ tân dự án kiểm tra giá vé bơi lẻ và suất nhận dạy kèm 1-1.',
+  },
+  'hoc-boi-ha-noi:be boi dh cong nghiep ha noi': {
+    suitability: 'Điểm bơi 50m nhiều làn giá vé sinh viên hợp lý cho thanh niên, học sinh quanh Cầu Diễn – Phú Diễn.',
+    environmentNote: 'Số 298 Cầu Diễn; bể ngoài trời mở theo mùa ấm và thay lọc nước hằng ngày.',
+    checkInTip: 'Thuận tiện đi tàu điện Nhổn – Ga Hà Nội thẳng tới cổng trường; kiểm tra giờ mở cho khách ngoài.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua ecohome': {
+    suitability: 'Phù hợp cho gia đình khu Đông Ngạc – Bắc Từ Liêm bơi nước ấm khử trùng muối khoáng an toàn quanh năm.',
+    environmentNote: 'KĐT Ecohome 3 (đường Tân Xuân), gia nhiệt điện toán và khu tắm tráng rộng rãi.',
+    checkInTip: 'Hỏi quầy dịch vụ về sự khác biệt vé lượt cư dân vs khách ngoài trước khi vào.',
+  },
+  'hoc-boi-tphcm:ho boi khach san victory': {
+    suitability: 'Hợp với người lớn tìm không gian yên tĩnh ngay Quận 3 cũ để học kèm 1-1 nhẹ nhàng tránh ồn ào.',
+    environmentNote: 'Số 14 Võ Văn Tần; hồ trên cao có mái che một phần giảm nắng trưa.',
+    checkInTip: 'Xác nhận tại lễ tân khách sạn khung giờ cho phép khách không lưu trú mua vé bơi.',
+  },
+  'hoc-boi-tphcm:ho boi nha thieu nhi quan 6 ho boi vinh hao': {
+    suitability: 'Địa chỉ thân thuộc cho thiếu nhi Quận 6 – Bình Phú học bơi cơ bản ở bể nhỏ 0,8–1,6m trước khi sang bể lớn.',
+    environmentNote: 'Số 212 Nguyễn Văn Luông; khuôn viên rộng tách biệt hai hồ rõ ràng.',
+    checkInTip: 'Hỏi trước lịch khai giảng lớp hè của Nhà Thiếu nhi để giữ chỗ buổi chiều.',
+  },
+  'hoc-boi-tphcm:ho boi phu lam': {
+    suitability: 'Điểm tập 25m (1,2–1,8m) và khu nông trẻ em quen thuộc ven công viên Phú Lâm với chi phí công lập dễ tiếp cận.',
+    environmentNote: 'Số 157 Kinh Dương Vương nhiều cây xanh; hồ có lịch nghỉ Thứ Hai hằng tuần để thay nước.',
+    checkInTip: 'Luôn tránh đến vào Thứ Hai bảo trì; ca sáng 06:00–08:00 nước mát và ít đông nhất.',
+  },
+  'hoc-boi-tphcm:ho boi the western capital': {
+    suitability: 'Thân thiện với gia đình có trẻ nhỏ tại Bình Phú muốn hồ chung cư mới sạch, có cầu trượt và ít đông hơn hồ công cộng.',
+    environmentNote: 'Số 116 Lý Chiêu Hoàng; hồ ngoài trời mở đón khách ngoài tùy khung giờ.',
+    checkInTip: 'Kiểm tra tại cổng bảo vệ/quầy vé quy định đăng ký khách ngoài và phí gửi xe tầng hầm.',
+  },
+  'hoc-boi-tphcm:ho boi noi khu chung cu res 11': {
+    suitability: 'Phù hợp cho cư dân Res 11 (205 Lạc Long Quân) cần tập luyện riêng tư trong không gian kiểm soát an ninh.',
+    environmentNote: 'Hồ ngoài trời trên tầng tiện ích cao tầng.',
+    checkInTip: 'Chắc chắn có thẻ cư dân hoặc sự chấp thuận của BQL chung cư trước khi hẹn giáo viên ngoài vào dạy.',
+  },
+  'hoc-boi-tphcm:ho boi cong vien nuoc dam sen': {
+    suitability: 'Phù hợp cho trẻ nhỏ còn sợ nước vui chơi làm quen hồ tạo sóng cùng gia đình vào dịp cuối tuần.',
+    environmentNote: 'Số 3 Hòa Bình; tổ hợp giải trí ngoài trời quy mô lớn, không chuyên làn bơi tốc độ.',
+    checkInTip: 'Nếu mục tiêu là tập kỹ thuật bơi ếch/sải bài bản, ưu tiên các hồ thể thao 25m–50m lân cận.',
+  },
+  'hoc-boi-tphcm:ho boi cong hoa trung tam trien lam tan binh': {
+    suitability: 'Thuận tiện cho người đi làm trục Cộng Hòa – sân bay Tân Sơn Nhất cần bể 50m bình dân để tập sau giờ làm.',
+    environmentNote: 'Số 20 Cộng Hòa; hồ ngoài trời kèm khu bể thiếu nhi.',
+    checkInTip: 'Nên đi trước 17:00 hoặc sau 19:00 để tránh đoạn kẹt xe mặt tiền Cộng Hòa.',
+  },
+  'hoc-boi-tphcm:ho boi ly thanh tong': {
+    suitability: 'Phù hợp cho học viên khu Tân Phú cần mặt hồ 25m rộng 1.300m² có tách riêng hồ trẻ em và một phần mái che.',
+    environmentNote: 'Số 180/22 Lý Thánh Tông; mái che một phần giúp giảm bớt nắng gắt buổi chiều.',
+    checkInTip: 'Vào hẻm 180 Lý Thánh Tông; kiểm tra giờ mở suất chiều và ngày bảo trì tại quầy.',
+  },
+  'hoc-boi-tphcm:ho boi celadon sports resort club': {
+    suitability: 'Lựa chọn cao cấp cạnh AEON Mall Tân Phú cho gia đình muốn làn bơi chuẩn quốc tế kèm hồ trẻ em, Jacuzzi và xông hơi.',
+    environmentNote: 'Số 2 đường D2 KĐT Celadon City; không gian resort rộng thoáng.',
+    checkInTip: 'Hỏi trước quầy thành viên Celadon về gói vé ngày/khóa học hoặc điều kiện đi kèm hội viên.',
+  },
+  'hoc-boi-tphcm:ho boi lang hoa': {
+    suitability: 'Ưu tiên cho trẻ nhỏ và học viên khu Gò Vấp nhạy cảm clo nhờ công nghệ lọc ozone hạn chế mùi hóa chất.',
+    environmentNote: 'Số 57/1 Lê Văn Thọ; hồ lớn sâu 1,6m phân làn tách riêng khỏi hồ vầy trẻ em.',
+    checkInTip: 'Cuối tuần khá đông gia đình; nên hẹn ca kèm 1-1 vào sáng các ngày trong tuần.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam the duc the thao quan 9': {
+    suitability: 'Phù hợp cho sinh viên Thủ Đức – Khu Công nghệ cao tập bơi với vé công lập tiết kiệm ngay mặt tiền Lê Văn Việt.',
+    environmentNote: 'Số 343 Lê Văn Việt (Hiệp Phú); tách rõ hồ lớn người lớn và khu tập trẻ em.',
+    checkInTip: 'Kiểm tra khung giờ mở bơi tự do tránh giờ huấn luyện năng khiếu địa phương.',
+  },
+  'hoc-boi-tphcm:ho boi anh vien kdc gia hoa': {
+    suitability: 'Phù hợp cho học viên phường Phước Long B – Thủ Đức cần mặt nước sạch, phòng tắm tráng mới để học kèm theo giáo án bài bản.',
+    environmentNote: 'Số 523A Đỗ Xuân Hợp KDC Gia Hòa, thoáng mát tách riêng khu trẻ em.',
+    checkInTip: 'Đặt lịch trước với quản lý CLB để nắm giờ khai giảng và chi phí vé lượt.',
+  },
+  'hoc-boi-tphcm:ho boi vinhomes grand park': {
+    suitability: 'Phục vụ cư dân đại đô thị Vinhomes Grand Park (Long Thạnh Mỹ) bơi giải trí và dạy kèm cho trẻ trong nội khu.',
+    environmentNote: 'Đường Nguyễn Xiển; gồm cụm hồ nhiệt đới, hồ muối khoáng và hồ thiếu nhi theo từng phân khu.',
+    checkInTip: 'Hồ nội khu chỉ phục vụ cư dân có thẻ/vân tay hợp lệ; người ngoài cần nắm rõ quy định bảo lãnh.',
+  },
+  'hoc-boi-tphcm:ho boi van don trung tam tdtt quan 4': {
+    suitability: 'Thuận tiện cho học viên Quận 4 cũ tập bơi theo làn có cứu hộ trực thường xuyên tại trục Khánh Hội.',
+    environmentNote: 'Số 120–122 Khánh Hội; hồ ngoài trời có khán đài và phân chia làn rõ.',
+    checkInTip: 'Hỏi quầy vé về suất bơi theo ca sáng/chiều và ngày nghỉ bảo trì định kỳ.',
+  },
+  'hoc-boi-tphcm:ho boi khanh hoi ho boi van don 2': {
+    suitability: 'Thân thiện với gia đình khu Vĩnh Hội – Quận 4 cần hồ 25m và hồ nhỏ trẻ em ngay sát công viên cây xanh.',
+    environmentNote: 'Số 1A Vĩnh Hội; không gian công viên thoáng mát giúp giảm oi bức.',
+    checkInTip: 'Gửi xe ngay cạnh cổng hồ công viên Khánh Hội và kiểm tra lịch vệ sinh đầu tuần.',
+  },
+  'hoc-boi-tphcm:ho boi sky garden 2 phu my hung': {
+    suitability: 'Rất hợp cho gia đình tại Phú Mỹ Hưng muốn hồ 25m tách riêng hồ bán nguyệt nông cho trẻ kèm xông hơi, máy sấy tóc.',
+    environmentNote: 'Số 2 Phạm Văn Nghị; có mở vé khách ngoài trong khuôn viên nhiều cây xanh.',
+    checkInTip: 'Hỏi quầy kiểm soát sảnh Sky Garden 2 giá vé khách ngoài và chỗ gửi xe hầm.',
+  },
+  'hoc-boi-tphcm:ho boi nuoc man maia club phu my hung': {
+    suitability: 'Rất thân thiện với trẻ nhỏ sợ nước hoặc da nhạy cảm tại Quận 7 nhờ nước mặn êm dịu và bãi cát trắng đáy hồ.',
+    environmentNote: 'Số 19 Tôn Dật Tiên (gần Hồ Bán Nguyệt); sâu 1,4–1,6m cộng hồ trẻ em tách riêng.',
+    checkInTip: 'Kiểm tra lịch mở cửa cuối tuần và mang kính bơi chống chói nắng khi bơi ban ngày.',
+  },
+  'hoc-boi-tphcm:ho boi hoang anh gia lai quan 7': {
+    suitability: 'Phù hợp cho người học tại khu Tân Quy – Lê Văn Lương muốn bơi thoải mái mà không bị thúc hết suất giờ.',
+    environmentNote: 'Số 357 Lê Văn Lương; hồ chung cư bán vé khách ngoài với nhiều bóng cây xanh.',
+    checkInTip: 'Tiện cho người đi làm muốn bơi chậm thư giãn sau giờ hành chính; hỏi quy định đồ bơi tại bảo vệ.',
+  },
+  'hoc-boi-tphcm:ho boi chanh hung': {
+    suitability: 'Phù hợp cho học viên khu Phạm Hùng – Chánh Hưng luyện bơi sải đường dài 50m ngoài trời chi phí tiết kiệm.',
+    environmentNote: 'Số 306/1 Phạm Hùng; mặt hồ rộng 50m thoáng đãng.',
+    checkInTip: 'Vào hẻm 306 Phạm Hùng; nên tập sáng sớm hoặc chiều muộn sau 16:00 để đỡ nắng.',
+  },
+  'hoc-boi-tphcm:ho boi samland giai viet': {
+    suitability: 'Rất thuận tiện cho người đi làm quanh Tạ Quang Bửu cần lịch học bơi buổi tối sau 18:00.',
+    environmentNote: 'Số 854 Tạ Quang Bửu; gồm hồ lớn 25m x 12m (sâu ~1,4m) và hồ nhỏ trẻ em 0,6m, mở bán vé khách ngoài.',
+    checkInTip: 'Hỏi quầy tiếp nhận giờ đóng cửa buổi tối chính xác và lối gửi xe khách vãng lai.',
+  },
+  'hoc-boi-tphcm:ho boi to ky': {
+    suitability: 'Lựa chọn công cộng bình dân cho học sinh và người lao động khu Trung Mỹ Tây – Quận 12.',
+    environmentNote: 'Số 559 Tô Ký; phân làn bơi thể thao với độ sâu chia hợp lý.',
+    checkInTip: 'Đoạn đường Tô Ký gần Công viên Phần mềm Quang Trung đông xe giờ tan tầm; nên đi sớm 15 phút.',
+  },
+  'hoc-boi-tphcm:ho boi su doan 317': {
+    suitability: 'Phù hợp cho người học tại Hóc Môn tìm mặt hồ 25m yên tĩnh, kỷ luật cao trong khuôn viên đơn vị quân đội.',
+    environmentNote: 'Số 139 Lê Lợi (Tân Hiệp); không gian thoáng đãng nhiều cây xanh và thay lọc thường xuyên.',
+    checkInTip: 'Tuân thủ kiểm soát cổng đơn vị và hỏi trước lịch mở cửa phục vụ dân sinh hằng ngày.',
+  },
+  'hoc-boi-tphcm:ho boi hoang hung trung tam hanh chinh di an': {
+    suitability: 'Lựa chọn trọng điểm tại Dĩ An cho cả trẻ em lẫn người đi làm nhờ khung giờ mở cửa dài 05:30–20:00.',
+    environmentNote: 'Số 7/79 Đường số 10 Khu TTHC Dĩ An; tách rõ khu người lớn và khu nước nông cho bé.',
+    checkInTip: 'Khu vực TTHC đường rộng dễ đỗ ô tô và xe máy ngay trước cổng hồ.',
+  },
+  'hoc-boi-tphcm:ho boi nha khach dhqg tp hcm lang dai hoc': {
+    suitability: 'Thuận tiện cho sinh viên Làng Đại học Thủ Đức và cư dân Dĩ An – Đông Hòa luyện bơi chuẩn 25m 6 làn.',
+    environmentNote: 'Khu Nhà Công vụ ĐHQG TP.HCM; ngoài hồ chính 25m có thêm hồ trẻ em riêng.',
+    checkInTip: 'Kiểm tra lịch mở cửa cuối tuần và giờ cao điểm sinh viên buổi 16:30–18:00.',
+  },
+  'hoc-boi-tphcm:ho boi binh nguyen sat lang dai hoc': {
+    suitability: 'Rất hợp cho sinh viên KTX Khu B và cư dân Đông Hòa tìm mức vé lượt tiết kiệm (tham khảo 15.000–20.000đ) ngay sát QL1K.',
+    environmentNote: 'Đường A1 KĐT Bình Nguyên; không gian khu dân cư yên tĩnh.',
+    checkInTip: 'Xác nhận giờ mở cửa theo mùa nắng/mưa và mang đầy đủ kính, mũ bơi cá nhân.',
+  },
 };
