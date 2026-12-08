@@ -1,5 +1,6 @@
 # Dependency directories
 website/node_modules/
+.worktrees/
 
 # Build outputs
 website/dist/
