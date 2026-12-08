@@ -2257,5 +2257,100 @@
     "slug": "ho-boi-hoa-binh-ca-mau",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hoa-binh-ca-mau/",
     "indexable": true
+  },
+  "hoc-boi-hue:be boi truong tieu hoc so 1 thi tran sia": {
+    "slug": "be-boi-truong-tieu-hoc-so-1-thi-tran-sia-hue",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-truong-tieu-hoc-so-1-thi-tran-sia-hue/",
+    "indexable": true
+  },
+  "hoc-boi-hue:be boi trung tam tdtt huong thuy": {
+    "slug": "be-boi-trung-tam-tdtt-huong-thuy-hue",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-trung-tam-tdtt-huong-thuy-hue/",
+    "indexable": true
+  },
+  "hoc-boi-tphcm:zenna pool camp long hai": {
+    "slug": "zenna-pool-camp-long-hai-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/zenna-pool-camp-long-hai-tphcm/",
+    "indexable": true
+  },
+  "hoc-boi-tphcm:ho boi long hai beach resort": {
+    "slug": "ho-boi-long-hai-beach-resort-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-long-hai-beach-resort-tphcm/",
+    "indexable": true
+  },
+  "hoc-boi-tphcm:ho boi dau tieng": {
+    "slug": "ho-boi-dau-tieng-tphcm",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-dau-tieng-tphcm/",
+    "indexable": true
+  },
+  "hoc-boi-bac-ninh:be boi khu do thi vuon sen dong ky": {
+    "slug": "be-boi-khu-do-thi-vuon-sen-dong-ky-bac-ninh",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-khu-do-thi-vuon-sen-dong-ky-bac-ninh/",
+    "indexable": true
+  },
+  "hoc-boi-khanh-hoa:ho boi khoang nong i resort nha trang": {
+    "slug": "ho-boi-khoang-nong-i-resort-nha-trang-khanh-hoa",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-khoang-nong-i-resort-nha-trang-khanh-hoa/",
+    "indexable": true
+  },
+  "hoc-boi-khanh-hoa:ho boi an hoa van ninh": {
+    "slug": "ho-boi-an-hoa-van-ninh-khanh-hoa",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-an-hoa-van-ninh-khanh-hoa/",
+    "indexable": true
+  },
+  "hoc-boi-hai-phong:be boi bich dong tu ky": {
+    "slug": "be-boi-bich-dong-tu-ky-hai-phong",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-bich-dong-tu-ky-hai-phong/",
+    "indexable": true
+  },
+  "hoc-boi-thanh-hoa:be boi thang thoa thieu hoa": {
+    "slug": "be-boi-thang-thoa-thieu-hoa-thanh-hoa",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-thang-thoa-thieu-hoa-thanh-hoa/",
+    "indexable": true
+  },
+  "hoc-boi-binh-dinh:ho boi tran gia sang ayun pa": {
+    "slug": "ho-boi-tran-gia-sang-ayun-pa-binh-dinh",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-tran-gia-sang-ayun-pa-binh-dinh/",
+    "indexable": true
+  },
+  "hoc-boi-lam-dong:ho boi thien an bao loc": {
+    "slug": "ho-boi-thien-an-bao-loc-lam-dong",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-thien-an-bao-loc-lam-dong/",
+    "indexable": true
+  },
+  "hoc-boi-lam-dong:khu vui choi nuoc lalapool loc tien": {
+    "slug": "khu-vui-choi-nuoc-lalapool-loc-tien-lam-dong",
+    "detailHref": "/dia-diem-hoc-boi/khu-vui-choi-nuoc-lalapool-loc-tien-lam-dong/",
+    "indexable": true
+  },
+  "hoc-boi-dong-nai:ho boi dong thuc tan phu": {
+    "slug": "ho-boi-dong-thuc-tan-phu-dong-nai",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-dong-thuc-tan-phu-dong-nai/",
+    "indexable": true
+  },
+  "hoc-boi-da-nang:ho boi xuyen tay nam phuoc": {
+    "slug": "ho-boi-xuyen-tay-nam-phuoc-da-nang",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-xuyen-tay-nam-phuoc-da-nang/",
+    "indexable": true
+  },
+  "hoc-boi-vinh-long:ho boi thanh phuoc binh minh": {
+    "slug": "ho-boi-thanh-phuoc-binh-minh-vinh-long",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-thanh-phuoc-binh-minh-vinh-long/",
+    "indexable": true
+  },
+  "hoc-boi-an-giang:ho boi san van dong tan chau": {
+    "slug": "ho-boi-san-van-dong-tan-chau-an-giang",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-san-van-dong-tan-chau-an-giang/",
+    "indexable": true
+  },
+  "hoc-boi-an-giang:ho boi song xanh cho moi": {
+    "slug": "ho-boi-song-xanh-cho-moi-an-giang",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-song-xanh-cho-moi-an-giang/",
+    "indexable": true
+  },
+  "hoc-boi-an-giang:ho boi huyen cho moi": {
+    "slug": "ho-boi-huyen-cho-moi-an-giang",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-huyen-cho-moi-an-giang/",
+    "indexable": true
   }
 }

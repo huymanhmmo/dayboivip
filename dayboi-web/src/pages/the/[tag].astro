@@ -2,6 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import LocalDirectoryCTA from '../../components/LocalDirectoryCTA.astro';
 import { blogPosts } from '../../data/blogPosts.js';
+import { getTagMetadata } from '../../data/tagMetadata.js';
 
 export async function getStaticPaths() {
   const tagsMap = new Map();
@@ -41,6 +42,28 @@ const titleCandidates = [
 const title = titleCandidates.find((t) => t.length >= 45 && t.length <= 65) || titleCandidates[0].slice(0, 65);
 const rawDesc = `Tổng hợp ${posts.length} bài viết hướng dẫn chi tiết gắn thẻ ${tagName} từ đội ngũ huấn luyện viên Swim For Life Việt Nam, giúp bạn chọn đúng kỹ thuật và lớp học phù hợp.`;
 const description = rawDesc.length > 170 ? `${rawDesc.slice(0, 167).replace(/\s+\S*$/, '')}...` : rawDesc;
+const tagMeta = getTagMetadata(tag, tagName, posts.length);
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": `${tagName} — Swim For Life Việt Nam`,
+  "description": description,
+  "url": `https://dayboi.vip/the/${tag}/`
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": tagMeta.faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
 
 const breadcrumbs = [
   { label: 'Trang chủ', href: '/' },
@@ -113,16 +136,17 @@ const categories = [
   canonical={`https://dayboi.vip/the/${tag}/`}
   noindex={false}
   breadcrumbs={breadcrumbs}
+  schema={[collectionSchema, faqSchema]}
 >
 
 <!-- Blog Header -->
 <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-8); background: var(--color-bg-alt); border-bottom: 1px solid rgba(0, 119, 182, 0.05);">
   <div class="container container-wide">
     <div class="section-header" style="margin-bottom: 0;">
-      <span class="section-badge">🏷️ Thẻ tag</span>
+      <span class="section-badge">Chuyên đề · {posts.length} bài viết</span>
       <h1 class="section-title">{tagName}</h1>
       <p class="section-subtitle">
-        Xem tất cả các bài viết được gắn thẻ "{tagName}" được chia sẻ bởi đội ngũ Huấn luyện viên tại Swim For Life.
+        {tagMeta.lead}
       </p>
     </div>
   </div>
@@ -223,6 +247,41 @@ const categories = [
               </a>
             </article>
           ))}
+        </div>
+
+        <!-- Editorial Insights, Quick Picks & FAQ for Tag Authority -->
+        <div class="tag-editorial-box" style="margin-top: var(--space-10); padding: var(--space-8); background: var(--color-bg-alt); border-radius: var(--radius-xl); border: 1px solid rgba(0, 119, 182, 0.1);">
+          <h2 style="font-size: var(--text-xl); color: var(--color-heading); margin-bottom: var(--space-4);">
+            Góc nhìn huấn luyện viên về {tagName}
+          </h2>
+          {tagMeta.insights.map((paragraph) => (
+            <p style="color: var(--color-text-secondary); line-height: 1.75; margin-bottom: var(--space-4);">
+              {paragraph}
+            </p>
+          ))}
+
+          <h3 style="font-size: var(--text-lg); color: var(--color-heading); margin-top: var(--space-6); margin-bottom: var(--space-3);">
+            Chọn nhanh lộ trình &amp; tài nguyên liên quan
+          </h3>
+          <ul style="display: grid; gap: var(--space-3); padding-left: 1.2rem; margin-bottom: var(--space-6);">
+            {tagMeta.quickLinks.map((item) => (
+              <li style="color: var(--color-text-secondary); line-height: 1.6;">
+                <a href={item.href} style="font-weight: 600; color: var(--color-primary);">{item.label}</a>: {item.note}.
+              </li>
+            ))}
+          </ul>
+
+          <h2 style="font-size: var(--text-xl); color: var(--color-heading); margin-top: var(--space-6); margin-bottom: var(--space-4);">
+            Câu hỏi thường gặp về {tagName}
+          </h2>
+          <div style="display: grid; gap: var(--space-4);">
+            {tagMeta.faqs.map((faq) => (
+              <div style="background: #ffffff; padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); border: 1px solid rgba(0, 119, 182, 0.08);">
+                <h3 style="font-size: var(--text-base); color: var(--color-heading); margin-bottom: var(--space-2);">{faq.question}</h3>
+                <p style="color: var(--color-text-secondary); font-size: var(--text-sm); line-height: 1.65; margin: 0;">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

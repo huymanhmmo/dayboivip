@@ -1850,5 +1850,366 @@ export const communePools = [
       "sourceTitle": "Thông tin Hồ bơi Hòa Bình tại xã Hòa Bình, Cà Mau"
     },
     "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-hue",
+    "targetCommune": "quang-dien",
+    "name": "Bể bơi Trường Tiểu học số 1 Thị trấn Sịa",
+    "address": "Thị trấn Sịa cũ (nay thuộc xã Quảng Điền), TP. Huế",
+    "access": "Bể bơi học đường / Phổ cập bơi địa phương",
+    "environment": "Bể trường học phục vụ học sinh và các lớp phòng chống đuối nước theo mùa",
+    "services": "Tổ chức phổ cập bơi hè và rèn luyện kỹ năng an toàn dưới nước cho học sinh tiểu học trên địa bàn Quảng Điền.",
+    "detail": "Địa điểm tổ chức lớp học bơi học đường quen thuộc tại trung tâm Thị trấn Sịa cũ, nay thuộc xã Quảng Điền.",
+    "venueContact": {
+      "role": "Ban giám hiệu & phụ trách bể bơi trường",
+      "name": "Bể bơi Trường Tiểu học số 1 Thị trấn Sịa",
+      "phone": "",
+      "note": "Kiểm tra lịch mở lớp phổ cập bơi theo mùa hè hoặc lịch chiêu sinh tại trường",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-hue/quang-dien/",
+      "sourceTitle": "Thông tin Bể bơi Trường Tiểu học số 1 Thị trấn Sịa tại xã Quảng Điền, Huế"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-hue",
+    "targetCommune": "thanh-thuy",
+    "name": "Bể bơi Trung tâm TDTT Hương Thủy",
+    "address": "Khu vực Sân vận động Hương Thủy, phường Thủy Dương cũ (nay thuộc phường Thanh Thủy), TP. Huế",
+    "access": "Bể bơi công cộng / Trung tâm thể thao",
+    "environment": "Ngoài trời / Bể tiêu chuẩn phục vụ phong trào bơi lội địa phương",
+    "services": "Phục vụ bơi lội rèn luyện thể chất và các lớp dạy bơi cho thanh thiếu nhi khu vực Thủy Dương – Thanh Thủy.",
+    "detail": "Điểm tập bơi công cộng trọng điểm của khu vực Hương Thủy cũ, thuận tiện cho cư dân Thủy Dương, Thủy Phương và Thủy Thanh.",
+    "venueContact": {
+      "role": "Ban quản lý Trung tâm TDTT Hương Thủy",
+      "name": "Bể bơi Trung tâm TDTT Hương Thủy",
+      "phone": "",
+      "note": "Xác nhận khung giờ mở cửa theo mùa và lịch tổ chức lớp học bơi tại khu vực sân vận động",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-hue/thanh-thuy/",
+      "sourceTitle": "Thông tin Bể bơi Trung tâm TDTT Hương Thủy tại phường Thanh Thủy, Huế"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "long-hai",
+    "name": "Zenna Pool Camp Long Hải",
+    "address": "Tổ 3, ấp Tân Phước, xã Phước Tỉnh cũ (nay thuộc xã Long Hải), TP.HCM",
+    "access": "Hồ bơi khu dã ngoại & dịch vụ",
+    "environment": "Hồ bơi nước ngọt ngoài trời trong khuôn viên rừng dương sát biển",
+    "services": "Bán vé vào cổng kèm sử dụng hồ bơi nước ngọt trong ngày (tham khảo 50.000–80.000đ/người tùy thời điểm và dịch vụ).",
+    "detail": "Điểm bơi nước ngọt và dã ngoại quen thuộc ngay khu vực Phước Tỉnh giáp trung tâm Long Hải.",
+    "venueContact": {
+      "role": "Quầy vé & tiếp tân Zenna Pool Camp",
+      "name": "Quầy tiếp nhận Zenna Pool Camp Long Hải",
+      "phone": "",
+      "note": "Xác nhận giá vé ngày thường/cuối tuần và quy định sử dụng hồ bơi trước khi tới",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/long-hai/",
+      "sourceTitle": "Thông tin Zenna Pool Camp tại khu vực Long Hải"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "long-hai",
+    "name": "Hồ bơi Long Hải Beach Resort",
+    "address": "Quốc lộ 44, thị trấn Long Hải cũ (nay thuộc xã Long Hải), TP.HCM",
+    "access": "Hồ bơi khu nghỉ dưỡng",
+    "environment": "Ngoài trời sát biển / Khu hồ lớn kèm hồ sục",
+    "services": "Phục vụ khách lưu trú tại resort; khách ngoài cần hỏi lễ tân về chính sách vé ngày theo công suất phòng.",
+    "detail": "Khu nghỉ dưỡng sở hữu mặt hồ bơi rộng dọc trục Quốc lộ 44 trung tâm Long Hải.",
+    "venueContact": {
+      "role": "Lễ tân Long Hải Beach Resort",
+      "name": "Long Hải Beach Resort",
+      "phone": "",
+      "note": "Hỏi chính sách bán vé bơi trong ngày cho khách không lưu trú và quy định trang phục",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/long-hai/",
+      "sourceTitle": "Thông tin Hồ bơi Long Hải Beach Resort tại xã Long Hải"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-tphcm",
+    "targetCommune": "dau-tieng",
+    "name": "Hồ bơi Dầu Tiếng",
+    "address": "Đường Yết Kiêu, khu phố 2, thị trấn Dầu Tiếng cũ (nay thuộc xã Dầu Tiếng), TP.HCM",
+    "access": "Hồ bơi dịch vụ công cộng",
+    "environment": "Ngoài trời / Phục vụ sinh hoạt bơi lội khu vực trung tâm Dầu Tiếng",
+    "services": "Bơi tự do và nhu cầu tập bơi cơ bản cho cư dân khu vực thị trấn Dầu Tiếng cũ.",
+    "detail": "Địa điểm bơi lội trung tâm nằm trên tuyến đường Yết Kiêu tại xã Dầu Tiếng.",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi Dầu Tiếng",
+      "name": "Quầy vé Hồ bơi Dầu Tiếng",
+      "phone": "",
+      "note": "Kiểm tra trực tiếp giờ mở cửa sáng/chiều và giá vé lượt tại đường Yết Kiêu",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-tphcm/dau-tieng/",
+      "sourceTitle": "Thông tin Hồ bơi Dầu Tiếng tại đường Yết Kiêu, Dầu Tiếng"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-bac-ninh",
+    "targetCommune": "dong-nguyen",
+    "name": "Bể bơi Khu đô thị Vườn Sen Đồng Kỵ",
+    "address": "Đường Tỉnh lộ 277, phường Đồng Kỵ cũ (nay thuộc phường Đồng Nguyên), Bắc Ninh",
+    "access": "Bể bơi khu đô thị / dịch vụ địa phương",
+    "environment": "Ngoài trời / Không gian khu đô thị mới trục TL277",
+    "services": "Phục vụ nhu cầu bơi lội giải nhiệt và rèn luyện sức khỏe cho cư dân khu vực Đồng Kỵ – Đồng Nguyên.",
+    "detail": "Tiện ích bể bơi gắn với khu đô thị Vườn Sen nằm ngay mặt trục Tỉnh lộ 277 qua Đồng Nguyên, Từ Sơn.",
+    "venueContact": {
+      "role": "Ban quản lý tiện ích KĐT Vườn Sen",
+      "name": "Bể bơi Khu đô thị Vườn Sen",
+      "phone": "",
+      "note": "Xác nhận lịch mở cửa theo mùa, quyền vào bể cho khách ngoài và mức vé tại quầy",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-bac-ninh/dong-nguyen/",
+      "sourceTitle": "Thông tin Bể bơi KĐT Vườn Sen tại Đồng Nguyên, Bắc Ninh"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-khanh-hoa",
+    "targetCommune": "tay-nha-trang",
+    "name": "Hồ bơi Khoáng nóng I-Resort Nha Trang",
+    "address": "Tổ 19, thôn Xuân Ngọc, xã Vĩnh Ngọc cũ (nay thuộc phường Tây Nha Trang), Khánh Hòa",
+    "access": "Hồ bơi khu du lịch suối khoáng",
+    "environment": "Hệ thống hồ bơi ngoài trời đa khu vực & công viên nước khoáng nóng",
+    "services": "Dịch vụ tắm hồ bơi khoáng nóng và công viên nước theo vé tham quan khu du lịch.",
+    "detail": "Khu phức hợp hồ bơi khoáng nóng nổi tiếng bên bờ sông Cái tại xã Vĩnh Ngọc cũ, thuộc địa bàn Tây Nha Trang.",
+    "venueContact": {
+      "role": "Quầy vé & tiếp tân I-Resort Nha Trang",
+      "name": "Khu du lịch I-Resort Nha Trang",
+      "phone": "",
+      "note": "Kiểm tra giá vé gói hồ bơi/công viên nước và giờ đón khách hàng ngày",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-khanh-hoa/tay-nha-trang/",
+      "sourceTitle": "Thông tin Hồ bơi Khoáng nóng I-Resort tại Tây Nha Trang"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-khanh-hoa",
+    "targetCommune": "van-ninh",
+    "name": "Hồ bơi An Hòa Vạn Ninh",
+    "address": "Thôn 9, khu vực xã Vạn Ninh, huyện Vạn Ninh (nay thuộc xã Vạn Ninh), Khánh Hòa",
+    "access": "Hồ bơi địa phương",
+    "environment": "Ngoài trời / Tổ chức sinh hoạt bơi lội và kiểm tra kỹ năng cứu đuối địa phương",
+    "services": "Phục vụ bơi lội rèn luyện thể lực và tổ chức các đợt tập huấn, lớp học bơi cho thanh thiếu nhi tại Vạn Ninh.",
+    "detail": "Địa điểm sinh hoạt bơi lội thường được địa phương sử dụng cho phong trào tập bơi và phòng chống đuối nước tại Vạn Ninh.",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi An Hòa",
+      "name": "Hồ bơi An Hòa Vạn Ninh",
+      "phone": "",
+      "note": "Hỏi trực tiếp giờ mở cửa cho khách lẻ và lịch lớp học bơi hè tại địa phương",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-khanh-hoa/van-ninh/",
+      "sourceTitle": "Thông tin Hồ bơi An Hòa tại xã Vạn Ninh, Khánh Hòa"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-hai-phong",
+    "targetCommune": "tu-ky",
+    "name": "Bể bơi Bích Đồng Tứ Kỳ",
+    "address": "Thôn Bích Đồng, khu vực thị trấn/xã Tứ Kỳ (nay thuộc xã Tứ Kỳ), Hải Phòng",
+    "access": "Bể bơi dịch vụ địa phương",
+    "environment": "Ngoài trời / Phù hợp lớp học bơi cơ bản và sinh tồn trẻ em",
+    "services": "Tổ chức bơi tự do và chiêu sinh các lớp học bơi ếch, bơi sải, phòng chống đuối nước cho trẻ từ 6 tuổi trở lên theo mùa.",
+    "detail": "Điểm học bơi quen thuộc của phụ huynh và học sinh quanh khu vực Tứ Kỳ.",
+    "venueContact": {
+      "role": "Quản lý & lớp dạy bơi Bích Đồng",
+      "name": "Bể bơi Bích Đồng Tứ Kỳ",
+      "phone": "",
+      "note": "Kiểm tra lịch mở cửa mùa hè/thu và lịch khai giảng lớp cho trẻ em trực tiếp tại bể",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-hai-phong/tu-ky/",
+      "sourceTitle": "Thông tin Bể bơi Bích Đồng tại xã Tứ Kỳ, Hải Phòng"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-thanh-hoa",
+    "targetCommune": "thieu-hoa",
+    "name": "Bể bơi Thắng Thoa Thiệu Hóa",
+    "address": "Thôn Đông Mỹ, xã Thiệu Duy cũ (khu vực Thiệu Hóa), Thanh Hóa",
+    "access": "Bể bơi dịch vụ & phổ cập bơi địa phương",
+    "environment": "Ngoài trời / Khu vực tập kỹ năng bơi ếch, sải, ngửa và thả nổi",
+    "services": "Thường xuyên phối hợp tổ chức các lớp học bơi phòng chống đuối nước cho thanh thiếu nhi dịp hè.",
+    "detail": "Điểm bơi phục vụ cư dân cụm Thiệu Hóa – Thiệu Duy vào mùa nắng nóng.",
+    "venueContact": {
+      "role": "Quản lý Bể bơi Thắng Thoa",
+      "name": "Bể bơi Thắng Thoa Thiệu Hóa",
+      "phone": "",
+      "note": "Xác nhận lịch mở cửa theo mùa và lớp học bơi hè tại thôn Đông Mỹ",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-thanh-hoa/thieu-hoa/",
+      "sourceTitle": "Thông tin Bể bơi Thắng Thoa khu vực Thiệu Hóa, Thanh Hóa"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-binh-dinh",
+    "targetCommune": "ayun-pa",
+    "name": "Hồ bơi Trần Gia Sang Ayun Pa",
+    "address": "Số 44 Nguyễn Công Trứ, Tổ 1, phường Đoàn Kết cũ (nay thuộc phường Ayun Pa), Bình Định",
+    "access": "Hồ bơi dịch vụ tư nhân",
+    "environment": "Ngoài trời thoáng mát / Tách khu vực người lớn và trẻ em",
+    "services": "Bán vé bơi giải trí và mở lớp dạy bơi cơ bản đến nâng cao, phòng chống đuối nước cho trẻ em dịp hè.",
+    "detail": "Hồ bơi tư nhân có quy mô khang trang phục vụ cư dân phường Đoàn Kết cũ và toàn khu vực Ayun Pa.",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi Trần Gia Sang",
+      "name": "Hồ bơi Trần Gia Sang Ayun Pa",
+      "phone": "",
+      "note": "Xác nhận giờ mở cửa, giá vé lượt và lịch lớp bơi hè trực tiếp tại số 44 Nguyễn Công Trứ",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-binh-dinh/ayun-pa/",
+      "sourceTitle": "Thông tin Hồ bơi Trần Gia Sang tại phường Ayun Pa"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-lam-dong",
+    "targetCommune": "3-bao-loc",
+    "name": "Hồ bơi Thiên An Bảo Lộc",
+    "address": "Số 816/20 Trần Phú, xã Lộc Châu cũ (nay thuộc Phường 3 Bảo Lộc), Lâm Đồng",
+    "access": "Hồ bơi dịch vụ có mái che",
+    "environment": "Có mái che / Diện tích mặt nước khoảng 720m2 / Chia nhiều khu mực nước",
+    "services": "Phục vụ bơi lội cho cả người lớn và trẻ em, phù hợp học bơi tránh mưa nắng đặc thù Bảo Lộc.",
+    "detail": "Bể bơi có mái che quy mô lớn khu vực giáp ranh Lộc Tiến – Lộc Châu trên trục Quốc lộ 20 (Trần Phú).",
+    "venueContact": {
+      "role": "Quầy vé & quản lý Hồ bơi Thiên An",
+      "name": "Hồ bơi Thiên An Bảo Lộc",
+      "phone": "",
+      "note": "Hỏi giờ mở cửa theo ngày, nhiệt độ nước và lớp học kèm trực tiếp tại hẻm 816 Trần Phú",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-lam-dong/3-bao-loc/",
+      "sourceTitle": "Thông tin Hồ bơi Thiên An tại Phường 3 Bảo Lộc, Lâm Đồng"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-lam-dong",
+    "targetCommune": "3-bao-loc",
+    "name": "Khu vui chơi nước Lalapool Lộc Tiến",
+    "address": "Đường Phan Chu Trinh, phường Lộc Tiến cũ (nay thuộc Phường 3 Bảo Lộc), Lâm Đồng",
+    "access": "Khu vui chơi nước & hồ bơi gia đình",
+    "environment": "Khu hồ bơi kết hợp vui chơi giải trí cho trẻ em và gia đình",
+    "services": "Phục vụ trẻ em và gia đình vui chơi dưới nước, làm quen môi trường nước tại Lộc Tiến.",
+    "detail": "Điểm sinh hoạt nước quen thuộc của các gia đình quanh phường Lộc Tiến cũ.",
+    "venueContact": {
+      "role": "Quầy vé Lalapool Lộc Tiến",
+      "name": "Khu vui chơi nước Lalapool",
+      "phone": "",
+      "note": "Kiểm tra giờ hoạt động cuối tuần và độ sâu khu vực dành cho trẻ nhỏ trước khi đi",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-lam-dong/3-bao-loc/",
+      "sourceTitle": "Thông tin Khu vui chơi nước Lalapool tại Phường 3 Bảo Lộc"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-dong-nai",
+    "targetCommune": "tan-phu",
+    "name": "Hồ bơi Đông Thức Tân Phú",
+    "address": "Số 110 đường Tà Lài, thị trấn Tân Phú cũ (nay thuộc xã Tân Phú), Đồng Nai",
+    "access": "Hồ bơi dịch vụ bình dân",
+    "environment": "Ngoài trời / Phục vụ học sinh, thanh thiếu niên tập bơi cơ bản",
+    "services": "Vé bơi phổ thông cho học sinh – người dân địa phương và tập luyện cơ bản.",
+    "detail": "Điểm bơi lội gần trung tâm thị trấn Tân Phú cũ trên trục đường Tà Lài.",
+    "venueContact": {
+      "role": "Quầy vé Hồ bơi Đông Thức",
+      "name": "Hồ bơi Đông Thức Tân Phú",
+      "phone": "",
+      "note": "Hỏi trực tiếp giờ mở cửa ca chiều và giáo viên hướng dẫn tại địa chỉ 110 Tà Lài",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-dong-nai/tan-phu/",
+      "sourceTitle": "Thông tin Hồ bơi Đông Thức tại xã Tân Phú, Đồng Nai"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-da-nang",
+    "targetCommune": "nam-phuoc",
+    "name": "Hồ bơi Xuyên Tây Nam Phước",
+    "address": "Đường Nguyễn Văn Trỗi, thị trấn Nam Phước cũ (nay thuộc xã Nam Phước), Đà Nẵng",
+    "access": "Hồ bơi dịch vụ & đào tạo bơi",
+    "environment": "Hồ bơi nước ấm hoạt động quanh năm / Có khu vực tập kỹ năng sinh tồn",
+    "services": "Phục vụ bơi tự do và đào tạo kỹ năng sinh tồn, phòng chống đuối nước cho trẻ em và người lớn.",
+    "detail": "Địa điểm bơi lội quen thuộc ngay trung tâm Nam Phước (Duy Xuyên cũ).",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi Xuyên Tây",
+      "name": "Hồ bơi Xuyên Tây Nam Phước",
+      "phone": "0914.246.689",
+      "note": "Gọi trước để xác nhận giờ mở cửa, giá vé lượt và lịch khai giảng lớp học bơi",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-da-nang/nam-phuoc/",
+      "sourceTitle": "Thông tin Hồ bơi Xuyên Tây tại xã Nam Phước, Đà Nẵng"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-vinh-long",
+    "targetCommune": "binh-minh",
+    "name": "Hồ bơi Thành Phước Bình Minh",
+    "address": "Tổ 1, Khóm 4, phường Thành Phước cũ (nay thuộc phường Bình Minh), Vĩnh Long",
+    "access": "Hồ bơi dịch vụ có mái che",
+    "environment": "Ngoài trời có mái che mát / Lọc tuần hoàn / Phân khu nông đến sâu",
+    "services": "Bán vé bơi giải trí, có cầu trượt trẻ em và thường xuyên phối hợp dạy bơi phòng chống đuối nước.",
+    "detail": "Hồ bơi quy mô lớn tại khu vực trung tâm Thị xã Bình Minh cũ (Thành Phước – Cái Vồn).",
+    "venueContact": {
+      "role": "Quản lý & quầy vé Hồ bơi Thành Phước",
+      "name": "Hồ bơi Thành Phước Bình Minh",
+      "phone": "0939.844.448",
+      "note": "Liên hệ trực tiếp để hỏi giờ mở cửa, giá vé lượt và lịch HLV nhận dạy kèm",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-vinh-long/binh-minh/",
+      "sourceTitle": "Thông tin Hồ bơi Thành Phước tại phường Bình Minh, Vĩnh Long"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-an-giang",
+    "targetCommune": "tan-chau",
+    "name": "Hồ bơi Sân vận động Tân Châu",
+    "address": "Số 1 Võ Văn Kiệt, khu vực Sân vận động Tân Châu, phường Tân Châu, An Giang",
+    "access": "Hồ bơi thể thao công cộng",
+    "environment": "Không gian rộng rãi / Phục vụ lớp bơi cơ bản đến nâng cao từ 6 tuổi",
+    "services": "Tổ chức bơi tự do, lớp phổ cập hè cho thiếu nhi và lớp rèn luyện kỹ năng sinh tồn.",
+    "detail": "Điểm sinh hoạt bơi lội trung tâm gắn với CLB Bơi lội Tân Châu tại số 1 Võ Văn Kiệt.",
+    "venueContact": {
+      "role": "Quản lý hồ bơi & CLB Sân vận động Tân Châu",
+      "name": "CLB Bơi lội Tân Châu",
+      "phone": "",
+      "note": "Xác nhận giờ mở cửa, lịch chiêu sinh lớp cho trẻ từ 6 tuổi và người lớn trực tiếp tại sân vận động",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-an-giang/tan-chau/",
+      "sourceTitle": "Thông tin Hồ bơi Sân vận động Tân Châu, An Giang"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-an-giang",
+    "targetCommune": "cho-moi",
+    "name": "Hồ bơi Sóng Xanh Chợ Mới",
+    "address": "Đường Nguyễn Văn Hưởng, thị trấn Chợ Mới cũ (nay thuộc xã Chợ Mới), An Giang",
+    "access": "Hồ bơi dịch vụ & trung tâm dạy bơi",
+    "environment": "Hồ bơi học kỹ năng bơi ếch, bơi sải và sinh tồn dưới nước",
+    "services": "Nhận dạy bơi theo khóa (tham khảo khoảng 20 buổi/khóa) cho trẻ từ 6 tuổi và người lớn.",
+    "detail": "Địa điểm dạy bơi tư nhân quen thuộc của phụ huynh khu vực Chợ Mới.",
+    "venueContact": {
+      "role": "Quản lý & tư vấn lớp Hồ bơi Sóng Xanh",
+      "name": "Hồ bơi Sóng Xanh Chợ Mới",
+      "phone": "0906.993.936",
+      "note": "Gọi trực tiếp để hỏi học phí khóa học, lịch ca tập và giá vé bơi tự do",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-an-giang/cho-moi/",
+      "sourceTitle": "Thông tin Hồ bơi Sóng Xanh tại xã Chợ Mới, An Giang"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-an-giang",
+    "targetCommune": "cho-moi",
+    "name": "Hồ bơi Huyện Chợ Mới",
+    "address": "Đường Trần Hưng Đạo, thị trấn Chợ Mới cũ (nay thuộc xã Chợ Mới), An Giang",
+    "access": "Hồ bơi công cộng",
+    "environment": "Công trình thể thao công cộng gần công viên trung tâm",
+    "services": "Phục vụ người dân bơi rèn luyện sức khỏe và tổ chức lớp học bơi cơ bản vào dịp nắng nóng.",
+    "detail": "Công trình thể thao công cộng nằm ngay trung tâm Chợ Mới trên tuyến đường Trần Hưng Đạo.",
+    "venueContact": {
+      "role": "Ban quản lý Hồ bơi Huyện Chợ Mới",
+      "name": "Hồ bơi Huyện Chợ Mới",
+      "phone": "0296.3883.344",
+      "note": "Liên hệ trực tiếp để kiểm tra giờ mở cửa theo ngày và quy định vé lượt",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-an-giang/cho-moi/",
+      "sourceTitle": "Thông tin Hồ bơi Huyện Chợ Mới tại xã Chợ Mới, An Giang"
+    },
+    "instructors": []
   }
 ];
