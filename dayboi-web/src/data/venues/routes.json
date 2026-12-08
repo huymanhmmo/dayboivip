@@ -319,7 +319,7 @@
   "hoc-boi-ha-noi:be boi hapulico": {
     "slug": "be-boi-hapulico-ha-noi",
     "detailHref": "/dia-diem-hoc-boi/be-boi-hapulico-ha-noi/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi yet kieu trung tam the thao duoi nuoc yet kieu": {
     "slug": "ho-boi-yet-kieu-trung-tam-the-thao-duoi-nuoc-yet-kieu-tphcm",
@@ -2126,136 +2126,136 @@
   "hoc-boi-tphcm:ho boi sky garden 2 phu my hung": {
     "slug": "ho-boi-sky-garden-2-phu-my-hung-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-sky-garden-2-phu-my-hung-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi nuoc man maia club phu my hung": {
     "slug": "ho-boi-nuoc-man-maia-club-phu-my-hung-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nuoc-man-maia-club-phu-my-hung-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi hoang anh gia lai quan 7": {
     "slug": "ho-boi-hoang-anh-gia-lai-quan-7-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hoang-anh-gia-lai-quan-7-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi khu che xuat tan thuan": {
     "slug": "ho-boi-khu-che-xuat-tan-thuan-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-khu-che-xuat-tan-thuan-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi tay thanh": {
     "slug": "ho-boi-tay-thanh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-tay-thanh-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi ly thanh tong": {
     "slug": "ho-boi-ly-thanh-tong-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-ly-thanh-tong-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi nha thieu nhi quan 6 ho boi vinh hao": {
     "slug": "ho-boi-nha-thieu-nhi-quan-6-ho-boi-vinh-hao-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nha-thieu-nhi-quan-6-ho-boi-vinh-hao-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi phu lam": {
     "slug": "ho-boi-phu-lam-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-phu-lam-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi the western capital": {
     "slug": "ho-boi-the-western-capital-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-the-western-capital-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi hoang hung trung tam hanh chinh di an": {
     "slug": "ho-boi-hoang-hung-trung-tam-hanh-chinh-di-an-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hoang-hung-trung-tam-hanh-chinh-di-an-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi nha khach dhqg tp hcm lang dai hoc": {
     "slug": "ho-boi-nha-khach-dhqg-tp-hcm-lang-dai-hoc-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nha-khach-dhqg-tp-hcm-lang-dai-hoc-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi binh nguyen sat lang dai hoc": {
     "slug": "ho-boi-binh-nguyen-sat-lang-dai-hoc-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-binh-nguyen-sat-lang-dai-hoc-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi lam vien linh trung gan lang dai hoc": {
     "slug": "ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-lam-vien-linh-trung-gan-lang-dai-hoc-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi nuoc man khach san equatorial": {
     "slug": "ho-boi-nuoc-man-khach-san-equatorial-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-nuoc-man-khach-san-equatorial-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi chanh hung": {
     "slug": "ho-boi-chanh-hung-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-chanh-hung-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi cong vien nuoc dam sen": {
     "slug": "ho-boi-cong-vien-nuoc-dam-sen-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-cong-vien-nuoc-dam-sen-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi trung tam the duc the thao quan 9": {
     "slug": "ho-boi-trung-tam-the-duc-the-thao-quan-9-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-the-duc-the-thao-quan-9-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi anh vien kdc gia hoa": {
     "slug": "ho-boi-anh-vien-kdc-gia-hoa-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-anh-vien-kdc-gia-hoa-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi vinhomes grand park": {
     "slug": "ho-boi-vinhomes-grand-park-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-vinhomes-grand-park-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi trung tam van hoa the thao tan uyen": {
     "slug": "ho-boi-trung-tam-van-hoa-the-thao-tan-uyen-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-trung-tam-van-hoa-the-thao-tan-uyen-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi phuong linh": {
     "slug": "ho-boi-phuong-linh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-phuong-linh-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi khach san khanh binh": {
     "slug": "ho-boi-khach-san-khanh-binh-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-khach-san-khanh-binh-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-da-nang:ho boi khach san xanh green hotel": {
     "slug": "ho-boi-khach-san-xanh-green-hotel-da-nang",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-khach-san-xanh-green-hotel-da-nang/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-tphcm:ho boi thoi an riverside": {
     "slug": "ho-boi-thoi-an-riverside-tphcm",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-thoi-an-riverside-tphcm/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-lam-dong:ho boi xuan mai": {
     "slug": "ho-boi-xuan-mai-lam-dong",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-xuan-mai-lam-dong/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-lam-dong:ho boi truong nang khieu tinh binh thuan": {
     "slug": "ho-boi-truong-nang-khieu-tinh-binh-thuan-lam-dong",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-truong-nang-khieu-tinh-binh-thuan-lam-dong/",
-    "indexable": false
+    "indexable": true
   },
   "hoc-boi-ca-mau:ho boi hoa binh nha nghi ho boi hoa binh": {
     "slug": "ho-boi-hoa-binh-ca-mau",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-hoa-binh-ca-mau/",
-    "indexable": false
+    "indexable": true
   }
 }

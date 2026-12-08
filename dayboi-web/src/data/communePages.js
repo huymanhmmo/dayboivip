@@ -14,8 +14,8 @@ function matchVenueToCommune(venue, commune) {
     return true;
   }
 
-  const text = `${venue.address || ''} ${venue.area || ''} ${venue.name || ''}`.toLowerCase();
-  const cName = commune.name.toLowerCase();
+  const text = `${venue.address || ''} ${venue.area || ''} ${venue.name || ''}`.normalize('NFC').toLowerCase();
+  const cName = commune.name.normalize('NFC').toLowerCase();
 
   // Direct commune name match
   if (cName.length >= 3 && text.includes(cName)) {
@@ -24,10 +24,13 @@ function matchVenueToCommune(venue, commune) {
 
   // Previous names match (including numbered wards like Phường 1..9)
   for (const prev of (commune.previous || [])) {
-    const numMatch = prev.match(/(?:phường|p\.?)\s*(\d+)/i);
+    const prevNfc = prev.normalize('NFC');
+    const numMatch = prevNfc.match(/(?:phường|p\.?)\s*(\d+)/i);
     if (numMatch) {
+      const origNumMatch = prev.match(/(?:phường|p\.?)\s*(\d+)/i);
+      const distMatch = prevNfc.match(/\((quận\s*[^)]+|huyện\s*[^)]+|tp\s*[^)]+)\)/i);
+      if (!origNumMatch && !distMatch) continue;
       const num = numMatch[1];
-      const distMatch = prev.match(/\((quận\s*[^)]+|huyện\s*[^)]+|tp\s*[^)]+)\)/i);
       const numRegex = new RegExp(`(?:phường|p\\.?)\\s*0*${num}(?!\\d)`, 'i');
       if (numRegex.test(text)) {
         if (distMatch) {
@@ -40,9 +43,17 @@ function matchVenueToCommune(venue, commune) {
         }
       }
     } else {
-      const cleanPrev = prev.replace(/^(phường|xã|thị trấn)\s+/i, '').replace(/\s*\(.*?\)/g, '').trim().toLowerCase();
+      const distMatch = prevNfc.match(/\((quận\s*[^)]+)\)/i);
+      const cleanPrev = prevNfc.replace(/^(phường|xã|thị trấn)\s+/i, '').replace(/\s*\(.*?\)/g, '').trim().toLowerCase();
       if (cleanPrev.length >= 3 && text.includes(cleanPrev)) {
-        return true;
+        if (distMatch) {
+          const dist = distMatch[1].toLowerCase();
+          if (text.includes(dist) || (!text.includes('quận') && !text.includes('huyện') && !text.includes('tp.'))) {
+            return true;
+          }
+        } else {
+          return true;
+        }
       }
     }
   }

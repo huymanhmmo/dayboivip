@@ -33,8 +33,14 @@ const { tag } = Astro.params;
 const { tagName, posts } = Astro.props;
 
 const currentYear = new Date().getFullYear();
-const title = `Thẻ bài viết: ${tagName} | Blog Dạy Bơi`;
-const description = `Các bài viết hữu ích được gắn thẻ ${tagName} từ Trung tâm dạy bơi Swim For Life Việt Nam.`;
+const titleCandidates = [
+  `Tổng hợp bài viết chủ đề ${tagName} | Dạy Bơi`,
+  `Chủ đề ${tagName}: Hướng dẫn & kinh nghiệm bơi lội`,
+  `Thẻ bài viết: ${tagName} | Blog Dạy Bơi`,
+];
+const title = titleCandidates.find((t) => t.length >= 45 && t.length <= 65) || titleCandidates[0].slice(0, 65);
+const rawDesc = `Tổng hợp ${posts.length} bài viết hướng dẫn chi tiết gắn thẻ ${tagName} từ đội ngũ huấn luyện viên Swim For Life Việt Nam, giúp bạn chọn đúng kỹ thuật và lớp học phù hợp.`;
+const description = rawDesc.length > 170 ? `${rawDesc.slice(0, 167).replace(/\s+\S*$/, '')}...` : rawDesc;
 
 const breadcrumbs = [
   { label: 'Trang chủ', href: '/' },
@@ -105,7 +111,7 @@ const categories = [
   title={title}
   description={description}
   canonical={`https://dayboi.vip/the/${tag}/`}
-  noindex={true}
+  noindex={false}
   breadcrumbs={breadcrumbs}
 >
 
