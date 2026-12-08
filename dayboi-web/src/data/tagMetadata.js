@@ -755,7 +755,7 @@ export const tagMetadata = {
     quickLinks: [
       { label: 'Hướng dẫn kỹ thuật bơi ếch', href: '/ky-thuat-boi/hoc-boi-ech/', note: 'Chi tiết 4 pha tay – thở – chân – lướt nước' },
       { label: 'Nên học bơi ếch hay bơi sải?', href: '/boi-ech-hay-boi-sai/', note: 'So sánh ưu nhược điểm cho người mới bắt đầu' },
-      { label: 'Khóa học bơi cấp tốc', href: '/khoa-hoc-boi/cap-toc/', note: 'Làm chủ kỹ thuật bơi ếch trong 7–10 buổi' }
+      { label: 'Khóa học bơi cấp tốc', href: '/khoa-hoc-boi-cap-toc/', note: 'Làm chủ kỹ thuật bơi ếch trong 7–10 buổi' }
     ],
     faqs: [
       { question: 'Học bơi ếch bị đau khớp gối là do lỗi gì?', answer: 'Thường do gập đầu gối quá sát bụng hoặc xoắn trục gối thay vì xoay bẻ cổ chân ra ngoài (tạo chữ V bàn chân) khi thực hiện pha đạp.' },
@@ -1041,7 +1041,7 @@ export const tagMetadata = {
       'Để đạt hiệu quả tối đa trong 7–10 ngày, học viên cần chuẩn bị trước phần tập thở nước, giữ sức khỏe ổn định và thống nhất với HLV chỉ tập trung hoàn thiện 1 kiểu bơi nền tảng (thường là bơi ếch) kèm kỹ năng đứng nước.'
     ],
     quickLinks: [
-      { label: 'Khóa học bơi cấp tốc', href: '/khoa-hoc-boi/cap-toc/', note: 'Thiết kế lịch tập dày 1:1 cho người cần biết bơi nhanh' },
+      { label: 'Khóa học bơi cấp tốc', href: '/khoa-hoc-boi-cap-toc/', note: 'Thiết kế lịch tập dày 1:1 cho người cần biết bơi nhanh' },
       { label: 'Cách học bơi nhanh nhất', href: '/cach-hoc-boi-nhanh-nhat/', note: '3 yếu tố rút ngắn thời gian xuống còn một nửa' },
       { label: 'Lớp học bơi cuối tuần', href: '/cuoi-tuan/', note: 'Sắp xếp lịch học linh hoạt cho người bận rộn' }
     ],
