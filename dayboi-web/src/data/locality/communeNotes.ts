@@ -1,9 +1,12 @@
+import { communeNotesProvincial } from './communeNotesProvincial';
+
 export interface CommunePracticalNote {
   advice: string;
   notes: { label: string; value: string }[];
 }
 
 export const communePracticalNotes: Record<string, { vi: CommunePracticalNote; en: CommunePracticalNote }> = {
+  ...communeNotesProvincial,
   'hoc-boi-tphcm/phu-tho': {
     vi: {
       advice:

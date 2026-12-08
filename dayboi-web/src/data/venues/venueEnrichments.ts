@@ -1,3 +1,5 @@
+import { venueEnrichmentsProvincial } from './venueEnrichmentsProvincial';
+
 export interface VenueEnrichment {
   heroDescription?: string;
   suitability?: string;
@@ -8,6 +10,7 @@ export interface VenueEnrichment {
 }
 
 export const venueEnrichments: Record<string, VenueEnrichment> = {
+  ...venueEnrichmentsProvincial,
   'hoc-boi-can-tho:ho boi trung tam van hoa the thao o mon': {
     suitability: 'Phù hợp cho học sinh tiểu học, THCS tại Ô Môn – Thới Lai cần học bơi cơ bản và rèn kỹ năng phòng chống đuối nước vùng sông nước Hậu Giang.',
     environmentNote: 'Bể ngoài trời công lập theo khung giờ ban ngày; nên ưu tiên tập vào ca sáng sớm hoặc sau 16:00 để tránh nắng gắt miền Tây.',
