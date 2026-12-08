@@ -828,4 +828,274 @@ export const venueEnrichments: Record<string, VenueEnrichment> = {
     environmentNote: 'Đường A1 KĐT Bình Nguyên; không gian khu dân cư yên tĩnh.',
     checkInTip: 'Xác nhận giờ mở cửa theo mùa nắng/mưa và mang đầy đủ kính, mũ bơi cá nhân.',
   },
+  'hoc-boi-ha-noi:be boi trung tam van hoa the thao chuong my': {
+    suitability: 'Phù hợp cho học sinh và người dân Chương Mỹ rèn kỹ thuật bơi ếch, bơi sải trên mặt bể 50m có cứu hộ trực.',
+    environmentNote: 'Khu Tân Bình, thị trấn Chúc Sơn; bể ngoài trời mở mạnh vào mùa nắng ấm.',
+    checkInTip: 'Xác nhận lịch mở cửa sáng/chiều theo mùa tại quầy vé khu trung tâm thể thao.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua me linh plaza': {
+    suitability: 'Thuận tiện cho cư dân Mê Linh – Đông Anh – Phúc Yên cần bể bốn mùa nước ấm trong nhà kèm tiện ích gym.',
+    environmentNote: 'Trong TTTM Mê Linh Plaza (Tiền Phong), điều hòa nhiệt độ nước quanh năm.',
+    checkInTip: 'Gửi xe ngay bãi TTTM rộng rãi và hỏi lễ tân chính sách vé ngày vs thẻ hội viên.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua kdt thanh ha': {
+    suitability: 'Phục vụ gia đình KĐT Thanh Hà – Cự Khê – Thanh Oai với bể người lớn và trẻ em tách biệt có nhận kèm 1-1.',
+    environmentNote: 'Trong nhà giữ ấm mùa đông và thông thoáng mùa hè.',
+    checkInTip: 'Hỏi quầy vé về giờ mở cửa buổi tối và điều kiện gửi đồ tủ cá nhân.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam tdtt soc son': {
+    suitability: 'Điểm tập 25m ngoài trời quen thuộc cho thiếu nhi Sóc Sơn học bơi cấp tốc hè và kỹ năng đứng nước.',
+    environmentNote: 'Đường Núi Đôi, thị trấn Sóc Sơn; sử dụng nước máy khử trùng định kỳ.',
+    checkInTip: 'Đăng ký ca sáng sớm hoặc sau 16:30 vào mùa hè để tránh nắng gắt.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua sinh thai bat trang': {
+    suitability: 'Phù hợp cho gia đình và trẻ em vùng Bát Tràng – Đa Tốn – Gia Lâm muốn bơi bốn mùa ven sông Hồng trong không gian sinh thái.',
+    environmentNote: 'Thôn 1 Làng cổ Bát Tràng; bể trong nhà nước ấm lọc tuần hoàn kín gió.',
+    checkInTip: 'Cuối tuần khu làng gốm hay đông khách tham quan; nên hẹn lịch lớp từ trước.',
+  },
+  'hoc-boi-ha-noi:be boi the thao thi xa son tay': {
+    suitability: 'Đáp ứng nhu cầu rèn bơi ếch – bơi sải 50m cho học sinh và người lớn khu vực Sơn Tây với bục xuất phát chuẩn.',
+    environmentNote: 'Phường Lê Lợi, Sơn Tây; bể ngoài trời vận hành chủ yếu mùa nóng.',
+    checkInTip: 'Hỏi trước khung giờ đội tuyển trẻ tập luyện để có làn bơi thông thoáng.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam the thao quoc oai': {
+    suitability: 'Phục vụ học sinh Quốc Oai phổ cập phòng chống đuối nước và tập bơi ếch – bơi sải căn bản với đầy đủ phao kính.',
+    environmentNote: 'Thị trấn Quốc Oai; bể ngoài trời dùng hệ thống lọc cát thạch anh.',
+    checkInTip: 'Kiểm tra lịch mở cửa dịp hè và khung giờ lớp thiếu nhi buổi chiều.',
+  },
+  'hoc-boi-ha-noi:be boi nha thi dau thach that': {
+    suitability: 'Phù hợp cho trẻ em Thạch Thất – Liên Quan học kèm 1-1 trong không gian có mái che kích thước 25m x 12m.',
+    environmentNote: 'Thị trấn Liên Quan; mái che giúp hạn chế nắng gắt và mưa rào mùa hè.',
+    checkInTip: 'Hỏi quầy quản lý Nhà Thi đấu giờ mở cửa đón khách tự do và lớp kèm.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam tdtt thuong tin': {
+    suitability: 'Điểm bơi 25m ngoài trời có làn ngăn sóng quen thuộc cho thanh thiếu nhi Thường Tín.',
+    environmentNote: 'Thị trấn Thường Tín; tách phòng thay đồ nam nữ và có cứu hộ trực.',
+    checkInTip: 'Ưu tiên ca sáng hoặc chiều muộn và xác nhận ngày bảo trì nước.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam the thao phu xuyen': {
+    suitability: 'Hợp với học sinh Phú Xuyên học kỹ năng an toàn dưới nước theo nhóm nhỏ hoặc kèm riêng dịp hè.',
+    environmentNote: 'Tiểu khu Mỹ Lâm; bể ngoài trời mở rộng vào các tháng nắng nóng.',
+    checkInTip: 'Liên hệ trước ban quản lý để nắm giờ mở cửa buổi chiều.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua van dinh': {
+    suitability: 'Lựa chọn bốn mùa nước ấm hiếm có ở phía Nam Hà Nội (Ứng Hòa) cho trẻ em và người lớn học không ngại rét.',
+    environmentNote: 'Đường Trần Đăng Ninh, Vân Đình; bể trong nhà nước ấm mùa lạnh.',
+    checkInTip: 'Xác nhận lịch lớp kèm cuối tuần và giờ mở cửa mùa thu đông.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam tdtt my duc': {
+    suitability: 'Phù hợp cho thiếu nhi Mỹ Đức – Đại Nghĩa rèn kỹ năng bơi sinh tồn và đứng nước 3–5 phút.',
+    environmentNote: 'Thị trấn Đại Nghĩa; bể ngoài trời lọc tuần hoàn có cứu hộ giám sát.',
+    checkInTip: 'Nên hỏi trước khung giờ ít đông vào ngày thường trong dịp nghỉ hè.',
+  },
+  'hoc-boi-ha-noi:be boi bon mua quang oai': {
+    suitability: 'Phục vụ gia đình vùng Ba Vì – Tây Đằng học bơi cơ bản và kỹ năng thoát hiểm dưới mái che tiện lợi.',
+    environmentNote: 'Thị trấn Tây Đằng; bể có mái che sử dụng nguồn nước giếng ngầm xử lý sạch.',
+    checkInTip: 'Kiểm tra trực tiếp lịch hoạt động theo mùa nắng ấm hoặc cuối tuần.',
+  },
+  'hoc-boi-ha-noi:be boi trung tam tdtt phuc tho': {
+    suitability: 'Thuận tiện cho học sinh và người lớn Phúc Thọ học bơi ếch, bơi sải trên làn bơi rộng ngoài trời.',
+    environmentNote: 'Thị trấn Phúc Thọ; trang bị phao cứu hộ và mở cửa chính vào mùa hè.',
+    checkInTip: 'Liên hệ trước để xếp ca buổi chiều sau giờ làm cho người lớn.',
+  },
+  'hoc-boi-tphcm:ho boi khu che xuat tan thuan': {
+    suitability: 'Hợp với công nhân viên KCX Tân Thuận và học viên Quận 7 cần hồ 25m sâu tới 2m để tập đứng nước sâu với chi phí tiết kiệm.',
+    environmentNote: 'Đường số 7 KCX Tân Thuận; có tách khu riêng cho trẻ em.',
+    checkInTip: 'Tránh khung 17:00 giờ tan ca khu chế xuất dễ ùn xe ở cổng đường Nguyễn Văn Linh.',
+  },
+  'hoc-boi-tphcm:ho boi jamona city': {
+    suitability: 'Dành cho cư dân KĐT Jamona City (Đào Trí, Quận 7) muốn bơi thư giãn và học kèm riêng trong khuôn viên yên tĩnh.',
+    environmentNote: 'Hồ ngoài trời phong cách nghỉ dưỡng giữa khu biệt thự và căn hộ ven sông.',
+    checkInTip: 'Xác nhận quy định thẻ cư dân và việc đưa giáo viên ngoài vào khu nội khu với BQL.',
+  },
+  'hoc-boi-tphcm:ho boi chung cu golden star': {
+    suitability: 'Phục vụ cư dân Golden Star (58B Nguyễn Thị Thập) bơi trên cao trong không gian riêng tư có che chắn gió tốt.',
+    environmentNote: 'Hồ tràn viền tầng tiện ích trên cao.',
+    checkInTip: 'Kiểm tra quy định đăng ký khách và thẻ từ cư dân trước buổi học.',
+  },
+  'hoc-boi-tphcm:ho boi terra mia': {
+    suitability: 'Phù hợp cho cư dân cụm chung cư dọc Phạm Hùng nối dài (Bình Hưng – giáp Quận 8) muốn kèm 1-1 kín đáo.',
+    environmentNote: 'KDC 6B Intresco; hồ trên cao thoáng gió và an ninh khép kín.',
+    checkInTip: 'Bắt buộc xác nhận điều kiện cho giáo viên bên ngoài vào dạy từ bảo vệ/BQL dự án.',
+  },
+  'hoc-boi-tphcm:ho boi khu du lich ben xua': {
+    suitability: 'Hợp với gia đình ở Thạnh Lộc – Quận 12 muốn kết hợp dã ngoại cuối tuần và tập bơi trong khuôn viên xanh.',
+    environmentNote: 'Số 39A Hà Huy Giáp; hồ ngoài trời nhiều cây xanh kèm khu bàn nghỉ cho phụ huynh.',
+    checkInTip: 'Cuối tuần lượng khách ăn uống tham quan đông hơn; học bơi nên đi vào buổi sáng.',
+  },
+  'hoc-boi-tphcm:ho boi lam vien linh trung gan lang dai hoc': {
+    suitability: 'Rất tiện cho sinh viên Làng Đại học và người lao động KCX Linh Trung nhờ giờ mở 06:00–19:00 và vé tham khảo 20.000–30.000đ.',
+    environmentNote: 'Số 155 đường Linh Trung; hồ ngoài trời gửi xe thuận tiện.',
+    checkInTip: 'Từ ngã tư Thủ Đức vào đường Linh Trung rất gần; tránh giờ tan ca công nhân KCX.',
+  },
+  'hoc-boi-tphcm:ho boi maxim vung tau': {
+    suitability: 'Điểm học bơi phổ thông quen thuộc cho thiếu nhi tại khu vực Phường 7 Vũng Tàu cũ.',
+    environmentNote: 'Hồ ngoài trời thoáng rộng với cứu hộ giàu kinh nghiệm trực liên tục.',
+    checkInTip: 'Hỏi quầy vé lịch mở các lớp phổ cập hè và giờ mở cửa buổi sáng.',
+  },
+  'hoc-boi-tphcm:ho boi chung cu gateway chi linh luxury pool': {
+    suitability: 'Ưu tiên cho gia đình tại KĐT Chí Linh (Vũng Tàu) và khách ngoài thích hồ nước điện phân muối không cay mắt.',
+    environmentNote: 'Tầng 3 TTTM tòa Gateway; hồ tràn viền ngoài trời hướng hồ Phụng Hoàng.',
+    checkInTip: 'Xác nhận quầy lễ tân tầng 3 mức vé ngày cho khách ngoài và giờ gió lớn buổi tối.',
+  },
+  'hoc-boi-tphcm:ho boi cung van hoa lao dong tp hcm': {
+    suitability: 'Lựa chọn trung tâm Quận 1 quen thuộc cho cả người bơi cự ly 50m lẫn người mới học ở hồ nhỏ tách riêng.',
+    environmentNote: 'Số 55B Nguyễn Thị Minh Khai; rợp bóng cây xanh giữa nội thành.',
+    checkInTip: 'Kiểm tra suất bơi trong ngày và quy định mang nón bơi khi xuống hồ lớn 50m.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam tdtt quan 5': {
+    suitability: 'Phù hợp cho học sinh và gia đình Quận 5 cũ tìm hồ 25m và khu trẻ em công lập sôi động.',
+    environmentNote: 'Số 100 Tản Đà; hồ ngoài trời tiêu chuẩn thể thao.',
+    checkInTip: 'Nằm gần hồ có mái che 69 Tản Đà; lưu ý kiểm tra ngày vệ sinh thay nước hàng tuần.',
+  },
+  'hoc-boi-tphcm:ho boi chung cu le thanh': {
+    suitability: 'Thuận tiện cho cư dân và trẻ em khu Mã Lò – Bình Tân muốn bơi nước ít mùi clo gắt và học kèm 1-1.',
+    environmentNote: 'KDC Lê Thành (An Lạc); hồ nội khu có nhận khách dịch vụ tùy quy định từng đợt.',
+    checkInTip: 'Hỏi trước bảo vệ và ban quản lý về vé khách ngoài và chỗ gửi xe.',
+  },
+  'hoc-boi-tphcm:ho boi tan tao': {
+    suitability: 'Phù hợp cho người lao động và con em gia đình quanh KCN Tân Tạo học bơi với mức phí ưu đãi.',
+    environmentNote: 'Đường Hồ Văn Long; hồ công cộng ngoài trời có phao ngăn làn.',
+    checkInTip: 'Chọn khung sáng sớm hoặc cuối tuần để đường Hồ Văn Long ít xe tải nặng.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam van hoa the thao quan 6': {
+    suitability: 'Điểm học bơi công lập quen thuộc trên đường Hậu Giang (Bình Tiên) cho trẻ em và người lớn Quận 6 cũ.',
+    environmentNote: 'Hồ ngoài trời thiết kế tiêu chuẩn, gần ngay công viên và khu dân cư.',
+    checkInTip: 'Xác nhận ngày bảo trì định kỳ đầu tuần và suất lớp chiều cho trẻ.',
+  },
+  'hoc-boi-tphcm:ho boi khu phuc hop canary ehome': {
+    suitability: 'Phù hợp cho chuyên gia và cư dân khu phức hợp Canary – VSIP 1 (Bình Hòa) bơi rèn thể lực và kèm riêng.',
+    environmentNote: 'Đại lộ Hữu Nghị; an ninh nội khu nghiêm ngặt, lọc nước tuần hoàn.',
+    checkInTip: 'Cần thẻ cư dân hoặc sự xác nhận của BQL nếu học viên ngoài muốn theo HLV tại đây.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam tdtt thi xa ben cat': {
+    suitability: 'Điểm tập 25m ngoài trời trọng tâm cho học sinh khu vực Bến Cát – Trừ Văn Thố học bơi phòng đuối nước.',
+    environmentNote: 'Đường 30 Tháng 4 (Bến Cát); không gian công lập thoáng rộng.',
+    checkInTip: 'Kiểm tra lịch mở cửa mùa nắng và các ca lớp buổi chiều cuối tuần.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam van hoa the thao tan uyen': {
+    suitability: 'Phục vụ nhu cầu tập bơi hằng ngày và lớp học bơi hè cho cư dân Uyên Hưng – Tân Uyên.',
+    environmentNote: 'Khu vực Uyên Hưng; hồ ngoài trời có khu vực cho thiếu nhi làm quen nước.',
+    checkInTip: 'Hỏi trực tiếp quầy vé giờ mở cửa buổi tối hoặc ngày nghỉ cuối tuần.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam van hoa the thao cu chi': {
+    suitability: 'Phù hợp cho học sinh và thanh thiếu niên Củ Chi luyện bơi trên hồ 50m nước giếng khoáng lọc sạch.',
+    environmentNote: 'Tỉnh lộ 8 (xã Củ Chi); hồ công lập quy mô lớn nhất khu vực Tây Bắc.',
+    checkInTip: 'Sân gửi xe rộng rãi; nên đặt ca sáng trước khi nắng trưa lên cao.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam tdtt can gio': {
+    suitability: 'Điểm phổ cập bơi sinh tồn vùng duyên hải cho học sinh Cần Giờ làm quen mặt nước ngọt an toàn.',
+    environmentNote: 'Đường Duyên Hải; nước ngọt lọc tuần hoàn có cứu hộ túc trực.',
+    checkInTip: 'Kiểm tra giờ mở cửa theo ca và ưu tiên buổi sáng tránh gió biển chiều mạnh.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam the duc the thao ba ria': {
+    suitability: 'Lựa chọn hàng đầu khu Bà Rịa cho học viên cần hồ 50m 8 làn chuẩn thi đấu để rèn bơi sải, bơi ếch bài bản.',
+    environmentNote: 'Đường 27 Tháng 4; không gian thoáng rộng, nước lọc liên tục.',
+    checkInTip: 'Hỏi trước khung giờ mở cửa cho công chúng và lịch tập của đội tuyển.',
+  },
+  'hoc-boi-tphcm:ho boi trung tam the thao thi xa phu my': {
+    suitability: 'Thuận tiện cho học sinh và người đi làm khu Phú Mỹ – Cái Mép học kèm 10 buổi kỹ năng nổi ngửa và thở nước.',
+    environmentNote: 'Đường Độc Lập; hồ công lập trang bị đầy đủ phao cứu hộ.',
+    checkInTip: 'Kiểm tra trực tiếp giờ mở cửa buổi chiều tối tại quầy vé.',
+  },
+  'hoc-boi-tphcm:ho boi dau tieng': {
+    suitability: 'Điểm bơi lội gần gũi ngay trung tâm Dầu Tiếng cho cư dân khu phố 2 và xã Trừ Văn Thố lân cận.',
+    environmentNote: 'Đường Yết Kiêu; hồ ngoài trời phục vụ bơi tự do và học cơ bản.',
+    checkInTip: 'Xác nhận trực tiếp tại hồ khung giờ mở cửa từng buổi và giá vé lượt hiện hành.',
+  },
+  'hoc-boi-da-nang:be boi thanh tich cao da nang': {
+    suitability: 'Phù hợp cho vận động viên trẻ và học viên tập kỹ thuật chuyên sâu trong nhà có mái che đạt chuẩn thi đấu.',
+    environmentNote: 'Đường 2 Tháng 9 (Hòa Cường Bắc); trang bị làn bơi tiêu chuẩn quốc tế.',
+    checkInTip: 'Bắt buộc hỏi trước ban quản lý về khung giờ mở cửa công cộng ngoài lịch tập đội tuyển.',
+  },
+  'hoc-boi-da-nang:ho boi truong dai hoc the duc the thao da nang': {
+    suitability: 'Môi trường đào tạo chuẩn sư phạm cho sinh viên và người học bơi tại Thanh Khê.',
+    environmentNote: 'Số 44 Dũng Sĩ Thanh Khê; bể ngoài trời độ sâu chuẩn kỹ thuật.',
+    checkInTip: 'Kiểm tra lịch học chính khóa của sinh viên trường trước khi đến đăng ký ca ngoài.',
+  },
+  'hoc-boi-da-nang:ho boi thanh khe': {
+    suitability: 'Điểm bơi dân sinh giá vé bình dân có mái che một phần rất tiện cho trẻ em quanh An Khê – Thanh Khê.',
+    environmentNote: 'Đường Nguyễn Phước Thái; mái che giúp tập buổi trưa chiều đỡ gắt.',
+    checkInTip: 'Hỏi quầy vé lịch mở cửa theo mùa và các lớp dạy bơi hè cho thiếu nhi.',
+  },
+  'hoc-boi-da-nang:be boi cen skills khach san muong thanh grand': {
+    suitability: 'Hợp với học viên bên Sơn Trà – Ngũ Hành Sơn cần hồ nước ấm bốn mùa trong nhà chuẩn khách sạn 4 sao.',
+    environmentNote: 'Tầng 4 Khách sạn Mường Thanh Grand (962 Ngô Quyền); không ngại mưa lạnh cuối năm.',
+    checkInTip: 'Liên hệ trước quầy lễ tân hoặc trung tâm Cen Skills để đặt suất trải nghiệm cho khách ngoài.',
+  },
+  'hoc-boi-da-nang:ho boi trung tam the thao tinh quang nam': {
+    suitability: 'Phù hợp cho học sinh và người bơi cự ly 50m tại khu vực Tam Kỳ.',
+    environmentNote: 'Đường Trần Quý Cáp (Tam Kỳ); bể 50m có khán đài và bục xuất phát.',
+    checkInTip: 'Xác nhận khung giờ mở bơi tự do tránh trùng giải phong trào cấp tỉnh.',
+  },
+  'hoc-boi-da-nang:ho boi trung tam van hoa the thao dien ban': {
+    suitability: 'Điểm học bơi cấp tốc ếch – sải quen thuộc cho trẻ em khu vực Vĩnh Điện – Điện Bàn.',
+    environmentNote: 'Phường Vĩnh Điện (Điện Bàn); bể ngoài trời lọc tuần hoàn.',
+    checkInTip: 'Kiểm tra lịch mở cửa dịp hè và khung giờ vắng buổi sáng.',
+  },
+  'hoc-boi-da-nang:ho boi trung tam the thao hoa vang': {
+    suitability: 'Rất thiết thực cho học sinh vùng Hòa Vang và Sông Kôn – Đông Giang học phổ cập sinh tồn mùa hè.',
+    environmentNote: 'Khu Hành chính Túy Loan (Hòa Vang); không gian thoáng đãng.',
+    checkInTip: 'Đặt lịch trước nếu đi từ các xã miền núi xuôi đường QL14G xuống tập.',
+  },
+  'hoc-boi-da-nang:ho boi trung tam the thao quan cam le': {
+    suitability: 'Phù hợp cho người sợ nước và trẻ em quanh Cẩm Lệ – Điện Bàn Bắc cần lớp kèm 1-1 trên bể 25m.',
+    environmentNote: 'Đường Cách Mạng Tháng 8; nhiều làn bơi tiêu chuẩn.',
+    checkInTip: 'Hỏi quầy vé ngày vệ sinh thay nước định kỳ và suất học buổi tối.',
+  },
+  'hoc-boi-da-nang:ho boi truong dai hoc bach khoa da nang': {
+    suitability: 'Thuận tiện cho sinh viên Liên Chiểu – Hòa Khánh và người học từ Tây Bắc Đà Nẵng học bơi với chi phí hợp lý.',
+    environmentNote: 'Số 54 Nguyễn Lương Bằng; bể ngoài trời tiêu chuẩn thể thao.',
+    checkInTip: 'Hỏi trước cổng kiểm soát khuôn viên trường giờ mở cửa phục vụ công chúng.',
+  },
+  'hoc-boi-da-nang:ho boi khach san xanh green hotel': {
+    suitability: 'Hợp với cư dân khu Hòa Khánh cần hồ khách sạn rộng có khu cho người mới với mức vé tham khảo ~60.000đ/lượt.',
+    environmentNote: 'Số 64 Hoàng Văn Thái; hồ ngoài trời hình cánh bướm thoáng mát.',
+    checkInTip: 'Liên hệ lễ tân khách sạn xác nhận giờ mở cửa và điều kiện thuê giáo viên kèm.',
+  },
+  'hoc-boi-da-nang:ho boi xuyen tay nam phuoc': {
+    suitability: 'Lựa chọn nổi bật tại vùng Nam Phước – Duy Xuyên nhờ nước ấm quanh năm và bài tập kỹ năng sinh tồn.',
+    environmentNote: 'Đường Nguyễn Văn Trỗi (Nam Phước); phù hợp cả trẻ em lẫn người lớn tập trái mùa.',
+    checkInTip: 'Kiểm tra lịch chiêu sinh khóa mới và giờ mở cửa mùa mưa tại địa điểm.',
+  },
+  'hoc-boi-hai-phong:be boi ha ly': {
+    suitability: 'Phù hợp cho cư dân Hồng Bàng tìm bể trong nhà có mái vòm chắn nắng mưa với mức vé bình dân và khu trẻ em riêng.',
+    environmentNote: 'KCC 80 Hạ Lý; phân khu người lớn và trẻ em rõ ràng.',
+    checkInTip: 'Kiểm tra khung giờ mở cửa buổi sáng và chỗ gửi xe khu chung cư 80 Hạ Lý.',
+  },
+  'hoc-boi-hai-phong:be boi cung van hoa lao dong huu nghi viet tiep': {
+    suitability: 'Điểm bơi 50m ngoài trời truyền thống ngay trung tâm Ngô Quyền – Lê Chân với bể vầy thiếu nhi tách riêng.',
+    environmentNote: 'Số 53 Lạch Tray; khuôn viên rợp bóng cây xanh và có cứu hộ trực.',
+    checkInTip: 'Mùa hè buổi 17:00 khá đông học viên; người bơi cự ly nên đi ca sáng sớm.',
+  },
+  'hoc-boi-hai-phong:ct pool hoang huy commerce': {
+    suitability: 'Hợp với cư dân và gia đình trục Võ Nguyên Giáp – Lê Chân tìm bể bốn mùa trong nhà điện phân muối kèm gym, yoga.',
+    environmentNote: 'Tầng 3 Hoàng Huy Commerce; nước ấm lọc muối tự nhiên dịu nhẹ.',
+    checkInTip: 'Xác nhận tại quầy lễ tân mức phí dành cho khách ngoài so với cư dân tòa nhà.',
+  },
+  'hoc-boi-hai-phong:be boi nuoc man cuu vien': {
+    suitability: 'Rất thân thiện với trẻ em Kiến An và người dị ứng clo nhờ công nghệ nước mặn 3 độ sâu 0,4m – 0,8m – 1,2m.',
+    environmentNote: 'TT VHTT Cựu Viên (Bắc Sơn); có mái che bốn mùa và bồn sục Jacuzzi.',
+    checkInTip: 'Mức sâu tối đa 1,2m rất phù hợp người mới làm quen nước nhưng cần hỏi rõ nếu tập lặn sâu.',
+  },
+  'hoc-boi-hai-phong:be boi bon mua hai long': {
+    suitability: 'Phù hợp cho học sinh và gia đình khu Lãm Hà – Quán Trữ duy trì lịch học bốn mùa kín gió qua mùa đông.',
+    environmentNote: 'Số 91 Quán Trữ; bể trong nhà gia nhiệt tự động.',
+    checkInTip: 'Hỏi trước khung giờ cao điểm khóa thiếu nhi buổi chiều để chọn ca thoáng.',
+  },
+  'hoc-boi-hai-phong:aqua tots swim schools hai phong': {
+    suitability: 'Chuyên biệt cho trẻ nhỏ vùng Dương Kinh – Đồ Sơn – An Phú cần mô hình trường bơi quốc tế nước ấm 30–32°C.',
+    environmentNote: 'Đường 11 KĐT Sao Đỏ (Anh Dũng 2); phòng thay đồ gia đình tiện nghi.',
+    checkInTip: 'Cần đặt lịch đánh giá trình độ ban đầu trước khi vào lớp nhóm nhỏ cố định.',
+  },
+  'hoc-boi-hai-phong:be boi bon mua hali pool trung tam boi lan ha linh': {
+    suitability: 'Hợp với học viên tại Anh Dũng – Dương Kinh muốn kết hợp bể bốn mùa điện phân muối + UV với phòng gym.',
+    environmentNote: 'Đường số 6 KĐT Anh Dũng 2; nước ấm quanh năm không mùi clo nồng.',
+    checkInTip: 'Đường KĐT rộng thoáng dễ đỗ ô tô; hỏi quầy gói vé lượt vs gói kèm HLV.',
+  },
+  'hoc-boi-hai-phong:trung tam boi lan bien dong': {
+    suitability: 'Thuận tiện cho học viên An Dương tìm bể có mái che dùng công nghệ lọc Tây Ban Nha ít mùi hóa chất.',
+    environmentNote: 'Thôn Quỳnh Hoàng (Nam Sơn, An Dương); chia khu người lớn và trẻ em rõ.',
+    checkInTip: 'Kiểm tra lịch lớp buổi chiều và tránh tuyến đường xe container quốc lộ 5 giờ cao điểm.',
+  },
 };
