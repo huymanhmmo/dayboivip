@@ -2352,5 +2352,30 @@
     "slug": "ho-boi-huyen-cho-moi-an-giang",
     "detailHref": "/dia-diem-hoc-boi/ho-boi-huyen-cho-moi-an-giang/",
     "indexable": true
+  },
+  "hoc-boi-dong-thap:ho boi vinh kim ho boi dong hoa": {
+    "slug": "ho-boi-vinh-kim-dong-thap",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-vinh-kim-dong-thap/",
+    "indexable": true
+  },
+  "hoc-boi-dong-thap:ho boi anh duong go cong": {
+    "slug": "ho-boi-anh-duong-go-cong-dong-thap",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-anh-duong-go-cong-dong-thap/",
+    "indexable": true
+  },
+  "hoc-boi-bac-ninh:be boi tuta fitness pool bac giang": {
+    "slug": "be-boi-tuta-fitness-pool-bac-giang-bac-ninh",
+    "detailHref": "/dia-diem-hoc-boi/be-boi-tuta-fitness-pool-bac-giang-bac-ninh/",
+    "indexable": true
+  },
+  "hoc-boi-can-tho:ho boi bong sen vi thanh": {
+    "slug": "ho-boi-bong-sen-vi-thanh-can-tho",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-bong-sen-vi-thanh-can-tho/",
+    "indexable": true
+  },
+  "hoc-boi-vinh-long:ho boi phuong anh tam binh": {
+    "slug": "ho-boi-phuong-anh-tam-binh-vinh-long",
+    "detailHref": "/dia-diem-hoc-boi/ho-boi-phuong-anh-tam-binh-vinh-long/",
+    "indexable": true
   }
 }

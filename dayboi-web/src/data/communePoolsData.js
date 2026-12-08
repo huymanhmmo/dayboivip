@@ -2211,5 +2211,100 @@ export const communePools = [
       "sourceTitle": "Thông tin Hồ bơi Huyện Chợ Mới tại xã Chợ Mới, An Giang"
     },
     "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-dong-thap",
+    "targetCommune": "vinh-kim",
+    "name": "Hồ bơi Vĩnh Kim (Hồ bơi Đông Hòa)",
+    "address": "Ấp Đông Hòa, xã Vĩnh Kim, Châu Thành, Tiền Giang cũ (nay thuộc xã Vĩnh Kim, Đồng Tháp)",
+    "access": "Hồ bơi dịch vụ công cộng",
+    "environment": "Ngoài trời thoáng mát, phục vụ bơi tự do và phổ cập bơi học sinh khu vực Vĩnh Kim – Châu Thành",
+    "services": "Giờ mở cửa tham khảo 07:00–19:00 hằng ngày; vé lượt tham khảo 20.000–25.000đ/lượt, nhận các lớp tập bơi cơ bản cho trẻ em và người lớn.",
+    "detail": "Địa điểm bơi lội quen thuộc ngay trung tâm Vĩnh Kim, thuận tiện cho cư dân xã Vĩnh Kim và xã Châu Thành lân cận.",
+    "venueContact": {
+      "role": "Quầy vé & quản lý Hồ bơi Vĩnh Kim",
+      "name": "Hồ bơi Vĩnh Kim (Đông Hòa)",
+      "phone": "",
+      "note": "Kiểm tra trực tiếp giờ mở cửa theo buổi, mức vé và lịch học bơi tại ấp Đông Hòa, Vĩnh Kim",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-dong-thap/vinh-kim/",
+      "sourceTitle": "Thông tin Hồ bơi Vĩnh Kim tại xã Vĩnh Kim, Đồng Tháp"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-dong-thap",
+    "targetCommune": "long-thuan",
+    "name": "Hồ bơi Ánh Dương Gò Công",
+    "address": "Số 1255 Mạc Văn Thành (ĐT871), khu vực Long Thuận – TP. Gò Công cũ (nay thuộc Đồng Tháp)",
+    "access": "Hồ bơi dịch vụ tư nhân",
+    "environment": "Hồ bơi ngoài trời ven trục ĐT871 đi Vàm Láng, có khu nông và khu sâu riêng",
+    "services": "Phục vụ bơi giải nhiệt và tập bơi cơ bản khu vực Gò Công – Gò Công Đông; giá vé tham khảo 10.000–20.000đ/lượt tùy đối tượng.",
+    "detail": "Một trong những hồ bơi dịch vụ dễ tiếp cận nhất cho học viên khu vực Gò Công và Gò Công Đông dọc trục Mạc Văn Thành.",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi Ánh Dương Gò Công",
+      "name": "Hồ bơi Ánh Dương Gò Công",
+      "phone": "",
+      "note": "Hỏi trực tiếp quầy vé về giờ mở cửa cuối tuần, quy định đồ bơi và lịch lớp tập bơi thiếu nhi",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-dong-thap/long-thuan/",
+      "sourceTitle": "Thông tin Hồ bơi Ánh Dương Gò Công tại Đồng Tháp"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-bac-ninh",
+    "targetCommune": "bac-giang",
+    "name": "Bể bơi TUTA Fitness & Pool Bắc Giang",
+    "address": "Số 3 đường Hùng Vương, khu vực Hoàng Văn Thụ cũ (nay thuộc phường Bắc Giang), Bắc Ninh",
+    "access": "Bể bơi bốn mùa câu lạc bộ Fitness & hội viên",
+    "environment": "Bể bơi bốn mùa trong nhà nước ấm, tích hợp phòng tập thể hình và khu tắm tráng nóng lạnh",
+    "services": "Phục vụ hội viên và khách mua vé/khóa học bơi bốn mùa khu vực trung tâm Bắc Giang và phường Tân Tiến lân cận.",
+    "detail": "Tổ hợp thể thao trong nhà tại số 3 Hùng Vương, thuận lợi tập bơi quanh năm kể cả mùa lạnh miền Bắc.",
+    "venueContact": {
+      "role": "Lễ tân TUTA Fitness & Pool",
+      "name": "TUTA Fitness & Pool Bắc Giang",
+      "phone": "",
+      "note": "Liên hệ quầy lễ tân tại số 3 Hùng Vương để hỏi gói vé bơi lẻ, thẻ tháng và lịch lớp dạy bơi kèm riêng",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-bac-ninh/bac-giang/",
+      "sourceTitle": "Thông tin Bể bơi TUTA Fitness & Pool tại phường Bắc Giang, Bắc Ninh"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-can-tho",
+    "targetCommune": "vi-tan",
+    "name": "Hồ bơi Bông Sen Vị Thanh",
+    "address": "Số 60 Trần Hưng Đạo, Phường 5 cũ (nay thuộc phường Vị Tân), TP. Cần Thơ",
+    "access": "Hồ bơi khách sạn mở đón khách ngoài",
+    "environment": "Ngoài trời / Nước sạch có phân khu độ sâu cho trẻ em và người lớn tập bơi",
+    "services": "Bán vé bơi tự do và thường liên kết mở các lớp dạy bơi cơ bản – nâng cao khu vực Vị Thanh – Vị Thủy.",
+    "detail": "Điểm tập bơi trung tâm ngay đường Trần Hưng Đạo khu vực Vị Thanh cũ (nay thuộc Cần Thơ), thuận tiện cho học viên xã Vị Thủy di chuyển theo QL61.",
+    "venueContact": {
+      "role": "Lễ tân & quản lý Hồ bơi Bông Sen",
+      "name": "Hồ bơi Bông Sen Vị Thanh",
+      "phone": "",
+      "note": "Xác nhận giờ nhận khách ngoài, giá vé lượt và lịch lớp học bơi tại quầy lễ tân số 60 Trần Hưng Đạo",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-can-tho/vi-tan/",
+      "sourceTitle": "Thông tin Hồ bơi Bông Sen Vị Thanh tại phường Vị Tân, Cần Thơ"
+    },
+    "instructors": []
+  },
+  {
+    "provinceSlug": "hoc-boi-vinh-long",
+    "targetCommune": "tam-binh",
+    "name": "Hồ bơi Phương Anh Tam Bình",
+    "address": "Khu vực trung tâm thị trấn Tam Bình cũ (nay thuộc xã Tam Bình), Vĩnh Long",
+    "access": "Hồ bơi dịch vụ địa phương",
+    "environment": "Hồ bơi ngoài trời phục vụ bơi tự do và dạy bơi phòng chống đuối nước khu vực Tam Bình – Vũng Liêm",
+    "services": "Phục vụ học sinh, gia đình rèn luyện thể lực và học bơi cơ bản vào dịp cuối tuần và mùa hè.",
+    "detail": "Hồ bơi dân sinh tại Tam Bình giúp người dân khu vực Tam Bình và Trung Thành (Vũng Liêm) tập bơi gần nhà.",
+    "venueContact": {
+      "role": "Quản lý Hồ bơi Phương Anh Tam Bình",
+      "name": "Hồ bơi Phương Anh Tam Bình",
+      "phone": "",
+      "note": "Kiểm tra trực tiếp khung giờ mở cửa theo ngày và lịch chiêu sinh lớp bơi hè tại địa điểm",
+      "exactSourceUrl": "https://dayboi.vip/hoc-boi-vinh-long/tam-binh/",
+      "sourceTitle": "Thông tin Hồ bơi Phương Anh tại xã Tam Bình, Vĩnh Long"
+    },
+    "instructors": []
   }
 ];
